@@ -4,11 +4,19 @@
 
 Pin the columns that identify each row. Sort, filter, and edit the rest in place. ggrid renders only the rows and columns near the viewport while calculating totals across the full filtered dataset.
 
-[Download ggrid.js](https://github.com/studio-saeom/ggrid/raw/refs/heads/main/downloads/ggrid.js) · [Documentation](docs/guide.md) · [Inventory example](examples/inventory.html) · [Frameworks](#frameworks) · [한국어](README.ko.md)
+[Website](https://grid.saeom.com/en/) · [Getting started](https://grid.saeom.com/en/grid/) · [Live demo](https://grid.saeom.com/en/demo/) · [1M rows](https://grid.saeom.com/en/demo/performance/) · [Playground](https://grid.saeom.com/en/playground/) · [API](https://grid.saeom.com/en/api-reference/) · [Downloads](https://grid.saeom.com/en/download/) · [한국어](README.ko.md)
 
-[![Inventory grid showing product names and SKUs, 14-day sales trends, editable stock levels, availability, and totals](docs/inventory.png)](examples/inventory.html)
+[![Inventory grid showing product names and SKUs, 14-day sales trends, editable stock levels, availability, and totals](docs/inventory.png)](https://grid.saeom.com/en/demo/)
 
 ## Quick start
+
+Load the hosted script before creating your grid.
+
+```html
+<script src="https://grid.saeom.com/cdn/ggrid.js"></script>
+```
+
+### Use a local copy
 
 Save [ggrid.js](https://github.com/studio-saeom/ggrid/raw/refs/heads/main/downloads/ggrid.js) next to an HTML file. The script includes the grid and its styles. Open the file in a browser to try it without a build step.
 
@@ -42,7 +50,9 @@ Click a header to sort. Double-click a quantity to edit it. The total starts at 
 
 To load styles separately, use [ggrid.umd.js](downloads/ggrid.umd.js) with [style.css](downloads/style.css). Add [csv.umd.js](downloads/csv.umd.js) for CSV import and export.
 
-## Run the examples locally
+## Try the examples
+
+Open the [inventory demo](https://grid.saeom.com/en/demo/) in your browser to edit stock without installing anything. Change themes and column options in the [playground](https://grid.saeom.com/en/playground/) and copy the generated HTML. The [usage guide](docs/guide.md) is also available offline.
 
 Download the repository and open [examples/inventory.html](examples/inventory.html) in a browser. Keep the folders together. Both examples work offline without installing dependencies.
 
@@ -87,6 +97,10 @@ pnpm run verify
 ```
 
 `pnpm run verify` checks types, runs unit tests, builds the packages, and runs the [browser tests](scripts/test-browsers.mjs). Chromium, Firefox, and WebKit exercise inventory edits and CSV export. The million-row test jumps to the first, middle, and last rows and checks that the target is in view with fewer than 150 rows mounted at 1280 × 860.
+
+### Build the documentation site
+
+Run `pnpm run build:site` to generate the English and Korean [website](https://grid.saeom.com/en/) in `dist/`. Run `pnpm run test:site` to check the examples and documentation links.
 
 ## License
 

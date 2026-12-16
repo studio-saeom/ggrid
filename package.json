@@ -10,9 +10,13 @@
     "test": "vitest run",
     "test:watch": "vitest",
     "test:browsers": "node scripts/test-browsers.mjs",
-    "verify": "pnpm run typecheck && pnpm test && pnpm run build && pnpm run test:browsers"
+    "verify": "pnpm run typecheck && pnpm test && pnpm run build && pnpm run test:browsers",
+    "build:site": "node site/build.mjs",
+    "test:site": "pnpm run build:site && node site/check.mjs"
   },
   "devDependencies": {
+    "@fontsource-variable/geist": "^5.3.1",
+    "@fontsource-variable/geist-mono": "^5.3.1",
     "esbuild": "^0.25.0",
     "playwright": "1.63.0",
     "react": "18.3.1",

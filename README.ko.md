@@ -4,11 +4,19 @@
 
 상품명 같은 기준 열을 고정하고 나머지 열을 정렬하거나 필터링하면서 값을 바로 수정할 수 있습니다. 화면 근처의 행과 열만 그리면서도 합계는 필터를 통과한 모든 행을 기준으로 계산합니다.
 
-[ggrid.js 다운로드](https://github.com/studio-saeom/ggrid/raw/refs/heads/main/downloads/ggrid.js) · [사용 가이드](docs/guide.md) · [재고 예제](examples/inventory.html) · [프레임워크](#프레임워크) · [English](README.md)
+[홈페이지](https://grid.saeom.com/) · [시작 가이드](https://grid.saeom.com/grid/) · [재고 데모](https://grid.saeom.com/demo/) · [100만 행 테스트](https://grid.saeom.com/demo/performance/) · [플레이그라운드](https://grid.saeom.com/playground/) · [API](https://grid.saeom.com/api-reference/) · [다운로드](https://grid.saeom.com/download/) · [English](README.md)
 
-[![상품명과 품목 코드, 최근 14일 판매량, 편집 가능한 재고 수량, 재고 상태와 합계가 표시된 그리드](docs/inventory.png)](examples/inventory.html)
+[![상품명과 품목 코드, 최근 14일 판매량, 편집 가능한 재고 수량, 재고 상태와 합계가 표시된 그리드](docs/inventory.png)](https://grid.saeom.com/demo/)
 
 ## 빠른 시작
+
+페이지에 바로 연결하려면 그리드를 생성하기 전에 다음 스크립트를 추가하세요.
+
+```html
+<script src="https://grid.saeom.com/cdn/ggrid.js"></script>
+```
+
+### 오프라인에서 사용하기
 
 [ggrid.js](https://github.com/studio-saeom/ggrid/raw/refs/heads/main/downloads/ggrid.js)를 다운로드하고 같은 폴더에 아래 내용을 HTML 파일로 저장하세요. 그리드와 스타일이 JS 파일 하나에 들어 있어 별도 빌드 없이 브라우저에서 열 수 있습니다.
 
@@ -41,7 +49,9 @@
 
 스타일시트를 별도로 관리하려면 [ggrid.umd.js](downloads/ggrid.umd.js)와 [style.css](downloads/style.css)를 함께 사용하세요. CSV 기능은 [csv.umd.js](downloads/csv.umd.js)를 추가하면 됩니다.
 
-## 로컬에서 예제 실행하기
+## 예제 실행하기
+
+브라우저에서 [재고 데모](https://grid.saeom.com/demo/)를 열면 설치 없이 실제 표를 편집할 수 있습니다. [플레이그라운드](https://grid.saeom.com/playground/)에서는 테마와 열 설정을 바꾸고 완성된 HTML을 복사할 수 있습니다. [사용 가이드](docs/guide.md)는 오프라인에서도 읽을 수 있습니다.
 
 저장소를 내려받고 폴더 구조를 유지한 채 [재고 관리 예제](examples/inventory.html)를 브라우저에서 여세요. 설치나 로그인 없이 오프라인에서 실행할 수 있습니다.
 
@@ -86,6 +96,10 @@ pnpm run verify
 ```
 
 `pnpm run verify`는 타입 검사, 단위 테스트, 빌드, [브라우저 테스트](scripts/test-browsers.mjs)를 순서대로 실행합니다. Chromium, Firefox, WebKit에서 재고 수정과 CSV 저장을 확인하고 100만 행 중 첫 행, 중간 행, 마지막 행으로 이동합니다. 1280 × 860 화면에서 목표 행이 보이고 DOM에 생성된 행이 150개 미만인지 확인합니다.
+
+### 문서 사이트 빌드
+
+`pnpm run build:site`로 [공식 사이트](https://grid.saeom.com/)의 한국어·영어 HTML을 `dist/`에 생성합니다. `pnpm run test:site`로 예제와 문서 링크를 확인할 수 있습니다.
 
 ## 라이선스
 
