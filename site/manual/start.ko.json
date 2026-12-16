@@ -16,8 +16,8 @@
       {
         "h": "해 보기",
         "md": "아래는 **한 꾸러미에서** 표와 글을 나란히 부른 것이다. 둘 다 `gworks` 에서 나왔다.",
-        "code": "const wrap = document.createElement('div');\nwrap.style.cssText = 'display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;height:100%';\nconst left = document.createElement('div');\nconst right = document.createElement('div');\nwrap.append(left, right);\nel.replaceChildren(wrap);\n\ngworks.grid(left, {\n  columns: [{ field: 'name', header: '거래처', flex: 1 }, { field: 'amount', header: '금액', type: 'number', width: 120, aggregate: 'sum' }],\n  rows: [\n    { id: 1, name: '가나상사', amount: 12400000 }, { id: 2, name: '나다물산', amount: 3400000 },\n    { id: 3, name: '다라유통', amount: 8900000 }, { id: 4, name: '마바테크', amount: 21500000 },\n  ],\n  getRowId: r => r.id, totals: true,\n});\ngworks.editor(right, {\n  value: '<h3>회의 메모</h3><p>표에서 고른 값을 여기에 적습니다.</p>',\n  toolbar: ['bold', 'italic', '|', 'ul', 'ol', '|', 'link'],\n});",
-        "preview": "ko-gworks-0.webp"
+        "code": "const wrap = document.createElement('div');\nwrap.style.cssText = 'display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;height:100%';\nconst left = document.createElement('div');\nconst right = document.createElement('div');\nwrap.append(left, right);\nel.replaceChildren(wrap);\n\ngworks.grid(left, { theme: 'dark',\n  columns: [{ field: 'name', header: '거래처', flex: 1 }, { field: 'amount', header: '금액', type: 'number', width: 120, aggregate: 'sum' }],\n  rows: [\n    { id: 1, name: '가나상사', amount: 12400000 }, { id: 2, name: '나다물산', amount: 3400000 },\n    { id: 3, name: '다라유통', amount: 8900000 }, { id: 4, name: '마바테크', amount: 21500000 },\n  ],\n  getRowId: r => r.id, totals: true,\n});\ngworks.editor(right, {\n  value: '<h3>회의 메모</h3><p>표에서 고른 값을 여기에 적습니다.</p>',\n  toolbar: ['bold', 'italic', '|', 'ul', 'ol', '|', 'link'],\n});",
+        "widget": 420
       },
       {
         "h": "한 파일로 받을 수도, 낱개로 받을 수도",
@@ -328,7 +328,7 @@
       },
       {
         "h": "별도 모듈",
-        "md": "별도 모듈 표시가 있는 기능은 사용 예시와 화면을 참고할 수 있습니다. 그 모듈의 구현은 공개 패키지에 포함되지 않으며 별도 사용 조건이 적용됩니다."
+        "md": "실행 예제 중 일부는 별도 사용 조건이 적용되는 모듈을 사용합니다. 공개 MIT 패키지에는 해당 모듈의 구현이 포함되지 않습니다."
       }
     ]
   }

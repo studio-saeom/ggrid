@@ -17,13 +17,13 @@
         "h": "Try it",
         "md": "This is **the calendar itself**. Press an empty cell to add, and drag an event to move it.",
         "code": "const T = new Date(); T.setHours(0, 0, 0, 0);\nconst t = T.getTime(), H = 3600000, D = 86400000;\nconst cal = gworks.calendar(el, {\n  events: [\n    { id: 'a', title: 'Weekly standup', start: t + 10 * H, end: t + 11 * H, color: '#4f46e5' },\n    { id: 'b', title: 'Regional trip', start: t + 2 * D, end: t + 5 * D, allDay: true, color: '#d97706' },\n  ],\n  onChange: (all, ch) => log(el, ch.type + ' · ' + ch.event.title),\n});\ntoolbar(el, { 'Today': () => cal.goto(), 'Add event': () => cal.add() });",
-        "preview": "en-work-start-0.webp",
         "variants": {
           "ts": "import { calendar } from 'gworks';\n\nconst T = new Date(); T.setHours(0, 0, 0, 0);\nconst t = T.getTime(), H = 3600000, D = 86400000;\n\nconst cal = calendar(el, {\n  events: [\n    { id: 'a', title: 'Weekly standup', start: t + 10 * H, end: t + 11 * H, color: '#4f46e5' },\n    { id: 'b', title: 'Regional trip', start: t + 2 * D, end: t + 5 * D, allDay: true, color: '#d97706' },\n  ],\n});\n\ntoolbar(el, { 'Today': () => cal.goto(), 'Add event': () => cal.add() });",
           "react": "import { useEffect, useRef } from 'react';\nimport { calendar } from 'gworks';\n\nconst T = new Date(); T.setHours(0, 0, 0, 0);\nconst t = T.getTime(), H = 3600000, D = 86400000;\n\nconst options = {\n  events: [\n    { id: 'a', title: 'Weekly standup', start: t + 10 * H, end: t + 11 * H, color: '#4f46e5' },\n    { id: 'b', title: 'Regional trip', start: t + 2 * D, end: t + 5 * D, allDay: true, color: '#d97706' },\n  ],\n};\n\nexport default function Demo() {\n  const box = useRef(null);\n  useEffect(() => {\n    const cal = calendar(box.current, options);\n    return () => cal.destroy?.();\n  }, []);\n  return <div ref={box} style={{ height: 520 }} />;\n}\n\ntoolbar(el, { 'Today': () => cal.goto(), 'Add event': () => cal.add() });",
           "vue": "import { onMounted, onBeforeUnmount, ref } from 'vue';\nimport { calendar } from 'gworks';\n\nconst T = new Date(); T.setHours(0, 0, 0, 0);\nconst t = T.getTime(), H = 3600000, D = 86400000;\n\nconst box = ref(null);\nlet cal;\nconst options = {\n  events: [\n    { id: 'a', title: 'Weekly standup', start: t + 10 * H, end: t + 11 * H, color: '#4f46e5' },\n    { id: 'b', title: 'Regional trip', start: t + 2 * D, end: t + 5 * D, allDay: true, color: '#d97706' },\n  ],\n};\n\nonMounted(() => { cal = calendar(box.value, options); });\nonBeforeUnmount(() => cal?.destroy?.());\n\n// <template>\n//   <div ref=\"box\" :style=\"{ height: '520px' }\" />\n// </template>\n\ntoolbar(el, { 'Today': () => cal.goto(), 'Add event': () => cal.add() });",
           "svelte": "import { onMount } from 'svelte';\nimport { calendar } from 'gworks';\n\nconst T = new Date(); T.setHours(0, 0, 0, 0);\nconst t = T.getTime(), H = 3600000, D = 86400000;\n\nlet box;\nconst options = {\n  events: [\n    { id: 'a', title: 'Weekly standup', start: t + 10 * H, end: t + 11 * H, color: '#4f46e5' },\n    { id: 'b', title: 'Regional trip', start: t + 2 * D, end: t + 5 * D, allDay: true, color: '#d97706' },\n  ],\n};\n\nonMount(() => {\n  const cal = calendar(box, options);\n  return () => cal.destroy?.();\n});\n\n// <div bind:this={box} style=\"height:520px\"></div>\n\ntoolbar(el, { 'Today': () => cal.goto(), 'Add event': () => cal.add() });"
-        }
+        },
+        "widget": 520
       },
       {
         "h": "What you can call",
@@ -74,7 +74,8 @@
             "en": "Month view",
             "sym": "view: 'month'",
             "doc": "calendar",
-            "description": "One cell a day, one line a week. Drag across for days, down for weeks."
+            "description": "One cell a day, one line a week. Drag across for days, down for weeks.",
+            "markup": "<div class=\"dm-cal\"><i>1</i><i>2</i><i>3</i><i>4</i><i>5</i><i>6</i><i>7</i><i>8</i><i>9</i><i class=\"today\">10</i><i>11</i><i>12</i><i>13</i><i>14</i><i>15</i><i>16</i><i>17</i><i>18</i><i>19</i><i>20</i><i>21</i></div>"
           },
           {
             "id": "cal-week",
@@ -83,7 +84,8 @@
             "en": "Week view",
             "sym": "view: 'week'",
             "doc": "calendar",
-            "description": "Time runs downward. Drag empty space and an event of that length is born."
+            "description": "Time runs downward. Drag empty space and an event of that length is born.",
+            "markup": "<div class=\"dm-week\"><div class=\"dm-allday\">All-day · Closed</div><div class=\"dm-hours\"><i></i><i class=\"has\"><b>10:00</b></i><i></i><i></i></div></div>"
           },
           {
             "id": "cal-event",
@@ -92,7 +94,8 @@
             "en": "Event bar",
             "sym": "events[]",
             "doc": "calendar",
-            "description": "One event spanning days drawn as a single bar. Drag it and the whole thing moves."
+            "description": "One event spanning days drawn as a single bar. Drag it and the whole thing moves.",
+            "markup": "<div class=\"dm-cal\"><i>10</i><i>11</i><i>12</i><i>13</i><i>14</i><i>15</i><i>16</i><i>17</i><i>18</i><i>19</i><i>20</i><i>21</i><i>22</i><i>23</i></div><div class=\"dm-span\">Site visit</div>"
           },
           {
             "id": "cal-grip",
@@ -101,7 +104,8 @@
             "en": "Resize grip",
             "sym": ".ggc-ev-grip",
             "doc": "calendar",
-            "description": "The grab strip at the foot of a bar: drag it and only the length changes."
+            "description": "The grab strip at the foot of a bar: drag it and only the length changes.",
+            "markup": "<div class=\"dm-ev\"><b>Weekly standup</b><span>17:00 – 18:00</span><i class=\"dm-grip-bar\"></i></div>"
           },
           {
             "id": "cal-allday",
@@ -110,7 +114,8 @@
             "en": "All-day row",
             "sym": "allDay: true",
             "doc": "calendar",
-            "description": "The lane above the hour grid, where events with no clock time lie down."
+            "description": "The lane above the hour grid, where events with no clock time lie down.",
+            "markup": "<div class=\"dm-week\"><div class=\"dm-allday\">All-day · Closed</div><div class=\"dm-hours\"><i></i><i></i><i></i><i></i></div></div>"
           },
           {
             "id": "cal-repeat",
@@ -119,7 +124,8 @@
             "en": "Recurrence",
             "sym": "repeat: { every }",
             "doc": "calendar",
-            "description": "Many days from one rule. Never stored one by one — six years of daily is a million rows."
+            "description": "Many days from one rule. Never stored one by one — six years of daily is a million rows.",
+            "markup": "<div class=\"dm-ev\"><b>Weekly standup</b><span>↻ Every Monday</span></div>"
           },
           {
             "id": "cal-exception",
@@ -128,7 +134,8 @@
             "en": "Exception (this one only)",
             "sym": "repeat.skipDay[]",
             "doc": "calendar",
-            "description": "One day of a series moved or removed. The rule stays; that single day steps out of it."
+            "description": "One day of a series moved or removed. The rule stays; that single day steps out of it.",
+            "markup": "<div style=\"width:206px\"><div class=\"dm-modal\" style=\"position:static\"><b>Move just this one?</b><div class=\"gw-btns\" style=\"margin-top:8px\"><button class=\"gw-btn gw-sm gw-primary\">This one</button><button class=\"gw-btn gw-sm\">All of them</button></div></div></div>"
           },
           {
             "id": "cal-category",
@@ -137,7 +144,8 @@
             "en": "Category colour",
             "sym": "categories[]",
             "doc": "calendar",
-            "description": "Colour tells the kind apart. 🔴 Some cannot read colour, so the name always rides along."
+            "description": "Colour tells the kind apart. 🔴 Some cannot read colour, so the name always rides along.",
+            "markup": "<div class=\"gw-stack\"><span class=\"gw-inline\"><i class=\"gw-dot\" style=\"background:#4f46e5\"></i><span>Meeting</span></span><span class=\"gw-inline\"><i class=\"gw-dot\" style=\"background:#d97706\"></i><span>Travel</span></span><span class=\"gw-inline\"><i class=\"gw-dot\" style=\"background:#059669\"></i><span>Closed</span></span></div>"
           },
           {
             "id": "cal-more",
@@ -146,7 +154,8 @@
             "en": "Overflow link",
             "sym": "+N",
             "doc": "calendar",
-            "description": "How many events the cell could not fit. Press it and that day opens on its own."
+            "description": "How many events the cell could not fit. Press it and that day opens on its own.",
+            "markup": "<div class=\"dm-daycell\"><b>12</b><i>Meeting</i><i>Check</i><span>+3 more</span></div>"
           },
           {
             "id": "cal-now",
@@ -155,7 +164,8 @@
             "en": "Now line",
             "sym": ".ggc-now",
             "doc": "calendar",
-            "description": "The hairline across today, saying where in the day you are standing."
+            "description": "The hairline across today, saying where in the day you are standing.",
+            "markup": "<div class=\"dm-week\"><div class=\"dm-hours now\"><i></i><i></i><i></i><i></i><span class=\"dm-nowline\"></span></div></div>"
           },
           {
             "id": "todo-link",
@@ -164,7 +174,8 @@
             "en": "Todo ↔ calendar",
             "sym": "gworks.todoCalendar()",
             "doc": "todo-calendar",
-            "description": "Drag a task onto a day and it becomes an event; clear the date and it goes back to the list."
+            "description": "Drag a task onto a day and it becomes an event; clear the date and it goes back to the list.",
+            "markup": "<div class=\"dm-todo\"><div><b>To do</b><i>Stock check</i><i class=\"drag\">Reorder</i></div><div class=\"dm-cal mini\"><i>8</i><i>9</i><i>10</i><i class=\"on\">11</i><i>12</i><i>13</i><i>14</i></div></div>"
           },
           {
             "id": "flow-node",
@@ -173,7 +184,8 @@
             "en": "Node",
             "sym": "gworks.flow()",
             "doc": "workflow",
-            "description": "One box that does one job in a flow: in on the left, out on the right."
+            "description": "One box that does one job in a flow: in on the left, out on the right.",
+            "markup": "<div class=\"dm-node\"><span class=\"dm-port in\"></span><b>HTTP request</b><div class=\"gw-help\">GET /orders</div><span class=\"dm-port out\"></span></div>"
           },
           {
             "id": "flow-port",
@@ -182,7 +194,8 @@
             "en": "Port",
             "sym": "inputs · outputs",
             "doc": "workflow",
-            "description": "The dot on a node's flank. Wires attach here and nowhere else."
+            "description": "The dot on a node's flank. Wires attach here and nowhere else.",
+            "markup": "<svg width=\"196\" height=\"70\" viewBox=\"0 0 196 70\"><rect x=\"30\" y=\"18\" width=\"88\" height=\"34\" rx=\"7\" fill=\"var(--gw-paper)\" stroke=\"var(--gw-line)\"/><circle cx=\"30\" cy=\"35\" r=\"5\" fill=\"var(--gw-paper)\" stroke=\"var(--gw-accent)\" stroke-width=\"2\"/><circle cx=\"118\" cy=\"26\" r=\"5\" fill=\"var(--gw-paper)\" stroke=\"var(--gw-accent)\" stroke-width=\"2\"/><circle cx=\"118\" cy=\"44\" r=\"5\" fill=\"var(--gw-paper)\" stroke=\"var(--gw-accent)\" stroke-width=\"2\"/><text x=\"138\" y=\"29\" font-size=\"9\" fill=\"var(--gw-muted)\">ok</text><text x=\"138\" y=\"48\" font-size=\"9\" fill=\"var(--gw-muted)\">err</text></svg>"
           },
           {
             "id": "flow-wire",
@@ -191,7 +204,8 @@
             "en": "Wire (edge)",
             "sym": "edges[]",
             "doc": "workflow",
-            "description": "The curve joining two nodes. One that would close a loop is refused before you drop it."
+            "description": "The curve joining two nodes. One that would close a loop is refused before you drop it.",
+            "markup": "<svg width=\"212\" height=\"70\" viewBox=\"0 0 212 70\"><rect x=\"2\" y=\"22\" width=\"66\" height=\"26\" rx=\"6\" fill=\"var(--gw-paper-2)\" stroke=\"var(--gw-line)\"/><rect x=\"144\" y=\"22\" width=\"66\" height=\"26\" rx=\"6\" fill=\"var(--gw-paper-2)\" stroke=\"var(--gw-line)\"/><path d=\"M68 35 C 104 35, 108 35, 144 35\" fill=\"none\" stroke=\"var(--gw-accent)\" stroke-width=\"2\"/><circle cx=\"68\" cy=\"35\" r=\"3.5\" fill=\"var(--gw-accent)\"/><circle cx=\"144\" cy=\"35\" r=\"3.5\" fill=\"var(--gw-accent)\"/></svg>"
           },
           {
             "id": "flow-loop",
@@ -200,7 +214,8 @@
             "en": "Cycle guard",
             "sym": "reaches()",
             "doc": "workflow",
-            "description": "A wire that would come back on itself is refused — and told why, never just refused."
+            "description": "A wire that would come back on itself is refused — and told why, never just refused.",
+            "markup": "<div class=\"dm-warn\">⃠ This would close a loop<span>B → C → B</span></div>"
           },
           {
             "id": "flow-minimap",
@@ -209,7 +224,8 @@
             "en": "Minimap",
             "sym": "minimap: true",
             "doc": "workflow",
-            "description": "The whole canvas shrunk into a corner, with a rectangle showing where you are."
+            "description": "The whole canvas shrunk into a corner, with a rectangle showing where you are.",
+            "markup": "<div class=\"dm-map\"><i style=\"left:8px;top:8px\"></i><i style=\"left:34px;top:22px\"></i><i style=\"left:62px;top:12px\"></i><span class=\"dm-map-view\"></span></div>"
           },
           {
             "id": "flow-run",
@@ -218,7 +234,8 @@
             "en": "Run badge",
             "sym": "run()",
             "doc": "workflow",
-            "description": "Per-node result: waiting, running, done, failed — so you see where it stopped."
+            "description": "Per-node result: waiting, running, done, failed — so you see where it stopped.",
+            "markup": "<div class=\"gw-stack\" style=\"width:186px\"><span class=\"gw-inline\"><i class=\"gw-dot gw-ok\"></i><span>Read · 0.3s</span></span><span class=\"gw-inline\"><i class=\"gw-dot gw-warn\"></i><span>Filter · running</span></span><span class=\"gw-inline\"><i class=\"gw-dot gw-bad\"></i><span>Send · 401</span></span></div>"
           },
           {
             "id": "flow-drawer",
@@ -227,7 +244,8 @@
             "en": "Node drawer",
             "sym": "nodeTypes",
             "doc": "workflow",
-            "description": "The side rack of node types you can drop on the canvas, sorted by kind."
+            "description": "The side rack of node types you can drop on the canvas, sorted by kind.",
+            "markup": "<div class=\"dm-drawer2\"><input class=\"gw-input gw-sm\" placeholder=\"Find a node\" readonly><div class=\"gw-navgroup\" style=\"margin-top:6px\">Transfer</div><a class=\"gw-navitem\">HTTP</a><a class=\"gw-navitem\">File</a><div class=\"gw-navgroup\">Flow</div><a class=\"gw-navitem\">Branch</a></div>"
           },
           {
             "id": "kan-column",
@@ -236,7 +254,8 @@
             "en": "Kanban column",
             "sym": "gworks.kanban()",
             "doc": "kanban",
-            "description": "One status per lane. Moving a card sideways is how the status changes."
+            "description": "One status per lane. Moving a card sideways is how the status changes.",
+            "markup": "<div class=\"dm-kan\"><div><b>To do<span class=\"gw-count\">3</span></b><i></i><i></i></div><div><b>Doing<span class=\"gw-count\">1</span></b><i class=\"drag\"></i></div><div><b>Done<span class=\"gw-count\">2</span></b><i></i></div></div>"
           },
           {
             "id": "kan-slot",
@@ -245,7 +264,8 @@
             "en": "Drop placeholder",
             "sym": ".ggk-slot",
             "doc": "kanban",
-            "description": "The gap that opens where the dragged card will land, so you never drop to find out."
+            "description": "The gap that opens where the dragged card will land, so you never drop to find out.",
+            "markup": "<div class=\"dm-kan\"><div><b>To do</b><i></i><i class=\"slot\"></i><i></i></div><div><b>Doing</b><i></i></div></div>"
           },
           {
             "id": "kan-wip",
@@ -254,7 +274,8 @@
             "en": "WIP limit",
             "sym": "limit",
             "doc": "kanban",
-            "description": "How many cards a lane may hold. Over it the header turns red; it warns, it does not block."
+            "description": "How many cards a lane may hold. Over it the header turns red; it warns, it does not block.",
+            "markup": "<div class=\"dm-kan\"><div><b>Doing<span class=\"gw-count\">2/3</span></b><i></i><i></i></div><div class=\"over\"><b>Review<span class=\"gw-count gw-bad\">4/3</span></b><i></i><i></i></div></div>"
           },
           {
             "id": "gantt-bar",
@@ -263,7 +284,8 @@
             "en": "Gantt bar",
             "sym": "gworks.gantt()",
             "doc": "gantt",
-            "description": "Tasks down, time across. One bar is one task, from start to finish."
+            "description": "Tasks down, time across. One bar is one task, from start to finish.",
+            "markup": "<div class=\"dm-gantt\"><div><span>Design</span><i style=\"left:0;width:38%\"></i></div><div><span>Build</span><i style=\"left:40%;width:44%\" class=\"b\"></i></div><div><span>Review</span><i style=\"left:86%;width:14%\" class=\"c\"></i></div></div>"
           },
           {
             "id": "gantt-dep",
@@ -272,7 +294,8 @@
             "en": "Dependency arrow",
             "sym": "deps[]",
             "doc": "gantt",
-            "description": "The line between two bars: the second cannot start until the first is done."
+            "description": "The line between two bars: the second cannot start until the first is done.",
+            "markup": "<svg width=\"200\" height=\"70\" viewBox=\"0 0 200 70\"><rect x=\"8\" y=\"14\" width=\"70\" height=\"13\" rx=\"3\" fill=\"var(--gw-accent)\"/><rect x=\"104\" y=\"44\" width=\"80\" height=\"13\" rx=\"3\" fill=\"var(--gw-info,#2563eb)\"/><path d=\"M78 20 H 92 V 50 H 100\" fill=\"none\" stroke=\"var(--gw-muted)\" stroke-width=\"1.4\"/><path d=\"M100 50 l -5 -3 v 6 z\" fill=\"var(--gw-muted)\"/></svg>"
           },
           {
             "id": "gantt-scale",
@@ -281,7 +304,8 @@
             "en": "Time scale",
             "sym": "scale: 'week'",
             "doc": "gantt",
-            "description": "How many days one column spans. Changing it changes the ruler, not the bars."
+            "description": "How many days one column spans. Changing it changes the ruler, not the bars.",
+            "markup": "<div style=\"width:206px\"><div class=\"gw-seg gw-sm\"><button>Day</button><button class=\"gw-on\">Week</button><button>Month</button></div><div class=\"dm-ruler\"><i>W32</i><i>W33</i><i>W34</i><i>W35</i></div></div>"
           },
           {
             "id": "chat-bubble",
@@ -290,7 +314,8 @@
             "en": "Chat bubble",
             "sym": "gworks.chat()",
             "doc": "chat",
-            "description": "Sent on one side, received on the other. 🔴 Pin the text colour on the text itself."
+            "description": "Sent on one side, received on the other. 🔴 Pin the text colour on the text itself.",
+            "markup": "<div class=\"dm-chat\"><div class=\"me\">What are the delivery rules?</div><div class=\"bot\">Inherited from the store settings.</div></div>"
           },
           {
             "id": "chat-think",
@@ -299,7 +324,8 @@
             "en": "Thinking dots",
             "sym": ".gwc-think",
             "doc": "chat",
-            "description": "Three dots before the first character arrives. Without them, people assume it broke."
+            "description": "Three dots before the first character arrives. Without them, people assume it broke.",
+            "markup": "<div class=\"dm-chat\"><div class=\"bot think\"><i></i><i></i><i></i></div></div>"
           },
           {
             "id": "chat-stream",
@@ -308,7 +334,8 @@
             "en": "Streaming answer",
             "sym": "ask()",
             "doc": "chat",
-            "description": "The answer stacks up character by character, so reading starts before it ends."
+            "description": "The answer stacks up character by character, so reading starts before it ends.",
+            "markup": "<div class=\"dm-chat\"><div class=\"bot\">Inherited from the store<span class=\"dm-caret\"></span></div></div>"
           },
           {
             "id": "chat-source",
@@ -317,7 +344,8 @@
             "en": "Source chip",
             "sym": "sources[]",
             "doc": "chat",
-            "description": "The sources under an answer. One that cannot say where it came from cannot be used."
+            "description": "The sources under an answer. One that cannot say where it came from cannot be used.",
+            "markup": "<div class=\"dm-chat\"><div class=\"bot\">Inherited from the store settings.</div><div class=\"gw-inline\" style=\"margin-top:4px\"><span class=\"gw-badge\">Delivery rules</span><span class=\"gw-badge\">Settings guide</span></div></div>"
           },
           {
             "id": "chat-followup",
@@ -326,7 +354,8 @@
             "en": "Follow-up",
             "sym": "suggest[]",
             "doc": "chat",
-            "description": "Suggested next questions under an answer, for the people who do not know what to ask."
+            "description": "Suggested next questions under an answer, for the people who do not know what to ask.",
+            "markup": "<div class=\"gw-stack\" style=\"width:200px\"><button class=\"gw-btn gw-sm\" style=\"justify-content:flex-start\">Can it differ per store?</button><button class=\"gw-btn gw-sm\" style=\"justify-content:flex-start\">What about free delivery?</button></div>"
           },
           {
             "id": "imp-drop",
@@ -335,7 +364,8 @@
             "en": "Drop zone",
             "sym": "gworks.importer()",
             "doc": "importer",
-            "description": "Where a file lands when you drag it. It must also open a file picker on click."
+            "description": "Where a file lands when you drag it. It must also open a file picker on click.",
+            "markup": "<div class=\"dm-drop\">⤓<div>Drop an Excel or CSV file here</div><span class=\"gw-help\">or press to choose one</span></div>"
           },
           {
             "id": "imp-map",
@@ -344,7 +374,8 @@
             "en": "Column mapping",
             "sym": "fields[]",
             "doc": "importer",
-            "description": "Tying their headers to your fields. Skip it and values land in the wrong column."
+            "description": "Tying their headers to your fields. Skip it and values land in the wrong column.",
+            "markup": "<div class=\"dm-map2\"><div><span>Item name</span><b>→</b><span class=\"on\">Product</span></div><div><span>Amount</span><b>→</b><span class=\"on\">Price</span></div><div><span>Note</span><b>→</b><span class=\"off\">Skip</span></div></div>"
           },
           {
             "id": "imp-error",
@@ -353,7 +384,8 @@
             "en": "Error row",
             "sym": "validate",
             "doc": "importer",
-            "description": "Rows caught before the upload, each told by line number and reason, before you open the file."
+            "description": "Rows caught before the upload, each told by line number and reason, before you open the file.",
+            "markup": "<div class=\"dm-grid2\"><div class=\"dm-gr\"><i>3</i><i>Pass</i><i>90,000</i></div><div class=\"dm-gr bad\"><i>4</i><i>Trial</i><i class=\"bad\">empty</i></div><div class=\"dm-gr\"><i>5</i><i>Rental</i><i>7,000</i></div></div>"
           },
           {
             "id": "rep-fields",
@@ -362,7 +394,8 @@
             "en": "Field list",
             "sym": "gworks.report()",
             "doc": "report",
-            "description": "The columns you can drag. From here they go into rows, columns or values."
+            "description": "The columns you can drag. From here they go into rows, columns or values.",
+            "markup": "<div class=\"dm-rows\" style=\"width:150px\"><div><span class=\"dm-grip\">⠿</span>Store</div><div><span class=\"dm-grip\">⠿</span>Channel</div><div class=\"on\"><span class=\"dm-grip\">⠿</span>Spend</div></div>"
           },
           {
             "id": "rep-axis",
@@ -371,7 +404,8 @@
             "en": "Drop axis",
             "sym": "rows · cols · values",
             "doc": "report",
-            "description": "Three wells: rows, columns, values. Where a field lands is what the table becomes."
+            "description": "Three wells: rows, columns, values. Where a field lands is what the table becomes.",
+            "markup": "<div class=\"dm-axis\"><div><b>Rows</b><span>Store</span></div><div><b>Cols</b><span>Channel</span></div><div><b>Values</b><span>Sum of spend</span></div></div>"
           },
           {
             "id": "headless",
@@ -380,7 +414,8 @@
             "en": "Headless",
             "sym": "gworks.headless()",
             "doc": "headless",
-            "description": "Calculation with no markup of its own — the same code that sums on the server."
+            "description": "Calculation with no markup of its own — the same code that sums on the server.",
+            "markup": "<div class=\"dm-code\">const h = gworks.headless({<br>&nbsp;&nbsp;columns, rows });<br>h.totals();&nbsp;<span>// { spend: 240000 }</span></div>"
           }
         ]
       },
@@ -423,13 +458,13 @@
         "h": "Try it",
         "md": "**Drop** a csv or xlsx on the area below. Column names need not match; close ones are picked for you. Problem cells show in red and **can be fixed right there.**",
         "code": "const imp = gworks.importer(el, {\n  fields: [\n    { key: 'name',  label: 'Name',  required: true, aliases: ['Name', 'staff name'] },\n    { key: 'email', label: 'Email',  type: 'email', required: true, aliases: ['e-mail', 'Email', 'mail address'] },\n    { key: 'phone', label: 'Phone', type: 'phone', aliases: ['mobile', 'PhoneNo.'] },\n    { key: 'team',  label: 'Team',  type: 'select', options: ['Sales', 'Dev', 'Design', 'Ops'] },\n    { key: 'joined', label: 'Joined', type: 'date' },\n    { key: 'pay',   label: 'Salary',  type: 'integer', transform: v => String(v ?? '').replace(/,/g, '') },\n  ],\n  unique: ['email'],\n  onSubmit: async (rows) => { await new Promise(r => setTimeout(r, 120)); log(el, rows.length + ' rows sent'); },\n});\n// a test file, with bad rows mixed in on purpose\ntoolbar(el, {\n  'Make a sample file': () => {\n    const csv = ['Name,Email,mobile,Team,Joined,Salary',\n      'Seojun Kim,seojun@example.com,010-0000-0001,Dev,2023-03-02,52,000,000'.replace(/,000,000/, '000000'),\n      'Haeun Lee,haeun@example.com,01000000002,Design,2022-11-15,48000000',\n      'D. Park,not-an-email,010-0000-0003,Admin,2021-07-01,61000000',\n      'Sia Choi,haeun@example.com,010-0000-0004,Sales,yesterday,57000000'].join('\\n');\n    const a = document.createElement('a');\n    a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv' }));\n    a.download = 'staff-list.csv'; a.click();\n  },\n});",
-        "preview": "en-importer-0.webp",
         "variants": {
           "ts": "import { importer } from 'gworks';\n\nconst imp = importer(el, {\n  fields: [\n    { key: 'name',  label: 'Name',  required: true, aliases: ['Name', 'staff name'] },\n    { key: 'email', label: 'Email',  type: 'email', required: true, aliases: ['e-mail', 'Email', 'mail address'] },\n    { key: 'phone', label: 'Phone', type: 'phone', aliases: ['mobile', 'PhoneNo.'] },\n    { key: 'team',  label: 'Team',  type: 'select', options: ['Sales', 'Dev', 'Design', 'Ops'] },\n    { key: 'joined', label: 'Joined', type: 'date' },\n    { key: 'pay',   label: 'Salary',  type: 'integer', transform: v => String(v ?? '').replace(/,/g, '') },\n  ],\n  unique: ['email'],\n  onSubmit: async (rows) => { await new Promise(r => setTimeout(r, 120));  },\n});\n\n// a test file, with bad rows mixed in on purpose",
           "react": "import { useEffect, useRef } from 'react';\nimport { importer } from 'gworks';\n\nconst options = {\n  fields: [\n    { key: 'name',  label: 'Name',  required: true, aliases: ['Name', 'staff name'] },\n    { key: 'email', label: 'Email',  type: 'email', required: true, aliases: ['e-mail', 'Email', 'mail address'] },\n    { key: 'phone', label: 'Phone', type: 'phone', aliases: ['mobile', 'PhoneNo.'] },\n    { key: 'team',  label: 'Team',  type: 'select', options: ['Sales', 'Dev', 'Design', 'Ops'] },\n    { key: 'joined', label: 'Joined', type: 'date' },\n    { key: 'pay',   label: 'Salary',  type: 'integer', transform: v => String(v ?? '').replace(/,/g, '') },\n  ],\n  unique: ['email'],\n  onSubmit: async (rows) => { await new Promise(r => setTimeout(r, 120));  },\n};\n\nexport default function Demo() {\n  const box = useRef(null);\n  useEffect(() => {\n    const imp = importer(box.current, options);\n    return () => imp.destroy?.();\n  }, []);\n  return <div ref={box} style={{ height: 560 }} />;\n}\n\n// a test file, with bad rows mixed in on purpose",
           "vue": "import { onMounted, onBeforeUnmount, ref } from 'vue';\nimport { importer } from 'gworks';\n\nconst box = ref(null);\nlet imp;\nconst options = {\n  fields: [\n    { key: 'name',  label: 'Name',  required: true, aliases: ['Name', 'staff name'] },\n    { key: 'email', label: 'Email',  type: 'email', required: true, aliases: ['e-mail', 'Email', 'mail address'] },\n    { key: 'phone', label: 'Phone', type: 'phone', aliases: ['mobile', 'PhoneNo.'] },\n    { key: 'team',  label: 'Team',  type: 'select', options: ['Sales', 'Dev', 'Design', 'Ops'] },\n    { key: 'joined', label: 'Joined', type: 'date' },\n    { key: 'pay',   label: 'Salary',  type: 'integer', transform: v => String(v ?? '').replace(/,/g, '') },\n  ],\n  unique: ['email'],\n  onSubmit: async (rows) => { await new Promise(r => setTimeout(r, 120));  },\n};\n\nonMounted(() => { imp = importer(box.value, options); });\nonBeforeUnmount(() => imp?.destroy?.());\n\n// <template>\n//   <div ref=\"box\" :style=\"{ height: '560px' }\" />\n// </template>\n\n// a test file, with bad rows mixed in on purpose",
           "svelte": "import { onMount } from 'svelte';\nimport { importer } from 'gworks';\n\nlet box;\nconst options = {\n  fields: [\n    { key: 'name',  label: 'Name',  required: true, aliases: ['Name', 'staff name'] },\n    { key: 'email', label: 'Email',  type: 'email', required: true, aliases: ['e-mail', 'Email', 'mail address'] },\n    { key: 'phone', label: 'Phone', type: 'phone', aliases: ['mobile', 'PhoneNo.'] },\n    { key: 'team',  label: 'Team',  type: 'select', options: ['Sales', 'Dev', 'Design', 'Ops'] },\n    { key: 'joined', label: 'Joined', type: 'date' },\n    { key: 'pay',   label: 'Salary',  type: 'integer', transform: v => String(v ?? '').replace(/,/g, '') },\n  ],\n  unique: ['email'],\n  onSubmit: async (rows) => { await new Promise(r => setTimeout(r, 120));  },\n};\n\nonMount(() => {\n  const imp = importer(box, options);\n  return () => imp.destroy?.();\n});\n\n// <div bind:this={box} style=\"height:560px\"></div>\n\n// a test file, with bad rows mixed in on purpose"
-        }
+        },
+        "widget": 560
       },
       {
         "h": "Why read it in the browser",
@@ -523,13 +558,13 @@
         "h": "Try it",
         "md": "Drag the fields on the left onto **Rows, Columns, Values and Filters**. A value field lets you pick how it folds (sum, average, min, max, count), and the chart below follows.",
         "code": "const Region = ['Seoul', 'Gyeonggi', 'Busan', 'Daegu'];\nconst Channel = ['Online', 'App', 'Phone', 'Partner'];\nconst Category = ['Clothing', 'Food', 'Appliances', 'Living'];\nconst Quarter = ['Q1', 'Q2', 'Q3', 'Q4'];\nconst data = [];\nlet n = 0;\nfor (const r of Region) for (const c of Channel) for (const k of Category) for (const q of Quarter) {\n  n++;\n  data.push({ Region: r, Channel: c, Category: k, Quarter: q,\n              Sales: (n * 733) % 90 * 100000 + 1200000,\n              Leads: (n * 37) % 140 + 12,\n              Returns: (n * 11) % 9 });\n}\nconst report = gworks.report(el, {\n  data,\n  spec: { rows: ['Region'], cols: ['Quarter'], values: [{ key: 'Sales', agg: 'sum' }], chart: 'bar' },\n});\ntoolbar(el, {\n  'Show the arrangement': () => log(el, JSON.stringify(report.getSpec())),\n  'By category instead': () => report.setSpec({ rows: ['Category'], cols: ['Channel'], values: [{ key: 'Leads', agg: 'sum' }] }),\n});",
-        "preview": "en-report-0.webp",
         "variants": {
           "ts": "import { report } from 'gworks';\n\nconst Region = ['Seoul', 'Gyeonggi', 'Busan', 'Daegu'];\nconst Channel = ['Online', 'App', 'Phone', 'Partner'];\nconst Category = ['Clothing', 'Food', 'Appliances', 'Living'];\nconst Quarter = ['Q1', 'Q2', 'Q3', 'Q4'];\nconst data = [];\nlet n = 0;\nfor (const r of Region) for (const c of Channel) for (const k of Category) for (const q of Quarter) {\n  n++;\n  data.push({ Region: r, Channel: c, Category: k, Quarter: q,\n              Sales: (n * 733) % 90 * 100000 + 1200000,\n              Leads: (n * 37) % 140 + 12,\n              Returns: (n * 11) % 9 });\n}\n\nconst report = report(el, {\n  data,\n  spec: { rows: ['Region'], cols: ['Quarter'], values: [{ key: 'Sales', agg: 'sum' }], chart: 'bar' },\n});",
           "react": "import { useEffect, useRef } from 'react';\nimport { report } from 'gworks';\n\nconst Region = ['Seoul', 'Gyeonggi', 'Busan', 'Daegu'];\nconst Channel = ['Online', 'App', 'Phone', 'Partner'];\nconst Category = ['Clothing', 'Food', 'Appliances', 'Living'];\nconst Quarter = ['Q1', 'Q2', 'Q3', 'Q4'];\nconst data = [];\nlet n = 0;\nfor (const r of Region) for (const c of Channel) for (const k of Category) for (const q of Quarter) {\n  n++;\n  data.push({ Region: r, Channel: c, Category: k, Quarter: q,\n              Sales: (n * 733) % 90 * 100000 + 1200000,\n              Leads: (n * 37) % 140 + 12,\n              Returns: (n * 11) % 9 });\n}\n\nconst options = {\n  data,\n  spec: { rows: ['Region'], cols: ['Quarter'], values: [{ key: 'Sales', agg: 'sum' }], chart: 'bar' },\n};\n\nexport default function Demo() {\n  const box = useRef(null);\n  useEffect(() => {\n    const report = report(box.current, options);\n    return () => report.destroy?.();\n  }, []);\n  return <div ref={box} style={{ height: 540 }} />;\n}",
           "vue": "import { onMounted, onBeforeUnmount, ref } from 'vue';\nimport { report } from 'gworks';\n\nconst Region = ['Seoul', 'Gyeonggi', 'Busan', 'Daegu'];\nconst Channel = ['Online', 'App', 'Phone', 'Partner'];\nconst Category = ['Clothing', 'Food', 'Appliances', 'Living'];\nconst Quarter = ['Q1', 'Q2', 'Q3', 'Q4'];\nconst data = [];\nlet n = 0;\nfor (const r of Region) for (const c of Channel) for (const k of Category) for (const q of Quarter) {\n  n++;\n  data.push({ Region: r, Channel: c, Category: k, Quarter: q,\n              Sales: (n * 733) % 90 * 100000 + 1200000,\n              Leads: (n * 37) % 140 + 12,\n              Returns: (n * 11) % 9 });\n}\n\nconst box = ref(null);\nlet report;\nconst options = {\n  data,\n  spec: { rows: ['Region'], cols: ['Quarter'], values: [{ key: 'Sales', agg: 'sum' }], chart: 'bar' },\n};\n\nonMounted(() => { report = report(box.value, options); });\nonBeforeUnmount(() => report?.destroy?.());\n\n// <template>\n//   <div ref=\"box\" :style=\"{ height: '540px' }\" />\n// </template>",
           "svelte": "import { onMount } from 'svelte';\nimport { report } from 'gworks';\n\nconst Region = ['Seoul', 'Gyeonggi', 'Busan', 'Daegu'];\nconst Channel = ['Online', 'App', 'Phone', 'Partner'];\nconst Category = ['Clothing', 'Food', 'Appliances', 'Living'];\nconst Quarter = ['Q1', 'Q2', 'Q3', 'Q4'];\nconst data = [];\nlet n = 0;\nfor (const r of Region) for (const c of Channel) for (const k of Category) for (const q of Quarter) {\n  n++;\n  data.push({ Region: r, Channel: c, Category: k, Quarter: q,\n              Sales: (n * 733) % 90 * 100000 + 1200000,\n              Leads: (n * 37) % 140 + 12,\n              Returns: (n * 11) % 9 });\n}\n\nlet box;\nconst options = {\n  data,\n  spec: { rows: ['Region'], cols: ['Quarter'], values: [{ key: 'Sales', agg: 'sum' }], chart: 'bar' },\n};\n\nonMount(() => {\n  const report = report(box, options);\n  return () => report.destroy?.();\n});\n\n// <div bind:this={box} style=\"height:540px\"></div>"
-        }
+        },
+        "widget": 540
       },
       {
         "h": "Why hand over the axes",
@@ -580,13 +615,13 @@
         "h": "Try it",
         "md": "**Drag a node** out of the drawer on the left, then grab the circle on its right edge and **draw a wire** to the next node. Double-press a node to open its settings. Press `▶ run` above and it walks the graph, **marking each node** as it goes.\n\n⌘wheel zooms, dragging empty space pans. `Delete` removes and `⌘D` duplicates.",
         "code": "const flow = gworks.flow(el, {\n  value: {\n    nodes: [\n      { id: 'n1', kind: 'form', x: 40, y: 120, params: { source: 'Order form' } },\n      { id: 'n2', kind: 'if', x: 280, y: 120, params: { left: '{{ lead.amount }}', op: '>', right: '300000' } },\n      { id: 'n3', kind: 'slack', x: 540, y: 56, params: { channel: '#sales', text: 'A big one just came in' } },\n      { id: 'n4', kind: 'sheet', x: 540, y: 190, params: { tab: 'Leads', op: 'Append row' } },\n      { id: 'n5', kind: 'mail', x: 790, y: 120, params: { to: '{{ lead.email }}', subject: 'We received it' } },\n    ],\n    edges: [\n      { id: 'e1', from: 'n1', to: 'n2' },\n      { id: 'e2', from: 'n2', fromPort: 0, to: 'n3' },\n      { id: 'e3', from: 'n2', fromPort: 1, to: 'n4' },\n      { id: 'e4', from: 'n3', to: 'n5' },\n      { id: 'e5', from: 'n4', to: 'n5' },\n    ],\n  },\n  onChange: (f) => log(el, 'nodes ' + f.nodes.length + ' · wires ' + f.edges.length + ''),\n  onRunEnd: (r) => log(el, r.ok ? 'finished' : 'stopped part way'),\n});\ntoolbar(el, {\n  'Run': () => flow.run(), 'Fit': () => flow.fit(),\n  'Drop an HTTP node': () => flow.add('http', { x: 300, y: 330 }),\n});",
-        "preview": "en-workflow-0.webp",
         "variants": {
           "ts": "import { flow } from 'gworks';\n\nconst flow = flow(el, {\n  value: {\n    nodes: [\n      { id: 'n1', kind: 'form', x: 40, y: 120, params: { source: 'Order form' } },\n      { id: 'n2', kind: 'if', x: 280, y: 120, params: { left: '{{ lead.amount }}', op: '>', right: '300000' } },\n      { id: 'n3', kind: 'slack', x: 540, y: 56, params: { channel: '#sales', text: 'A big one just came in' } },\n      { id: 'n4', kind: 'sheet', x: 540, y: 190, params: { tab: 'Leads', op: 'Append row' } },\n      { id: 'n5', kind: 'mail', x: 790, y: 120, params: { to: '{{ lead.email }}', subject: 'We received it' } },\n    ],\n    edges: [\n      { id: 'e1', from: 'n1', to: 'n2' },\n      { id: 'e2', from: 'n2', fromPort: 0, to: 'n3' },\n      { id: 'e3', from: 'n2', fromPort: 1, to: 'n4' },\n      { id: 'e4', from: 'n3', to: 'n5' },\n      { id: 'e5', from: 'n4', to: 'n5' },\n    ],\n  },\n});",
           "react": "import { useEffect, useRef } from 'react';\nimport { flow } from 'gworks';\n\nconst options = {\n  value: {\n    nodes: [\n      { id: 'n1', kind: 'form', x: 40, y: 120, params: { source: 'Order form' } },\n      { id: 'n2', kind: 'if', x: 280, y: 120, params: { left: '{{ lead.amount }}', op: '>', right: '300000' } },\n      { id: 'n3', kind: 'slack', x: 540, y: 56, params: { channel: '#sales', text: 'A big one just came in' } },\n      { id: 'n4', kind: 'sheet', x: 540, y: 190, params: { tab: 'Leads', op: 'Append row' } },\n      { id: 'n5', kind: 'mail', x: 790, y: 120, params: { to: '{{ lead.email }}', subject: 'We received it' } },\n    ],\n    edges: [\n      { id: 'e1', from: 'n1', to: 'n2' },\n      { id: 'e2', from: 'n2', fromPort: 0, to: 'n3' },\n      { id: 'e3', from: 'n2', fromPort: 1, to: 'n4' },\n      { id: 'e4', from: 'n3', to: 'n5' },\n      { id: 'e5', from: 'n4', to: 'n5' },\n    ],\n  },\n};\n\nexport default function Demo() {\n  const box = useRef(null);\n  useEffect(() => {\n    const flow = flow(box.current, options);\n    return () => flow.destroy?.();\n  }, []);\n  return <div ref={box} style={{ height: 560 }} />;\n}",
           "vue": "import { onMounted, onBeforeUnmount, ref } from 'vue';\nimport { flow } from 'gworks';\n\nconst box = ref(null);\nlet flow;\nconst options = {\n  value: {\n    nodes: [\n      { id: 'n1', kind: 'form', x: 40, y: 120, params: { source: 'Order form' } },\n      { id: 'n2', kind: 'if', x: 280, y: 120, params: { left: '{{ lead.amount }}', op: '>', right: '300000' } },\n      { id: 'n3', kind: 'slack', x: 540, y: 56, params: { channel: '#sales', text: 'A big one just came in' } },\n      { id: 'n4', kind: 'sheet', x: 540, y: 190, params: { tab: 'Leads', op: 'Append row' } },\n      { id: 'n5', kind: 'mail', x: 790, y: 120, params: { to: '{{ lead.email }}', subject: 'We received it' } },\n    ],\n    edges: [\n      { id: 'e1', from: 'n1', to: 'n2' },\n      { id: 'e2', from: 'n2', fromPort: 0, to: 'n3' },\n      { id: 'e3', from: 'n2', fromPort: 1, to: 'n4' },\n      { id: 'e4', from: 'n3', to: 'n5' },\n      { id: 'e5', from: 'n4', to: 'n5' },\n    ],\n  },\n};\n\nonMounted(() => { flow = flow(box.value, options); });\nonBeforeUnmount(() => flow?.destroy?.());\n\n// <template>\n//   <div ref=\"box\" :style=\"{ height: '560px' }\" />\n// </template>",
           "svelte": "import { onMount } from 'svelte';\nimport { flow } from 'gworks';\n\nlet box;\nconst options = {\n  value: {\n    nodes: [\n      { id: 'n1', kind: 'form', x: 40, y: 120, params: { source: 'Order form' } },\n      { id: 'n2', kind: 'if', x: 280, y: 120, params: { left: '{{ lead.amount }}', op: '>', right: '300000' } },\n      { id: 'n3', kind: 'slack', x: 540, y: 56, params: { channel: '#sales', text: 'A big one just came in' } },\n      { id: 'n4', kind: 'sheet', x: 540, y: 190, params: { tab: 'Leads', op: 'Append row' } },\n      { id: 'n5', kind: 'mail', x: 790, y: 120, params: { to: '{{ lead.email }}', subject: 'We received it' } },\n    ],\n    edges: [\n      { id: 'e1', from: 'n1', to: 'n2' },\n      { id: 'e2', from: 'n2', fromPort: 0, to: 'n3' },\n      { id: 'e3', from: 'n2', fromPort: 1, to: 'n4' },\n      { id: 'e4', from: 'n3', to: 'n5' },\n      { id: 'e5', from: 'n4', to: 'n5' },\n    ],\n  },\n};\n\nonMount(() => {\n  const flow = flow(box, options);\n  return () => flow.destroy?.();\n});\n\n// <div bind:this={box} style=\"height:560px\"></div>"
-        }
+        },
+        "widget": 560
       },
       {
         "h": "What you can drop",
@@ -669,26 +704,26 @@
       {
         "h": "Try it",
         "md": "Press one of the examples below, or ask your own. The answer **streams in one piece at a time**. Turn off a `sources` chip and that source really does stop being passed.",
-        "code": "const answers = {\n  'Sales this month': '**March came to 124,000,000 KRW**, up 8.2% on last month.\\n\\n- Online 78,000,000 (63%)\\n- In store 46,000,000 (37%)\\n\\nThe best seller was `6-month pass`.',\n  'Stock': '**Four items** are below 20 units.\\n\\n1. Replacement filter — 12\\n2. Portable stand — 15\\n3. Carry case — 18\\n4. Charging adapter — 19\\n\\n> Filters usually take two weeks from order to arrival.',\n};\nconst chat = gworks.chat(el, {\n  title: 'Work assistant', subtitle: 'Answers from your tables and documents',\n  greeting: 'What can I help with?',\n  sources: [\n    { id: 's1', label: 'Sales table', hint: 'Jan–Mar 2026' },\n    { id: 's2', label: 'Stock table', hint: 'as of 07:00 yesterday' },\n    { id: 's3', label: 'Staff handbook', hint: '14-page PDF' },\n  ],\n  starters: [\n    { label: 'Sales this month', about: 'against last month', icon: '📈' },\n    { label: 'Stock', about: 'below 20 units', icon: '📦' },\n    { label: 'What is the leave policy?', about: 'from the handbook', icon: '📄' },\n  ],\n  ask: async function* (question, ctx) {\n    const hit = Object.keys(answers).find((k) => question.includes(k));\n    const text = hit ? answers[hit] : '**' + ctx.sources.map((s) => s.label).join(', ') + '** has nothing on that.';\n    for (const piece of text.match(/.{1,4}/gs)) {\n      await new Promise((r) => setTimeout(r, 16));\n      yield piece;\n    }\n    // stream an object instead of text and the sources and follow-ups come with it\n    yield { sources: ctx.sources.slice(0, 2), next: ['Compare with last month', 'Split by store'] };\n  },\n});\ntoolbar(el, {\n  'Push a notice': () => chat.say('Three new leads came in.', [{ label: 'Leads table' }]),\n  'New chat': () => chat.clear(),\n});",
-        "preview": "en-chat-0.webp",
+        "code": "const answers = {\n  'Sales this month': '**March came to 124,000,000 KRW**, up 8.2% on last month.\\n\\n- Online 78,000,000 (63%)\\n- In store 46,000,000 (37%)\\n\\nThe best seller was `6-month pass`.',\n  'Stock': '**Four items** are below 20 units.\\n\\n1. Replacement filter — 12\\n2. Portable stand — 15\\n3. Carry case — 18\\n4. Charging adapter — 19\\n\\n> Filters usually take two weeks from order to arrival.',\n};\nconst chat = gworks.chat(el, {\n  skin: 'dark', title: 'Work assistant', subtitle: 'Answers from your tables and documents',\n  greeting: 'What can I help with?',\n  sources: [\n    { id: 's1', label: 'Sales table', hint: 'Jan–Mar 2026' },\n    { id: 's2', label: 'Stock table', hint: 'as of 07:00 yesterday' },\n    { id: 's3', label: 'Staff handbook', hint: '14-page PDF' },\n  ],\n  starters: [\n    { label: 'Sales this month', about: 'against last month', icon: '📈' },\n    { label: 'Stock', about: 'below 20 units', icon: '📦' },\n    { label: 'What is the leave policy?', about: 'from the handbook', icon: '📄' },\n  ],\n  ask: async function* (question, ctx) {\n    const hit = Object.keys(answers).find((k) => question.includes(k));\n    const text = hit ? answers[hit] : '**' + ctx.sources.map((s) => s.label).join(', ') + '** has nothing on that.';\n    for (const piece of text.match(/.{1,4}/gs)) {\n      await new Promise((r) => setTimeout(r, 16));\n      yield piece;\n    }\n    // stream an object instead of text and the sources and follow-ups come with it\n    yield { sources: ctx.sources.slice(0, 2), next: ['Compare with last month', 'Split by store'] };\n  },\n});\ntoolbar(el, {\n  'Push a notice': () => chat.say('Three new leads came in.', [{ label: 'Leads table' }]),\n  'New chat': () => chat.clear(),\n});",
         "variants": {
           "ts": "import { chat } from 'gworks';\n\nconst answers = {\n  'Sales this month': '**March came to 124,000,000 KRW**, up 8.2% on last month.\\n\\n- Online 78,000,000 (63%)\\n- In store 46,000,000 (37%)\\n\\nThe best seller was `6-month pass`.',\n  'Stock': '**Four items** are below 20 units.\\n\\n1. Replacement filter — 12\\n2. Portable stand — 15\\n3. Carry case — 18\\n4. Charging adapter — 19\\n\\n> Filters usually take two weeks from order to arrival.',\n};\n\nconst chat = chat(el, {\n  title: 'Work assistant', subtitle: 'Answers from your tables and documents',\n  greeting: 'What can I help with?',\n  sources: [\n    { id: 's1', label: 'Sales table', hint: 'Jan–Mar 2026' },\n    { id: 's2', label: 'Stock table', hint: 'as of 07:00 yesterday' },\n    { id: 's3', label: 'Staff handbook', hint: '14-page PDF' },\n  ],\n  starters: [\n    { label: 'Sales this month', about: 'against last month', icon: '📈' },\n    { label: 'Stock', about: 'below 20 units', icon: '📦' },\n    { label: 'What is the leave policy?', about: 'from the handbook', icon: '📄' },\n  ],\n  ask: async function* (question, ctx) {\n    const hit = Object.keys(answers).find((k) => question.includes(k));\n    const text = hit ? answers[hit] : '**' + ctx.sources.map((s) => s.label).join(', ') + '** has nothing on that.';\n    for (const piece of text.match(/.{1,4}/gs)) {\n      await new Promise((r) => setTimeout(r, 16));\n      yield piece;\n    }\n    // stream an object instead of text and the sources and follow-ups come with it\n    yield { sources: ctx.sources.slice(0, 2), next: ['Compare with last month', 'Split by store'] };\n  },\n});",
           "react": "import { useEffect, useRef } from 'react';\nimport { chat } from 'gworks';\n\nconst answers = {\n  'Sales this month': '**March came to 124,000,000 KRW**, up 8.2% on last month.\\n\\n- Online 78,000,000 (63%)\\n- In store 46,000,000 (37%)\\n\\nThe best seller was `6-month pass`.',\n  'Stock': '**Four items** are below 20 units.\\n\\n1. Replacement filter — 12\\n2. Portable stand — 15\\n3. Carry case — 18\\n4. Charging adapter — 19\\n\\n> Filters usually take two weeks from order to arrival.',\n};\n\nconst options = {\n  title: 'Work assistant', subtitle: 'Answers from your tables and documents',\n  greeting: 'What can I help with?',\n  sources: [\n    { id: 's1', label: 'Sales table', hint: 'Jan–Mar 2026' },\n    { id: 's2', label: 'Stock table', hint: 'as of 07:00 yesterday' },\n    { id: 's3', label: 'Staff handbook', hint: '14-page PDF' },\n  ],\n  starters: [\n    { label: 'Sales this month', about: 'against last month', icon: '📈' },\n    { label: 'Stock', about: 'below 20 units', icon: '📦' },\n    { label: 'What is the leave policy?', about: 'from the handbook', icon: '📄' },\n  ],\n  ask: async function* (question, ctx) {\n    const hit = Object.keys(answers).find((k) => question.includes(k));\n    const text = hit ? answers[hit] : '**' + ctx.sources.map((s) => s.label).join(', ') + '** has nothing on that.';\n    for (const piece of text.match(/.{1,4}/gs)) {\n      await new Promise((r) => setTimeout(r, 16));\n      yield piece;\n    }\n    // stream an object instead of text and the sources and follow-ups come with it\n    yield { sources: ctx.sources.slice(0, 2), next: ['Compare with last month', 'Split by store'] };\n  },\n};\n\nexport default function Demo() {\n  const box = useRef(null);\n  useEffect(() => {\n    const chat = chat(box.current, options);\n    return () => chat.destroy?.();\n  }, []);\n  return <div ref={box} style={{ height: 560 }} />;\n}",
           "vue": "import { onMounted, onBeforeUnmount, ref } from 'vue';\nimport { chat } from 'gworks';\n\nconst answers = {\n  'Sales this month': '**March came to 124,000,000 KRW**, up 8.2% on last month.\\n\\n- Online 78,000,000 (63%)\\n- In store 46,000,000 (37%)\\n\\nThe best seller was `6-month pass`.',\n  'Stock': '**Four items** are below 20 units.\\n\\n1. Replacement filter — 12\\n2. Portable stand — 15\\n3. Carry case — 18\\n4. Charging adapter — 19\\n\\n> Filters usually take two weeks from order to arrival.',\n};\n\nconst box = ref(null);\nlet chat;\nconst options = {\n  title: 'Work assistant', subtitle: 'Answers from your tables and documents',\n  greeting: 'What can I help with?',\n  sources: [\n    { id: 's1', label: 'Sales table', hint: 'Jan–Mar 2026' },\n    { id: 's2', label: 'Stock table', hint: 'as of 07:00 yesterday' },\n    { id: 's3', label: 'Staff handbook', hint: '14-page PDF' },\n  ],\n  starters: [\n    { label: 'Sales this month', about: 'against last month', icon: '📈' },\n    { label: 'Stock', about: 'below 20 units', icon: '📦' },\n    { label: 'What is the leave policy?', about: 'from the handbook', icon: '📄' },\n  ],\n  ask: async function* (question, ctx) {\n    const hit = Object.keys(answers).find((k) => question.includes(k));\n    const text = hit ? answers[hit] : '**' + ctx.sources.map((s) => s.label).join(', ') + '** has nothing on that.';\n    for (const piece of text.match(/.{1,4}/gs)) {\n      await new Promise((r) => setTimeout(r, 16));\n      yield piece;\n    }\n    // stream an object instead of text and the sources and follow-ups come with it\n    yield { sources: ctx.sources.slice(0, 2), next: ['Compare with last month', 'Split by store'] };\n  },\n};\n\nonMounted(() => { chat = chat(box.value, options); });\nonBeforeUnmount(() => chat?.destroy?.());\n\n// <template>\n//   <div ref=\"box\" :style=\"{ height: '560px' }\" />\n// </template>",
           "svelte": "import { onMount } from 'svelte';\nimport { chat } from 'gworks';\n\nconst answers = {\n  'Sales this month': '**March came to 124,000,000 KRW**, up 8.2% on last month.\\n\\n- Online 78,000,000 (63%)\\n- In store 46,000,000 (37%)\\n\\nThe best seller was `6-month pass`.',\n  'Stock': '**Four items** are below 20 units.\\n\\n1. Replacement filter — 12\\n2. Portable stand — 15\\n3. Carry case — 18\\n4. Charging adapter — 19\\n\\n> Filters usually take two weeks from order to arrival.',\n};\n\nlet box;\nconst options = {\n  title: 'Work assistant', subtitle: 'Answers from your tables and documents',\n  greeting: 'What can I help with?',\n  sources: [\n    { id: 's1', label: 'Sales table', hint: 'Jan–Mar 2026' },\n    { id: 's2', label: 'Stock table', hint: 'as of 07:00 yesterday' },\n    { id: 's3', label: 'Staff handbook', hint: '14-page PDF' },\n  ],\n  starters: [\n    { label: 'Sales this month', about: 'against last month', icon: '📈' },\n    { label: 'Stock', about: 'below 20 units', icon: '📦' },\n    { label: 'What is the leave policy?', about: 'from the handbook', icon: '📄' },\n  ],\n  ask: async function* (question, ctx) {\n    const hit = Object.keys(answers).find((k) => question.includes(k));\n    const text = hit ? answers[hit] : '**' + ctx.sources.map((s) => s.label).join(', ') + '** has nothing on that.';\n    for (const piece of text.match(/.{1,4}/gs)) {\n      await new Promise((r) => setTimeout(r, 16));\n      yield piece;\n    }\n    // stream an object instead of text and the sources and follow-ups come with it\n    yield { sources: ctx.sources.slice(0, 2), next: ['Compare with last month', 'Split by store'] };\n  },\n};\n\nonMount(() => {\n  const chat = chat(box, options);\n  return () => chat.destroy?.();\n});\n\n// <div bind:this={box} style=\"height:560px\"></div>"
-        }
+        },
+        "widget": 560
       },
       {
         "h": "Four skins",
         "md": "Same markup, **one different class**. Switch with the buttons above.\n\n`plain` runs the answer as prose and reads well when it is long, `bubble` is the short back-and-forth of a support window, `compact` puts the name first like a work channel, and `dark` is for night shifts. The brand colour changes with `accent` alone.",
-        "code": "let chat;\nconst skins = ['plain', 'bubble', 'compact', 'dark'];\nconst show = (skin) => {\n  chat?.destroy();\n  chat = gworks.chat(el, {\n    skin,\n    title: 'Work assistant', names: { me: 'Me', bot: 'Assistant' },\n    value: [\n      { id: 'm1', role: 'me', text: 'How many orders this week?', at: Date.now() - 90000 },\n      { id: 'm2', role: 'bot', at: Date.now() - 80000,\n        text: 'There were **128 orders** this week, 12 more than last week.',\n        sources: [{ label: 'Orders table' }], next: ['Split by store'] },\n    ],\n  });\n};\nshow('plain');\ntoolbar(el, Object.fromEntries(skins.map((s) => [s, () => show(s)])));",
-        "preview": "en-chat-1.webp",
+        "code": "let chat;\nconst skins = ['plain', 'bubble', 'compact', 'dark'];\nconst show = (skin) => {\n  chat?.destroy();\n  chat = gworks.chat(el, {\n      skin,\n    title: 'Work assistant', names: { me: 'Me', bot: 'Assistant' },\n    value: [\n      { id: 'm1', role: 'me', text: 'How many orders this week?', at: Date.now() - 90000 },\n      { id: 'm2', role: 'bot', at: Date.now() - 80000,\n        text: 'There were **128 orders** this week, 12 more than last week.',\n        sources: [{ label: 'Orders table' }], next: ['Split by store'] },\n    ],\n  });\n};\nshow('dark');\ntoolbar(el, Object.fromEntries(skins.map((s) => [s, () => show(s)])));",
         "variants": {
           "ts": "import { chat } from 'gworks';\n\nlet chat;\nconst skins = ['plain', 'bubble', 'compact', 'dark'];\nconst show = (skin) => {\n  chat?.destroy();\n  chat =\n\nconst grid = chat(el, {\n    skin,\n    title: 'Work assistant', names: { me: 'Me', bot: 'Assistant' },\n    value: [\n      { id: 'm1', role: 'me', text: 'How many orders this week?', at: Date.now() - 90000 },\n      { id: 'm2', role: 'bot', at: Date.now() - 80000,\n        text: 'There were **128 orders** this week, 12 more than last week.',\n        sources: [{ label: 'Orders table' }], next: ['Split by store'] },\n    ],\n  });\n\n};\nshow('plain');\ntoolbar(el, Object.fromEntries(skins.map((s) => [s, () => show(s)])));",
           "react": "import { useEffect, useRef } from 'react';\nimport { chat } from 'gworks';\n\nlet chat;\nconst skins = ['plain', 'bubble', 'compact', 'dark'];\nconst show = (skin) => {\n  chat?.destroy();\n  chat =\n\nconst options = {\n    skin,\n    title: 'Work assistant', names: { me: 'Me', bot: 'Assistant' },\n    value: [\n      { id: 'm1', role: 'me', text: 'How many orders this week?', at: Date.now() - 90000 },\n      { id: 'm2', role: 'bot', at: Date.now() - 80000,\n        text: 'There were **128 orders** this week, 12 more than last week.',\n        sources: [{ label: 'Orders table' }], next: ['Split by store'] },\n    ],\n  };\n\nexport default function Demo() {\n  const box = useRef(null);\n  useEffect(() => {\n    const grid = chat(box.current, options);\n    return () => grid.destroy?.();\n  }, []);\n  return <div ref={box} style={{ height: 520 }} />;\n}\n\n};\nshow('plain');\ntoolbar(el, Object.fromEntries(skins.map((s) => [s, () => show(s)])));",
           "vue": "import { onMounted, onBeforeUnmount, ref } from 'vue';\nimport { chat } from 'gworks';\n\nlet chat;\nconst skins = ['plain', 'bubble', 'compact', 'dark'];\nconst show = (skin) => {\n  chat?.destroy();\n  chat =\n\nconst box = ref(null);\nlet grid;\nconst options = {\n    skin,\n    title: 'Work assistant', names: { me: 'Me', bot: 'Assistant' },\n    value: [\n      { id: 'm1', role: 'me', text: 'How many orders this week?', at: Date.now() - 90000 },\n      { id: 'm2', role: 'bot', at: Date.now() - 80000,\n        text: 'There were **128 orders** this week, 12 more than last week.',\n        sources: [{ label: 'Orders table' }], next: ['Split by store'] },\n    ],\n  };\n\nonMounted(() => { grid = chat(box.value, options); });\nonBeforeUnmount(() => grid?.destroy?.());\n\n// <template>\n//   <div ref=\"box\" :style=\"{ height: '520px' }\" />\n// </template>\n\n};\nshow('plain');\ntoolbar(el, Object.fromEntries(skins.map((s) => [s, () => show(s)])));",
           "svelte": "import { onMount } from 'svelte';\nimport { chat } from 'gworks';\n\nlet chat;\nconst skins = ['plain', 'bubble', 'compact', 'dark'];\nconst show = (skin) => {\n  chat?.destroy();\n  chat =\n\nlet box;\nconst options = {\n    skin,\n    title: 'Work assistant', names: { me: 'Me', bot: 'Assistant' },\n    value: [\n      { id: 'm1', role: 'me', text: 'How many orders this week?', at: Date.now() - 90000 },\n      { id: 'm2', role: 'bot', at: Date.now() - 80000,\n        text: 'There were **128 orders** this week, 12 more than last week.',\n        sources: [{ label: 'Orders table' }], next: ['Split by store'] },\n    ],\n  };\n\nonMount(() => {\n  const grid = chat(box, options);\n  return () => grid.destroy?.();\n});\n\n// <div bind:this={box} style=\"height:520px\"></div>\n\n};\nshow('plain');\ntoolbar(el, Object.fromEntries(skins.map((s) => [s, () => show(s)])));"
-        }
+        },
+        "widget": 520
       },
       {
         "h": "Incoming text is text somebody else wrote",
@@ -748,13 +783,13 @@
         "h": "Try it",
         "md": "Press an empty cell to **add** an event, and **drag an event to another day**. **Anything longer than a day runs as one continuous bar.** The dialog sets `recurrence` and `category`, and the buttons above filter by category.\n\nThe dialog closes with `Esc` and saves with `⌘Enter`.",
         "code": "const Today = new Date(); Today.setHours(0, 0, 0, 0);\nconst T = Today.getTime();\nconst H = 3600000, D = 86400000;\nconst cal = gworks.calendar(el, {\n  view: 'month',\n  categories: [\n    { id: 'meet', label: 'Meeting', color: '#4f46e5' },\n    { id: 'trip', label: 'Travel', color: '#d97706' },\n    { id: 'off', label: 'Leave', color: '#16a34a' },\n    { id: 'due', label: 'Due', color: '#db2777' },\n  ],\n  events: [\n    { id: 'e1', title: 'Weekly standup', start: T + 10 * H, end: T + 11 * H, category: 'meet', color: '#4f46e5',\n      repeat: { every: 'week', byWeekday: [1] } },\n    { id: 'e2', title: 'Design review', start: T + 14 * H, end: T + 15.5 * H, category: 'meet', color: '#4f46e5' },\n    { id: 'e3', title: 'Regional trip', start: T + 2 * D, end: T + 5 * D, allDay: true, category: 'trip', color: '#d97706' },\n    { id: 'e4', title: 'Summer leave', start: T + 9 * D, end: T + 14 * D, allDay: true, category: 'off', color: '#16a34a' },\n    { id: 'e5', title: 'Monthly report', start: T + 5 * D + 9 * H, end: T + 5 * D + 10 * H, category: 'due', color: '#db2777',\n      repeat: { every: 'month' } },\n    { id: 'e6', title: 'Maintenance', start: T - 2 * D + 16 * H, end: T - 2 * D + 17 * H, category: 'meet', color: '#4f46e5' },\n  ],\n  onChange: (all, ch) => log(el, ch.type + ' · ' + ch.event.title + ' · total ' + all.length + ''),\n});\ntoolbar(el, {\n  'm': () => cal.setView('month'), 'W': () => cal.setView('week'), 'Y': () => cal.setView('year'),\n  'Today': () => cal.goto(), 'Add event': () => cal.add(),\n});",
-        "preview": "en-calendar-0.webp",
         "variants": {
           "ts": "import { calendar } from 'gworks';\n\nconst Today = new Date(); Today.setHours(0, 0, 0, 0);\nconst T = Today.getTime();\nconst H = 3600000, D = 86400000;\n\nconst cal = calendar(el, {\n  view: 'month',\n  categories: [\n    { id: 'meet', label: 'Meeting', color: '#4f46e5' },\n    { id: 'trip', label: 'Travel', color: '#d97706' },\n    { id: 'off', label: 'Leave', color: '#16a34a' },\n    { id: 'due', label: 'Due', color: '#db2777' },\n  ],\n  events: [\n    { id: 'e1', title: 'Weekly standup', start: T + 10 * H, end: T + 11 * H, category: 'meet', color: '#4f46e5',\n      repeat: { every: 'week', byWeekday: [1] } },\n    { id: 'e2', title: 'Design review', start: T + 14 * H, end: T + 15.5 * H, category: 'meet', color: '#4f46e5' },\n    { id: 'e3', title: 'Regional trip', start: T + 2 * D, end: T + 5 * D, allDay: true, category: 'trip', color: '#d97706' },\n    { id: 'e4', title: 'Summer leave', start: T + 9 * D, end: T + 14 * D, allDay: true, category: 'off', color: '#16a34a' },\n    { id: 'e5', title: 'Monthly report', start: T + 5 * D + 9 * H, end: T + 5 * D + 10 * H, category: 'due', color: '#db2777',\n      repeat: { every: 'month' } },\n    { id: 'e6', title: 'Maintenance', start: T - 2 * D + 16 * H, end: T - 2 * D + 17 * H, category: 'meet', color: '#4f46e5' },\n  ],\n});",
           "react": "import { useEffect, useRef } from 'react';\nimport { calendar } from 'gworks';\n\nconst Today = new Date(); Today.setHours(0, 0, 0, 0);\nconst T = Today.getTime();\nconst H = 3600000, D = 86400000;\n\nconst options = {\n  view: 'month',\n  categories: [\n    { id: 'meet', label: 'Meeting', color: '#4f46e5' },\n    { id: 'trip', label: 'Travel', color: '#d97706' },\n    { id: 'off', label: 'Leave', color: '#16a34a' },\n    { id: 'due', label: 'Due', color: '#db2777' },\n  ],\n  events: [\n    { id: 'e1', title: 'Weekly standup', start: T + 10 * H, end: T + 11 * H, category: 'meet', color: '#4f46e5',\n      repeat: { every: 'week', byWeekday: [1] } },\n    { id: 'e2', title: 'Design review', start: T + 14 * H, end: T + 15.5 * H, category: 'meet', color: '#4f46e5' },\n    { id: 'e3', title: 'Regional trip', start: T + 2 * D, end: T + 5 * D, allDay: true, category: 'trip', color: '#d97706' },\n    { id: 'e4', title: 'Summer leave', start: T + 9 * D, end: T + 14 * D, allDay: true, category: 'off', color: '#16a34a' },\n    { id: 'e5', title: 'Monthly report', start: T + 5 * D + 9 * H, end: T + 5 * D + 10 * H, category: 'due', color: '#db2777',\n      repeat: { every: 'month' } },\n    { id: 'e6', title: 'Maintenance', start: T - 2 * D + 16 * H, end: T - 2 * D + 17 * H, category: 'meet', color: '#4f46e5' },\n  ],\n};\n\nexport default function Demo() {\n  const box = useRef(null);\n  useEffect(() => {\n    const cal = calendar(box.current, options);\n    return () => cal.destroy?.();\n  }, []);\n  return <div ref={box} style={{ height: 620 }} />;\n}",
           "vue": "import { onMounted, onBeforeUnmount, ref } from 'vue';\nimport { calendar } from 'gworks';\n\nconst Today = new Date(); Today.setHours(0, 0, 0, 0);\nconst T = Today.getTime();\nconst H = 3600000, D = 86400000;\n\nconst box = ref(null);\nlet cal;\nconst options = {\n  view: 'month',\n  categories: [\n    { id: 'meet', label: 'Meeting', color: '#4f46e5' },\n    { id: 'trip', label: 'Travel', color: '#d97706' },\n    { id: 'off', label: 'Leave', color: '#16a34a' },\n    { id: 'due', label: 'Due', color: '#db2777' },\n  ],\n  events: [\n    { id: 'e1', title: 'Weekly standup', start: T + 10 * H, end: T + 11 * H, category: 'meet', color: '#4f46e5',\n      repeat: { every: 'week', byWeekday: [1] } },\n    { id: 'e2', title: 'Design review', start: T + 14 * H, end: T + 15.5 * H, category: 'meet', color: '#4f46e5' },\n    { id: 'e3', title: 'Regional trip', start: T + 2 * D, end: T + 5 * D, allDay: true, category: 'trip', color: '#d97706' },\n    { id: 'e4', title: 'Summer leave', start: T + 9 * D, end: T + 14 * D, allDay: true, category: 'off', color: '#16a34a' },\n    { id: 'e5', title: 'Monthly report', start: T + 5 * D + 9 * H, end: T + 5 * D + 10 * H, category: 'due', color: '#db2777',\n      repeat: { every: 'month' } },\n    { id: 'e6', title: 'Maintenance', start: T - 2 * D + 16 * H, end: T - 2 * D + 17 * H, category: 'meet', color: '#4f46e5' },\n  ],\n};\n\nonMounted(() => { cal = calendar(box.value, options); });\nonBeforeUnmount(() => cal?.destroy?.());\n\n// <template>\n//   <div ref=\"box\" :style=\"{ height: '620px' }\" />\n// </template>",
           "svelte": "import { onMount } from 'svelte';\nimport { calendar } from 'gworks';\n\nconst Today = new Date(); Today.setHours(0, 0, 0, 0);\nconst T = Today.getTime();\nconst H = 3600000, D = 86400000;\n\nlet box;\nconst options = {\n  view: 'month',\n  categories: [\n    { id: 'meet', label: 'Meeting', color: '#4f46e5' },\n    { id: 'trip', label: 'Travel', color: '#d97706' },\n    { id: 'off', label: 'Leave', color: '#16a34a' },\n    { id: 'due', label: 'Due', color: '#db2777' },\n  ],\n  events: [\n    { id: 'e1', title: 'Weekly standup', start: T + 10 * H, end: T + 11 * H, category: 'meet', color: '#4f46e5',\n      repeat: { every: 'week', byWeekday: [1] } },\n    { id: 'e2', title: 'Design review', start: T + 14 * H, end: T + 15.5 * H, category: 'meet', color: '#4f46e5' },\n    { id: 'e3', title: 'Regional trip', start: T + 2 * D, end: T + 5 * D, allDay: true, category: 'trip', color: '#d97706' },\n    { id: 'e4', title: 'Summer leave', start: T + 9 * D, end: T + 14 * D, allDay: true, category: 'off', color: '#16a34a' },\n    { id: 'e5', title: 'Monthly report', start: T + 5 * D + 9 * H, end: T + 5 * D + 10 * H, category: 'due', color: '#db2777',\n      repeat: { every: 'month' } },\n    { id: 'e6', title: 'Maintenance', start: T - 2 * D + 16 * H, end: T - 2 * D + 17 * H, category: 'meet', color: '#4f46e5' },\n  ],\n};\n\nonMount(() => {\n  const cal = calendar(box, options);\n  return () => cal.destroy?.();\n});\n\n// <div bind:this={box} style=\"height:620px\"></div>"
-        }
+        },
+        "widget": 620
       },
       {
         "h": "Multi-day events are one bar",
@@ -854,25 +889,25 @@
         "h": "Try it",
         "md": "**Drag a bar** to move it, or grab an end to stretch it. It snaps to whole days. Switch the scale (day, week, month, quarter) with the buttons above and **the spot you were looking at stays put**.",
         "code": "const DAY = 86400000;\nconst Today = new Date(); Today.setHours(0, 0, 0, 0);\nconst T = Today.getTime();\nconst Team = [\n  ['Product', 'A. Park'], ['Design', 'J. Lee'], ['Frontend', 'H. Kim'],\n  ['Backend', 'Minwoo Jung'], ['QA', 'Soyoung Han'], ['Release', 'Sejin Oh'],\n];\nconst rows = Team.map((t, i) => ({ id: 'r' + i, label: t[0], sub: t[1] }));\nconst work = [\n  ['Requirements', 0, 5], ['Wireframes', 3, 9], ['Visual design', 6, 13],\n  ['Components', 10, 22], ['API design', 8, 16], ['Server work', 14, 28],\n  ['Integration test', 26, 34], ['Regression test', 30, 37], ['Staging', 35, 39], ['Production release', 38, 41],\n];\nconst tasks = work.map((t, i) => ({\n  id: 't' + i, rowId: 'r' + (i % 6), label: t[0],\n  start: T + (t[1] - 6) * DAY, end: T + (t[2] - 6) * DAY,\n  progress: Math.min(1, Math.max(0, (0 - (t[1] - 6)) / (t[2] - t[1]))),\n  deps: i > 0 ? ['t' + (i - 1)] : [],\n}));\nconst gantt = gworks.gantt(el, {\n  rows, tasks, scale: 'day',\n  onChange: (t) => log(el, t.label + ' → ' + new Date(t.start).toLocaleDateString()),\n});\ntoolbar(el, {\n  'tasks': () => gantt.setScale('day'), 'W': () => gantt.setScale('week'),\n  'm': () => gantt.setScale('month'), 'Quarter': () => gantt.setScale('quarter'),\n  'Today': () => gantt.scrollTo(),\n});",
-        "preview": "en-gantt-0.webp",
         "variants": {
           "ts": "import { gantt } from 'gworks';\n\nconst DAY = 86400000;\nconst Today = new Date(); Today.setHours(0, 0, 0, 0);\nconst T = Today.getTime();\nconst Team = [\n  ['Product', 'A. Park'], ['Design', 'J. Lee'], ['Frontend', 'H. Kim'],\n  ['Backend', 'Minwoo Jung'], ['QA', 'Soyoung Han'], ['Release', 'Sejin Oh'],\n];\nconst rows = Team.map((t, i) => ({ id: 'r' + i, label: t[0], sub: t[1] }));\nconst work = [\n  ['Requirements', 0, 5], ['Wireframes', 3, 9], ['Visual design', 6, 13],\n  ['Components', 10, 22], ['API design', 8, 16], ['Server work', 14, 28],\n  ['Integration test', 26, 34], ['Regression test', 30, 37], ['Staging', 35, 39], ['Production release', 38, 41],\n];\nconst tasks = work.map((t, i) => ({\n  id: 't' + i, rowId: 'r' + (i % 6), label: t[0],\n  start: T + (t[1] - 6) * DAY, end: T + (t[2] - 6) * DAY,\n  progress: Math.min(1, Math.max(0, (0 - (t[1] - 6)) / (t[2] - t[1]))),\n  deps: i > 0 ? ['t' + (i - 1)] : [],\n}));\n\nconst gantt = gantt(el, {\n  rows, tasks, scale: 'day',\n});",
           "react": "import { useEffect, useRef } from 'react';\nimport { gantt } from 'gworks';\n\nconst DAY = 86400000;\nconst Today = new Date(); Today.setHours(0, 0, 0, 0);\nconst T = Today.getTime();\nconst Team = [\n  ['Product', 'A. Park'], ['Design', 'J. Lee'], ['Frontend', 'H. Kim'],\n  ['Backend', 'Minwoo Jung'], ['QA', 'Soyoung Han'], ['Release', 'Sejin Oh'],\n];\nconst rows = Team.map((t, i) => ({ id: 'r' + i, label: t[0], sub: t[1] }));\nconst work = [\n  ['Requirements', 0, 5], ['Wireframes', 3, 9], ['Visual design', 6, 13],\n  ['Components', 10, 22], ['API design', 8, 16], ['Server work', 14, 28],\n  ['Integration test', 26, 34], ['Regression test', 30, 37], ['Staging', 35, 39], ['Production release', 38, 41],\n];\nconst tasks = work.map((t, i) => ({\n  id: 't' + i, rowId: 'r' + (i % 6), label: t[0],\n  start: T + (t[1] - 6) * DAY, end: T + (t[2] - 6) * DAY,\n  progress: Math.min(1, Math.max(0, (0 - (t[1] - 6)) / (t[2] - t[1]))),\n  deps: i > 0 ? ['t' + (i - 1)] : [],\n}));\n\nconst options = {\n  rows, tasks, scale: 'day',\n};\n\nexport default function Demo() {\n  const box = useRef(null);\n  useEffect(() => {\n    const gantt = gantt(box.current, options);\n    return () => gantt.destroy?.();\n  }, []);\n  return <div ref={box} style={{ height: 470 }} />;\n}",
           "vue": "import { onMounted, onBeforeUnmount, ref } from 'vue';\nimport { gantt } from 'gworks';\n\nconst DAY = 86400000;\nconst Today = new Date(); Today.setHours(0, 0, 0, 0);\nconst T = Today.getTime();\nconst Team = [\n  ['Product', 'A. Park'], ['Design', 'J. Lee'], ['Frontend', 'H. Kim'],\n  ['Backend', 'Minwoo Jung'], ['QA', 'Soyoung Han'], ['Release', 'Sejin Oh'],\n];\nconst rows = Team.map((t, i) => ({ id: 'r' + i, label: t[0], sub: t[1] }));\nconst work = [\n  ['Requirements', 0, 5], ['Wireframes', 3, 9], ['Visual design', 6, 13],\n  ['Components', 10, 22], ['API design', 8, 16], ['Server work', 14, 28],\n  ['Integration test', 26, 34], ['Regression test', 30, 37], ['Staging', 35, 39], ['Production release', 38, 41],\n];\nconst tasks = work.map((t, i) => ({\n  id: 't' + i, rowId: 'r' + (i % 6), label: t[0],\n  start: T + (t[1] - 6) * DAY, end: T + (t[2] - 6) * DAY,\n  progress: Math.min(1, Math.max(0, (0 - (t[1] - 6)) / (t[2] - t[1]))),\n  deps: i > 0 ? ['t' + (i - 1)] : [],\n}));\n\nconst box = ref(null);\nlet gantt;\nconst options = {\n  rows, tasks, scale: 'day',\n};\n\nonMounted(() => { gantt = gantt(box.value, options); });\nonBeforeUnmount(() => gantt?.destroy?.());\n\n// <template>\n//   <div ref=\"box\" :style=\"{ height: '470px' }\" />\n// </template>",
           "svelte": "import { onMount } from 'svelte';\nimport { gantt } from 'gworks';\n\nconst DAY = 86400000;\nconst Today = new Date(); Today.setHours(0, 0, 0, 0);\nconst T = Today.getTime();\nconst Team = [\n  ['Product', 'A. Park'], ['Design', 'J. Lee'], ['Frontend', 'H. Kim'],\n  ['Backend', 'Minwoo Jung'], ['QA', 'Soyoung Han'], ['Release', 'Sejin Oh'],\n];\nconst rows = Team.map((t, i) => ({ id: 'r' + i, label: t[0], sub: t[1] }));\nconst work = [\n  ['Requirements', 0, 5], ['Wireframes', 3, 9], ['Visual design', 6, 13],\n  ['Components', 10, 22], ['API design', 8, 16], ['Server work', 14, 28],\n  ['Integration test', 26, 34], ['Regression test', 30, 37], ['Staging', 35, 39], ['Production release', 38, 41],\n];\nconst tasks = work.map((t, i) => ({\n  id: 't' + i, rowId: 'r' + (i % 6), label: t[0],\n  start: T + (t[1] - 6) * DAY, end: T + (t[2] - 6) * DAY,\n  progress: Math.min(1, Math.max(0, (0 - (t[1] - 6)) / (t[2] - t[1]))),\n  deps: i > 0 ? ['t' + (i - 1)] : [],\n}));\n\nlet box;\nconst options = {\n  rows, tasks, scale: 'day',\n};\n\nonMount(() => {\n  const gantt = gantt(box, options);\n  return () => gantt.destroy?.();\n});\n\n// <div bind:this={box} style=\"height:470px\"></div>"
-        }
+        },
+        "widget": 470
       },
       {
         "h": "Ten thousand tasks",
         "md": "Six hundred rows carrying ten thousand tasks. **Only the bars on screen are built**, so scrolling is unaffected — try it below.",
         "code": "const DAY = 86400000;\nconst T = Date.now() - 30 * DAY;\nconst rows = Array.from({ length: 600 }, (_, i) => ({ id: 'r' + i, label: 'Machine ' + (i + 1), sub: 'Line ' + (i % 12 + 1) }));\nconst tasks = Array.from({ length: 10000 }, (_, i) => {\n  const s = T + ((i * 37) % 220) * DAY;\n  return { id: 't' + i, rowId: 'r' + (i % 600), label: 'Job ' + i, start: s, end: s + (1 + (i % 9)) * DAY };\n});\nconst gantt = gworks.gantt(el, { rows, tasks, scale: 'week', rowHeight: 30 });\nlog(el, 'rows ' + rows.length + ' · tasks ' + tasks.length + ' · bars drawn now ' + el.querySelectorAll('.ggt-bar').length + '');",
-        "preview": "en-gantt-1.webp",
         "variants": {
           "ts": "import { gantt } from 'gworks';\n\nconst DAY = 86400000;\nconst T = Date.now() - 30 * DAY;\nconst rows = Array.from({ length: 600 }, (_, i) => ({ id: 'r' + i, label: 'Machine ' + (i + 1), sub: 'Line ' + (i % 12 + 1) }));\nconst tasks = Array.from({ length: 10000 }, (_, i) => {\n  const s = T + ((i * 37) % 220) * DAY;\n  return { id: 't' + i, rowId: 'r' + (i % 600), label: 'Job ' + i, start: s, end: s + (1 + (i % 9)) * DAY };\n});\n\nconst gantt = gantt(el, { rows, tasks, scale: 'week', rowHeight: 30 });",
           "react": "import { useEffect, useRef } from 'react';\nimport { gantt } from 'gworks';\n\nconst DAY = 86400000;\nconst T = Date.now() - 30 * DAY;\nconst rows = Array.from({ length: 600 }, (_, i) => ({ id: 'r' + i, label: 'Machine ' + (i + 1), sub: 'Line ' + (i % 12 + 1) }));\nconst tasks = Array.from({ length: 10000 }, (_, i) => {\n  const s = T + ((i * 37) % 220) * DAY;\n  return { id: 't' + i, rowId: 'r' + (i % 600), label: 'Job ' + i, start: s, end: s + (1 + (i % 9)) * DAY };\n});\n\nconst options = { rows, tasks, scale: 'week', rowHeight: 30 };\n\nexport default function Demo() {\n  const box = useRef(null);\n  useEffect(() => {\n    const gantt = gantt(box.current, options);\n    return () => gantt.destroy?.();\n  }, []);\n  return <div ref={box} style={{ height: 430 }} />;\n}",
           "vue": "import { onMounted, onBeforeUnmount, ref } from 'vue';\nimport { gantt } from 'gworks';\n\nconst DAY = 86400000;\nconst T = Date.now() - 30 * DAY;\nconst rows = Array.from({ length: 600 }, (_, i) => ({ id: 'r' + i, label: 'Machine ' + (i + 1), sub: 'Line ' + (i % 12 + 1) }));\nconst tasks = Array.from({ length: 10000 }, (_, i) => {\n  const s = T + ((i * 37) % 220) * DAY;\n  return { id: 't' + i, rowId: 'r' + (i % 600), label: 'Job ' + i, start: s, end: s + (1 + (i % 9)) * DAY };\n});\n\nconst box = ref(null);\nlet gantt;\nconst options = { rows, tasks, scale: 'week', rowHeight: 30 };\n\nonMounted(() => { gantt = gantt(box.value, options); });\nonBeforeUnmount(() => gantt?.destroy?.());\n\n// <template>\n//   <div ref=\"box\" :style=\"{ height: '430px' }\" />\n// </template>",
           "svelte": "import { onMount } from 'svelte';\nimport { gantt } from 'gworks';\n\nconst DAY = 86400000;\nconst T = Date.now() - 30 * DAY;\nconst rows = Array.from({ length: 600 }, (_, i) => ({ id: 'r' + i, label: 'Machine ' + (i + 1), sub: 'Line ' + (i % 12 + 1) }));\nconst tasks = Array.from({ length: 10000 }, (_, i) => {\n  const s = T + ((i * 37) % 220) * DAY;\n  return { id: 't' + i, rowId: 'r' + (i % 600), label: 'Job ' + i, start: s, end: s + (1 + (i % 9)) * DAY };\n});\n\nlet box;\nconst options = { rows, tasks, scale: 'week', rowHeight: 30 };\n\nonMount(() => {\n  const gantt = gantt(box, options);\n  return () => gantt.destroy?.();\n});\n\n// <div bind:this={box} style=\"height:430px\"></div>"
-        }
+        },
+        "widget": 430
       },
       {
         "h": "Why it stays light",
@@ -932,13 +967,13 @@
         "h": "Try it",
         "md": "**Drag a card** to another column. A line shows where it will land before you let go. The In-progress column has a WIP limit — go over it and the count turns red.",
         "code": "const owners = ['A. Park', 'J. Lee', 'H. Kim', 'Minwoo Jung', 'Soyoung Han'];\nconst tasks = ['Payment error', 'Signup redesign', 'Notification copy', 'Search speed', 'Settlement report',\n  'Mobile layout', 'Coupon rules', 'Shipping status', 'Member tiers', 'Log collection',\n  'Image optimisation', 'Terms update', 'Cart bug', 'Review sorting', 'Stock alerts'];\nconst columns = [\n  { id: 'todo', label: 'To do', color: '#9ca3af' },\n  { id: 'doing', label: 'In progress', color: '#4f46e5', limit: 4 },\n  { id: 'review', label: 'Review', color: '#d97706' },\n  { id: 'done', label: 'Done', color: '#16a34a' },\n];\nconst cards = tasks.map((t, i) => ({\n  id: 'c' + i, columnId: columns[i % 4].id, title: t,\n  sub: owners[i % 5] + ' · ' + (i % 5 + 1) + 'd left',\n  badge: owners[i % 5].slice(0, 1),\n  tags: [['bug', 'improve', 'docs'][i % 3]],\n}));\nconst board = gworks.kanban(el, {\n  columns, cards,\n  onMove: (c, to) => log(el, c.title + ' → ' + columns.find(x => x.id === to.columnId).label),\n});",
-        "preview": "en-kanban-0.webp",
         "variants": {
           "ts": "import { kanban } from 'gworks';\n\nconst owners = ['A. Park', 'J. Lee', 'H. Kim', 'Minwoo Jung', 'Soyoung Han'];\nconst tasks = ['Payment error', 'Signup redesign', 'Notification copy', 'Search speed', 'Settlement report',\n  'Mobile layout', 'Coupon rules', 'Shipping status', 'Member tiers', 'Log collection',\n  'Image optimisation', 'Terms update', 'Cart bug', 'Review sorting', 'Stock alerts'];\nconst columns = [\n  { id: 'todo', label: 'To do', color: '#9ca3af' },\n  { id: 'doing', label: 'In progress', color: '#4f46e5', limit: 4 },\n  { id: 'review', label: 'Review', color: '#d97706' },\n  { id: 'done', label: 'Done', color: '#16a34a' },\n];\nconst cards = tasks.map((t, i) => ({\n  id: 'c' + i, columnId: columns[i % 4].id, title: t,\n  sub: owners[i % 5] + ' · ' + (i % 5 + 1) + 'd left',\n  badge: owners[i % 5].slice(0, 1),\n  tags: [['bug', 'improve', 'docs'][i % 3]],\n}));\n\nconst board = kanban(el, {\n  columns, cards,\n});",
           "react": "import { useEffect, useRef } from 'react';\nimport { kanban } from 'gworks';\n\nconst owners = ['A. Park', 'J. Lee', 'H. Kim', 'Minwoo Jung', 'Soyoung Han'];\nconst tasks = ['Payment error', 'Signup redesign', 'Notification copy', 'Search speed', 'Settlement report',\n  'Mobile layout', 'Coupon rules', 'Shipping status', 'Member tiers', 'Log collection',\n  'Image optimisation', 'Terms update', 'Cart bug', 'Review sorting', 'Stock alerts'];\nconst columns = [\n  { id: 'todo', label: 'To do', color: '#9ca3af' },\n  { id: 'doing', label: 'In progress', color: '#4f46e5', limit: 4 },\n  { id: 'review', label: 'Review', color: '#d97706' },\n  { id: 'done', label: 'Done', color: '#16a34a' },\n];\nconst cards = tasks.map((t, i) => ({\n  id: 'c' + i, columnId: columns[i % 4].id, title: t,\n  sub: owners[i % 5] + ' · ' + (i % 5 + 1) + 'd left',\n  badge: owners[i % 5].slice(0, 1),\n  tags: [['bug', 'improve', 'docs'][i % 3]],\n}));\n\nconst options = {\n  columns, cards,\n};\n\nexport default function Demo() {\n  const box = useRef(null);\n  useEffect(() => {\n    const board = kanban(box.current, options);\n    return () => board.destroy?.();\n  }, []);\n  return <div ref={box} style={{ height: 470 }} />;\n}",
           "vue": "import { onMounted, onBeforeUnmount, ref } from 'vue';\nimport { kanban } from 'gworks';\n\nconst owners = ['A. Park', 'J. Lee', 'H. Kim', 'Minwoo Jung', 'Soyoung Han'];\nconst tasks = ['Payment error', 'Signup redesign', 'Notification copy', 'Search speed', 'Settlement report',\n  'Mobile layout', 'Coupon rules', 'Shipping status', 'Member tiers', 'Log collection',\n  'Image optimisation', 'Terms update', 'Cart bug', 'Review sorting', 'Stock alerts'];\nconst columns = [\n  { id: 'todo', label: 'To do', color: '#9ca3af' },\n  { id: 'doing', label: 'In progress', color: '#4f46e5', limit: 4 },\n  { id: 'review', label: 'Review', color: '#d97706' },\n  { id: 'done', label: 'Done', color: '#16a34a' },\n];\nconst cards = tasks.map((t, i) => ({\n  id: 'c' + i, columnId: columns[i % 4].id, title: t,\n  sub: owners[i % 5] + ' · ' + (i % 5 + 1) + 'd left',\n  badge: owners[i % 5].slice(0, 1),\n  tags: [['bug', 'improve', 'docs'][i % 3]],\n}));\n\nconst box = ref(null);\nlet board;\nconst options = {\n  columns, cards,\n};\n\nonMounted(() => { board = kanban(box.value, options); });\nonBeforeUnmount(() => board?.destroy?.());\n\n// <template>\n//   <div ref=\"box\" :style=\"{ height: '470px' }\" />\n// </template>",
           "svelte": "import { onMount } from 'svelte';\nimport { kanban } from 'gworks';\n\nconst owners = ['A. Park', 'J. Lee', 'H. Kim', 'Minwoo Jung', 'Soyoung Han'];\nconst tasks = ['Payment error', 'Signup redesign', 'Notification copy', 'Search speed', 'Settlement report',\n  'Mobile layout', 'Coupon rules', 'Shipping status', 'Member tiers', 'Log collection',\n  'Image optimisation', 'Terms update', 'Cart bug', 'Review sorting', 'Stock alerts'];\nconst columns = [\n  { id: 'todo', label: 'To do', color: '#9ca3af' },\n  { id: 'doing', label: 'In progress', color: '#4f46e5', limit: 4 },\n  { id: 'review', label: 'Review', color: '#d97706' },\n  { id: 'done', label: 'Done', color: '#16a34a' },\n];\nconst cards = tasks.map((t, i) => ({\n  id: 'c' + i, columnId: columns[i % 4].id, title: t,\n  sub: owners[i % 5] + ' · ' + (i % 5 + 1) + 'd left',\n  badge: owners[i % 5].slice(0, 1),\n  tags: [['bug', 'improve', 'docs'][i % 3]],\n}));\n\nlet box;\nconst options = {\n  columns, cards,\n};\n\nonMount(() => {\n  const board = kanban(box, options);\n  return () => board.destroy?.();\n});\n\n// <div bind:this={box} style=\"height:470px\"></div>"
-        }
+        },
+        "widget": 470
       },
       {
         "h": "A limit can refuse the move",
@@ -964,7 +999,7 @@
         "h": "Try it",
         "md": "**Drag** a card on the left into another column and the colour changes on the calendar. **Click an event and change its date** and the card's due date follows.\n\nBoth read one list — only the screens are two.",
         "code": "const Today = new Date(); Today.setHours(0, 0, 0, 0);\nconst T = Today.getTime();\nconst H = 3600000, D = 86400000;\nconst columns = [\n  { id: 'todo', label: 'To do', color: '#9ca3af' },\n  { id: 'doing', label: 'In progress', color: '#4f46e5', limit: 4 },\n  { id: 'done', label: 'Done', color: '#16a34a' },\n];\nconst Colour = { todo: '#9ca3af', doing: '#4f46e5', done: '#16a34a' };\n// 🔴 one list owns the truth; the board and the calendar each draw it their own way\nlet tasks = [\n  { id: 't1', title: 'Payment error', who: 'A. Park', col: 'doing', due: T + 10 * H, hours: 2 },\n  { id: 't2', title: 'Signup redesign', who: 'J. Lee', col: 'todo', due: T + D + 14 * H, hours: 3 },\n  { id: 't3', title: 'Settlement report', who: 'H. Kim', col: 'doing', due: T + 2 * D + 9 * H, hours: 4 },\n  { id: 't4', title: 'Terms update', who: 'Minwoo Jung', col: 'done', due: T - D + 15 * H, hours: 1 },\n  { id: 't5', title: 'Stock alerts', who: 'Soyoung Han', col: 'todo', due: T + 3 * D + 11 * H, hours: 2 },\n  { id: 't6', title: 'Review sorting', who: 'A. Park', col: 'todo', due: T + 4 * D + 16 * H, hours: 2 },\n];\n\nconst wrap = document.createElement('div');\nwrap.style.cssText = 'display:grid;grid-template-columns:minmax(0,380px) minmax(0,1fr);gap:12px;height:100%';\nconst left = document.createElement('div');\nconst right = document.createElement('div');\nwrap.append(left, right);\nel.replaceChildren(wrap);\n\nconst schedule = () => tasks.map(t => ({\n  id: t.id, title: t.title + ' · ' + t.who,\n  start: t.due, end: t.due + t.hours * H,\n  color: Colour[t.col], meta: { col: t.col },\n}));\nconst Cards = () => tasks.map(t => ({\n  id: t.id, columnId: t.col, title: t.title,\n  // ⚠️ without the brackets '8' + 1 becomes 81/12 (string concatenation wins)\n  sub: t.who + ' · ' + (new Date(t.due).getMonth() + 1) + '/' + new Date(t.due).getDate(),\n  badge: t.who.slice(0, 1),\n}));\n\nconst board = gworks.kanban(left, {\n  columns: columns, cards: Cards(), columnWidth: 176,\n  onMove: (c, to) => {\n    const t = tasks.find(x => x.id === c.id);\n    t.col = to.columnId;\n    cal.setEvents(schedule());                      // the calendar follows\n    log(el, t.title + ' → ' + columns.find(x => x.id === to.columnId).label);\n  },\n});\nconst cal = gworks.calendar(right, {\n  view: 'week', events: schedule(),\n  onChange: (all, ch) => {\n    const t = tasks.find(x => x.id === ch.event.id);\n    if (!t) return;\n    if (ch.type === 'remove') { tasks = tasks.filter(x => x.id !== ch.event.id); }\n    else { t.due = ch.event.start; t.hours = Math.max(1, Math.round((ch.event.end - ch.event.start) / H)); }\n    board.setCards(Cards());                     // the board follows\n    log(el, ch.type + ' · ' + ch.event.title);\n  },\n});",
-        "preview": "en-todo-calendar-0.webp"
+        "widget": 620
       },
       {
         "h": "One side owns the data",

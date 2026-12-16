@@ -16,7 +16,7 @@ export function guide({ t, domain, repo, code, nav }) {
 <script src="${domain}/cdn/ggrid.js"></script>
 <script>
   const grid = ggrid.createGrid('#stock', {
-    locale: ggrid.${t('ko','en')},
+    theme: 'dark', locale: ggrid.${t('ko','en')},
     getRowId: row => row.id,
     columns: [
       { field: 'name', header: '${t('상품','Product')}', flex: 1 },

@@ -73,7 +73,7 @@
   if(!$('#theme-sample')) return;
   const base=$('#theme-base'), name=$('#theme-id'), box=$('#theme-sample');
   const fields = {bg:t('배경','Background'),fg:t('글자','Text'),'header-bg':t('머리글','Header'),border:t('테두리','Border'),accent:t('강조','Accent')};
-  const grid=ggrid.createGrid(box,{locale,columns:[
+  const grid=ggrid.createGrid(box,{locale,theme:base.value,columns:[
     {field:'name',header:t('상품명','Product'),flex:1},{field:'qty',header:t('수량','Qty'),type:'number',width:88,editable:true}],
     rows:['Desk lamp','USB hub','Headphones','Tablet','Speaker','Camera'].map((name,i)=>({name,qty:12+i*8})),totals:true});
   const root=box.querySelector('.gg-root')||box;

@@ -33,8 +33,8 @@
       {
         "h": "Try it",
         "md": "Everything below is drawn with this design system. It is running, and the code copies straight out.",
-        "code": "// ⚠️ `el` is where it mounts — the builder comes in as `h`\nconst { el: h, toast, confirm } = gworks.ui;\nconst box = h('div.gw');\nbox.append(\n  h('div.gw-sec',\n    h('div.gw-h2', 'store Settings'),\n    h('p.gw-sub', 'The narrower scope overrides the wider one.'),\n    h('hr.gw-hr')),\n  h('div.gw-row',\n    h('label.gw-field',\n      h('span.gw-label', 'store Name'),\n      h('input.gw-input', { value: 'Store 1' }),\n      h('span.gw-help', 'shown exactly as typed')),\n    h('label.gw-field',\n      h('span.gw-label', 'Slug'),\n      h('input.gw-input.gw-mono', { value: 'momo_gangnam' }),\n      h('span.gw-help', 'goes into the URL'))),\n  h('div.gw-btns', { style: { marginTop: '16px' } },\n    h('button.gw-btn.gw-primary', 'save', { on: { click: () => toast('Saved', { tone: 'ok' }) } }),\n    h('button.gw-btn', 'Preview'),\n    h('button.gw-btn.gw-quiet', 'Copy'),\n    h('button.gw-btn.gw-danger', 'Delete', { on: { click: async () => {\n      const yes = await confirm('This cannot be undone. Delete it?', { ok: 'Delete', danger: true });\n      if (yes) toast('Cleared', { tone: 'ok', undo: { label: 'Undo', run: () => toast('Restored') } });\n    } } })));\nel.replaceChildren(box);",
-        "preview": "en-design-0.webp"
+        "code": "// ⚠️ `el` is where it mounts — the builder comes in as `h`\nconst { el: h, toast, confirm } = gworks.ui;\nconst box = h('div.gw.gw-dark');\nbox.append(\n  h('div.gw-sec',\n    h('div.gw-h2', 'store Settings'),\n    h('p.gw-sub', 'The narrower scope overrides the wider one.'),\n    h('hr.gw-hr')),\n  h('div.gw-row',\n    h('label.gw-field',\n      h('span.gw-label', 'store Name'),\n      h('input.gw-input', { value: 'Store 1' }),\n      h('span.gw-help', 'shown exactly as typed')),\n    h('label.gw-field',\n      h('span.gw-label', 'Slug'),\n      h('input.gw-input.gw-mono', { value: 'momo_gangnam' }),\n      h('span.gw-help', 'goes into the URL'))),\n  h('div.gw-btns', { style: { marginTop: '16px' } },\n    h('button.gw-btn.gw-primary', 'save', { on: { click: () => toast('Saved', { tone: 'ok' }) } }),\n    h('button.gw-btn', 'Preview'),\n    h('button.gw-btn.gw-quiet', 'Copy'),\n    h('button.gw-btn.gw-danger', 'Delete', { on: { click: async () => {\n      const yes = await confirm('This cannot be undone. Delete it?', { ok: 'Delete', danger: true });\n      if (yes) toast('Cleared', { tone: 'ok', undo: { label: 'Undo', run: () => toast('Restored') } });\n    } } })));\nel.replaceChildren(box);",
+        "widget": 320
       },
       {
         "h": "What's in it",
@@ -101,8 +101,8 @@
       {
         "h": "Buttons",
         "md": "**One primary button per screen.** Inside a table, use the quiet borderless one.",
-        "code": "const { el: h, toast } = gworks.ui;\nconst box = h('div.gw');\nbox.append(\n  h('div.gw-btns',\n    h('button.gw-btn.gw-primary', 'save'),\n    h('button.gw-btn.gw-accent', 'Create'),\n    h('button.gw-btn', 'Preview'),\n    h('button.gw-btn.gw-quiet', 'Copy'),\n    h('button.gw-btn.gw-danger', 'Delete'),\n    h('button.gw-btn', { disabled: true }, 'Disabled'),\n    h('button.gw-btn.gw-busy', 'Saving')),\n  h('div.gw-btns', { style: { marginTop: '12px' } },\n    h('button.gw-btn.gw-sm', 'Small'),\n    h('button.gw-btn', 'Default'),\n    h('button.gw-btn.gw-lg', 'Large'),\n    h('button.gw-btn.gw-icon', '＋'),\n    h('button.gw-btn.gw-icon.gw-sm', '⋯')),\n  h('div.gw-btns', { style: { marginTop: '12px' } },\n    h('div.gw-seg',\n      h('button.gw-on', { 'data-value': 'day' }, 'tasks'),\n      h('button', { 'data-value': 'week' }, 'W'),\n      h('button', { 'data-value': 'month' }, 'm'))));\nel.replaceChildren(box);\ngworks.ui.pick(box.querySelector('.gw-seg'), (v) => toast('Picked: ' + v, { ms: 1200 }));",
-        "preview": "en-d-button-0.webp"
+        "code": "const { el: h, toast } = gworks.ui;\nconst box = h('div.gw.gw-dark');\nbox.append(\n  h('div.gw-btns',\n    h('button.gw-btn.gw-primary', 'save'),\n    h('button.gw-btn.gw-accent', 'Create'),\n    h('button.gw-btn', 'Preview'),\n    h('button.gw-btn.gw-quiet', 'Copy'),\n    h('button.gw-btn.gw-danger', 'Delete'),\n    h('button.gw-btn', { disabled: true }, 'Disabled'),\n    h('button.gw-btn.gw-busy', 'Saving')),\n  h('div.gw-btns', { style: { marginTop: '12px' } },\n    h('button.gw-btn.gw-sm', 'Small'),\n    h('button.gw-btn', 'Default'),\n    h('button.gw-btn.gw-lg', 'Large'),\n    h('button.gw-btn.gw-icon', '＋'),\n    h('button.gw-btn.gw-icon.gw-sm', '⋯')),\n  h('div.gw-btns', { style: { marginTop: '12px' } },\n    h('div.gw-seg',\n      h('button.gw-on', { 'data-value': 'day' }, 'tasks'),\n      h('button', { 'data-value': 'week' }, 'W'),\n      h('button', { 'data-value': 'month' }, 'm'))));\nel.replaceChildren(box);\ngworks.ui.pick(box.querySelector('.gw-seg'), (v) => toast('Picked: ' + v, { ms: 1200 }));",
+        "widget": "auto"
       }
     ]
   },
@@ -117,8 +117,8 @@
       {
         "h": "Inputs",
         "md": "Monospace is for values **a machine reads** — slugs and keys. A switch is for things that **take effect at once**; if it needs a save button, it is a checkbox.",
-        "code": "const { el: h } = gworks.ui;\nconst box = h('div.gw');\nbox.append(\n  h('div.gw-row',\n    h('label.gw-field',\n      h('span.gw-label', 'Title'),\n      h('input.gw-input', { placeholder: 'Autumn pass — notice' })),\n    h('label.gw-field',\n      h('span.gw-label', 'store'),\n      h('select.gw-select', h('option', 'Store 1'), h('option', 'Store 2')))),\n  h('label.gw-field', { style: { marginTop: '12px' } },\n    h('span.gw-label', 'Footer notice'),\n    h('textarea.gw-textarea', { value: 'Runs {period}.\\nTerms and conditions apply.' }),\n    h('span.gw-help', 'One per line. {period} is replaced with the dates.')),\n  h('label.gw-field.gw-bad', { style: { marginTop: '12px' } },\n    h('span.gw-label', 'Why the send failed'),\n    h('input.gw-input', { value: 'sk-...' }),\n    h('span.gw-err', 'The order API returned 401. Check the API key.')),\n  h('div.gw-inline', { style: { marginTop: '16px' } },\n    h('label.gw-check', h('input', { type: 'checkbox', checked: true }), h('span', 'Visible')),\n    h('label.gw-check', h('input', { type: 'checkbox' }), h('span', 'Send me notices')),\n    h('label.gw-radio', h('input', { type: 'radio', name: 'r', checked: true }), h('span', 'All')),\n    h('label.gw-radio', h('input', { type: 'radio', name: 'r' }), h('span', 'This store only')),\n    h('label.gw-switch', h('input', { type: 'checkbox', checked: true }), h('i'), h('span', 'Autosave'))),\n  h('div.gw-sec',\n    h('div.gw-h3', 'Inherited value'),\n    h('p.gw-sub', 'The bar on the left says where it came from.')),\n  h('div.gw-stack',\n    h('div.gw-inherit',\n      h('label.gw-field',\n        h('span.gw-label', 'Default delivery fee'),\n        h('input.gw-input.gw-mono', { placeholder: '1029384756102938' }),\n        h('span.gw-help', 'inherited from global'))),\n    h('div.gw-inherit.gw-set',\n      h('label.gw-field',\n        h('span.gw-label', 'Free delivery over'),\n        h('input.gw-input.gw-mono', { value: '7382910473625' }),\n        h('span.gw-help', 'overridden at Store 1')))));\nel.replaceChildren(box);",
-        "preview": "en-d-input-0.webp"
+        "code": "const { el: h } = gworks.ui;\nconst box = h('div.gw.gw-dark');\nbox.append(\n  h('div.gw-row',\n    h('label.gw-field',\n      h('span.gw-label', 'Title'),\n      h('input.gw-input', { placeholder: 'Autumn pass — notice' })),\n    h('label.gw-field',\n      h('span.gw-label', 'store'),\n      h('select.gw-select', h('option', 'Store 1'), h('option', 'Store 2')))),\n  h('label.gw-field', { style: { marginTop: '12px' } },\n    h('span.gw-label', 'Footer notice'),\n    h('textarea.gw-textarea', { value: 'Runs {period}.\\nTerms and conditions apply.' }),\n    h('span.gw-help', 'One per line. {period} is replaced with the dates.')),\n  h('label.gw-field.gw-bad', { style: { marginTop: '12px' } },\n    h('span.gw-label', 'Why the send failed'),\n    h('input.gw-input', { value: 'sk-...' }),\n    h('span.gw-err', 'The order API returned 401. Check the API key.')),\n  h('div.gw-inline', { style: { marginTop: '16px' } },\n    h('label.gw-check', h('input', { type: 'checkbox', checked: true }), h('span', 'Visible')),\n    h('label.gw-check', h('input', { type: 'checkbox' }), h('span', 'Send me notices')),\n    h('label.gw-radio', h('input', { type: 'radio', name: 'r', checked: true }), h('span', 'All')),\n    h('label.gw-radio', h('input', { type: 'radio', name: 'r' }), h('span', 'This store only')),\n    h('label.gw-switch', h('input', { type: 'checkbox', checked: true }), h('i'), h('span', 'Autosave'))),\n  h('div.gw-sec',\n    h('div.gw-h3', 'Inherited value'),\n    h('p.gw-sub', 'The bar on the left says where it came from.')),\n  h('div.gw-stack',\n    h('div.gw-inherit',\n      h('label.gw-field',\n        h('span.gw-label', 'Default delivery fee'),\n        h('input.gw-input.gw-mono', { placeholder: '1029384756102938' }),\n        h('span.gw-help', 'inherited from global'))),\n    h('div.gw-inherit.gw-set',\n      h('label.gw-field',\n        h('span.gw-label', 'Free delivery over'),\n        h('input.gw-input.gw-mono', { value: '7382910473625' }),\n        h('span.gw-help', 'overridden at Store 1')))));\nel.replaceChildren(box);",
+        "widget": "auto"
       }
     ]
   },
@@ -133,8 +133,8 @@
       {
         "h": "Single and multiple",
         "md": "Opening it **puts the cursor in the search box**. That is what it was opened for.\n\nIn a multiple select what you picked **always rises to the top** — something twenty rows down disappears the moment you close it. The count and `select all shown` sit along the bottom.",
-        "code": "const { el: h, select, toast } = gworks.ui;\nconst Product = [\n  { value: 'p001', label: 'Autumn pass', hint: 'p001' },\n  { value: 'p002', label: 'Single trial pass', hint: 'p002' },\n  { value: 'p003', label: 'Weekend pass', hint: 'p003' },\n  { value: 'p004', label: 'Group pass', hint: 'p004' },\n  { value: 'p005', label: 'Rental item', hint: 'p005' },\n];\nconst group = [\n  { value: 'g1', label: 'Default group', count: 11 },\n  { value: 'g2', label: 'Summer set', count: 9 },\n  { value: 'g3', label: 'Winter set', count: 3 },\n  { value: 'g4', label: 'Paused group', count: 0, off: true },\n  { value: 'g5', label: 'New group', count: 5 },\n];\nconst one = select({ options: Product, placeholder: 'Choose a product', search: 'Find a product',\n  onChange: (v, labels) => toast(labels[0] ?? 'Cleared', { ms: 1200 }) });\nconst many = select({ options: group, multi: true, value: ['g2'], placeholder: 'Choose a group',\n  search: 'Find a group', onChange: (v) => toast(v.length + '', { ms: 1200 }) });\n\nconst box = h('div.gw');\nbox.append(\n  h('div.gw-row',\n    h('label.gw-field', h('span.gw-label', 'Single'), one.el,\n      h('span.gw-help', 'a search box comes with it')),\n    h('label.gw-field', h('span.gw-label', 'multiple'), many.el,\n      h('span.gw-help', 'picks rise to the top'))));\nel.replaceChildren(box);",
-        "preview": "en-d-select-0.webp"
+        "code": "const { el: h, select, toast } = gworks.ui;\nconst Product = [\n  { value: 'p001', label: 'Autumn pass', hint: 'p001' },\n  { value: 'p002', label: 'Single trial pass', hint: 'p002' },\n  { value: 'p003', label: 'Weekend pass', hint: 'p003' },\n  { value: 'p004', label: 'Group pass', hint: 'p004' },\n  { value: 'p005', label: 'Rental item', hint: 'p005' },\n];\nconst group = [\n  { value: 'g1', label: 'Default group', count: 11 },\n  { value: 'g2', label: 'Summer set', count: 9 },\n  { value: 'g3', label: 'Winter set', count: 3 },\n  { value: 'g4', label: 'Paused group', count: 0, off: true },\n  { value: 'g5', label: 'New group', count: 5 },\n];\nconst one = select({ options: Product, placeholder: 'Choose a product', search: 'Find a product',\n  onChange: (v, labels) => toast(labels[0] ?? 'Cleared', { ms: 1200 }) });\nconst many = select({ options: group, multi: true, value: ['g2'], placeholder: 'Choose a group',\n  search: 'Find a group', onChange: (v) => toast(v.length + '', { ms: 1200 }) });\n\nconst box = h('div.gw.gw-dark');\nbox.append(\n  h('div.gw-row',\n    h('label.gw-field', h('span.gw-label', 'Single'), one.el,\n      h('span.gw-help', 'a search box comes with it')),\n    h('label.gw-field', h('span.gw-label', 'multiple'), many.el,\n      h('span.gw-help', 'picks rise to the top'))));\nel.replaceChildren(box);",
+        "widget": "auto"
       },
       {
         "h": "When a plain select is enough",
@@ -179,8 +179,8 @@
       {
         "h": "Markers",
         "md": "Never a dot alone — **some people cannot read colour.** A dot always carries a word beside it.",
-        "code": "const { el: h } = gworks.ui;\nconst box = h('div.gw');\nbox.append(\n  h('div.gw-inline',\n    h('span.gw-badge', 'Draft'),\n    h('span.gw-badge.gw-ok', 'Sent'),\n    h('span.gw-badge.gw-warn', 'Waiting (2)'),\n    h('span.gw-badge.gw-bad', 'Failed'),\n    h('span.gw-badge.gw-info', 'Review'),\n    h('span.gw-badge.gw-accent', 'NEW')),\n  h('div.gw-inline', { style: { marginTop: '12px' } },\n    h('span.gw-inline', h('i.gw-dot.gw-ok'), h('span', 'Live')),\n    h('span.gw-inline', h('i.gw-dot.gw-warn'), h('span', 'Maintenance')),\n    h('span.gw-inline', h('i.gw-dot.gw-bad'), h('span', 'Paused')),\n    h('span.gw-avatar', 'P'),\n    h('span.gw-avatar', ''),\n    h('span.gw-kbd', '⌘'), h('span.gw-kbd', 'K')),\n  h('div.gw-inline', { style: { marginTop: '12px' } },\n    h('span.gw-tip', { 'data-tip': 'Nothing lives only in a tooltip' }, h('span.gw-badge', 'Hover me'))));\nel.replaceChildren(box);",
-        "preview": "en-d-badge-0.webp"
+        "code": "const { el: h } = gworks.ui;\nconst box = h('div.gw.gw-dark');\nbox.append(\n  h('div.gw-inline',\n    h('span.gw-badge', 'Draft'),\n    h('span.gw-badge.gw-ok', 'Sent'),\n    h('span.gw-badge.gw-warn', 'Waiting (2)'),\n    h('span.gw-badge.gw-bad', 'Failed'),\n    h('span.gw-badge.gw-info', 'Review'),\n    h('span.gw-badge.gw-accent', 'NEW')),\n  h('div.gw-inline', { style: { marginTop: '12px' } },\n    h('span.gw-inline', h('i.gw-dot.gw-ok'), h('span', 'Live')),\n    h('span.gw-inline', h('i.gw-dot.gw-warn'), h('span', 'Maintenance')),\n    h('span.gw-inline', h('i.gw-dot.gw-bad'), h('span', 'Paused')),\n    h('span.gw-avatar', 'P'),\n    h('span.gw-avatar', ''),\n    h('span.gw-kbd', '⌘'), h('span.gw-kbd', 'K')),\n  h('div.gw-inline', { style: { marginTop: '12px' } },\n    h('span.gw-tip', { 'data-tip': 'Nothing lives only in a tooltip' }, h('span.gw-badge', 'Hover me'))));\nel.replaceChildren(box);",
+        "widget": "auto"
       }
     ]
   },
@@ -195,8 +195,8 @@
       {
         "h": "Messages and modals",
         "md": "A **result that passes** is a toast; a **state that must stay** is a notice bar. 🔴 A failure toast never closes itself — otherwise someone misses it.",
-        "code": "const { el: h, toast, modal, drawer, notice, menu } = gworks.ui;\nconst box = h('div.gw');\nbox.append(\n  h('div.gw-stack',\n    notice('Page visits and completed sign-ups may be sent to advertising partners.', { tone: 'info', title: 'Conversion tracking' }),\n    notice('Seven of them were not sent.', { tone: 'bad', title: 'Send failed', action: { label: 'Send again', run: () => toast('Sending again') } })),\n  h('div.gw-btns', { style: { marginTop: '16px' } },\n    h('button.gw-btn', 'Done', { on: { click: () => toast('Saved', { tone: 'ok' }) } }),\n    h('button.gw-btn', 'with undo', { on: { click: () => toast('Cleared', { tone: 'ok', undo: { label: 'Undo', run: () => toast('Restored') } }) } }),\n    h('button.gw-btn', 'In progress', { on: { click: () => toast('Sending…', { ms: 2000 }) } }),\n    h('button.gw-btn', 'Failed', { on: { click: () => toast('The order API returned 401', { tone: 'bad' }) } })),\n  h('div.gw-btns', { style: { marginTop: '12px' } },\n    h('button.gw-btn', 'sm · confirm', { on: { click: () => modal({ title: 'Delete it?', body: 'This cannot be undone.', actions: [{ label: 'Cancel' }, { label: 'Delete', kind: 'danger' }] }) } }),\n    h('button.gw-btn', 'md · short form', { on: { click: () => {\n      const form = h('div.gw-stack',\n        h('label.gw-field', h('span.gw-label', 'Slug'), h('input.gw-input.gw-mono', { placeholder: 'page_012' }), h('span.gw-help', 'This goes straight into the URL')),\n        h('label.gw-field', h('span.gw-label', 'Title'), h('input.gw-input', { placeholder: 'Autumn pass — notice' })));\n      modal({ title: 'New product', size: 'md', body: form, actions: [{ label: 'Cancel' }, { label: 'Create and open the editor', kind: 'primary' }] });\n    } } }),\n    h('button.gw-btn', 'Drawer', { on: { click: () => drawer({ title: 'Order detail', body: 'It comes in from the right, for looking at one item without leaving the list.' }) } }),\n    h('button.gw-btn', 'Menu', { on: { click: (e) => menu(e.currentTarget, [\n      { label: 'Rename' }, { label: 'Duplicate' }, { sep: true }, { label: 'Delete', danger: true },\n    ]) } })));\nel.replaceChildren(box);",
-        "preview": "en-d-dialog-0.webp"
+        "code": "const { el: h, toast, modal, drawer, notice, menu } = gworks.ui;\nconst box = h('div.gw.gw-dark');\nbox.append(\n  h('div.gw-stack',\n    notice('Page visits and completed sign-ups may be sent to advertising partners.', { tone: 'info', title: 'Conversion tracking' }),\n    notice('Seven of them were not sent.', { tone: 'bad', title: 'Send failed', action: { label: 'Send again', run: () => toast('Sending again') } })),\n  h('div.gw-btns', { style: { marginTop: '16px' } },\n    h('button.gw-btn', 'Done', { on: { click: () => toast('Saved', { tone: 'ok' }) } }),\n    h('button.gw-btn', 'with undo', { on: { click: () => toast('Cleared', { tone: 'ok', undo: { label: 'Undo', run: () => toast('Restored') } }) } }),\n    h('button.gw-btn', 'In progress', { on: { click: () => toast('Sending…', { ms: 2000 }) } }),\n    h('button.gw-btn', 'Failed', { on: { click: () => toast('The order API returned 401', { tone: 'bad' }) } })),\n  h('div.gw-btns', { style: { marginTop: '12px' } },\n    h('button.gw-btn', 'sm · confirm', { on: { click: () => modal({ title: 'Delete it?', body: 'This cannot be undone.', actions: [{ label: 'Cancel' }, { label: 'Delete', kind: 'danger' }] }) } }),\n    h('button.gw-btn', 'md · short form', { on: { click: () => {\n      const form = h('div.gw-stack',\n        h('label.gw-field', h('span.gw-label', 'Slug'), h('input.gw-input.gw-mono', { placeholder: 'page_012' }), h('span.gw-help', 'This goes straight into the URL')),\n        h('label.gw-field', h('span.gw-label', 'Title'), h('input.gw-input', { placeholder: 'Autumn pass — notice' })));\n      modal({ title: 'New product', size: 'md', body: form, actions: [{ label: 'Cancel' }, { label: 'Create and open the editor', kind: 'primary' }] });\n    } } }),\n    h('button.gw-btn', 'Drawer', { on: { click: () => drawer({ title: 'Order detail', body: 'It comes in from the right, for looking at one item without leaving the list.' }) } }),\n    h('button.gw-btn', 'Menu', { on: { click: (e) => menu(e.currentTarget, [\n      { label: 'Rename' }, { label: 'Duplicate' }, { sep: true }, { label: 'Delete', danger: true },\n    ]) } })));\nel.replaceChildren(box);",
+        "widget": "auto"
       }
     ]
   },
@@ -211,8 +211,8 @@
       {
         "h": "Wayfinding and tabs",
         "md": "Tabs are **several faces of one thing**. Going to a different thing is the sidebar's job.",
-        "code": "const { el: h, toast } = gworks.ui;\nconst box = h('div.gw');\nconst body = h('div', { style: { padding: '16px 0', color: 'var(--gw-muted)' } }, 'Booking timetable');\nconst tabs = h('div.gw-tabs',\n  h('button.gw-on', { 'data-value': 'Booking timetable' }, 'Booking timetable'),\n  h('button', { 'data-value': 'Closing days' }, 'Closing days', h('span.gw-count', '4')),\n  h('button', { 'data-value': 'Notices' }, 'Notices'),\n  h('button', { 'data-value': 'Components' }, 'Components'));\nbox.append(\n  h('nav.gw-crumb', h('a', { href: '#' }, 'Settings'), h('i', '›'), h('a', { href: '#' }, 'store'), h('i', '›'), h('b', 'Store 1')),\n  h('div', { style: { marginTop: '16px' } }, tabs, body),\n  h('div.gw-pager', { style: { marginTop: '12px' } },\n    h('button', '‹'), h('button.gw-on', '1'), h('button', '2'), h('button', '3'), h('button', '›')));\nel.replaceChildren(box);\ngworks.ui.pick(tabs, (v) => { body.textContent = v; });",
-        "preview": "en-d-nav-0.webp"
+        "code": "const { el: h, toast } = gworks.ui;\nconst box = h('div.gw.gw-dark');\nconst body = h('div', { style: { padding: '16px 0', color: 'var(--gw-muted)' } }, 'Booking timetable');\nconst tabs = h('div.gw-tabs',\n  h('button.gw-on', { 'data-value': 'Booking timetable' }, 'Booking timetable'),\n  h('button', { 'data-value': 'Closing days' }, 'Closing days', h('span.gw-count', '4')),\n  h('button', { 'data-value': 'Notices' }, 'Notices'),\n  h('button', { 'data-value': 'Components' }, 'Components'));\nbox.append(\n  h('nav.gw-crumb', h('a', { href: '#' }, 'Settings'), h('i', '›'), h('a', { href: '#' }, 'store'), h('i', '›'), h('b', 'Store 1')),\n  h('div', { style: { marginTop: '16px' } }, tabs, body),\n  h('div.gw-pager', { style: { marginTop: '12px' } },\n    h('button', '‹'), h('button.gw-on', '1'), h('button', '2'), h('button', '3'), h('button', '›')));\nel.replaceChildren(box);\ngworks.ui.pick(tabs, (v) => { body.textContent = v; });",
+        "widget": "auto"
       }
     ]
   },
@@ -227,8 +227,8 @@
       {
         "h": "Containers and tables",
         "md": "A card is for **a unit that saves on its own**, not for separating paragraphs. Tables draw no vertical rules, and row actions appear on hover.",
-        "code": "const { el: h, toast } = gworks.ui;\nconst box = h('div.gw');\nconst tiles = h('div.gw-tiles',\n  h('div.gw-tile.gw-pick.gw-on', h('div.gw-tile-k', 'Orders this week'), h('div.gw-tile-v', '126', h('small', '')), h('div.gw-tile-d', '+12%')),\n  h('div.gw-tile.gw-pick', h('div.gw-tile-k', 'Enquiries'), h('div.gw-tile-v', '48', h('small', '')), h('div.gw-tile-d', '-4%')),\n  h('div.gw-tile.gw-pick', h('div.gw-tile-k', 'Order delivery rate'), h('div.gw-tile-v', '94', h('small', '%')), h('div.gw-tile-d', '7 failed')),\n  h('div.gw-tile.gw-pick', h('div.gw-tile-k', 'Products on sale'), h('div.gw-tile-v', '6', h('small', '')), h('div.gw-tile-d', '8 in total')));\nconst rows = [\n  ['09-08 14:02', 'page_002', 'J*** S**', '010-****-2231', 'ok', 'Sent'],\n  ['09-08 11:47', 'page_005', 'M** H***', '010-****-9902', 'warn', 'Waiting (2)'],\n  ['09-07 19:20', 'page_002', 'L**', '010-****-4415', 'bad', 'Failed'],\n];\nconst table = h('table.gw-table',\n  h('thead', h('tr', ...['Order', 'Product', 'Name', 'Phone', 'Sent', ''].map(t => h('th', t)))),\n  h('tbody', ...rows.map(r => h('tr',\n    h('td.gw-mono', r[0]),\n    h('td', h('span.gw-badge', r[1])),\n    h('td', r[2]),\n    h('td.gw-mono', r[3]),\n    h('td', h('span.gw-inline', h('i.gw-dot.gw-' + r[4]), h('span', r[5]))),\n    h('td.gw-right', h('button.gw-btn.gw-quiet.gw-sm.gw-actions', '⋯', { on: { click: (e) => gworks.ui.menu(e.currentTarget, [{ label: 'Send again' }, { label: 'Detail' }]) } }))))));\nbox.append(tiles,\n  h('div', { style: { marginTop: '16px' } }, table),\n  h('div.gw-card', { style: { marginTop: '16px' } },\n    h('div.gw-card-head', h('b.gw-h3', 'Store notice'), h('div.gw-spacer'), h('span.gw-badge', 'Store 1')),\n    h('div.gw-card-body', h('textarea.gw-textarea', { placeholder: 'Leave it empty to use the default wording' })),\n    h('div.gw-card-foot', h('div.gw-spacer'), h('button.gw-btn.gw-quiet', 'Undo'), h('button.gw-btn.gw-primary', 'save'))));\nel.replaceChildren(box);\ngworks.ui.pick(tiles, () => {});",
-        "preview": "en-d-box-0.webp"
+        "code": "const { el: h, toast } = gworks.ui;\nconst box = h('div.gw.gw-dark');\nconst tiles = h('div.gw-tiles',\n  h('div.gw-tile.gw-pick.gw-on', h('div.gw-tile-k', 'Orders this week'), h('div.gw-tile-v', '126', h('small', '')), h('div.gw-tile-d', '+12%')),\n  h('div.gw-tile.gw-pick', h('div.gw-tile-k', 'Enquiries'), h('div.gw-tile-v', '48', h('small', '')), h('div.gw-tile-d', '-4%')),\n  h('div.gw-tile.gw-pick', h('div.gw-tile-k', 'Order delivery rate'), h('div.gw-tile-v', '94', h('small', '%')), h('div.gw-tile-d', '7 failed')),\n  h('div.gw-tile.gw-pick', h('div.gw-tile-k', 'Products on sale'), h('div.gw-tile-v', '6', h('small', '')), h('div.gw-tile-d', '8 in total')));\nconst rows = [\n  ['09-08 14:02', 'page_002', 'J*** S**', '010-****-2231', 'ok', 'Sent'],\n  ['09-08 11:47', 'page_005', 'M** H***', '010-****-9902', 'warn', 'Waiting (2)'],\n  ['09-07 19:20', 'page_002', 'L**', '010-****-4415', 'bad', 'Failed'],\n];\nconst table = h('table.gw-table',\n  h('thead', h('tr', ...['Order', 'Product', 'Name', 'Phone', 'Sent', ''].map(t => h('th', t)))),\n  h('tbody', ...rows.map(r => h('tr',\n    h('td.gw-mono', r[0]),\n    h('td', h('span.gw-badge', r[1])),\n    h('td', r[2]),\n    h('td.gw-mono', r[3]),\n    h('td', h('span.gw-inline', h('i.gw-dot.gw-' + r[4]), h('span', r[5]))),\n    h('td.gw-right', h('button.gw-btn.gw-quiet.gw-sm.gw-actions', '⋯', { on: { click: (e) => gworks.ui.menu(e.currentTarget, [{ label: 'Send again' }, { label: 'Detail' }]) } }))))));\nbox.append(tiles,\n  h('div', { style: { marginTop: '16px' } }, table),\n  h('div.gw-card', { style: { marginTop: '16px' } },\n    h('div.gw-card-head', h('b.gw-h3', 'Store notice'), h('div.gw-spacer'), h('span.gw-badge', 'Store 1')),\n    h('div.gw-card-body', h('textarea.gw-textarea', { placeholder: 'Leave it empty to use the default wording' })),\n    h('div.gw-card-foot', h('div.gw-spacer'), h('button.gw-btn.gw-quiet', 'Undo'), h('button.gw-btn.gw-primary', 'save'))));\nel.replaceChildren(box);\ngworks.ui.pick(tiles, () => {});",
+        "widget": "auto"
       }
     ]
   },
@@ -243,8 +243,8 @@
       {
         "h": "Progress, empty states, accordion",
         "md": "🔴 An empty state **does not apologise.** It says what to do.",
-        "code": "const { el: h } = gworks.ui;\nconst box = h('div.gw');\nconst bar = h('div.gw-bar', h('i', { style: { width: '62%' } }));\nbox.append(\n  h('div.gw-stack',\n    h('div', h('div.gw-label', 'Sending · 78 / 126'), bar),\n    h('div.gw-inline',\n      h('div.gw-skel', { style: { width: '120px', height: '12px' } }),\n      h('div.gw-skel', { style: { width: '200px', height: '12px' } }),\n      h('div.gw-skel', { style: { width: '60px', height: '12px' } }))),\n  h('div.gw-empty', { style: { marginTop: '16px' } },\n    h('div.gw-empty-t', 'No products yet'),\n    h('div', 'New products will collect here.'),\n    h('button.gw-btn.gw-primary', { style: { marginTop: '8px' } }, '＋ New product')),\n  h('div.gw-acc', { style: { marginTop: '16px' } },\n    h('details', { open: true }, h('summary', 'Where does the delivery fee come from?'),\n      h('div.gw-acc-body', 'It comes down global → organisation → store → product. Leaving it empty is what inheriting means.')),\n    h('details', h('summary', 'What happens to a failed send?'),\n      h('div.gw-acc-body', 'Failures stay in the queue, and send again re-posts the same values.'))));\nel.replaceChildren(box);",
-        "preview": "en-d-state-0.webp"
+        "code": "const { el: h } = gworks.ui;\nconst box = h('div.gw.gw-dark');\nconst bar = h('div.gw-bar', h('i', { style: { width: '62%' } }));\nbox.append(\n  h('div.gw-stack',\n    h('div', h('div.gw-label', 'Sending · 78 / 126'), bar),\n    h('div.gw-inline',\n      h('div.gw-skel', { style: { width: '120px', height: '12px' } }),\n      h('div.gw-skel', { style: { width: '200px', height: '12px' } }),\n      h('div.gw-skel', { style: { width: '60px', height: '12px' } }))),\n  h('div.gw-empty', { style: { marginTop: '16px' } },\n    h('div.gw-empty-t', 'No products yet'),\n    h('div', 'New products will collect here.'),\n    h('button.gw-btn.gw-primary', { style: { marginTop: '8px' } }, '＋ New product')),\n  h('div.gw-acc', { style: { marginTop: '16px' } },\n    h('details', { open: true }, h('summary', 'Where does the delivery fee come from?'),\n      h('div.gw-acc-body', 'It comes down global → organisation → store → product. Leaving it empty is what inheriting means.')),\n    h('details', h('summary', 'What happens to a failed send?'),\n      h('div.gw-acc-body', 'Failures stay in the queue, and send again re-posts the same values.'))));\nel.replaceChildren(box);",
+        "widget": "auto"
       }
     ]
   },
@@ -260,7 +260,7 @@
         "h": "Themes",
         "md": "Changing a theme is **overriding variables**. The four below are the same markup with one different class.",
         "code": "const { el: h } = gworks.ui;\nconst box = h('div');\nconst demo = (cls, name) => h('div.gw' + cls, { style: { padding: '14px', border: '1px solid var(--gw-line)', borderRadius: '12px' } },\n  h('div.gw-h3', name),\n  h('p.gw-sub', 'Same markup, one class apart'),\n  h('div.gw-btns', { style: { marginTop: '10px' } },\n    h('button.gw-btn.gw-primary', 'save'),\n    h('button.gw-btn', 'Cancel'),\n    h('span.gw-badge.gw-ok', 'Done')),\n  h('label.gw-field', { style: { marginTop: '10px' } },\n    h('span.gw-label', 'Name'), h('input.gw-input', { value: 'Store 1' })));\nbox.style.cssText = 'display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px';\nbox.append(demo('', 'Default'), demo('.gw-dark', 'Dark'), demo('.gw-tight', 'Tight'), demo('.gw-brand', 'Brand colour'));\nel.replaceChildren(box);",
-        "preview": "en-d-theme-0.webp"
+        "widget": "auto"
       }
     ]
   },
@@ -287,7 +287,8 @@
             "en": "Button",
             "sym": ".gw-btn",
             "doc": "d-button",
-            "description": "The thing you press to make something happen. One primary per screen."
+            "description": "The thing you press to make something happen. One primary per screen.",
+            "markup": "<div class=\"gw-btns\"><button class=\"gw-btn gw-primary\">Save</button><button class=\"gw-btn\">Cancel</button><button class=\"gw-btn gw-quiet\">Later</button></div>"
           },
           {
             "id": "icon-button",
@@ -296,7 +297,8 @@
             "en": "Icon button",
             "sym": ".gw-btn.gw-icon",
             "doc": "d-button",
-            "description": "A button with only a glyph. The name still has to live in aria-label."
+            "description": "A button with only a glyph. The name still has to live in aria-label.",
+            "markup": "<div class=\"gw-btns\"><button class=\"gw-btn gw-icon\" aria-label=\"More\">⋯</button><button class=\"gw-btn gw-icon\" aria-label=\"Delete\">🗑</button><button class=\"gw-btn gw-icon gw-primary\" aria-label=\"Add\">＋</button></div>"
           },
           {
             "id": "segmented",
@@ -305,7 +307,8 @@
             "en": "Segmented control",
             "sym": ".gw-seg",
             "doc": "d-button",
-            "description": "Three or four choices welded into one strip, exactly one lit. Past five, use a select."
+            "description": "Three or four choices welded into one strip, exactly one lit. Past five, use a select.",
+            "markup": "<div class=\"gw-seg\"><button>Day</button><button class=\"gw-on\">Week</button><button>Month</button><button>Year</button></div>"
           },
           {
             "id": "input",
@@ -314,7 +317,8 @@
             "en": "Text field",
             "sym": ".gw-input",
             "doc": "d-input",
-            "description": "One line in. Label above the box, help below it."
+            "description": "One line in. Label above the box, help below it.",
+            "markup": "<label class=\"gw-field\" style=\"width:190px\"><span class=\"gw-label\">Product name</span><input class=\"gw-input\" value=\"Autumn pass\" readonly><span class=\"gw-help\">Shown in the list as-is</span></label>"
           },
           {
             "id": "placeholder",
@@ -323,7 +327,8 @@
             "en": "Placeholder",
             "sym": "::placeholder",
             "doc": "d-input",
-            "description": "Grey text shown only while the box is empty. Used as a label, it vanishes the moment you type."
+            "description": "Grey text shown only while the box is empty. Used as a label, it vanishes the moment you type.",
+            "markup": "<div style=\"width:190px\"><input class=\"gw-input\" placeholder=\"page_012\"><div class=\"gw-help\" style=\"margin-top:6px\">gone the moment you type</div></div>"
           },
           {
             "id": "help-error",
@@ -332,7 +337,8 @@
             "en": "Help text / error",
             "sym": ".gw-help · .gw-err",
             "doc": "d-input",
-            "description": "The line under the box. An error says what to do next, not just what broke."
+            "description": "The line under the box. An error says what to do next, not just what broke.",
+            "markup": "<div style=\"width:200px\"><label class=\"gw-field\"><span class=\"gw-label\">Phone</span><input class=\"gw-input\" value=\"010-12\" readonly><span class=\"gw-err\">Fill the number to 11 digits</span></label></div>"
           },
           {
             "id": "textarea",
@@ -341,7 +347,8 @@
             "en": "Textarea",
             "sym": ".gw-textarea",
             "doc": "d-input",
-            "description": "The multi-line box. Make it too short and people write less than they meant to."
+            "description": "The multi-line box. Make it too short and people write less than they meant to.",
+            "markup": "<textarea class=\"gw-textarea\" style=\"width:200px;height:74px\" readonly>Leave this empty to use the default.</textarea>"
           },
           {
             "id": "select",
@@ -350,7 +357,8 @@
             "en": "Select",
             "sym": "gworks.ui.select()",
             "doc": "d-select",
-            "description": "Pick one from a list. Past twenty rows it grows a search box."
+            "description": "Pick one from a list. Past twenty rows it grows a search box.",
+            "markup": "<div style=\"width:196px\"><div class=\"gw-select-face\"><span class=\"gw-select-text\">Weekend pass</span><span class=\"gw-select-caret\">▾</span></div>\n      <div class=\"dm-pop\" style=\"margin-top:4px\"><div class=\"gw-select-search\"><input class=\"gw-input gw-sm\" placeholder=\"Find a product\" readonly></div>\n      <div class=\"gw-opt gw-cur\"><span class=\"gw-opt-label\">Weekend pass</span><span class=\"gw-opt-hint\">p003</span></div></div></div>"
           },
           {
             "id": "multi-select",
@@ -359,7 +367,8 @@
             "en": "Multi-select",
             "sym": "select({ multi: true })",
             "doc": "d-select",
-            "description": "Pick several. Chosen rows float to the top, or you lose them the moment the list closes."
+            "description": "Pick several. Chosen rows float to the top, or you lose them the moment the list closes.",
+            "markup": "<div style=\"width:196px\"><div class=\"gw-select-face\"><span class=\"gw-select-text\">2 chosen</span><span class=\"gw-select-caret\">▾</span></div>\n      <div class=\"dm-pop\" style=\"margin-top:4px\">\n      <div class=\"gw-opt gw-cur\"><span class=\"gw-check-box gw-on\">✓</span><span class=\"gw-opt-label\">Summer set</span><span class=\"gw-opt-count\">9</span></div>\n      <div class=\"gw-opt\"><span class=\"gw-check-box gw-on\">✓</span><span class=\"gw-opt-label\">Winter set</span><span class=\"gw-opt-count\">3</span></div>\n      <div class=\"gw-opt\"><span class=\"gw-check-box\"></span><span class=\"gw-opt-label\">Default set</span><span class=\"gw-opt-count\">11</span></div></div></div>"
           },
           {
             "id": "checkbox",
@@ -368,7 +377,8 @@
             "en": "Checkbox",
             "sym": ".gw-check",
             "doc": "d-input",
-            "description": "Several independent things on at once. If only one may be on, that is a radio."
+            "description": "Several independent things on at once. If only one may be on, that is a radio.",
+            "markup": "<div class=\"gw-stack\"><label class=\"gw-check\"><input type=\"checkbox\" checked disabled><span>Order alerts</span></label><label class=\"gw-check\"><input type=\"checkbox\" disabled><span>Night alerts</span></label></div>"
           },
           {
             "id": "radio",
@@ -377,7 +387,8 @@
             "en": "Radio",
             "sym": ".gw-radio",
             "doc": "d-input",
-            "description": "Exactly one of a set. Once chosen, there is no going back to nothing chosen."
+            "description": "Exactly one of a set. Once chosen, there is no going back to nothing chosen.",
+            "markup": "<div class=\"gw-stack\"><label class=\"gw-radio\"><input type=\"radio\" name=\"dr\" checked disabled><span>Send now</span></label><label class=\"gw-radio\"><input type=\"radio\" name=\"dr\" disabled><span>Schedule it</span></label></div>"
           },
           {
             "id": "switch",
@@ -386,7 +397,8 @@
             "en": "Switch (toggle)",
             "sym": ".gw-switch",
             "doc": "d-input",
-            "description": "Flip it and it is already in effect. If you must press Save, it should be a checkbox."
+            "description": "Flip it and it is already in effect. If you must press Save, it should be a checkbox.",
+            "markup": "<div class=\"gw-stack\"><label class=\"gw-switch\"><input type=\"checkbox\" checked disabled><i></i><span>Take enquiries</span></label><label class=\"gw-switch\"><input type=\"checkbox\" disabled><i></i><span>Hide prices</span></label></div>"
           },
           {
             "id": "slider",
@@ -395,7 +407,8 @@
             "en": "Slider",
             "sym": "<input type=\"range\">",
             "doc": "d-input",
-            "description": "Drag a knob along a track. If the exact number matters, put a number box beside it."
+            "description": "Drag a knob along a track. If the exact number matters, put a number box beside it.",
+            "markup": "<div style=\"width:190px\"><div class=\"gw-label\">Opacity</div><input type=\"range\" value=\"62\" style=\"width:100%;accent-color:var(--gw-accent)\" disabled><div class=\"gw-help\">62%</div></div>"
           },
           {
             "id": "date-picker",
@@ -404,7 +417,8 @@
             "en": "Date picker",
             "sym": "<input type=\"date\">",
             "doc": "calendar",
-            "description": "The little calendar that drops out of a date box. For a range, the days between fill in."
+            "description": "The little calendar that drops out of a date box. For a range, the days between fill in.",
+            "markup": "<div class=\"dm-pop\" style=\"width:186px;padding:8px\">\n      <div class=\"dm-cal-h\"><b>July</b><span>‹ ›</span></div>\n      <div class=\"dm-cal\"><i class=\"\">1</i><i class=\"\">2</i><i class=\"\">3</i><i class=\"\">4</i><i class=\" on cap\">5</i><i class=\" on\">6</i><i class=\" on\">7</i><i class=\" on\">8</i><i class=\" on\">9</i><i class=\" on\">10</i><i class=\" on\">11</i><i class=\" on cap\">12</i><i class=\"\">13</i><i class=\"\">14</i><i class=\"\">15</i><i class=\"\">16</i><i class=\"\">17</i><i class=\"\">18</i><i class=\"\">19</i><i class=\"\">20</i><i class=\"\">21</i></div></div>"
           },
           {
             "id": "file-drop",
@@ -413,7 +427,8 @@
             "en": "Drop zone",
             "sym": "gworks.importer()",
             "doc": "importer",
-            "description": "Where a file lands when you drag it. It must also open a file picker on click."
+            "description": "Where a file lands when you drag it. It must also open a file picker on click.",
+            "markup": "<div class=\"dm-drop\">⤓<div>Drop an Excel or CSV file here</div><span class=\"gw-help\">or press to choose one</span></div>"
           },
           {
             "id": "keycap",
@@ -422,7 +437,8 @@
             "en": "Keycap",
             "sym": ".gw-kbd",
             "doc": "d-badge",
-            "description": "The little key-shaped chip that puts a shortcut inside a sentence."
+            "description": "The little key-shaped chip that puts a shortcut inside a sentence.",
+            "markup": "<div class=\"gw-inline\"><span class=\"gw-kbd\">⌘</span><span class=\"gw-kbd\">K</span><span style=\"color:var(--gw-muted)\">to search</span></div>"
           },
           {
             "id": "topbar",
@@ -431,7 +447,8 @@
             "en": "Top bar",
             "sym": ".gw-topbar",
             "doc": "design",
-            "description": "The strip pinned to the top of the app: where you are, and who you are."
+            "description": "The strip pinned to the top of the app: where you are, and who you are.",
+            "markup": "<div class=\"gw-topbar\" style=\"width:220px\"><b>Store admin</b><div class=\"gw-spacer\"></div><span class=\"gw-badge\">Store 1</span><span class=\"gw-avatar\">P</span></div>"
           },
           {
             "id": "sidebar",
@@ -440,7 +457,8 @@
             "en": "Sidebar",
             "sym": ".gw-side",
             "doc": "design",
-            "description": "The list down the left. It moves you between things; tabs move you within one."
+            "description": "The list down the left. It moves you between things; tabs move you within one.",
+            "markup": "<div class=\"gw-side\" style=\"width:160px;padding:8px\"><div class=\"gw-navgroup\">Settings</div><a class=\"gw-navitem gw-on\">Stores</a><a class=\"gw-navitem\">Products</a><a class=\"gw-navitem\">Orders</a></div>"
           },
           {
             "id": "tabs",
@@ -449,7 +467,8 @@
             "en": "Tabs",
             "sym": ".gw-tabs",
             "doc": "d-nav",
-            "description": "Several faces of one thing. Switching tabs never changes which thing you are looking at."
+            "description": "Several faces of one thing. Switching tabs never changes which thing you are looking at.",
+            "markup": "<div class=\"gw-tabs\" style=\"width:230px\"><button class=\"gw-on\">Booking</button><button>Closed days<span class=\"gw-count\">4</span></button><button>Notice</button></div>"
           },
           {
             "id": "breadcrumb",
@@ -458,7 +477,8 @@
             "en": "Breadcrumb",
             "sym": ".gw-crumb",
             "doc": "d-nav",
-            "description": "The trail down to where you stand. The last crumb is not a link; you are already there."
+            "description": "The trail down to where you stand. The last crumb is not a link; you are already there.",
+            "markup": "<nav class=\"gw-crumb\"><a>Settings</a><i>›</i><a>Stores</a><i>›</i><b>Store 1</b></nav>"
           },
           {
             "id": "pagination",
@@ -467,7 +487,8 @@
             "en": "Pagination",
             "sym": ".gw-pager",
             "doc": "pagination",
-            "description": "The numbered strip under a list. The page you are on is not clickable."
+            "description": "The numbered strip under a list. The page you are on is not clickable.",
+            "markup": "<div class=\"gw-pager\"><button>‹</button><button>1</button><button class=\"gw-on\">2</button><button>3</button><button>…</button><button>8</button><button>›</button></div>"
           },
           {
             "id": "menu",
@@ -476,7 +497,8 @@
             "en": "Menu",
             "sym": "gworks.ui.menu()",
             "doc": "d-dialog",
-            "description": "The list that drops out of a button. Dangerous items sit below a rule, in red."
+            "description": "The list that drops out of a button. Dangerous items sit below a rule, in red.",
+            "markup": "<div class=\"gw-menu\" style=\"width:150px\"><button>Rename</button><button>Duplicate</button><hr><button class=\"gw-danger\">Delete</button></div>"
           },
           {
             "id": "context-menu",
@@ -485,7 +507,8 @@
             "en": "Context menu",
             "sym": "contextmenu",
             "doc": "d-dialog",
-            "description": "The menu that opens at the pointer, its items decided by what sits under it."
+            "description": "The menu that opens at the pointer, its items decided by what sits under it.",
+            "markup": "<div class=\"dm-stage\"><span class=\"dm-cur\">↖</span><div class=\"gw-menu\" style=\"width:132px;margin:14px 0 0 22px\"><button>Copy</button><button>Only this column</button><button>Export CSV</button></div></div>"
           },
           {
             "id": "drawer",
@@ -494,7 +517,8 @@
             "en": "Drawer",
             "sym": "gworks.ui.drawer()",
             "doc": "d-dialog",
-            "description": "A panel that slides in from the edge, so the list behind it stays put."
+            "description": "A panel that slides in from the edge, so the list behind it stays put.",
+            "markup": "<div class=\"dm-stage\" style=\"width:214px\"><div class=\"dm-dim\"></div><div class=\"dm-drawer\"><b>Order detail</b><div class=\"gw-help\">slides in from the right</div><div class=\"gw-skel\" style=\"height:9px;margin-top:8px\"></div><div class=\"gw-skel\" style=\"height:9px;margin-top:6px;width:70%\"></div></div></div>"
           },
           {
             "id": "accordion",
@@ -503,7 +527,8 @@
             "en": "Accordion",
             "sym": ".gw-acc",
             "doc": "d-state",
-            "description": "Titles with the bodies folded away. Remember: nobody can search what is folded."
+            "description": "Titles with the bodies folded away. Remember: nobody can search what is folded.",
+            "markup": "<div class=\"gw-acc\" style=\"width:210px\"><details open><summary>Where do fees come from?</summary><div class=\"gw-acc-body\">Global, then store, then product.</div></details><details><summary>Failed orders?</summary></details></div>"
           },
           {
             "id": "scrollspy",
@@ -512,7 +537,8 @@
             "en": "Scrollspy",
             "sym": "IntersectionObserver",
             "doc": "design",
-            "description": "The on-this-page list whose highlight follows what you are reading."
+            "description": "The on-this-page list whose highlight follows what you are reading.",
+            "markup": "<div class=\"dm-spy\"><div><div class=\"gw-skel\" style=\"height:8px\"></div><div class=\"gw-skel\" style=\"height:8px;margin-top:6px\"></div><div class=\"gw-skel\" style=\"height:8px;margin-top:6px;width:72%\"></div><div class=\"gw-skel\" style=\"height:8px;margin-top:14px\"></div></div><ul><li>Overview</li><li class=\"on\">Install</li><li>Theme</li></ul></div>"
           },
           {
             "id": "badge",
@@ -521,7 +547,8 @@
             "en": "Badge",
             "sym": ".gw-badge",
             "doc": "d-badge",
-            "description": "A small status chip inside a line. The colour helps; the word carries it."
+            "description": "A small status chip inside a line. The colour helps; the word carries it.",
+            "markup": "<div class=\"gw-inline\"><span class=\"gw-badge\">Draft</span><span class=\"gw-badge gw-ok\">Sent</span><span class=\"gw-badge gw-warn\">Waiting (2)</span><span class=\"gw-badge gw-bad\">Failed</span></div>"
           },
           {
             "id": "dot",
@@ -530,7 +557,8 @@
             "en": "Status dot",
             "sym": ".gw-dot",
             "doc": "d-badge",
-            "description": "A coloured dot. Some people cannot read colour, so a word always rides beside it."
+            "description": "A coloured dot. Some people cannot read colour, so a word always rides beside it.",
+            "markup": "<div class=\"gw-stack\"><span class=\"gw-inline\"><i class=\"gw-dot gw-ok\"></i><span>Live</span></span><span class=\"gw-inline\"><i class=\"gw-dot gw-warn\"></i><span>Paused</span></span><span class=\"gw-inline\"><i class=\"gw-dot gw-bad\"></i><span>Stopped</span></span></div>"
           },
           {
             "id": "count-badge",
@@ -539,7 +567,8 @@
             "en": "Count badge",
             "sym": ".gw-count",
             "doc": "d-badge",
-            "description": "The number pinned to a tab or icon. At zero it is not drawn at all."
+            "description": "The number pinned to a tab or icon. At zero it is not drawn at all.",
+            "markup": "<div class=\"gw-inline\"><button class=\"gw-btn\">Alerts<span class=\"gw-count\">12</span></button><span class=\"dm-badge-ico\">🔔<i>3</i></span></div>"
           },
           {
             "id": "avatar",
@@ -548,7 +577,8 @@
             "en": "Avatar",
             "sym": ".gw-avatar",
             "doc": "d-badge",
-            "description": "The circle that stands for a person; with no photo, the first letter of the name."
+            "description": "The circle that stands for a person; with no photo, the first letter of the name.",
+            "markup": "<div class=\"gw-inline\"><span class=\"gw-avatar\">P</span><span class=\"gw-avatar\">L</span><span class=\"dm-avstack\"><i>P</i><i>L</i><i>C</i><i class=\"more\">+4</i></span></div>"
           },
           {
             "id": "tooltip",
@@ -557,7 +587,8 @@
             "en": "Tooltip",
             "sym": ".gw-tip[data-tip]",
             "doc": "d-badge",
-            "description": "The note that appears on hover. Fingers never hover, so nothing may live only here."
+            "description": "The note that appears on hover. Fingers never hover, so nothing may live only here.",
+            "markup": "<div class=\"dm-tip-wrap\"><span class=\"dm-tip\">How many failed to send</span><button class=\"gw-btn gw-sm\">Failed 7</button></div>"
           },
           {
             "id": "toast",
@@ -566,7 +597,8 @@
             "en": "Toast",
             "sym": "gworks.ui.toast()",
             "doc": "d-dialog",
-            "description": "A note that appears in the corner and leaves on its own. Failures do not leave."
+            "description": "A note that appears in the corner and leaves on its own. Failures do not leave.",
+            "markup": "<div class=\"gw-stack\" style=\"width:216px\"><div class=\"gw-toast\"><span>Saved</span><button class=\"gw-btn gw-quiet gw-sm gw-toast-x\">✕</button></div><div class=\"gw-toast gw-bad\"><span>Order API returned 401</span><button class=\"gw-btn gw-quiet gw-sm gw-toast-x\">✕</button></div></div>"
           },
           {
             "id": "notice",
@@ -575,7 +607,8 @@
             "en": "Inline notice",
             "sym": ".gw-notice",
             "doc": "d-dialog",
-            "description": "A notice that sits down next to the thing it is about, and does not leave."
+            "description": "A notice that sits down next to the thing it is about, and does not leave.",
+            "markup": "<div class=\"gw-notice gw-bad\" style=\"width:224px\"><div><div class=\"gw-notice-t\">Send failed</div><div>7 orders were not sent.</div></div></div>"
           },
           {
             "id": "modal",
@@ -584,7 +617,8 @@
             "en": "Modal",
             "sym": "gworks.ui.modal()",
             "doc": "d-dialog",
-            "description": "A panel over a dimmed page. Nothing else works until you answer, so spend it sparingly."
+            "description": "A panel over a dimmed page. Nothing else works until you answer, so spend it sparingly.",
+            "markup": "<div class=\"dm-stage\" style=\"width:214px\"><div class=\"dm-dim\"></div><div class=\"dm-modal\"><b>Delete this?</b><div class=\"gw-help\">This cannot be undone.</div><div class=\"gw-btns\" style=\"margin-top:8px;justify-content:flex-end\"><button class=\"gw-btn gw-sm\">Cancel</button><button class=\"gw-btn gw-sm gw-danger\">Delete</button></div></div></div>"
           },
           {
             "id": "confirm",
@@ -593,7 +627,8 @@
             "en": "Confirm dialog",
             "sym": "gworks.ui.confirm()",
             "doc": "d-dialog",
-            "description": "Asked only before what cannot be undone. The button says the deed, never \"Yes\"."
+            "description": "Asked only before what cannot be undone. The button says the deed, never \"Yes\".",
+            "markup": "<div class=\"dm-modal\" style=\"width:206px;position:static\"><b>Deleting 3 orders</b><div class=\"gw-help\">This cannot be undone.</div><div class=\"gw-btns\" style=\"margin-top:8px;justify-content:flex-end\"><button class=\"gw-btn gw-sm\">Keep them</button><button class=\"gw-btn gw-sm gw-danger\">Delete 3</button></div></div>"
           },
           {
             "id": "progress",
@@ -602,7 +637,8 @@
             "en": "Progress bar",
             "sym": ".gw-bar",
             "doc": "d-state",
-            "description": "Only for work whose end you can see. If you cannot, that is a spinner."
+            "description": "Only for work whose end you can see. If you cannot, that is a spinner.",
+            "markup": "<div style=\"width:200px\"><div class=\"gw-label\">Sending · 78 / 126</div><div class=\"gw-bar\"><i style=\"width:62%\"></i></div></div>"
           },
           {
             "id": "spinner",
@@ -611,7 +647,8 @@
             "en": "Spinner",
             "sym": ".gw-busy",
             "doc": "d-state",
-            "description": "Waiting with no known end. Past three seconds, say in words what is being waited on."
+            "description": "Waiting with no known end. Past three seconds, say in words what is being waited on.",
+            "markup": "<button class=\"gw-btn gw-busy\">Sending</button>"
           },
           {
             "id": "skeleton",
@@ -620,7 +657,8 @@
             "en": "Skeleton",
             "sym": ".gw-skel",
             "doc": "d-state",
-            "description": "Grey blocks holding the shape of what is coming, so the page does not jump."
+            "description": "Grey blocks holding the shape of what is coming, so the page does not jump.",
+            "markup": "<div style=\"width:200px\"><div class=\"gw-skel\" style=\"height:11px\"></div><div class=\"gw-skel\" style=\"height:11px;margin-top:8px\"></div><div class=\"gw-skel\" style=\"height:11px;margin-top:8px;width:64%\"></div></div>"
           },
           {
             "id": "empty",
@@ -629,7 +667,8 @@
             "en": "Empty state",
             "sym": ".gw-empty",
             "doc": "d-state",
-            "description": "The screen with nothing in it yet. It does not apologise; it says what to do."
+            "description": "The screen with nothing in it yet. It does not apologise; it says what to do.",
+            "markup": "<div class=\"gw-empty\" style=\"width:212px\"><div class=\"gw-empty-t\">No products yet</div><div>New ones collect here.</div><button class=\"gw-btn gw-primary gw-sm\">＋ New product</button></div>"
           },
           {
             "id": "card",
@@ -638,7 +677,8 @@
             "en": "Card",
             "sym": ".gw-card",
             "doc": "d-box",
-            "description": "One thing that saves on its own. Used to break up prose, it turns a page into boxes."
+            "description": "One thing that saves on its own. Used to break up prose, it turns a page into boxes.",
+            "markup": "<div class=\"gw-card\" style=\"width:212px\"><div class=\"gw-card-head\"><b class=\"gw-h3\">Notice text</b><div class=\"gw-spacer\"></div><span class=\"gw-badge\">Store 1</span></div><div class=\"gw-card-body\"><div class=\"gw-skel\" style=\"height:9px\"></div><div class=\"gw-skel\" style=\"height:9px;margin-top:6px;width:70%\"></div></div><div class=\"gw-card-foot\"><div class=\"gw-spacer\"></div><button class=\"gw-btn gw-sm gw-primary\">Save</button></div></div>"
           },
           {
             "id": "stat-tile",
@@ -647,7 +687,8 @@
             "en": "Stat tile",
             "sym": ".gw-tile",
             "doc": "d-box",
-            "description": "One big number and how it moved. A number with nothing to compare to is not a tile."
+            "description": "One big number and how it moved. A number with nothing to compare to is not a tile.",
+            "markup": "<div class=\"gw-tiles\" style=\"width:216px\"><div class=\"gw-tile gw-pick gw-on\"><div class=\"gw-tile-k\">Orders this week</div><div class=\"gw-tile-v\">126<small>orders</small></div><div class=\"gw-tile-d\">+12%</div></div><div class=\"gw-tile gw-pick\"><div class=\"gw-tile-k\">Enquiries</div><div class=\"gw-tile-v\">48<small>orders</small></div><div class=\"gw-tile-d\">-4%</div></div></div>"
           },
           {
             "id": "table",
@@ -656,7 +697,8 @@
             "en": "Table",
             "sym": ".gw-table",
             "doc": "d-box",
-            "description": "A table you only read. No vertical rules; row actions appear on hover."
+            "description": "A table you only read. No vertical rules; row actions appear on hover.",
+            "markup": "<table class=\"gw-table\" style=\"width:216px\"><thead><tr><th>Orders</th><th>Products</th><th>Sent</th></tr></thead><tbody><tr><td class=\"gw-mono\">14:02</td><td>Pass</td><td><span class=\"gw-inline\"><i class=\"gw-dot gw-ok\"></i>Done</span></td></tr><tr><td class=\"gw-mono\">11:47</td><td>Trial</td><td><span class=\"gw-inline\"><i class=\"gw-dot gw-warn\"></i>Waiting</span></td></tr></tbody></table>"
           },
           {
             "id": "field",
@@ -665,7 +707,8 @@
             "en": "Field",
             "sym": ".gw-field",
             "doc": "d-input",
-            "description": "Label, box and help welded into one unit. The smallest piece a form is made of."
+            "description": "Label, box and help welded into one unit. The smallest piece a form is made of.",
+            "markup": "<label class=\"gw-field\" style=\"width:196px\"><span class=\"gw-label\">Slug</span><input class=\"gw-input gw-mono\" value=\"page_012\" readonly><span class=\"gw-help\">Goes straight into the address</span></label>"
           },
           {
             "id": "divider",
@@ -674,7 +717,8 @@
             "en": "Divider",
             "sym": ".gw-hr",
             "doc": "d-box",
-            "description": "A hairline between two things. If space already separates them, leave the line out."
+            "description": "A hairline between two things. If space already separates them, leave the line out.",
+            "markup": "<div style=\"width:200px\"><div class=\"gw-sub\">Basic</div><hr class=\"gw-hr\"><div class=\"gw-sub\">Advanced</div></div>"
           },
           {
             "id": "app-shell",
@@ -683,7 +727,8 @@
             "en": "App shell",
             "sym": ".gw-app",
             "doc": "design",
-            "description": "Bar, side, body: the frame that never moves no matter what loads inside it."
+            "description": "Bar, side, body: the frame that never moves no matter what loads inside it.",
+            "markup": "<div class=\"dm-shell\"><div class=\"dm-shell-top\"></div><div class=\"dm-shell-row\"><div class=\"dm-shell-side\"></div><div class=\"dm-shell-main\"></div></div></div>"
           },
           {
             "id": "focus-ring",
@@ -692,7 +737,8 @@
             "en": "Focus ring",
             "sym": ":focus-visible",
             "doc": "a11y",
-            "description": "The ring around whatever the keyboard is pointing at. Remove it and keyboards go blind."
+            "description": "The ring around whatever the keyboard is pointing at. Remove it and keyboards go blind.",
+            "markup": "<div class=\"gw-inline\"><input class=\"gw-input gw-sm dm-focus\" value=\"Search\" readonly style=\"width:92px\"><label class=\"gw-check\"><input type=\"checkbox\" checked disabled><span>On</span></label><button class=\"gw-btn gw-sm\">Save</button></div>"
           },
           {
             "id": "caret",
@@ -701,7 +747,8 @@
             "en": "Caret (insertion point)",
             "sym": "caret-color",
             "doc": "ed-api",
-            "description": "The blinking line marking where the next character lands. Not the mouse pointer."
+            "description": "The blinking line marking where the next character lands. Not the mouse pointer.",
+            "markup": "<div class=\"dm-line\" style=\"width:190px\">Type a name<span class=\"dm-caret\"></span></div>"
           },
           {
             "id": "cursor",
@@ -710,7 +757,8 @@
             "en": "Pointer (cursor)",
             "sym": "cursor",
             "doc": "design-rules",
-            "description": "The pointer shape is a promise: a hand means clickable, a crosshair means selectable."
+            "description": "The pointer shape is a promise: a hand means clickable, a crosshair means selectable.",
+            "markup": "<div class=\"dm-curs\"><i>↖</i><i>I</i><i>☞</i><i>✛</i><i>↔</i><i>⟳</i></div>"
           },
           {
             "id": "scrollbar",
@@ -719,7 +767,8 @@
             "en": "Scrollbar",
             "sym": "::-webkit-scrollbar",
             "doc": "design-rules",
-            "description": "The only sign of how much is left. Hide it and nobody can tell where the end is."
+            "description": "The only sign of how much is left. Hide it and nobody can tell where the end is.",
+            "markup": "<div class=\"dm-sbar\"><div class=\"gw-skel\" style=\"height:9px\"></div><div class=\"gw-skel\" style=\"height:9px;margin-top:6px\"></div><div class=\"gw-skel\" style=\"height:9px;margin-top:6px;width:70%\"></div><span class=\"dm-thumb\"></span></div>"
           },
           {
             "id": "infinite-scroll",
@@ -728,7 +777,8 @@
             "en": "Infinite scroll",
             "sym": "plugins.server()",
             "doc": "server-side",
-            "description": "Hit the end and the next page loads. The price is a footer nobody can ever reach."
+            "description": "Hit the end and the next page loads. The price is a footer nobody can ever reach.",
+            "markup": "<div class=\"dm-inf\"><div class=\"gw-skel\" style=\"height:9px\"></div><div class=\"gw-skel\" style=\"height:9px;margin-top:6px\"></div><div class=\"dm-inf-b\"><span class=\"gw-busy dm-mini-busy\"></span>Loading more</div></div>"
           },
           {
             "id": "drag-handle",
@@ -737,7 +787,8 @@
             "en": "Drag handle",
             "sym": "cursor: grab",
             "doc": "row-drag",
-            "description": "The spot that says grab here. Without it, selecting text moves the row instead."
+            "description": "The spot that says grab here. Without it, selecting text moves the row instead.",
+            "markup": "<div class=\"dm-rows\"><div><span class=\"dm-grip\">⠿</span>Pass</div><div class=\"on\"><span class=\"dm-grip\">⠿</span>Trial</div><div><span class=\"dm-grip\">⠿</span>Rental item</div></div>"
           }
         ]
       },

@@ -58,7 +58,8 @@
             "en": "Header cell",
             "sym": ".gg-hcell",
             "doc": "columns",
-            "description": "열 하나의 이름이 앉는 자리. 정렬 · 메뉴 · 폭 조절이 전부 여기서 시작한다."
+            "description": "열 하나의 이름이 앉는 자리. 정렬 · 메뉴 · 폭 조절이 전부 여기서 시작한다.",
+            "markup": "<div class=\"dm-grid2\"><div class=\"dm-gh\"><i>상품</i><i>단가</i><i>수량</i></div><div class=\"dm-gr\"><i>정기권</i><i>90,000</i><i>2</i></div></div>"
           },
           {
             "id": "column-menu",
@@ -67,7 +68,8 @@
             "en": "Column menu",
             "sym": ".gg-menu-btn",
             "doc": "columns",
-            "description": "머리글에 마우스를 대면 나오는 단추. 그 열에만 해당하는 일이 전부 들어 있다."
+            "description": "머리글에 마우스를 대면 나오는 단추. 그 열에만 해당하는 일이 전부 들어 있다.",
+            "markup": "<div style=\"width:214px\"><div class=\"dm-grid2\"><div class=\"dm-gh\"><i>상품</i><i class=\"hm\">단가<b>⋮</b></i></div></div><div class=\"gw-menu\" style=\"width:132px;margin:4px 0 0 auto\">\n      <button>오름차순</button><button>열 감추기</button><button>왼쪽에 고정</button></div></div>"
           },
           {
             "id": "grid-resizer",
@@ -76,7 +78,8 @@
             "en": "Column resizer",
             "sym": ".gg-resizer",
             "doc": "columns",
-            "description": "머리글 사이의 보이지 않는 선. 두 번 누르면 내용에 딱 맞게 줄어든다."
+            "description": "머리글 사이의 보이지 않는 선. 두 번 누르면 내용에 딱 맞게 줄어든다.",
+            "markup": "<div class=\"dm-grid2\"><div class=\"dm-gh rz\"><i>상품</i><span class=\"dm-rz\"></span><i>단가</i></div><div class=\"dm-gr\"><i>정기권</i><i>90,000</i></div></div>"
           },
           {
             "id": "grid-pinned",
@@ -85,7 +88,8 @@
             "en": "Pinned column",
             "sym": "pinned: 'left'",
             "doc": "column-state",
-            "description": "가로로 밀어도 제자리에 남는 열. 무엇에 대한 줄인지 놓치지 않게 한다."
+            "description": "가로로 밀어도 제자리에 남는 열. 무엇에 대한 줄인지 놓치지 않게 한다.",
+            "markup": "<div class=\"dm-grid\"><div class=\"dm-pin\"><b>상품</b><span>정기권</span><span>체험권</span><span>대여</span></div><div class=\"dm-scroll\"><b>단가</b><b>수량</b><b>합계</b><span>90,000</span><span>2</span><span>180,000</span><span>12,000</span><span>5</span><span>60,000</span><span>7,000</span><span>3</span><span>21,000</span></div></div>"
           },
           {
             "id": "grid-colgroup",
@@ -94,7 +98,8 @@
             "en": "Column group",
             "sym": "columns[].children",
             "doc": "column-layout",
-            "description": "머리글 위에 한 층 더 얹은 묶음 이름. 같은 단위의 열을 한데 모은다."
+            "description": "머리글 위에 한 층 더 얹은 묶음 이름. 같은 단위의 열을 한데 모은다.",
+            "markup": "<div class=\"dm-grid2\"><div class=\"dm-gh\"><i style=\"flex:2\">지난달</i><i style=\"flex:2\">이번달</i></div><div class=\"dm-gh sub\"><i>지출</i><i>건수</i><i>지출</i><i>건수</i></div><div class=\"dm-gr\"><i>1.2M</i><i>48</i><i>1.6M</i><i>61</i></div></div>"
           },
           {
             "id": "grid-twoline",
@@ -103,7 +108,8 @@
             "en": "Two-line column",
             "sym": "column.secondary",
             "doc": "two-line",
-            "description": "한 열에 값 둘을 위아래로. 지출 밑에 예산처럼 늘 같이 보는 짝에만 쓴다."
+            "description": "한 열에 값 둘을 위아래로. 지출 밑에 예산처럼 늘 같이 보는 짝에만 쓴다.",
+            "markup": "<div class=\"dm-grid2\"><div class=\"dm-gh\"><i>지출 / 예산</i><i>건수 / 전환</i></div><div class=\"dm-gr two\"><i><b>1,640,000</b><em>2,000,000</em></i><i><b>61</b><em>3.4%</em></i></div><div class=\"dm-gr two\"><i><b>980,000</b><em>900,000</em></i><i><b>44</b><em>2.9%</em></i></div></div>"
           },
           {
             "id": "column-state",
@@ -112,7 +118,8 @@
             "en": "Column state",
             "sym": "api.getColumnState()",
             "doc": "column-state",
-            "description": "폭 · 순서 · 감춤 · 고정을 한 덩이로 꺼내 저장한다. 사람마다 다른 화면이 여기서 나온다."
+            "description": "폭 · 순서 · 감춤 · 고정을 한 덩이로 꺼내 저장한다. 사람마다 다른 화면이 여기서 나온다.",
+            "markup": "<div class=\"dm-code\">{ field: 'price',<br>&nbsp;&nbsp;width: 140,<br>&nbsp;&nbsp;pinned: 'left',<br>&nbsp;&nbsp;hide: false }</div>"
           },
           {
             "id": "row-number",
@@ -121,7 +128,8 @@
             "en": "Row number",
             "sym": "rowNumbers: true",
             "doc": "columns",
-            "description": "맨 왼쪽에 붙는 번호 열. 몇 번째 줄을 보고 있는지 말로 옮길 수 있게 한다."
+            "description": "맨 왼쪽에 붙는 번호 열. 몇 번째 줄을 보고 있는지 말로 옮길 수 있게 한다.",
+            "markup": "<div class=\"dm-grid2\"><div class=\"dm-gh\"><i style=\"flex:0 0 26px\">#</i><i>상품</i></div><div class=\"dm-gr\"><i style=\"flex:0 0 26px\">1</i><i>정기권</i></div><div class=\"dm-gr\"><i style=\"flex:0 0 26px\">2</i><i>체험권</i></div></div>"
           },
           {
             "id": "row-check",
@@ -130,7 +138,8 @@
             "en": "Selection checkbox",
             "sym": "selectionMode: 'row'",
             "doc": "row-selection",
-            "description": "줄을 고르는 체크상자. 머리글 것은 **지금 보이는 줄 전부**를 고른다."
+            "description": "줄을 고르는 체크상자. 머리글 것은 **지금 보이는 줄 전부**를 고른다.",
+            "markup": "<div class=\"dm-grid2\"><div class=\"dm-gh\"><i style=\"flex:0 0 26px\"><span class=\"gw-check-box gw-on\">✓</span></i><i>상품</i></div><div class=\"dm-gr on\"><i style=\"flex:0 0 26px\"><span class=\"gw-check-box gw-on\">✓</span></i><i>정기권</i></div><div class=\"dm-gr\"><i style=\"flex:0 0 26px\"><span class=\"gw-check-box\"></span></i><i>체험권</i></div></div>"
           },
           {
             "id": "row-drag",
@@ -139,7 +148,8 @@
             "en": "Row drag handle",
             "sym": "rowDrag: true",
             "doc": "row-drag",
-            "description": "줄을 잡아 옮기는 자리. 아무 데나 끌리면 글을 고르려다 줄이 옮겨진다."
+            "description": "줄을 잡아 옮기는 자리. 아무 데나 끌리면 글을 고르려다 줄이 옮겨진다.",
+            "markup": "<div class=\"dm-rows\"><div><span class=\"dm-grip\">⠿</span>정기권</div><div class=\"on\"><span class=\"dm-grip\">⠿</span>체험권</div><div><span class=\"dm-grip\">⠿</span>대여 상품</div></div>"
           },
           {
             "id": "row-group",
@@ -148,7 +158,8 @@
             "en": "Group row",
             "sym": "plugins.rowGroup()",
             "doc": "tree",
-            "description": "같은 값끼리 접어 한 줄로 만든 것. 삼각형을 누르면 그 안이 펼쳐진다."
+            "description": "같은 값끼리 접어 한 줄로 만든 것. 삼각형을 누르면 그 안이 펼쳐진다.",
+            "markup": "<div class=\"dm-grid2\"><div class=\"dm-grp\"><i><b class=\"dm-tw\">▾</b>1호점<span>(3)</span></i><i>240,000</i></div><div class=\"dm-gr in\"><i>정기권</i><i>180,000</i></div><div class=\"dm-gr in\"><i>체험권</i><i>60,000</i></div><div class=\"dm-grp\"><i><b class=\"dm-tw\">▸</b>2호점<span>(2)</span></i><i>90,000</i></div></div>"
           },
           {
             "id": "twisty",
@@ -157,7 +168,8 @@
             "en": "Twisty",
             "sym": ".gg-twisty",
             "doc": "tree",
-            "description": "묶음이나 나무 줄 앞에 붙는 작은 삼각형. 접힘과 펼침을 한 글자로 말한다."
+            "description": "묶음이나 나무 줄 앞에 붙는 작은 삼각형. 접힘과 펼침을 한 글자로 말한다.",
+            "markup": "<div class=\"dm-tree\"><div><b class=\"dm-tw\">▾</b>매장</div><div style=\"padding-left:16px\"><b class=\"dm-tw\">▸</b>1호점</div><div style=\"padding-left:16px\"><b class=\"dm-tw\">▸</b>2호점</div></div>"
           },
           {
             "id": "master-detail",
@@ -166,7 +178,8 @@
             "en": "Master detail",
             "sym": "detail: (row) => …",
             "doc": "master-detail",
-            "description": "줄을 열면 그 아래로 밀려나며 나오는 칸. 다른 쪽으로 안 가고 자세히 본다."
+            "description": "줄을 열면 그 아래로 밀려나며 나오는 칸. 다른 쪽으로 안 가고 자세히 본다.",
+            "markup": "<div class=\"dm-grid2\"><div class=\"dm-gr\"><i><b class=\"dm-tw\">▾</b>정기권</i><i>180,000</i></div><div class=\"dm-det\"><div class=\"gw-skel\" style=\"height:8px\"></div><div class=\"gw-skel\" style=\"height:8px;margin-top:5px;width:66%\"></div></div><div class=\"dm-gr\"><i><b class=\"dm-tw\">▸</b>체험권</i><i>60,000</i></div></div>"
           },
           {
             "id": "row-height",
@@ -175,7 +188,8 @@
             "en": "Row height",
             "sym": "rowHeight",
             "doc": "row-height",
-            "description": "한 줄이 차지하는 세로 길이. 손가락으로 누를 화면은 44px 아래로 내리지 않는다."
+            "description": "한 줄이 차지하는 세로 길이. 손가락으로 누를 화면은 44px 아래로 내리지 않는다.",
+            "markup": "<div class=\"dm-grid2\"><div class=\"dm-gr tight\"><i>정기권</i></div><div class=\"dm-gr tight\"><i>체험권</i></div><div class=\"dm-gr tall\"><i>대여 상품</i></div></div>"
           },
           {
             "id": "grid-cell-editor",
@@ -184,7 +198,8 @@
             "en": "Cell editor",
             "sym": "editable: true",
             "doc": "editing",
-            "description": "칸을 두 번 누르면 그 자리에서 열리는 입력. 표를 벗어나지 않고 고친다."
+            "description": "칸을 두 번 누르면 그 자리에서 열리는 입력. 표를 벗어나지 않고 고친다.",
+            "markup": "<div class=\"dm-grid2\"><div class=\"dm-gr\"><i>정기권</i><i class=\"edit\"><input class=\"gw-input gw-sm\" value=\"90,000\" readonly></i></div><div class=\"dm-gr\"><i>체험권</i><i>12,000</i></div></div>"
           },
           {
             "id": "dirty-mark",
@@ -193,7 +208,8 @@
             "en": "Dirty mark",
             "sym": ".gg-dirty",
             "doc": "edit-state",
-            "description": "아직 저장 안 된 칸 구석의 작은 삼각. 저장이 끝나면 스스로 사라진다."
+            "description": "아직 저장 안 된 칸 구석의 작은 삼각. 저장이 끝나면 스스로 사라진다.",
+            "markup": "<div class=\"dm-grid2\"><div class=\"dm-gr\"><i>정기권</i><i class=\"dirty\">95,000</i></div><div class=\"dm-gr\"><i>체험권</i><i>12,000</i></div></div>"
           },
           {
             "id": "cell-invalid",
@@ -202,7 +218,8 @@
             "en": "Invalid cell",
             "sym": "validate()",
             "doc": "edit-state",
-            "description": "규칙에 안 맞는 값이 든 칸. 왜 틀렸는지는 올려놓으면 나온다."
+            "description": "규칙에 안 맞는 값이 든 칸. 왜 틀렸는지는 올려놓으면 나온다.",
+            "markup": "<div class=\"dm-grid2\"><div class=\"dm-gr\"><i>정기권</i><i class=\"bad\">-1</i></div><div class=\"dm-gr\"><i>체험권</i><i>12,000</i></div></div>"
           },
           {
             "id": "grid-range",
@@ -211,7 +228,8 @@
             "en": "Range selection",
             "sym": "selectionMode: 'range'",
             "doc": "range-clipboard",
-            "description": "칸을 끌어서 네모로 고르는 것. 엑셀처럼 복사하면 표 모양 그대로 붙는다."
+            "description": "칸을 끌어서 네모로 고르는 것. 엑셀처럼 복사하면 표 모양 그대로 붙는다.",
+            "markup": "<div class=\"dm-grid2\"><div class=\"dm-gr\"><i>90,000</i><i class=\"sel\">2</i><i class=\"sel\">180,000</i></div><div class=\"dm-gr\"><i>12,000</i><i class=\"sel\">5</i><i class=\"sel edge\">60,000</i></div><div class=\"dm-gr\"><i>7,000</i><i>3</i><i>21,000</i></div></div>"
           },
           {
             "id": "fill-handle",
@@ -220,7 +238,8 @@
             "en": "Fill handle",
             "sym": ".gg-fill",
             "doc": "range-clipboard",
-            "description": "고른 네모의 오른쪽 아래 점. 끌어 내리면 같은 값이나 이어지는 값이 채워진다."
+            "description": "고른 네모의 오른쪽 아래 점. 끌어 내리면 같은 값이나 이어지는 값이 채워진다.",
+            "markup": "<div class=\"dm-grid2\"><div class=\"dm-gr\"><i class=\"sel\">1</i><i>정기권</i></div><div class=\"dm-gr\"><i class=\"sel fill\">2</i><i>체험권</i></div><div class=\"dm-gr\"><i class=\"ghost\">3</i><i>대여</i></div></div>"
           },
           {
             "id": "cell-merge",
@@ -229,7 +248,8 @@
             "en": "Row span",
             "sym": "spanRows: true",
             "doc": "cell-merge",
-            "description": "같은 값이 이어지면 한 칸으로 합친다. 눈이 같은 글자를 여러 번 읽지 않아도 된다."
+            "description": "같은 값이 이어지면 한 칸으로 합친다. 눈이 같은 글자를 여러 번 읽지 않아도 된다.",
+            "markup": "<div class=\"dm-grid2 span\"><div class=\"dm-mg\"><i class=\"mg\" style=\"flex:1\">1호점</i><div><div class=\"dm-gr\"><i>정기권</i></div><div class=\"dm-gr\"><i>체험권</i></div></div></div></div>"
           },
           {
             "id": "conditional-format",
@@ -238,7 +258,8 @@
             "en": "Conditional format",
             "sym": "plugins.format()",
             "doc": "conditional-format",
-            "description": "값에 따라 칸 색이 바뀌는 규칙. 예산을 넘으면 붉게처럼 옆 열까지 보고 정할 수 있다."
+            "description": "값에 따라 칸 색이 바뀌는 규칙. 예산을 넘으면 붉게처럼 옆 열까지 보고 정할 수 있다.",
+            "markup": "<div class=\"dm-grid2\"><div class=\"dm-gr\"><i>지출</i><i class=\"over\">1,640,000</i></div><div class=\"dm-gr\"><i>예산</i><i>1,200,000</i></div></div>"
           },
           {
             "id": "data-bar",
@@ -247,7 +268,8 @@
             "en": "Data bar",
             "sym": "paint: 'bar'",
             "doc": "conditional-format",
-            "description": "값 크기만큼 칸 안을 채우는 막대. 숫자를 읽기 전에 큰 줄이 먼저 보인다."
+            "description": "값 크기만큼 칸 안을 채우는 막대. 숫자를 읽기 전에 큰 줄이 먼저 보인다.",
+            "markup": "<div class=\"dm-grid2\"><div class=\"dm-gr\"><i>정기권</i><i class=\"bar\" style=\"--p:82%\">1,640,000</i></div><div class=\"dm-gr\"><i>체험권</i><i class=\"bar\" style=\"--p:34%\">680,000</i></div></div>"
           },
           {
             "id": "grid-badge",
@@ -256,7 +278,8 @@
             "en": "Badge renderer",
             "sym": "renderer: 'badge'",
             "doc": "renderers",
-            "description": "상태 글자를 배지로 그린다. 정렬 순서는 가나다가 아니라 우리가 정한 차례를 따른다."
+            "description": "상태 글자를 배지로 그린다. 정렬 순서는 가나다가 아니라 우리가 정한 차례를 따른다.",
+            "markup": "<div class=\"dm-grid2\"><div class=\"dm-gr\"><i>정기권</i><i><span class=\"gw-badge gw-ok\">완료</span></i></div><div class=\"dm-gr\"><i>체험권</i><i><span class=\"gw-badge gw-warn\">대기</span></i></div></div>"
           },
           {
             "id": "grid-sparkline",
@@ -265,7 +288,8 @@
             "en": "Sparkline",
             "sym": "renderer: 'sparkline'",
             "doc": "renderers",
-            "description": "칸 하나에 들어가는 눈금 없는 작은 선. 값이 아니라 결을 읽는 그림이다."
+            "description": "칸 하나에 들어가는 눈금 없는 작은 선. 값이 아니라 결을 읽는 그림이다.",
+            "markup": "<div class=\"dm-grid2\"><div class=\"dm-gr\"><i>정기권</i><i><svg width=\"84\" height=\"22\" viewBox=\"0 0 84 22\"><polyline points=\"0,18 12,14 24,16 36,9 48,11 60,5 72,7 84,2\" fill=\"none\" stroke=\"var(--gw-accent)\" stroke-width=\"1.6\"/></svg></i></div><div class=\"dm-gr\"><i>체험권</i><i><svg width=\"84\" height=\"22\" viewBox=\"0 0 84 22\"><polyline points=\"0,6 12,9 24,7 36,13 48,12 60,17 72,15 84,19\" fill=\"none\" stroke=\"var(--gw-bad)\" stroke-width=\"1.6\"/></svg></i></div></div>"
           },
           {
             "id": "flash",
@@ -274,7 +298,8 @@
             "en": "Change flash",
             "sym": "updateRows()",
             "doc": "live-updates",
-            "description": "값이 바뀐 칸이 잠깐 물든다. ⚠️ 반짝임이 갱신 주기보다 길면 칸이 통째로 물든 채 남는다."
+            "description": "값이 바뀐 칸이 잠깐 물든다. ⚠️ 반짝임이 갱신 주기보다 길면 칸이 통째로 물든 채 남는다.",
+            "markup": "<div class=\"dm-grid2\"><div class=\"dm-gr\"><i>정기권</i><i class=\"up\">90,400 ▲</i></div><div class=\"dm-gr\"><i>체험권</i><i class=\"down\">11,800 ▼</i></div></div>"
           },
           {
             "id": "sort-indicator",
@@ -283,7 +308,8 @@
             "en": "Sort indicator",
             "sym": "sortable",
             "doc": "sorting",
-            "description": "머리글에 붙는 화살표. 여럿으로 정렬하면 몇 번째 기준인지 숫자가 같이 붙는다."
+            "description": "머리글에 붙는 화살표. 여럿으로 정렬하면 몇 번째 기준인지 숫자가 같이 붙는다.",
+            "markup": "<div class=\"dm-grid2\"><div class=\"dm-gh\"><i>상품</i><i class=\"srt\">단가 ▲<b>1</b></i><i class=\"srt\">수량 ▼<b>2</b></i></div><div class=\"dm-gr\"><i>정기권</i><i>90,000</i><i>2</i></div></div>"
           },
           {
             "id": "grid-setfilter",
@@ -292,7 +318,8 @@
             "en": "Set filter",
             "sym": "filter: 'set'",
             "doc": "set-filter",
-            "description": "열에 실제로 있는 값을 전부 늘어놓고 체크로 고르는 엑셀식 거르개."
+            "description": "열에 실제로 있는 값을 전부 늘어놓고 체크로 고르는 엑셀식 거르개.",
+            "markup": "<div class=\"dm-pop\" style=\"width:172px;padding:8px\"><input class=\"gw-input gw-sm\" placeholder=\"값 찾기\" readonly><label class=\"gw-check\" style=\"margin-top:8px\"><input type=\"checkbox\" checked disabled><span>(전체)</span></label><label class=\"gw-check\"><input type=\"checkbox\" checked disabled><span>완료</span></label><label class=\"gw-check\"><input type=\"checkbox\" disabled><span>대기</span></label></div>"
           },
           {
             "id": "condition-filter",
@@ -301,7 +328,8 @@
             "en": "Condition filter",
             "sym": "filter: 'number'",
             "doc": "condition-filter",
-            "description": "크다 · 작다 · 사이처럼 규칙으로 거른다. 두 줄을 그리고 또로 묶을 수 있다."
+            "description": "크다 · 작다 · 사이처럼 규칙으로 거른다. 두 줄을 그리고 또로 묶을 수 있다.",
+            "markup": "<div class=\"dm-pop\" style=\"width:176px;padding:8px\"><div class=\"gw-label\">단가</div><div class=\"gw-select-face gw-sm\"><span class=\"gw-select-text\">보다 큼</span><span class=\"gw-select-caret\">▾</span></div><input class=\"gw-input gw-sm\" value=\"50,000\" readonly style=\"margin-top:6px\"><div class=\"gw-seg gw-sm\" style=\"margin-top:6px\"><button class=\"gw-on\">그리고</button><button>또는</button></div></div>"
           },
           {
             "id": "filter-row",
@@ -310,7 +338,8 @@
             "en": "Filter row",
             "sym": "filterRow: true",
             "doc": "filter-row",
-            "description": "머리글 바로 아래 붙어 있는 입력 줄. 메뉴를 안 열고 바로 친다."
+            "description": "머리글 바로 아래 붙어 있는 입력 줄. 메뉴를 안 열고 바로 친다.",
+            "markup": "<div class=\"dm-grid2\"><div class=\"dm-gh\"><i>상품</i><i>단가</i></div><div class=\"dm-fr\"><i><input class=\"gw-input gw-sm\" placeholder=\"찾기\" readonly></i><i><input class=\"gw-input gw-sm\" placeholder=\"&gt; 50,000\" readonly></i></div><div class=\"dm-gr\"><i>정기권</i><i>90,000</i></div></div>"
           },
           {
             "id": "quick-filter",
@@ -319,7 +348,8 @@
             "en": "Quick filter",
             "sym": "api.setQuickFilter()",
             "doc": "quick-filter",
-            "description": "열을 안 가리고 표 전체를 한 칸으로 훑는다. 어디 있는지 모를 때 쓴다."
+            "description": "열을 안 가리고 표 전체를 한 칸으로 훑는다. 어디 있는지 모를 때 쓴다.",
+            "markup": "<div style=\"width:206px\"><input class=\"gw-input\" value=\"정기\" readonly><div class=\"dm-grid2\" style=\"margin-top:6px\"><div class=\"dm-gr\"><i><mark>정기</mark>권</i><i>90,000</i></div><div class=\"dm-gr faint\"><i>체험권</i><i>12,000</i></div></div></div>"
           },
           {
             "id": "grid-totals",
@@ -328,7 +358,8 @@
             "en": "Total row",
             "sym": "totals: true",
             "doc": "totals",
-            "description": "표 맨 밑에 붙어 스크롤해도 안 사라지는 줄. 지금 걸린 거르개까지 반영한다."
+            "description": "표 맨 밑에 붙어 스크롤해도 안 사라지는 줄. 지금 걸린 거르개까지 반영한다.",
+            "markup": "<div class=\"dm-grid2\"><div class=\"dm-gr\"><i>정기권</i><i>180,000</i></div><div class=\"dm-gr\"><i>체험권</i><i>60,000</i></div><div class=\"dm-tot\"><i>합계</i><i>240,000</i></div></div>"
           },
           {
             "id": "grid-subtotal",
@@ -337,7 +368,8 @@
             "en": "Subtotal row",
             "sym": "plugins.summary()",
             "doc": "summary-rows",
-            "description": "묶음이 바뀌는 자리마다 끼어드는 소계 줄. 표를 접지 않고도 덩이가 보인다."
+            "description": "묶음이 바뀌는 자리마다 끼어드는 소계 줄. 표를 접지 않고도 덩이가 보인다.",
+            "markup": "<div class=\"dm-grid2\"><div class=\"dm-gr\"><i>1호점 · 정기권</i><i>180,000</i></div><div class=\"dm-gr\"><i>1호점 · 체험권</i><i>60,000</i></div><div class=\"dm-sub\"><i>1호점 소계</i><i>240,000</i></div></div>"
           },
           {
             "id": "grid-pivot",
@@ -346,7 +378,8 @@
             "en": "Pivot",
             "sym": "api.setPivot()",
             "doc": "pivot",
-            "description": "한 열을 가로축으로 세워 교차표로 만든다. 줄은 줄대로, 열은 값대로 접힌다."
+            "description": "한 열을 가로축으로 세워 교차표로 만든다. 줄은 줄대로, 열은 값대로 접힌다.",
+            "markup": "<div class=\"dm-grid2\"><div class=\"dm-gh\"><i></i><i>온라인</i><i>매장</i></div><div class=\"dm-gr\"><i>1호점</i><i>1.2M</i><i>0.8M</i></div><div class=\"dm-gr\"><i>2호점</i><i>0.9M</i><i>1.1M</i></div></div>"
           },
           {
             "id": "aggregate",
@@ -355,7 +388,8 @@
             "en": "Aggregate",
             "sym": "aggregate: 'sum'",
             "doc": "totals",
-            "description": "여러 줄을 한 값으로 줄이는 규칙 — 합 · 평균 · 개수 · 최대. 총계와 소계가 이것을 쓴다."
+            "description": "여러 줄을 한 값으로 줄이는 규칙 — 합 · 평균 · 개수 · 최대. 총계와 소계가 이것을 쓴다.",
+            "markup": "<div class=\"dm-code\">{ field: 'spend',<br>&nbsp;&nbsp;aggregate: 'sum' }<br>{ field: 'rate',<br>&nbsp;&nbsp;aggregate: 'avg' }</div>"
           },
           {
             "id": "grid-chart",
@@ -364,7 +398,8 @@
             "en": "Chart from the grid",
             "sym": "api.chartSvg()",
             "doc": "chart",
-            "description": "지금 화면에 있는 것을 그대로 그린다. 접힌 표는 접힌 대로 그려진다."
+            "description": "지금 화면에 있는 것을 그대로 그린다. 접힌 표는 접힌 대로 그려진다.",
+            "markup": "<svg width=\"196\" height=\"96\" viewBox=\"0 0 196 96\"><rect x=\"10\" y=\"40\" width=\"26\" height=\"46\" fill=\"var(--gw-accent)\"/><rect x=\"48\" y=\"20\" width=\"26\" height=\"66\" fill=\"var(--gw-accent)\"/><rect x=\"86\" y=\"58\" width=\"26\" height=\"28\" fill=\"var(--gw-accent)\"/><rect x=\"124\" y=\"32\" width=\"26\" height=\"54\" fill=\"var(--gw-accent)\"/><line x1=\"6\" y1=\"86\" x2=\"190\" y2=\"86\" stroke=\"var(--gw-line)\"/></svg>"
           },
           {
             "id": "grid-statusbar",
@@ -373,7 +408,8 @@
             "en": "Status bar",
             "sym": "plugins.statusBar()",
             "doc": "plugins",
-            "description": "표 아래 붙는 줄. 고른 칸 수 · 합 · 평균이 고를 때마다 바로 바뀐다."
+            "description": "표 아래 붙는 줄. 고른 칸 수 · 합 · 평균이 고를 때마다 바로 바뀐다.",
+            "markup": "<div class=\"dm-status\"><span>선택 6칸</span><span>합 240,000</span><span>평균 40,000</span></div>"
           },
           {
             "id": "grid-toolpanel",
@@ -382,7 +418,8 @@
             "en": "Tool panel",
             "sym": "sideBar: true",
             "doc": "tool-panels",
-            "description": "표 오른쪽에 접혀 있는 판. 열 고르기 · 묶기 · 피벗이 여기 산다."
+            "description": "표 오른쪽에 접혀 있는 판. 열 고르기 · 묶기 · 피벗이 여기 산다.",
+            "markup": "<div class=\"dm-side-wrap\"><div class=\"dm-side-grid\"></div><div class=\"dm-side-panel\"><b>열</b><label class=\"gw-check\"><input type=\"checkbox\" checked disabled><span>상품</span></label><label class=\"gw-check\"><input type=\"checkbox\" disabled><span>예산</span></label></div><div class=\"dm-side-tabs\"><i>열</i><i>필터</i></div></div>"
           },
           {
             "id": "grid-context",
@@ -391,7 +428,8 @@
             "en": "Context menu",
             "sym": "contextMenu",
             "doc": "keyboard",
-            "description": "칸 위에서 오른쪽을 누르면 뜬다. 무엇을 눌렀는지에 따라 항목이 달라진다."
+            "description": "칸 위에서 오른쪽을 누르면 뜬다. 무엇을 눌렀는지에 따라 항목이 달라진다.",
+            "markup": "<div class=\"dm-stage\"><span class=\"dm-cur\">↖</span><div class=\"gw-menu\" style=\"width:140px;margin:14px 0 0 22px\"><button>복사</button><button>이 열만 보기</button><button>CSV 로 내보내기</button></div></div>"
           },
           {
             "id": "grid-pager",
@@ -400,7 +438,8 @@
             "en": "Pagination",
             "sym": "plugins.page()",
             "doc": "pagination",
-            "description": "표를 스무 줄씩 끊어 본다. 번호는 열 개씩 묶여 나오고 총 건수가 같이 보인다."
+            "description": "표를 스무 줄씩 끊어 본다. 번호는 열 개씩 묶여 나오고 총 건수가 같이 보인다.",
+            "markup": "<div style=\"width:214px\"><div class=\"gw-pager\"><button>‹</button><button>1</button><button class=\"gw-on\">2</button><button>3</button><button>›</button></div><div class=\"gw-help\" style=\"margin-top:6px\">21–40 / 총 1,230건</div></div>"
           },
           {
             "id": "grid-empty",
@@ -409,7 +448,8 @@
             "en": "Empty overlay",
             "sym": "emptyText",
             "doc": "getting-started",
-            "description": "거르고 나니 한 줄도 안 남았을 때 뜨는 글. 거르개를 지우는 길을 같이 준다."
+            "description": "거르고 나니 한 줄도 안 남았을 때 뜨는 글. 거르개를 지우는 길을 같이 준다.",
+            "markup": "<div class=\"dm-grid2\"><div class=\"dm-gh\"><i>상품</i><i>단가</i></div><div class=\"dm-void\">조건에 맞는 줄이 없습니다<button class=\"gw-btn gw-sm\" style=\"margin-top:6px\">거르개 지우기</button></div></div>"
           },
           {
             "id": "grid-virtual",
@@ -418,7 +458,8 @@
             "en": "Virtual scroll",
             "sym": "rowBuffer",
             "doc": "live-updates",
-            "description": "보이는 줄만 DOM 에 둔다. 백만 줄이 있어도 화면에는 서른 줄만 산다."
+            "description": "보이는 줄만 DOM 에 둔다. 백만 줄이 있어도 화면에는 서른 줄만 산다.",
+            "markup": "<div class=\"dm-virt\"><div class=\"dm-virt-win\"><i></i><i></i><i></i><i></i></div><div class=\"dm-virt-note\">보이는 것만 DOM<br><span>1,000,000 행</span></div></div>"
           },
           {
             "id": "server-side",
@@ -427,7 +468,8 @@
             "en": "Server-side block",
             "sym": "plugins.server()",
             "doc": "server-side",
-            "description": "스크롤이 닿는 데까지만 서버에서 묶음으로 받아 온다. 아직 안 온 줄은 뼈대로 선다."
+            "description": "스크롤이 닿는 데까지만 서버에서 묶음으로 받아 온다. 아직 안 온 줄은 뼈대로 선다.",
+            "markup": "<div class=\"dm-grid2\"><div class=\"dm-gr\"><i>정기권</i><i>90,000</i></div><div class=\"dm-gr\"><i>체험권</i><i>12,000</i></div><div class=\"dm-gr\"><i><div class=\"gw-skel\" style=\"height:8px\"></div></i><i><div class=\"gw-skel\" style=\"height:8px\"></div></i></div></div>"
           },
           {
             "id": "grid-a11y",
@@ -436,7 +478,8 @@
             "en": "aria-rowindex",
             "sym": "aria-rowcount",
             "doc": "a11y",
-            "description": "화면에 열여섯 줄만 있어도 **진짜 자리**를 읽어 주는 값. 가상 스크롤은 이것 없이는 안 읽힌다."
+            "description": "화면에 열여섯 줄만 있어도 **진짜 자리**를 읽어 주는 값. 가상 스크롤은 이것 없이는 안 읽힌다.",
+            "markup": "<div class=\"dm-code\">role=\"grid\"<br>aria-rowcount=\"100001\"<br>aria-rowindex=\"4496\"<br>aria-colindex=\"3\"</div>"
           },
           {
             "id": "grid-theme",
@@ -445,7 +488,8 @@
             "en": "Theme class",
             "sym": ".gg-theme-x",
             "doc": "theming",
-            "description": "표 겉모습 한 벌. ⚠️ 기본값이 함께 있어 **두 번 적어야**(`.gg-theme-x.gg-theme-x`) 이긴다."
+            "description": "표 겉모습 한 벌. ⚠️ 기본값이 함께 있어 **두 번 적어야**(`.gg-theme-x.gg-theme-x`) 이긴다.",
+            "markup": "<div class=\"dm-themes\"><i class=\"a\"></i><i class=\"b\"></i><i class=\"c\"></i><i class=\"d\"></i></div>"
           }
         ]
       },
@@ -881,7 +925,7 @@
       {
         "h": "실시간 갱신",
         "md": "`api.updateRows(rows, { resort: false })` 또는 `api.patchRow(id, { price: 123 })`. 바뀐 셀만 찾아 **오르면 초록, 내리면 빨강**으로 깜빡인다. `resort: false` 면 정렬돼 있어도 줄 자리를 지킨다(시세판처럼 줄이 널뛰면 못 본다). 1초에 수백 셀도 한 프레임에 모아 그린다.",
-        "code": "const grid = ggrid.createGrid(el, {\n  columns: [{ field: 'name', header: '종목', flex: 1 }, { field: 'price', header: '현재가', type: 'number', width: 120 },\n            { field: 'chg', header: '등락', type: 'number', width: 100, renderer: 'delta', formatter: v => (v > 0 ? '+' : '') + v.toFixed(2) },\n            { field: 'trend', header: '추세', width: 130, renderer: 'sparkline', rendererParams: { type: 'bar', color: '#6366f1' } }],\n  rows: sample(60).map(r => ({ ...r, chg: 0, trend: [] })), getRowId: r => r.id,\n});\nconst timer = setInterval(() => {\n  const src = grid.api.sourceRows;\n  const picks = Array.from({ length: 8 }, () => src[Math.floor(Math.random() * src.length)]);\n  grid.api.updateRows(picks.map(r => { const d = Math.round((Math.random() - .5) * 200) / 10; const price = Math.max(1, Math.round((r.price + d) * 10) / 10);\n    return { ...r, price, chg: d, trend: [...r.trend.slice(-11), price] }; }), { resort: false });\n}, 400);\ngrid.api.on('destroy', () => clearInterval(timer));",
+        "code": "const grid = ggrid.createGrid(el, {\n  columns: [{ field: 'name', header: '종목', flex: 1 }, { field: 'price', header: '현재가', type: 'number', width: 120 },\n            { field: 'chg', header: '등락', type: 'number', width: 100, renderer: 'delta', formatter: v => (v > 0 ? '+' : '') + v.toFixed(2) },\n            { field: 'trend', header: '추세', width: 130, renderer: 'sparkline', rendererParams: { type: 'bar', color: '#76baff' } }],\n  rows: sample(60).map(r => ({ ...r, chg: 0, trend: [] })), getRowId: r => r.id,\n});\nconst timer = setInterval(() => {\n  const src = grid.api.sourceRows;\n  const picks = Array.from({ length: 8 }, () => src[Math.floor(Math.random() * src.length)]);\n  grid.api.updateRows(picks.map(r => { const d = Math.round((Math.random() - .5) * 200) / 10; const price = Math.max(1, Math.round((r.price + d) * 10) / 10);\n    return { ...r, price, chg: d, trend: [...r.trend.slice(-11), price] }; }), { resort: false });\n}, 400);\ngrid.api.on('destroy', () => clearInterval(timer));",
         "height": 400
       }
     ]
@@ -897,14 +941,14 @@
       {
         "h": "해 보기",
         "md": "왼쪽 `⠿` 를 잡고 끌어 보라. 놓일 자리가 선으로 보이고, 가장자리에 가면 따라 스크롤한다.",
-        "code": "const grid = gworks.grid(el, {\n  columns: [\n    { field: 'name', header: '상품명', flex: 1 },\n    { field: 'cat', header: '분류', width: 110 },\n    { field: 'price', header: '단가', type: 'number', width: 110 },\n  ],\n  rows: sample(12), getRowId: r => r.id,\n  plugins: [gworks.plugins.rowDrag({\n    onReorder: ({ row, from, to }) => log(el, row.name + ' : ' + from + ' → ' + to),\n  })],\n});\ntoolbar(el, {\n  '단가로 정렬(손잡이 잠김)': () => grid.api.setSort([{ columnId: 'price', dir: 'asc' }]),\n  '정렬 끄기': () => grid.api.setSort([]),\n});",
-        "preview": "ko-row-drag-0.webp",
+        "code": "const grid = gworks.grid(el, { theme: 'dark',\n  columns: [\n    { field: 'name', header: '상품명', flex: 1 },\n    { field: 'cat', header: '분류', width: 110 },\n    { field: 'price', header: '단가', type: 'number', width: 110 },\n  ],\n  rows: sample(12), getRowId: r => r.id,\n  plugins: [gworks.plugins.rowDrag({\n    onReorder: ({ row, from, to }) => log(el, row.name + ' : ' + from + ' → ' + to),\n  })],\n});\ntoolbar(el, {\n  '단가로 정렬(손잡이 잠김)': () => grid.api.setSort([{ columnId: 'price', dir: 'asc' }]),\n  '정렬 끄기': () => grid.api.setSort([]),\n});",
         "variants": {
           "ts": "import { grid, plugins } from 'gworks';\n\nconst grid = createGrid(el, {\n  columns: [\n    { field: 'name', header: '상품명', flex: 1 },\n    { field: 'cat', header: '분류', width: 110 },\n    { field: 'price', header: '단가', type: 'number', width: 110 },\n  ],\n  rows: sample(12), getRowId: r => r.id,\n  plugins: [plugins.rowDrag({\n  })],\n});",
           "react": "import { GGrid } from '@ggrid/react';\nimport { plugins } from 'gworks';\n\nconst options = {\n  columns: [\n    { field: 'name', header: '상품명', flex: 1 },\n    { field: 'cat', header: '분류', width: 110 },\n    { field: 'price', header: '단가', type: 'number', width: 110 },\n  ],\n  rows: sample(12), getRowId: r => r.id,\n  plugins: [plugins.rowDrag({\n  })],\n};\n\nexport default function Demo() {\n  return <GGrid {...options} height={360} />;\n}",
           "vue": "import { GGrid } from '@ggrid/vue';\nimport { plugins } from 'gworks';\n\nconst options = {\n  columns: [\n    { field: 'name', header: '상품명', flex: 1 },\n    { field: 'cat', header: '분류', width: 110 },\n    { field: 'price', header: '단가', type: 'number', width: 110 },\n  ],\n  rows: sample(12), getRowId: r => r.id,\n  plugins: [plugins.rowDrag({\n  })],\n};\n\n// <template>\n//   <GGrid :options=\"options\" :height=\"360\" />\n// </template>",
           "svelte": "import { ggrid } from '@ggrid/svelte';\nimport { plugins } from 'gworks';\n\nconst options = {\n  columns: [\n    { field: 'name', header: '상품명', flex: 1 },\n    { field: 'cat', header: '분류', width: 110 },\n    { field: 'price', header: '단가', type: 'number', width: 110 },\n  ],\n  rows: sample(12), getRowId: r => r.id,\n  plugins: [plugins.rowDrag({\n  })],\n};\n\n// <div style=\"height:360px\" use:ggrid={options}></div>"
-        }
+        },
+        "widget": 360
       },
       {
         "h": "정렬 중에는 잠근다",
@@ -968,14 +1012,14 @@
     "sections": [
       {
         "h": "해 보기",
-        "code": "const grid = gworks.grid(el, {\n  columns: [\n    { field: 'name', header: '상품명', flex: 1 },\n    { field: 'cat', header: '분류', width: 110 },\n    { field: 'price', header: '단가', type: 'number', width: 110 },\n  ],\n  rows: sample(50), getRowId: r => r.id,\n  plugins: [gworks.plugins.detail({\n    height: 170,\n    render: (el, row) => {\n      const inner = document.createElement('div');\n      inner.style.height = '140px';\n      el.appendChild(inner);\n      const g = gworks.grid(inner, {\n        columns: [{ field: 'k', header: '항목', flex: 1 }, { field: 'v', header: '값', width: 160 }],\n        rows: [\n          { id: 1, k: '분류', v: row.cat }, { id: 2, k: '단가', v: row.price },\n          { id: 3, k: '수량', v: row.qty }, { id: 4, k: '입고일', v: row.when },\n        ],\n        getRowId: r => r.id, rowHeight: 30, headerHeight: 30,\n      });\n      return () => g.destroy();     // 접을 때 불러 준다\n    },\n  })],\n});",
-        "preview": "ko-master-detail-0.webp",
+        "code": "const grid = gworks.grid(el, { theme: 'dark',\n  columns: [\n    { field: 'name', header: '상품명', flex: 1 },\n    { field: 'cat', header: '분류', width: 110 },\n    { field: 'price', header: '단가', type: 'number', width: 110 },\n  ],\n  rows: sample(50), getRowId: r => r.id,\n  plugins: [gworks.plugins.detail({\n    height: 170,\n    render: (el, row) => {\n      const inner = document.createElement('div');\n      inner.style.height = '140px';\n      el.appendChild(inner);\n      const g = gworks.grid(inner, {\n        columns: [{ field: 'k', header: '항목', flex: 1 }, { field: 'v', header: '값', width: 160 }],\n        rows: [\n          { id: 1, k: '분류', v: row.cat }, { id: 2, k: '단가', v: row.price },\n          { id: 3, k: '수량', v: row.qty }, { id: 4, k: '입고일', v: row.when },\n        ],\n        getRowId: r => r.id, rowHeight: 30, headerHeight: 30,\n      });\n      return () => g.destroy();     // 접을 때 불러 준다\n    },\n  })],\n});",
         "variants": {
           "ts": "import { grid, plugins } from 'gworks';\n\nconst grid = createGrid(el, {\n  columns: [\n    { field: 'name', header: '상품명', flex: 1 },\n    { field: 'cat', header: '분류', width: 110 },\n    { field: 'price', header: '단가', type: 'number', width: 110 },\n  ],\n  rows: sample(50), getRowId: r => r.id,\n  plugins: [plugins.detail({\n    height: 170,\n    render: (el, row) => {\n      const inner = document.createElement('div');\n      inner.style.height = '140px';\n      el.appendChild(inner);\n      const g = grid(inner, {\n        columns: [{ field: 'k', header: '항목', flex: 1 }, { field: 'v', header: '값', width: 160 }],\n        rows: [\n          { id: 1, k: '분류', v: row.cat }, { id: 2, k: '단가', v: row.price },\n          { id: 3, k: '수량', v: row.qty }, { id: 4, k: '입고일', v: row.when },\n        ],\n        getRowId: r => r.id, rowHeight: 30, headerHeight: 30,\n      });\n      return () => g.destroy();     // 접을 때 불러 준다\n    },\n  })],\n});",
           "react": "import { GGrid } from '@ggrid/react';\nimport { grid, plugins } from 'gworks';\n\nconst options = {\n  columns: [\n    { field: 'name', header: '상품명', flex: 1 },\n    { field: 'cat', header: '분류', width: 110 },\n    { field: 'price', header: '단가', type: 'number', width: 110 },\n  ],\n  rows: sample(50), getRowId: r => r.id,\n  plugins: [plugins.detail({\n    height: 170,\n    render: (el, row) => {\n      const inner = document.createElement('div');\n      inner.style.height = '140px';\n      el.appendChild(inner);\n      const g = grid(inner, {\n        columns: [{ field: 'k', header: '항목', flex: 1 }, { field: 'v', header: '값', width: 160 }],\n        rows: [\n          { id: 1, k: '분류', v: row.cat }, { id: 2, k: '단가', v: row.price },\n          { id: 3, k: '수량', v: row.qty }, { id: 4, k: '입고일', v: row.when },\n        ],\n        getRowId: r => r.id, rowHeight: 30, headerHeight: 30,\n      });\n      return () => g.destroy();     // 접을 때 불러 준다\n    },\n  })],\n};\n\nexport default function Demo() {\n  return <GGrid {...options} height={420} />;\n}",
           "vue": "import { GGrid } from '@ggrid/vue';\nimport { grid, plugins } from 'gworks';\n\nconst options = {\n  columns: [\n    { field: 'name', header: '상품명', flex: 1 },\n    { field: 'cat', header: '분류', width: 110 },\n    { field: 'price', header: '단가', type: 'number', width: 110 },\n  ],\n  rows: sample(50), getRowId: r => r.id,\n  plugins: [plugins.detail({\n    height: 170,\n    render: (el, row) => {\n      const inner = document.createElement('div');\n      inner.style.height = '140px';\n      el.appendChild(inner);\n      const g = grid(inner, {\n        columns: [{ field: 'k', header: '항목', flex: 1 }, { field: 'v', header: '값', width: 160 }],\n        rows: [\n          { id: 1, k: '분류', v: row.cat }, { id: 2, k: '단가', v: row.price },\n          { id: 3, k: '수량', v: row.qty }, { id: 4, k: '입고일', v: row.when },\n        ],\n        getRowId: r => r.id, rowHeight: 30, headerHeight: 30,\n      });\n      return () => g.destroy();     // 접을 때 불러 준다\n    },\n  })],\n};\n\n// <template>\n//   <GGrid :options=\"options\" :height=\"420\" />\n// </template>",
           "svelte": "import { ggrid } from '@ggrid/svelte';\nimport { grid, plugins } from 'gworks';\n\nconst options = {\n  columns: [\n    { field: 'name', header: '상품명', flex: 1 },\n    { field: 'cat', header: '분류', width: 110 },\n    { field: 'price', header: '단가', type: 'number', width: 110 },\n  ],\n  rows: sample(50), getRowId: r => r.id,\n  plugins: [plugins.detail({\n    height: 170,\n    render: (el, row) => {\n      const inner = document.createElement('div');\n      inner.style.height = '140px';\n      el.appendChild(inner);\n      const g = grid(inner, {\n        columns: [{ field: 'k', header: '항목', flex: 1 }, { field: 'v', header: '값', width: 160 }],\n        rows: [\n          { id: 1, k: '분류', v: row.cat }, { id: 2, k: '단가', v: row.price },\n          { id: 3, k: '수량', v: row.qty }, { id: 4, k: '입고일', v: row.when },\n        ],\n        getRowId: r => r.id, rowHeight: 30, headerHeight: 30,\n      });\n      return () => g.destroy();     // 접을 때 불러 준다\n    },\n  })],\n};\n\n// <div style=\"height:420px\" use:ggrid={options}></div>"
-        }
+        },
+        "widget": 420
       },
       {
         "h": "가짜 줄을 안 넣는다",
@@ -1005,7 +1049,7 @@
         "md": "아래 표에 **csv 나 xlsx 파일을 끌어다 놓아** 보라. 열과 타입까지 파일에 맞춰 다시 만든다. 오른쪽 클릭 메뉴에도 가져오기·내보내기가 있다.",
         "code": "const grid = ggrid.createGrid(el, {\n  columns: [\n    { field: 'name', header: '상품명', flex: 1 }, { field: 'cat', header: '분류', width: 110 },\n    { field: 'price', header: '단가', type: 'number', width: 110 }, { field: 'qty', header: '수량', type: 'number', width: 90 },\n  ],\n  rows: sample(200), getRowId: r => r.id, selectionMode: 'range', totals: true,\n  plugins: [ggridCsv.csvPlugin({ filename: '상품' }), ggridStatusBar.statusBarPlugin()],\n});\ntoolbar(el, {\n  'CSV 가져오기': () => grid.api.pickCsvFile().then(n => log(el, n + '줄 가져옴')),\n  'CSV 내보내기': () => grid.api.exportCsv(),\n  '붙여넣기로 채우기': () => grid.api.importCsv('상품명\\t단가\\n붙여넣은 것\\t1000'),\n});",
         "height": 420,
-        "combined": "const grid = gworks.grid(el, {\n  columns: [\n    { field: 'name', header: '상품명', flex: 1 }, { field: 'cat', header: '분류', width: 110 },\n    { field: 'price', header: '단가', type: 'number', width: 110 }, { field: 'qty', header: '수량', type: 'number', width: 90 },\n  ],\n  rows: sample(200), getRowId: r => r.id, selectionMode: 'range', totals: true,\n  plugins: [gworks.plugins.csv({ filename: '상품' }), gworks.plugins.excel(), gworks.plugins.statusBar()],\n});\ntoolbar(el, {\n  'CSV 가져오기': () => grid.api.pickCsvFile().then(n => log(el, n + '줄 가져옴')),\n  'Excel 가져오기': () => grid.api.pickExcelFile().then(n => log(el, n + '줄 가져옴')),\n  'CSV 내보내기': () => grid.api.exportCsv(),\n  'Excel 내보내기': () => grid.api.exportExcel({ filename: '상품' }),\n  '붙여넣기로 채우기': () => grid.api.importCsv('상품명\\t단가\\n붙여넣은 것\\t1000'),\n});"
+        "combined": "const grid = gworks.grid(el, { theme: 'dark',\n  columns: [\n    { field: 'name', header: '상품명', flex: 1 }, { field: 'cat', header: '분류', width: 110 },\n    { field: 'price', header: '단가', type: 'number', width: 110 }, { field: 'qty', header: '수량', type: 'number', width: 90 },\n  ],\n  rows: sample(200), getRowId: r => r.id, selectionMode: 'range', totals: true,\n  plugins: [gworks.plugins.csv({ filename: '상품' }), gworks.plugins.excel(), gworks.plugins.statusBar()],\n});\ntoolbar(el, {\n  'CSV 가져오기': () => grid.api.pickCsvFile().then(n => log(el, n + '줄 가져옴')),\n  'Excel 가져오기': () => grid.api.pickExcelFile().then(n => log(el, n + '줄 가져옴')),\n  'CSV 내보내기': () => grid.api.exportCsv(),\n  'Excel 내보내기': () => grid.api.exportExcel({ filename: '상품' }),\n  '붙여넣기로 채우기': () => grid.api.importCsv('상품명\\t단가\\n붙여넣은 것\\t1000'),\n});"
       },
       {
         "h": "CSV — 무료(MIT)",
@@ -1118,14 +1162,14 @@
       {
         "h": "해 보기",
         "md": "표에서 **범위를 끌어 고르고** 오른쪽 클릭 → 차트를 눌러 보라. 아래 버튼으로도 열린다.",
-        "code": "const rows = [];\n['가나상사', '나다물산', '다라유통', '라마코리아', '마바테크'].forEach((adv, i) => {\n  rows.push({ id: i + 1, adv, db: 120 + i * 47, cpa: 900 - i * 90, spend: (i + 1) * 1250000 });\n});\nconst grid = gworks.grid(el, {\n  columns: [\n    { field: 'adv', header: '거래처', flex: 1 },\n    { field: 'db', header: '건수', type: 'number', width: 110 },\n    { field: 'cpa', header: '단가', type: 'number', width: 110 },\n  ],\n  rows, getRowId: r => r.id, selectionMode: 'range', totals: true,\n  plugins: [gworks.plugins.chart()],\n});\ntoolbar(el, {\n  '막대': () => grid.api.showChart({ type: 'bar', selectedOnly: false }),\n  '선': () => grid.api.showChart({ type: 'line', selectedOnly: false }),\n  '파이(건수)': () => grid.api.showChart({ type: 'pie', selectedOnly: false, valueColumns: ['db'] }),\n});",
-        "preview": "ko-chart-0.webp",
+        "code": "const rows = [];\n['가나상사', '나다물산', '다라유통', '라마코리아', '마바테크'].forEach((adv, i) => {\n  rows.push({ id: i + 1, adv, db: 120 + i * 47, cpa: 900 - i * 90, spend: (i + 1) * 1250000 });\n});\nconst grid = gworks.grid(el, { theme: 'dark',\n  columns: [\n    { field: 'adv', header: '거래처', flex: 1 },\n    { field: 'db', header: '건수', type: 'number', width: 110 },\n    { field: 'cpa', header: '단가', type: 'number', width: 110 },\n  ],\n  rows, getRowId: r => r.id, selectionMode: 'range', totals: true,\n  plugins: [gworks.plugins.chart()],\n});\ntoolbar(el, {\n  '막대': () => grid.api.showChart({ type: 'bar', selectedOnly: false }),\n  '선': () => grid.api.showChart({ type: 'line', selectedOnly: false }),\n  '파이(건수)': () => grid.api.showChart({ type: 'pie', selectedOnly: false, valueColumns: ['db'] }),\n});",
         "variants": {
           "ts": "import { grid, plugins } from 'gworks';\n\nconst rows = [];\n['가나상사', '나다물산', '다라유통', '라마코리아', '마바테크'].forEach((adv, i) => {\n  rows.push({ id: i + 1, adv, db: 120 + i * 47, cpa: 900 - i * 90, spend: (i + 1) * 1250000 });\n});\n\nconst grid = createGrid(el, {\n  columns: [\n    { field: 'adv', header: '거래처', flex: 1 },\n    { field: 'db', header: '건수', type: 'number', width: 110 },\n    { field: 'cpa', header: '단가', type: 'number', width: 110 },\n  ],\n  rows, getRowId: r => r.id, selectionMode: 'range', totals: true,\n  plugins: [plugins.chart()],\n});",
           "react": "import { GGrid } from '@ggrid/react';\nimport { plugins } from 'gworks';\n\nconst rows = [];\n['가나상사', '나다물산', '다라유통', '라마코리아', '마바테크'].forEach((adv, i) => {\n  rows.push({ id: i + 1, adv, db: 120 + i * 47, cpa: 900 - i * 90, spend: (i + 1) * 1250000 });\n});\n\nconst options = {\n  columns: [\n    { field: 'adv', header: '거래처', flex: 1 },\n    { field: 'db', header: '건수', type: 'number', width: 110 },\n    { field: 'cpa', header: '단가', type: 'number', width: 110 },\n  ],\n  rows, getRowId: r => r.id, selectionMode: 'range', totals: true,\n  plugins: [plugins.chart()],\n};\n\nexport default function Demo() {\n  return <GGrid {...options} height={400} />;\n}",
           "vue": "import { GGrid } from '@ggrid/vue';\nimport { plugins } from 'gworks';\n\nconst rows = [];\n['가나상사', '나다물산', '다라유통', '라마코리아', '마바테크'].forEach((adv, i) => {\n  rows.push({ id: i + 1, adv, db: 120 + i * 47, cpa: 900 - i * 90, spend: (i + 1) * 1250000 });\n});\n\nconst options = {\n  columns: [\n    { field: 'adv', header: '거래처', flex: 1 },\n    { field: 'db', header: '건수', type: 'number', width: 110 },\n    { field: 'cpa', header: '단가', type: 'number', width: 110 },\n  ],\n  rows, getRowId: r => r.id, selectionMode: 'range', totals: true,\n  plugins: [plugins.chart()],\n};\n\n// <template>\n//   <GGrid :options=\"options\" :height=\"400\" />\n// </template>",
           "svelte": "import { ggrid } from '@ggrid/svelte';\nimport { plugins } from 'gworks';\n\nconst rows = [];\n['가나상사', '나다물산', '다라유통', '라마코리아', '마바테크'].forEach((adv, i) => {\n  rows.push({ id: i + 1, adv, db: 120 + i * 47, cpa: 900 - i * 90, spend: (i + 1) * 1250000 });\n});\n\nconst options = {\n  columns: [\n    { field: 'adv', header: '거래처', flex: 1 },\n    { field: 'db', header: '건수', type: 'number', width: 110 },\n    { field: 'cpa', header: '단가', type: 'number', width: 110 },\n  ],\n  rows, getRowId: r => r.id, selectionMode: 'range', totals: true,\n  plugins: [plugins.chart()],\n};\n\n// <div style=\"height:400px\" use:ggrid={options}></div>"
-        }
+        },
+        "widget": 400
       },
       {
         "h": "무엇을 그리나",
@@ -1190,7 +1234,7 @@
       {
         "h": "직접 만들기",
         "md": "`(args) => void`. `el` 에 **노드를 붙인다.** 셀 요소는 재활용되므로 매번 비워진 `el` 을 받는다고 보면 된다. 진행바처럼 흔한 것은 [기본 렌더러](/renderers)에 이미 있으니(`renderer: 'progress'`) 없는 모양일 때만 만들면 된다.",
-        "code": "const div = (cls) => { const e = document.createElement('div'); e.className = cls; return e; };\nggrid.createGrid(el, {\n  renderers: {\n    money: ({ el, value }) => { el.textContent = '₩ ' + Math.round(value).toLocaleString(); if (value > 7000) el.style.color = '#2563eb'; },\n    // 진행바 — 노드로 만든다. 문자열 HTML 을 넣으면 값이 그대로 화면 태그가 될 수 있다\n    bar: ({ el, value }) => {\n      const track = div('demo-bar'), fill = div('demo-bar-fill');\n      fill.style.width = Math.max(0, Math.min(100, value)) + '%';\n      track.appendChild(fill);\n      el.appendChild(track);\n    },\n  },\n  columns: [{ field: 'name', flex: 1 }, { field: 'price', header: '단가', renderer: 'money', type: 'number', width: 130 }, { field: 'progress', header: '진행', renderer: 'bar', width: 160 }],\n  rows: sample(200), getRowId: r => r.id,\n});",
+        "code": "const div = (cls) => { const e = document.createElement('div'); e.className = cls; return e; };\nggrid.createGrid(el, {\n  renderers: {\n    money: ({ el, value }) => { el.textContent = '₩ ' + Math.round(value).toLocaleString(); if (value > 7000) el.style.color = '#83cfff'; },\n    // 진행바 — 노드로 만든다. 문자열 HTML 을 넣으면 값이 그대로 화면 태그가 될 수 있다\n    bar: ({ el, value }) => {\n      const track = div('demo-bar'), fill = div('demo-bar-fill');\n      fill.style.width = Math.max(0, Math.min(100, value)) + '%';\n      track.appendChild(fill);\n      el.appendChild(track);\n    },\n  },\n  columns: [{ field: 'name', flex: 1 }, { field: 'price', header: '단가', renderer: 'money', type: 'number', width: 130 }, { field: 'progress', header: '진행', renderer: 'bar', width: 160 }],\n  rows: sample(200), getRowId: r => r.id,\n});",
         "height": 400
       }
     ]
@@ -1276,14 +1320,14 @@
     "sections": [
       {
         "h": "해 보기",
-        "code": "const grid = gworks.grid(el, {\n  columns: [\n    { field: 'name', header: '상품명', flex: 1 },\n    { field: 'price', header: '단가', type: 'number', width: 130 },\n    { field: 'qty', header: '수량', type: 'number', width: 130 },\n    { field: 'status', header: '상태', width: 100 },\n  ],\n  rows: sample(200), getRowId: r => r.id,\n  plugins: [gworks.plugins.format({ rules: [\n    { columnId: 'price', when: { op: '>', value: 7000 }, style: { color: '#b91c1c', bold: true } },\n    { columnId: 'qty', paint: 'bar', color: '#2563eb' },\n    { columnId: 'status', when: { op: '=', value: '완료' }, style: { bg: '#f0fdf4', bar: '#16a34a' } },\n  ] })],\n});\ntoolbar(el, {\n  '상위 5개만 강조': () => grid.api.setFormatRules([{ columnId: 'price', when: { op: 'top', value: 5 }, style: { bg: '#fff7ed', bold: true } }]),\n  '값에 따라 색': () => grid.api.setFormatRules([{ columnId: 'price', paint: 'scale', color: '#2563eb' }]),\n  '규칙 없애기': () => grid.api.setFormatRules([]),\n});",
-        "preview": "ko-conditional-format-0.webp",
+        "code": "const grid = gworks.grid(el, { theme: 'dark',\n  columns: [\n    { field: 'name', header: '상품명', flex: 1 },\n    { field: 'price', header: '단가', type: 'number', width: 130 },\n    { field: 'qty', header: '수량', type: 'number', width: 130 },\n    { field: 'status', header: '상태', width: 100 },\n  ],\n  rows: sample(200), getRowId: r => r.id,\n  plugins: [gworks.plugins.format({ rules: [\n    { columnId: 'price', when: { op: '>', value: 7000 }, style: { color: '#b91c1c', bold: true } },\n    { columnId: 'qty', paint: 'bar', color: '#2563eb' },\n    { columnId: 'status', when: { op: '=', value: '완료' }, style: { bg: '#f0fdf4', bar: '#16a34a' } },\n  ] })],\n});\ntoolbar(el, {\n  '상위 5개만 강조': () => grid.api.setFormatRules([{ columnId: 'price', when: { op: 'top', value: 5 }, style: { bg: '#fff7ed', bold: true } }]),\n  '값에 따라 색': () => grid.api.setFormatRules([{ columnId: 'price', paint: 'scale', color: '#2563eb' }]),\n  '규칙 없애기': () => grid.api.setFormatRules([]),\n});",
         "variants": {
           "ts": "import { grid, plugins } from 'gworks';\n\nconst grid = createGrid(el, {\n  columns: [\n    { field: 'name', header: '상품명', flex: 1 },\n    { field: 'price', header: '단가', type: 'number', width: 130 },\n    { field: 'qty', header: '수량', type: 'number', width: 130 },\n    { field: 'status', header: '상태', width: 100 },\n  ],\n  rows: sample(200), getRowId: r => r.id,\n  plugins: [plugins.format({ rules: [\n    { columnId: 'price', when: { op: '>', value: 7000 }, style: { color: '#b91c1c', bold: true } },\n    { columnId: 'qty', paint: 'bar', color: '#2563eb' },\n    { columnId: 'status', when: { op: '=', value: '완료' }, style: { bg: '#f0fdf4', bar: '#16a34a' } },\n  ] })],\n});",
           "react": "import { GGrid } from '@ggrid/react';\nimport { plugins } from 'gworks';\n\nconst options = {\n  columns: [\n    { field: 'name', header: '상품명', flex: 1 },\n    { field: 'price', header: '단가', type: 'number', width: 130 },\n    { field: 'qty', header: '수량', type: 'number', width: 130 },\n    { field: 'status', header: '상태', width: 100 },\n  ],\n  rows: sample(200), getRowId: r => r.id,\n  plugins: [plugins.format({ rules: [\n    { columnId: 'price', when: { op: '>', value: 7000 }, style: { color: '#b91c1c', bold: true } },\n    { columnId: 'qty', paint: 'bar', color: '#2563eb' },\n    { columnId: 'status', when: { op: '=', value: '완료' }, style: { bg: '#f0fdf4', bar: '#16a34a' } },\n  ] })],\n};\n\nexport default function Demo() {\n  return <GGrid {...options} height={380} />;\n}",
           "vue": "import { GGrid } from '@ggrid/vue';\nimport { plugins } from 'gworks';\n\nconst options = {\n  columns: [\n    { field: 'name', header: '상품명', flex: 1 },\n    { field: 'price', header: '단가', type: 'number', width: 130 },\n    { field: 'qty', header: '수량', type: 'number', width: 130 },\n    { field: 'status', header: '상태', width: 100 },\n  ],\n  rows: sample(200), getRowId: r => r.id,\n  plugins: [plugins.format({ rules: [\n    { columnId: 'price', when: { op: '>', value: 7000 }, style: { color: '#b91c1c', bold: true } },\n    { columnId: 'qty', paint: 'bar', color: '#2563eb' },\n    { columnId: 'status', when: { op: '=', value: '완료' }, style: { bg: '#f0fdf4', bar: '#16a34a' } },\n  ] })],\n};\n\n// <template>\n//   <GGrid :options=\"options\" :height=\"380\" />\n// </template>",
           "svelte": "import { ggrid } from '@ggrid/svelte';\nimport { plugins } from 'gworks';\n\nconst options = {\n  columns: [\n    { field: 'name', header: '상품명', flex: 1 },\n    { field: 'price', header: '단가', type: 'number', width: 130 },\n    { field: 'qty', header: '수량', type: 'number', width: 130 },\n    { field: 'status', header: '상태', width: 100 },\n  ],\n  rows: sample(200), getRowId: r => r.id,\n  plugins: [plugins.format({ rules: [\n    { columnId: 'price', when: { op: '>', value: 7000 }, style: { color: '#b91c1c', bold: true } },\n    { columnId: 'qty', paint: 'bar', color: '#2563eb' },\n    { columnId: 'status', when: { op: '=', value: '완료' }, style: { bg: '#f0fdf4', bar: '#16a34a' } },\n  ] })],\n};\n\n// <div style=\"height:380px\" use:ggrid={options}></div>"
-        }
+        },
+        "widget": 380
       },
       {
         "h": "조건",
@@ -1531,14 +1575,14 @@
       {
         "h": "만져 보기",
         "md": "아무 칸이나 눌러 `=B2*C2` 처럼 쳐 보라. `=` 로 시작하면 수식이다. **주소를 손으로 적을 필요는 없다** — `=SUM(` 까지 치고 셀을 끌면 `B4:B7` 이 그 자리에 들어간다. **함수 이름은 두 글자만 치면 목록이 뜬다.** 오른쪽 아래 작은 네모를 아래로 끌면 수식이 따라 내려간다(상대 참조가 밀린다). `Ctrl` 과 백틱(물결표 아래 키)을 같이 누르면 값 ↔ 수식 보기가 바뀌고, `Ctrl+Z` 는 되돌리기 — 수식이 값으로 굳지 않고 **수식 그대로** 돌아온다.",
-        "code": "const grid = gworks.grid(el, {\n  columns: [], rows: [], rowHeight: 28, headerHeight: 30,\n  plugins: [gworks.plugins.sheet({\n    rows: 60, cols: 12,\n    data: {\n      A1: '분기 매출',\n      A3: '항목',  B3: '1분기', C3: '2분기', D3: '3분기', E3: '4분기', F3: '합계', G3: '비중',\n      A4: '온라인', B4: '4200', C4: '5100', D4: '4800', E4: '6300', F4: '=SUM(B4:E4)', G4: '=TEXT(F4/$F$8,\"0.0%\")',\n      A5: '오프라인', B5: '3100', C5: '2900', D5: '3400', E5: '3600', F5: '=SUM(B5:E5)', G5: '=TEXT(F5/$F$8,\"0.0%\")',\n      A6: '제휴',   B6: '900',  C6: '1200', D6: '1500', E6: '2100', F6: '=SUM(B6:E6)', G6: '=TEXT(F6/$F$8,\"0.0%\")',\n      A7: '기타',   B7: '300',  C7: '250',  D7: '410',  E7: '380',  F7: '=SUM(B7:E7)', G7: '=TEXT(F7/$F$8,\"0.0%\")',\n      A8: '합계',   B8: '=SUM(B4:B7)', C8: '=SUM(C4:C7)', D8: '=SUM(D4:D7)', E8: '=SUM(E4:E7)', F8: '=SUM(F4:F7)', G8: '=TEXT(1,\"0.0%\")',\n      A10: '최고 분기', B10: '=MAX(B8:E8)',\n      A11: '평균',     B11: '=ROUND(AVERAGE(B8:E8),1)',\n      A12: '가장 큰 항목', B12: '=INDEX(A4:A7,MATCH(MAX(F4:F7),F4:F7,0))',\n      A13: '2천 넘는 칸', B13: '=COUNTIF(B4:E7,\">2000\")',\n    },\n  })],\n});\nlet asFormula = false;\ntoolbar(el, {\n  '수식 보기 전환': () => grid.api.sheetShowFormulas(asFormula = !asFormula),\n  'A15 에 함수 넣기': () => grid.api.sheetSet('A15', '=TEXTJOIN(\" · \", TRUE, \"온라인\", \"오프라인\", \"제휴\")'),\n  'JSON 으로 꺼내기': () => log(el, JSON.stringify(grid.api.sheetToJSON()).slice(0, 120) + ' …'),\n});",
-        "preview": "ko-sheet-0.webp",
+        "code": "const grid = gworks.grid(el, { theme: 'dark',\n  columns: [], rows: [], rowHeight: 28, headerHeight: 30,\n  plugins: [gworks.plugins.sheet({\n    rows: 60, cols: 12,\n    data: {\n      A1: '분기 매출',\n      A3: '항목',  B3: '1분기', C3: '2분기', D3: '3분기', E3: '4분기', F3: '합계', G3: '비중',\n      A4: '온라인', B4: '4200', C4: '5100', D4: '4800', E4: '6300', F4: '=SUM(B4:E4)', G4: '=TEXT(F4/$F$8,\"0.0%\")',\n      A5: '오프라인', B5: '3100', C5: '2900', D5: '3400', E5: '3600', F5: '=SUM(B5:E5)', G5: '=TEXT(F5/$F$8,\"0.0%\")',\n      A6: '제휴',   B6: '900',  C6: '1200', D6: '1500', E6: '2100', F6: '=SUM(B6:E6)', G6: '=TEXT(F6/$F$8,\"0.0%\")',\n      A7: '기타',   B7: '300',  C7: '250',  D7: '410',  E7: '380',  F7: '=SUM(B7:E7)', G7: '=TEXT(F7/$F$8,\"0.0%\")',\n      A8: '합계',   B8: '=SUM(B4:B7)', C8: '=SUM(C4:C7)', D8: '=SUM(D4:D7)', E8: '=SUM(E4:E7)', F8: '=SUM(F4:F7)', G8: '=TEXT(1,\"0.0%\")',\n      A10: '최고 분기', B10: '=MAX(B8:E8)',\n      A11: '평균',     B11: '=ROUND(AVERAGE(B8:E8),1)',\n      A12: '가장 큰 항목', B12: '=INDEX(A4:A7,MATCH(MAX(F4:F7),F4:F7,0))',\n      A13: '2천 넘는 칸', B13: '=COUNTIF(B4:E7,\">2000\")',\n    },\n  })],\n});\nlet asFormula = false;\ntoolbar(el, {\n  '수식 보기 전환': () => grid.api.sheetShowFormulas(asFormula = !asFormula),\n  'A15 에 함수 넣기': () => grid.api.sheetSet('A15', '=TEXTJOIN(\" · \", TRUE, \"온라인\", \"오프라인\", \"제휴\")'),\n  'JSON 으로 꺼내기': () => log(el, JSON.stringify(grid.api.sheetToJSON()).slice(0, 120) + ' …'),\n});",
         "variants": {
           "ts": "import { grid, plugins } from 'gworks';\n\nconst grid = createGrid(el, {\n  columns: [], rows: [], rowHeight: 28, headerHeight: 30,\n  plugins: [plugins.sheet({\n    rows: 60, cols: 12,\n    data: {\n      A1: '분기 매출',\n      A3: '항목',  B3: '1분기', C3: '2분기', D3: '3분기', E3: '4분기', F3: '합계', G3: '비중',\n      A4: '온라인', B4: '4200', C4: '5100', D4: '4800', E4: '6300', F4: '=SUM(B4:E4)', G4: '=TEXT(F4/$F$8,\"0.0%\")',\n      A5: '오프라인', B5: '3100', C5: '2900', D5: '3400', E5: '3600', F5: '=SUM(B5:E5)', G5: '=TEXT(F5/$F$8,\"0.0%\")',\n      A6: '제휴',   B6: '900',  C6: '1200', D6: '1500', E6: '2100', F6: '=SUM(B6:E6)', G6: '=TEXT(F6/$F$8,\"0.0%\")',\n      A7: '기타',   B7: '300',  C7: '250',  D7: '410',  E7: '380',  F7: '=SUM(B7:E7)', G7: '=TEXT(F7/$F$8,\"0.0%\")',\n      A8: '합계',   B8: '=SUM(B4:B7)', C8: '=SUM(C4:C7)', D8: '=SUM(D4:D7)', E8: '=SUM(E4:E7)', F8: '=SUM(F4:F7)', G8: '=TEXT(1,\"0.0%\")',\n      A10: '최고 분기', B10: '=MAX(B8:E8)',\n      A11: '평균',     B11: '=ROUND(AVERAGE(B8:E8),1)',\n      A12: '가장 큰 항목', B12: '=INDEX(A4:A7,MATCH(MAX(F4:F7),F4:F7,0))',\n      A13: '2천 넘는 칸', B13: '=COUNTIF(B4:E7,\">2000\")',\n    },\n  })],\n});\n\nlet asFormula = false;",
           "react": "import { GGrid } from '@ggrid/react';\nimport { plugins } from 'gworks';\n\nconst options = {\n  columns: [], rows: [], rowHeight: 28, headerHeight: 30,\n  plugins: [plugins.sheet({\n    rows: 60, cols: 12,\n    data: {\n      A1: '분기 매출',\n      A3: '항목',  B3: '1분기', C3: '2분기', D3: '3분기', E3: '4분기', F3: '합계', G3: '비중',\n      A4: '온라인', B4: '4200', C4: '5100', D4: '4800', E4: '6300', F4: '=SUM(B4:E4)', G4: '=TEXT(F4/$F$8,\"0.0%\")',\n      A5: '오프라인', B5: '3100', C5: '2900', D5: '3400', E5: '3600', F5: '=SUM(B5:E5)', G5: '=TEXT(F5/$F$8,\"0.0%\")',\n      A6: '제휴',   B6: '900',  C6: '1200', D6: '1500', E6: '2100', F6: '=SUM(B6:E6)', G6: '=TEXT(F6/$F$8,\"0.0%\")',\n      A7: '기타',   B7: '300',  C7: '250',  D7: '410',  E7: '380',  F7: '=SUM(B7:E7)', G7: '=TEXT(F7/$F$8,\"0.0%\")',\n      A8: '합계',   B8: '=SUM(B4:B7)', C8: '=SUM(C4:C7)', D8: '=SUM(D4:D7)', E8: '=SUM(E4:E7)', F8: '=SUM(F4:F7)', G8: '=TEXT(1,\"0.0%\")',\n      A10: '최고 분기', B10: '=MAX(B8:E8)',\n      A11: '평균',     B11: '=ROUND(AVERAGE(B8:E8),1)',\n      A12: '가장 큰 항목', B12: '=INDEX(A4:A7,MATCH(MAX(F4:F7),F4:F7,0))',\n      A13: '2천 넘는 칸', B13: '=COUNTIF(B4:E7,\">2000\")',\n    },\n  })],\n};\n\nexport default function Demo() {\n  return <GGrid {...options} height={460} />;\n}\n\nlet asFormula = false;",
           "vue": "import { GGrid } from '@ggrid/vue';\nimport { plugins } from 'gworks';\n\nconst options = {\n  columns: [], rows: [], rowHeight: 28, headerHeight: 30,\n  plugins: [plugins.sheet({\n    rows: 60, cols: 12,\n    data: {\n      A1: '분기 매출',\n      A3: '항목',  B3: '1분기', C3: '2분기', D3: '3분기', E3: '4분기', F3: '합계', G3: '비중',\n      A4: '온라인', B4: '4200', C4: '5100', D4: '4800', E4: '6300', F4: '=SUM(B4:E4)', G4: '=TEXT(F4/$F$8,\"0.0%\")',\n      A5: '오프라인', B5: '3100', C5: '2900', D5: '3400', E5: '3600', F5: '=SUM(B5:E5)', G5: '=TEXT(F5/$F$8,\"0.0%\")',\n      A6: '제휴',   B6: '900',  C6: '1200', D6: '1500', E6: '2100', F6: '=SUM(B6:E6)', G6: '=TEXT(F6/$F$8,\"0.0%\")',\n      A7: '기타',   B7: '300',  C7: '250',  D7: '410',  E7: '380',  F7: '=SUM(B7:E7)', G7: '=TEXT(F7/$F$8,\"0.0%\")',\n      A8: '합계',   B8: '=SUM(B4:B7)', C8: '=SUM(C4:C7)', D8: '=SUM(D4:D7)', E8: '=SUM(E4:E7)', F8: '=SUM(F4:F7)', G8: '=TEXT(1,\"0.0%\")',\n      A10: '최고 분기', B10: '=MAX(B8:E8)',\n      A11: '평균',     B11: '=ROUND(AVERAGE(B8:E8),1)',\n      A12: '가장 큰 항목', B12: '=INDEX(A4:A7,MATCH(MAX(F4:F7),F4:F7,0))',\n      A13: '2천 넘는 칸', B13: '=COUNTIF(B4:E7,\">2000\")',\n    },\n  })],\n};\n\n// <template>\n//   <GGrid :options=\"options\" :height=\"460\" />\n// </template>\n\nlet asFormula = false;",
           "svelte": "import { ggrid } from '@ggrid/svelte';\nimport { plugins } from 'gworks';\n\nconst options = {\n  columns: [], rows: [], rowHeight: 28, headerHeight: 30,\n  plugins: [plugins.sheet({\n    rows: 60, cols: 12,\n    data: {\n      A1: '분기 매출',\n      A3: '항목',  B3: '1분기', C3: '2분기', D3: '3분기', E3: '4분기', F3: '합계', G3: '비중',\n      A4: '온라인', B4: '4200', C4: '5100', D4: '4800', E4: '6300', F4: '=SUM(B4:E4)', G4: '=TEXT(F4/$F$8,\"0.0%\")',\n      A5: '오프라인', B5: '3100', C5: '2900', D5: '3400', E5: '3600', F5: '=SUM(B5:E5)', G5: '=TEXT(F5/$F$8,\"0.0%\")',\n      A6: '제휴',   B6: '900',  C6: '1200', D6: '1500', E6: '2100', F6: '=SUM(B6:E6)', G6: '=TEXT(F6/$F$8,\"0.0%\")',\n      A7: '기타',   B7: '300',  C7: '250',  D7: '410',  E7: '380',  F7: '=SUM(B7:E7)', G7: '=TEXT(F7/$F$8,\"0.0%\")',\n      A8: '합계',   B8: '=SUM(B4:B7)', C8: '=SUM(C4:C7)', D8: '=SUM(D4:D7)', E8: '=SUM(E4:E7)', F8: '=SUM(F4:F7)', G8: '=TEXT(1,\"0.0%\")',\n      A10: '최고 분기', B10: '=MAX(B8:E8)',\n      A11: '평균',     B11: '=ROUND(AVERAGE(B8:E8),1)',\n      A12: '가장 큰 항목', B12: '=INDEX(A4:A7,MATCH(MAX(F4:F7),F4:F7,0))',\n      A13: '2천 넘는 칸', B13: '=COUNTIF(B4:E7,\">2000\")',\n    },\n  })],\n};\n\n// <div style=\"height:460px\" use:ggrid={options}></div>\n\nlet asFormula = false;"
-        }
+        },
+        "widget": 460
       },
       {
         "h": "쓰는 법",
@@ -1746,14 +1790,14 @@
       {
         "h": "피벗",
         "md": "패널에서 필드 옆의 **행 · 열 · Σ** 를 누른다. 값은 합계/평균/최소/최대/개수 중에서 고르고, 값이 둘 이상이면 열 그룹(2단 머리)이 된다. 행 총계 열과 바닥 총계 줄이 자동으로 붙는다. 코드로는 `api.setPivot(spec)` / `api.setPivot(null)`.",
-        "code": "const grid = gworks.grid(el, {\n  columns: [\n    { field: 'name', header: '상품명', flex: 1 }, { field: 'cat', header: '분류', width: 100 }, { field: 'status', header: '상태', width: 90 },\n    { field: 'price', header: '단가', type: 'number', width: 110 }, { field: 'qty', header: '수량', type: 'number', width: 90 },\n    { field: 'when', header: '입고일', type: 'date', width: 120 },\n  ],\n  rows: sample(5000), getRowId: r => r.id, totals: true,\n  sideBar: { open: 'pivot' },\n  plugins: [gworks.plugins.pivot(), gworks.plugins.excel(), gworks.plugins.csv()],\n});\ntoolbar(el, {\n  '분류 × 상태 · 단가 합계': () => grid.api.setPivot({ rows: ['cat'], cols: ['status'], values: [{ columnId: 'price', agg: 'sum' }] }),\n  '분류 × 상태 · 단가 합계 + 수량 평균': () => grid.api.setPivot({ rows: ['cat'], cols: ['status'], values: [{ columnId: 'price', agg: 'sum' }, { columnId: 'qty', agg: 'avg' }] }),\n  '피벗 해제': () => grid.api.setPivot(null),\n  '엑셀로': () => grid.api.exportExcel({ filename: '피벗' }),\n});",
-        "preview": "ko-pivot-0.webp",
+        "code": "const grid = gworks.grid(el, { theme: 'dark',\n  columns: [\n    { field: 'name', header: '상품명', flex: 1 }, { field: 'cat', header: '분류', width: 100 }, { field: 'status', header: '상태', width: 90 },\n    { field: 'price', header: '단가', type: 'number', width: 110 }, { field: 'qty', header: '수량', type: 'number', width: 90 },\n    { field: 'when', header: '입고일', type: 'date', width: 120 },\n  ],\n  rows: sample(5000), getRowId: r => r.id, totals: true,\n  sideBar: { open: 'pivot' },\n  plugins: [gworks.plugins.pivot(), gworks.plugins.excel(), gworks.plugins.csv()],\n});\ntoolbar(el, {\n  '분류 × 상태 · 단가 합계': () => grid.api.setPivot({ rows: ['cat'], cols: ['status'], values: [{ columnId: 'price', agg: 'sum' }] }),\n  '분류 × 상태 · 단가 합계 + 수량 평균': () => grid.api.setPivot({ rows: ['cat'], cols: ['status'], values: [{ columnId: 'price', agg: 'sum' }, { columnId: 'qty', agg: 'avg' }] }),\n  '피벗 해제': () => grid.api.setPivot(null),\n  '엑셀로': () => grid.api.exportExcel({ filename: '피벗' }),\n});",
         "variants": {
           "ts": "import { grid, plugins } from 'gworks';\n\nconst grid = createGrid(el, {\n  columns: [\n    { field: 'name', header: '상품명', flex: 1 }, { field: 'cat', header: '분류', width: 100 }, { field: 'status', header: '상태', width: 90 },\n    { field: 'price', header: '단가', type: 'number', width: 110 }, { field: 'qty', header: '수량', type: 'number', width: 90 },\n    { field: 'when', header: '입고일', type: 'date', width: 120 },\n  ],\n  rows: sample(5000), getRowId: r => r.id, totals: true,\n  sideBar: { open: 'pivot' },\n  plugins: [plugins.pivot(), plugins.excel(), plugins.csv()],\n});",
           "react": "import { GGrid } from '@ggrid/react';\nimport { plugins } from 'gworks';\n\nconst options = {\n  columns: [\n    { field: 'name', header: '상품명', flex: 1 }, { field: 'cat', header: '분류', width: 100 }, { field: 'status', header: '상태', width: 90 },\n    { field: 'price', header: '단가', type: 'number', width: 110 }, { field: 'qty', header: '수량', type: 'number', width: 90 },\n    { field: 'when', header: '입고일', type: 'date', width: 120 },\n  ],\n  rows: sample(5000), getRowId: r => r.id, totals: true,\n  sideBar: { open: 'pivot' },\n  plugins: [plugins.pivot(), plugins.excel(), plugins.csv()],\n};\n\nexport default function Demo() {\n  return <GGrid {...options} height={460} />;\n}",
           "vue": "import { GGrid } from '@ggrid/vue';\nimport { plugins } from 'gworks';\n\nconst options = {\n  columns: [\n    { field: 'name', header: '상품명', flex: 1 }, { field: 'cat', header: '분류', width: 100 }, { field: 'status', header: '상태', width: 90 },\n    { field: 'price', header: '단가', type: 'number', width: 110 }, { field: 'qty', header: '수량', type: 'number', width: 90 },\n    { field: 'when', header: '입고일', type: 'date', width: 120 },\n  ],\n  rows: sample(5000), getRowId: r => r.id, totals: true,\n  sideBar: { open: 'pivot' },\n  plugins: [plugins.pivot(), plugins.excel(), plugins.csv()],\n};\n\n// <template>\n//   <GGrid :options=\"options\" :height=\"460\" />\n// </template>",
           "svelte": "import { ggrid } from '@ggrid/svelte';\nimport { plugins } from 'gworks';\n\nconst options = {\n  columns: [\n    { field: 'name', header: '상품명', flex: 1 }, { field: 'cat', header: '분류', width: 100 }, { field: 'status', header: '상태', width: 90 },\n    { field: 'price', header: '단가', type: 'number', width: 110 }, { field: 'qty', header: '수량', type: 'number', width: 90 },\n    { field: 'when', header: '입고일', type: 'date', width: 120 },\n  ],\n  rows: sample(5000), getRowId: r => r.id, totals: true,\n  sideBar: { open: 'pivot' },\n  plugins: [plugins.pivot(), plugins.excel(), plugins.csv()],\n};\n\n// <div style=\"height:460px\" use:ggrid={options}></div>"
-        }
+        },
+        "widget": 460
       },
       {
         "h": "스펙",
@@ -1777,7 +1821,7 @@
       {
         "h": "갤러리",
         "md": "카드를 누르면 아래 표가 바뀐다. `ggrid.createGrid(el, { theme: \"material\" })` 또는 `grid.setTheme(\"dracula\")`.",
-        "code": "const THEMES = ['light','dark','apple','material','quartz','alpine','balham','excel','github','notion','midnight','dracula','nord','solarized-light','solarized-dark','contrast','paper','mint','rose','indigo','amber','borderless'];\nconst grid = ggrid.createGrid(el, {\n  columns: [{ field: 'name', flex: 1 }, { field: 'cat', width: 90 }, { field: 'price', type: 'number', width: 110, aggregate: 'sum' },\n            { field: 'status', width: 90, renderer: 'badge', rendererParams: { colors: { 완료: 'green', 대기: 'orange', 취소: 'gray' } } }],\n  rows: sample(300), getRowId: r => r.id, striped: true, totals: true, selectionMode: 'range',\n  plugins: [ggridStatusBar.statusBarPlugin()],\n});\nconst wrap = document.createElement('div'); wrap.className = 'theme-grid';\nTHEMES.forEach(t => {\n  const c = document.createElement('div'); c.className = 'theme-card' + (t === 'light' ? ' on' : '');\n  const b = document.createElement('b'); b.textContent = t; c.appendChild(b);\n  c.onclick = () => { grid.setTheme(t); wrap.querySelectorAll('.theme-card').forEach(x => x.classList.toggle('on', x === c)); };\n  wrap.appendChild(c);\n});\nel.parentNode.insertBefore(wrap, el);",
+        "code": "const THEMES = ['light','dark','apple','material','quartz','alpine','balham','excel','github','notion','midnight','dracula','nord','solarized-light','solarized-dark','contrast','paper','mint','rose','indigo','amber','borderless'];\nconst grid = ggrid.createGrid(el, {\n  columns: [{ field: 'name', flex: 1 }, { field: 'cat', width: 90 }, { field: 'price', type: 'number', width: 110, aggregate: 'sum' },\n            { field: 'status', width: 90, renderer: 'badge', rendererParams: { colors: { 완료: 'green', 대기: 'orange', 취소: 'gray' } } }],\n  rows: sample(300), getRowId: r => r.id, striped: true, totals: true, selectionMode: 'range',\n  plugins: [ggridStatusBar.statusBarPlugin()],\n});\nconst wrap = document.createElement('div'); wrap.className = 'theme-grid';\nTHEMES.forEach(t => {\n  const c = document.createElement('div'); c.className = 'theme-card' + (t === 'dark' ? ' on' : '');\n  const b = document.createElement('b'); b.textContent = t; c.appendChild(b);\n  c.onclick = () => { grid.setTheme(t); wrap.querySelectorAll('.theme-card').forEach(x => x.classList.toggle('on', x === c)); };\n  wrap.appendChild(c);\n});\nel.parentNode.insertBefore(wrap, el);",
         "height": 380
       }
     ]
@@ -1937,7 +1981,7 @@
         "h": "한꺼번에",
         "code": "const grid = ggrid.createGrid(el, {\n  columns: [\n    { field: 'name', flex: 1 }, { field: 'cat', header: '분류', groupable: true }, { field: 'status', header: '상태' },\n    { field: 'price', header: '단가', type: 'number', aggregate: 'sum' }, { field: 'qty', header: '수량', type: 'number', aggregate: 'sum' },\n  ],\n  rows: sample(3000), getRowId: r => r.id, selectionMode: 'range', totals: true, sideBar: true,\n  plugins: [ggridCsv.csvPlugin({ filename: '상품' }), ggridRowGroup.rowGroupPlugin(), ggridStatusBar.statusBarPlugin()],\n});\ntoolbar(el, {\n  '분류로 묶기': () => grid.api.groupBy(['cat']), '분류 → 상태': () => grid.api.groupBy(['cat', 'status']), '묶기 해제': () => grid.api.groupBy([]),\n  'CSV': () => grid.api.exportCsv(),\n});",
         "height": 400,
-        "combined": "const grid = gworks.grid(el, {\n  columns: [\n    { field: 'name', flex: 1 }, { field: 'cat', header: '분류', groupable: true }, { field: 'status', header: '상태' },\n    { field: 'price', header: '단가', type: 'number', aggregate: 'sum' }, { field: 'qty', header: '수량', type: 'number', aggregate: 'sum' },\n  ],\n  rows: sample(3000), getRowId: r => r.id, selectionMode: 'range', totals: true, sideBar: true,\n  plugins: [gworks.plugins.csv({ filename: '상품' }), gworks.plugins.rowGroup(), gworks.plugins.statusBar(), gworks.plugins.pivot(), gworks.plugins.excel()],\n});\ntoolbar(el, {\n  '분류로 묶기': () => grid.api.groupBy(['cat']), '분류 → 상태': () => grid.api.groupBy(['cat', 'status']), '묶기 해제': () => grid.api.groupBy([]),\n  'CSV': () => grid.api.exportCsv(), '엑셀': () => grid.api.exportExcel(),\n});"
+        "combined": "const grid = gworks.grid(el, { theme: 'dark',\n  columns: [\n    { field: 'name', flex: 1 }, { field: 'cat', header: '분류', groupable: true }, { field: 'status', header: '상태' },\n    { field: 'price', header: '단가', type: 'number', aggregate: 'sum' }, { field: 'qty', header: '수량', type: 'number', aggregate: 'sum' },\n  ],\n  rows: sample(3000), getRowId: r => r.id, selectionMode: 'range', totals: true, sideBar: true,\n  plugins: [gworks.plugins.csv({ filename: '상품' }), gworks.plugins.rowGroup(), gworks.plugins.statusBar(), gworks.plugins.pivot(), gworks.plugins.excel()],\n});\ntoolbar(el, {\n  '분류로 묶기': () => grid.api.groupBy(['cat']), '분류 → 상태': () => grid.api.groupBy(['cat', 'status']), '묶기 해제': () => grid.api.groupBy([]),\n  'CSV': () => grid.api.exportCsv(), '엑셀': () => grid.api.exportExcel(),\n});"
       }
     ]
   },
@@ -1952,7 +1996,7 @@
       {
         "h": "직접 만들기",
         "md": "이름 + `setup(ctx)`. `ctx` 로 이벤트를 듣고, 행 파이프라인에 끼어들고, 렌더러·편집기·메뉴·컨텍스트 메뉴·도구 패널을 등록한다. **정리 함수를 돌려주면** 플러그인을 빼도 흔적이 남지 않는다.",
-        "code": "const highlight = {\n  name: 'highlight-expensive',\n  setup(ctx) {\n    ctx.addRowTransform('filter', rows => rows.filter(r => r.data.qty > 0));       // ① 행 파이프라인\n    ctx.registerRenderer('hot', ({ el, formatted, value }) => {                      // ② 렌더러\n      el.textContent = formatted; if (value > 8000) { el.style.background = '#fff3cd'; el.style.fontWeight = '600'; } });\n    ctx.addColumnMenuItem({ id: 'top', label: '이 열 상위만', order: 50,               // ③ 열 메뉴\n      action: (col, api) => api.setFilter({ columnId: col.id, op: 'gt', value: 9000 }) });\n    ctx.addContextMenuItem({ id: 'hi', label: ({ row }) => row ? row.name + ' 보기' : '-', // ④ 오른쪽 클릭 메뉴\n      action: ({ row }) => log(el, '보기: ' + row.name) });\n    ctx.addToolPanel({ id: 'memo', title: '메모', icon: '✎', render: (panel) => {        // ⑤ 도구 패널\n      const ta = document.createElement('textarea');\n      ta.className = 'gg-filter-val'; ta.style.height = '120px'; ta.placeholder = '여기 메모';\n      panel.appendChild(ta); } });\n    ctx.on('cellDblClick', ({ row }) => log(el, '더블클릭: ' + row.name));              // ⑥ 이벤트(자동 정리)\n    return () => {};\n  },\n};\nconst grid = ggrid.createGrid(el, {\n  columns: [{ field: 'name', flex: 1 }, { field: 'price', type: 'number', renderer: 'hot' }, { field: 'qty', type: 'number' }],\n  rows: sample(500), getRowId: r => r.id, sideBar: { open: 'memo' }, plugins: [highlight],\n});\ntoolbar(el, { '플러그인 빼기': () => grid.api.unuse('highlight-expensive'), '다시 넣기': () => grid.api.use(highlight) });",
+        "code": "const highlight = {\n  name: 'highlight-expensive',\n  setup(ctx) {\n    ctx.addRowTransform('filter', rows => rows.filter(r => r.data.qty > 0));       // ① 행 파이프라인\n    ctx.registerRenderer('hot', ({ el, formatted, value }) => {                      // ② 렌더러\n      el.textContent = formatted; if (value > 8000) { el.style.background = '#493921'; el.style.fontWeight = '600'; } });\n    ctx.addColumnMenuItem({ id: 'top', label: '이 열 상위만', order: 50,               // ③ 열 메뉴\n      action: (col, api) => api.setFilter({ columnId: col.id, op: 'gt', value: 9000 }) });\n    ctx.addContextMenuItem({ id: 'hi', label: ({ row }) => row ? row.name + ' 보기' : '-', // ④ 오른쪽 클릭 메뉴\n      action: ({ row }) => log(el, '보기: ' + row.name) });\n    ctx.addToolPanel({ id: 'memo', title: '메모', icon: '✎', render: (panel) => {        // ⑤ 도구 패널\n      const ta = document.createElement('textarea');\n      ta.className = 'gg-filter-val'; ta.style.height = '120px'; ta.placeholder = '여기 메모';\n      panel.appendChild(ta); } });\n    ctx.on('cellDblClick', ({ row }) => log(el, '더블클릭: ' + row.name));              // ⑥ 이벤트(자동 정리)\n    return () => {};\n  },\n};\nconst grid = ggrid.createGrid(el, {\n  columns: [{ field: 'name', flex: 1 }, { field: 'price', type: 'number', renderer: 'hot' }, { field: 'qty', type: 'number' }],\n  rows: sample(500), getRowId: r => r.id, sideBar: { open: 'memo' }, plugins: [highlight],\n});\ntoolbar(el, { '플러그인 빼기': () => grid.api.unuse('highlight-expensive'), '다시 넣기': () => grid.api.use(highlight) });",
         "height": 400
       }
     ]
@@ -2185,70 +2229,70 @@
       {
         "h": "실시간 주문 현황판",
         "md": "커머스 백오피스 화면. 주문이 들어오고 상태가 바뀌는 것을 **그 자리에서** 보여 준다. 초당 수십 칸이 바뀌어도 프레임을 안 놓치고, **금액으로 정렬돼 있어도 줄이 널뛰지 않는다**(`resort: false`). 늘면 초록·줄면 빨강으로 잠깐 깜빡인다.",
-        "code": "const CH = ['온라인', '앱', '전화', '제휴'];\nconst ITEMS = [\n  ['베이직 티셔츠', '블랙 / L'], ['러닝화 320', '270mm'], ['보온 텀블러 500ml', '아이보리'],\n  ['무선 이어폰 Air', '화이트'], ['캠핑 랜턴 Lux', '워밍'], ['원두 1kg 블렌드', '홀빈'],\n  ['모니터 받침대', '월넛'], ['키보드 K2', '적축'], ['요가 매트 6mm', '민트'],\n  ['백팩 25L', '카키'], ['전기포트 1.7L', '스테인리스'], ['가습기 4L', '화이트'],\n];\nconst FLOW = ['결제완료', '상품준비', '배송중', '배송완료'];\nconst money = new Intl.NumberFormat('ko-KR');\nconst pad = (n) => String(n).padStart(2, '0');\nlet seq = 24170;\nconst now = Date.now();\nconst make = (i, ageMin) => {\n  const it = ITEMS[i % ITEMS.length];\n  const qty = 1 + (i * 3) % 4;\n  const unit = 12900 + ((i * 7919) % 78) * 1000;\n  return { id: ++seq, no: 'ORD-' + seq, at: now - ageMin * 60000, ch: CH[i % CH.length],\n           item: it[0], opt: it[1], step: Math.min(3, Math.floor(ageMin / 9)),\n           qty, amount: qty * unit, amountChg: 0,\n           hist: Array.from({ length: 20 }, (_, k) => 2 + ((i * 5 + k * 3) % 9)) };\n};\nconst rows = Array.from({ length: 26 }, (_, i) => make(i, 46 - i * 1.7));\n\nconst span = (cls, text) => { const e = document.createElement('span'); e.className = cls; e.textContent = text; return e; };\nconst grid = ggrid.createGrid(el, {\n  rowHeight: 38, headerHeight: 40, selectionMode: 'range', totals: true,\n  columns: [\n    { field: 'no', header: '주문', flex: 1, minWidth: 190, renderer: 'order' },\n    { field: 'ch', header: '채널', width: 88, align: 'center', renderer: 'ch' },\n    { field: 'item', header: '상품', flex: 1.2, minWidth: 180, renderer: 'item' },\n    { field: 'hist', header: '최근 추이', width: 110, sortable: false, renderer: 'sparkline',\n      rendererParams: { type: 'bar', width: 86, height: 18, color: '#6366f1' } },\n    { field: 'step', header: '상태', width: 148, renderer: 'step', sortable: true },\n    { field: 'qty', header: '수량', width: 74, type: 'number', align: 'right', aggregate: 'sum' },\n    { field: 'amount', header: '금액', width: 150, type: 'number', align: 'right', renderer: 'amt', aggregate: 'sum' },\n    { field: 'at', header: '경과', width: 92, align: 'right', renderer: 'ago' },\n  ],\n  rows, getRowId: r => r.id,\n  renderers: {\n    order: ({ el, ctx }) => { const r = ctx.row, t = new Date(r.at);\n      const b = document.createElement('b'); b.className = 'ob-no'; b.textContent = r.no;\n      el.append(b, span('ob-time', pad(t.getHours()) + ':' + pad(t.getMinutes()))); },\n    ch: ({ el, ctx }) => el.append(span('ob-ch ob-ch-' + CH.indexOf(ctx.row.ch), ctx.row.ch)),\n    item: ({ el, ctx }) => el.append(span('ob-item', ctx.row.item), span('ob-opt', ctx.row.opt)),\n    step: ({ el, ctx }) => { const s = ctx.row.step;\n      const dots = document.createElement('span'); dots.className = 'ob-dots';\n      for (let k = 0; k < 4; k++) dots.appendChild(span('ob-dot' + (k <= s ? ' on' : ''), ''));\n      el.append(span('ob-step s' + s, FLOW[s]), dots); },\n    amt: ({ el, ctx }) => { const r = ctx.row, c = Number(r.amountChg) || 0;\n      if (c) el.append(span('ob-chg ' + (c > 0 ? 'up' : 'down'), (c > 0 ? '+' : '−') + money.format(Math.abs(c))));\n      el.append(span('ob-amt', money.format(r.amount))); },\n    ago: ({ el, ctx }) => { const m = Math.max(0, Math.round((Date.now() - ctx.row.at) / 60000));\n      el.append(span('ob-ago' + (m < 3 ? ' fresh' : ''), m < 1 ? '방금' : m + '분 전')); },\n  },\n});\ngrid.api.setSort([{ columnId: 'amount', dir: 'desc' }]);\n\n// ⚠️ 깜빡임(520ms)보다 갱신이 잦으면 칸이 꺼질 틈이 없어 줄이 통째로 물든다 — 주기를 맞춘다\nlet tick = 0;\nconst timer = setInterval(() => {\n  const src = grid.api.sourceRows;\n  const upd = [];\n  for (let k = 0; k < 4; k++) {\n    const r = src[Math.floor(Math.random() * src.length)];\n    if (!r) continue;\n    const more = Math.random() < .45 && r.step < 3;\n    const add = more ? 0 : Math.round((Math.random() - .35) * 9000 / 100) * 100;\n    upd.push({ ...r, step: more ? r.step + 1 : r.step,\n               amount: Math.max(1000, r.amount + add), amountChg: add,\n               hist: [...r.hist.slice(1), Math.max(0, Math.min(12, r.hist[r.hist.length - 1] + (Math.random() < .5 ? -1 : 1)))] });\n  }\n  grid.api.updateRows(upd, { resort: false });\n  // 새 주문은 위가 아니라 **제자리**에 들어온다 — 정렬을 지키면서 넣는다\n  if (++tick % 5 === 0) grid.api.setRows([make(tick, 0), ...grid.api.sourceRows].slice(0, 40));\n}, 560);\ngrid.api.on('destroy', () => clearInterval(timer));",
+        "code": "const CH = ['온라인', '앱', '전화', '제휴'];\nconst ITEMS = [\n  ['베이직 티셔츠', '블랙 / L'], ['러닝화 320', '270mm'], ['보온 텀블러 500ml', '아이보리'],\n  ['무선 이어폰 Air', '화이트'], ['캠핑 랜턴 Lux', '워밍'], ['원두 1kg 블렌드', '홀빈'],\n  ['모니터 받침대', '월넛'], ['키보드 K2', '적축'], ['요가 매트 6mm', '민트'],\n  ['백팩 25L', '카키'], ['전기포트 1.7L', '스테인리스'], ['가습기 4L', '화이트'],\n];\nconst FLOW = ['결제완료', '상품준비', '배송중', '배송완료'];\nconst money = new Intl.NumberFormat('ko-KR');\nconst pad = (n) => String(n).padStart(2, '0');\nlet seq = 24170;\nconst now = Date.now();\nconst make = (i, ageMin) => {\n  const it = ITEMS[i % ITEMS.length];\n  const qty = 1 + (i * 3) % 4;\n  const unit = 12900 + ((i * 7919) % 78) * 1000;\n  return { id: ++seq, no: 'ORD-' + seq, at: now - ageMin * 60000, ch: CH[i % CH.length],\n           item: it[0], opt: it[1], step: Math.min(3, Math.floor(ageMin / 9)),\n           qty, amount: qty * unit, amountChg: 0,\n           hist: Array.from({ length: 20 }, (_, k) => 2 + ((i * 5 + k * 3) % 9)) };\n};\nconst rows = Array.from({ length: 26 }, (_, i) => make(i, 46 - i * 1.7));\n\nconst span = (cls, text) => { const e = document.createElement('span'); e.className = cls; e.textContent = text; return e; };\nconst grid = ggrid.createGrid(el, {\n  rowHeight: 38, headerHeight: 40, selectionMode: 'range', totals: true,\n  columns: [\n    { field: 'no', header: '주문', flex: 1, minWidth: 190, renderer: 'order' },\n    { field: 'ch', header: '채널', width: 88, align: 'center', renderer: 'ch' },\n    { field: 'item', header: '상품', flex: 1.2, minWidth: 180, renderer: 'item' },\n    { field: 'hist', header: '최근 추이', width: 110, sortable: false, renderer: 'sparkline',\n      rendererParams: { type: 'bar', width: 86, height: 18, color: '#76baff' } },\n    { field: 'step', header: '상태', width: 148, renderer: 'step', sortable: true },\n    { field: 'qty', header: '수량', width: 74, type: 'number', align: 'right', aggregate: 'sum' },\n    { field: 'amount', header: '금액', width: 150, type: 'number', align: 'right', renderer: 'amt', aggregate: 'sum' },\n    { field: 'at', header: '경과', width: 92, align: 'right', renderer: 'ago' },\n  ],\n  rows, getRowId: r => r.id,\n  renderers: {\n    order: ({ el, ctx }) => { const r = ctx.row, t = new Date(r.at);\n      const b = document.createElement('b'); b.className = 'ob-no'; b.textContent = r.no;\n      el.append(b, span('ob-time', pad(t.getHours()) + ':' + pad(t.getMinutes()))); },\n    ch: ({ el, ctx }) => el.append(span('ob-ch ob-ch-' + CH.indexOf(ctx.row.ch), ctx.row.ch)),\n    item: ({ el, ctx }) => el.append(span('ob-item', ctx.row.item), span('ob-opt', ctx.row.opt)),\n    step: ({ el, ctx }) => { const s = ctx.row.step;\n      const dots = document.createElement('span'); dots.className = 'ob-dots';\n      for (let k = 0; k < 4; k++) dots.appendChild(span('ob-dot' + (k <= s ? ' on' : ''), ''));\n      el.append(span('ob-step s' + s, FLOW[s]), dots); },\n    amt: ({ el, ctx }) => { const r = ctx.row, c = Number(r.amountChg) || 0;\n      if (c) el.append(span('ob-chg ' + (c > 0 ? 'up' : 'down'), (c > 0 ? '+' : '−') + money.format(Math.abs(c))));\n      el.append(span('ob-amt', money.format(r.amount))); },\n    ago: ({ el, ctx }) => { const m = Math.max(0, Math.round((Date.now() - ctx.row.at) / 60000));\n      el.append(span('ob-ago' + (m < 3 ? ' fresh' : ''), m < 1 ? '방금' : m + '분 전')); },\n  },\n});\ngrid.api.setSort([{ columnId: 'amount', dir: 'desc' }]);\n\n// ⚠️ 깜빡임(520ms)보다 갱신이 잦으면 칸이 꺼질 틈이 없어 줄이 통째로 물든다 — 주기를 맞춘다\nlet tick = 0;\nconst timer = setInterval(() => {\n  const src = grid.api.sourceRows;\n  const upd = [];\n  for (let k = 0; k < 4; k++) {\n    const r = src[Math.floor(Math.random() * src.length)];\n    if (!r) continue;\n    const more = Math.random() < .45 && r.step < 3;\n    const add = more ? 0 : Math.round((Math.random() - .35) * 9000 / 100) * 100;\n    upd.push({ ...r, step: more ? r.step + 1 : r.step,\n               amount: Math.max(1000, r.amount + add), amountChg: add,\n               hist: [...r.hist.slice(1), Math.max(0, Math.min(12, r.hist[r.hist.length - 1] + (Math.random() < .5 ? -1 : 1)))] });\n  }\n  grid.api.updateRows(upd, { resort: false });\n  // 새 주문은 위가 아니라 **제자리**에 들어온다 — 정렬을 지키면서 넣는다\n  if (++tick % 5 === 0) grid.api.setRows([make(tick, 0), ...grid.api.sourceRows].slice(0, 40));\n}, 560);\ngrid.api.on('destroy', () => clearInterval(timer));",
         "height": 470
       },
       {
         "h": "업무 보고서",
         "md": "두 줄 열(지출/예산) + 중간 요약 + 총계 + 도구 패널. 실제 보고서 화면이 요구하는 모양이다.",
-        "code": "const C = ['가나상사', '나다물산', '다라유통'], CH = ['온라인', '오프라인', '제휴'];\nconst rows = C.flatMap((c, ci) => CH.flatMap((ch, mi) => [0, 1, 2].map(k => ({\n  id: ci * 100 + mi * 10 + k, client: c, ch, item: '항목 ' + (k + 1),\n  spend: (ci + 1) * (mi + 2) * (k + 1) * 137000, budget: (ci + 2) * (mi + 1) * 900000,\n  cnt: (ci * 7 + mi * 3 + k) % 40, rate: ((ci * 13 + mi * 7 + k) % 900) / 100,\n}))));\nconst grid = gworks.grid(el, {\n  columns: [\n    { field: 'client', header: '거래처', width: 110 }, { field: 'ch', header: '채널', width: 96 },\n    { field: 'item', header: '항목', flex: 1 },\n    { field: 'spend', header: '지출', type: 'number', width: 150, aggregate: 'sum', secondary: { field: 'budget', header: '예산', aggregate: 'sum' } },\n    { field: 'cnt', header: '건수', type: 'number', width: 120, aggregate: 'sum', secondary: { field: 'rate', header: '전환율', aggregate: 'avg', formatter: v => v == null ? '' : v.toFixed(2) + '%' } },\n  ],\n  rows, getRowId: r => r.id, totals: true, rowNumbers: true, sideBar: true,\n  plugins: [gworks.plugins.summary({ by: ['client'] }), gworks.plugins.pivot(), gworks.plugins.csv(), gworks.plugins.excel()],\n});\ntoolbar(el, {\n  '거래처 소계': () => grid.api.setSummary(['client']), '거래처 → 채널': () => grid.api.setSummary(['client', 'ch']),\n  '소계 해제': () => grid.api.setSummary([]),\n  '피벗(거래처 × 채널)': () => grid.api.setPivot({ rows: ['client'], cols: ['ch'], values: [{ columnId: 'spend', agg: 'sum' }] }),\n  '피벗 해제': () => grid.api.setPivot(null),\n});",
-        "preview": "ko-examples-1.webp",
+        "code": "const C = ['가나상사', '나다물산', '다라유통'], CH = ['온라인', '오프라인', '제휴'];\nconst rows = C.flatMap((c, ci) => CH.flatMap((ch, mi) => [0, 1, 2].map(k => ({\n  id: ci * 100 + mi * 10 + k, client: c, ch, item: '항목 ' + (k + 1),\n  spend: (ci + 1) * (mi + 2) * (k + 1) * 137000, budget: (ci + 2) * (mi + 1) * 900000,\n  cnt: (ci * 7 + mi * 3 + k) % 40, rate: ((ci * 13 + mi * 7 + k) % 900) / 100,\n}))));\nconst grid = gworks.grid(el, { theme: 'dark',\n  columns: [\n    { field: 'client', header: '거래처', width: 110 }, { field: 'ch', header: '채널', width: 96 },\n    { field: 'item', header: '항목', flex: 1 },\n    { field: 'spend', header: '지출', type: 'number', width: 150, aggregate: 'sum', secondary: { field: 'budget', header: '예산', aggregate: 'sum' } },\n    { field: 'cnt', header: '건수', type: 'number', width: 120, aggregate: 'sum', secondary: { field: 'rate', header: '전환율', aggregate: 'avg', formatter: v => v == null ? '' : v.toFixed(2) + '%' } },\n  ],\n  rows, getRowId: r => r.id, totals: true, rowNumbers: true, sideBar: true,\n  plugins: [gworks.plugins.summary({ by: ['client'] }), gworks.plugins.pivot(), gworks.plugins.csv(), gworks.plugins.excel()],\n});\ntoolbar(el, {\n  '거래처 소계': () => grid.api.setSummary(['client']), '거래처 → 채널': () => grid.api.setSummary(['client', 'ch']),\n  '소계 해제': () => grid.api.setSummary([]),\n  '피벗(거래처 × 채널)': () => grid.api.setPivot({ rows: ['client'], cols: ['ch'], values: [{ columnId: 'spend', agg: 'sum' }] }),\n  '피벗 해제': () => grid.api.setPivot(null),\n});",
         "variants": {
           "ts": "import { grid, plugins } from 'gworks';\n\nconst C = ['가나상사', '나다물산', '다라유통'], CH = ['온라인', '오프라인', '제휴'];\nconst rows = C.flatMap((c, ci) => CH.flatMap((ch, mi) => [0, 1, 2].map(k => ({\n  id: ci * 100 + mi * 10 + k, client: c, ch, item: '항목 ' + (k + 1),\n  spend: (ci + 1) * (mi + 2) * (k + 1) * 137000, budget: (ci + 2) * (mi + 1) * 900000,\n  cnt: (ci * 7 + mi * 3 + k) % 40, rate: ((ci * 13 + mi * 7 + k) % 900) / 100,\n}))));\n\nconst grid = createGrid(el, {\n  columns: [\n    { field: 'client', header: '거래처', width: 110 }, { field: 'ch', header: '채널', width: 96 },\n    { field: 'item', header: '항목', flex: 1 },\n    { field: 'spend', header: '지출', type: 'number', width: 150, aggregate: 'sum', secondary: { field: 'budget', header: '예산', aggregate: 'sum' } },\n    { field: 'cnt', header: '건수', type: 'number', width: 120, aggregate: 'sum', secondary: { field: 'rate', header: '전환율', aggregate: 'avg', formatter: v => v == null ? '' : v.toFixed(2) + '%' } },\n  ],\n  rows, getRowId: r => r.id, totals: true, rowNumbers: true, sideBar: true,\n  plugins: [plugins.summary({ by: ['client'] }), plugins.pivot(), plugins.csv(), plugins.excel()],\n});",
           "react": "import { GGrid } from '@ggrid/react';\nimport { plugins } from 'gworks';\n\nconst C = ['가나상사', '나다물산', '다라유통'], CH = ['온라인', '오프라인', '제휴'];\nconst rows = C.flatMap((c, ci) => CH.flatMap((ch, mi) => [0, 1, 2].map(k => ({\n  id: ci * 100 + mi * 10 + k, client: c, ch, item: '항목 ' + (k + 1),\n  spend: (ci + 1) * (mi + 2) * (k + 1) * 137000, budget: (ci + 2) * (mi + 1) * 900000,\n  cnt: (ci * 7 + mi * 3 + k) % 40, rate: ((ci * 13 + mi * 7 + k) % 900) / 100,\n}))));\n\nconst options = {\n  columns: [\n    { field: 'client', header: '거래처', width: 110 }, { field: 'ch', header: '채널', width: 96 },\n    { field: 'item', header: '항목', flex: 1 },\n    { field: 'spend', header: '지출', type: 'number', width: 150, aggregate: 'sum', secondary: { field: 'budget', header: '예산', aggregate: 'sum' } },\n    { field: 'cnt', header: '건수', type: 'number', width: 120, aggregate: 'sum', secondary: { field: 'rate', header: '전환율', aggregate: 'avg', formatter: v => v == null ? '' : v.toFixed(2) + '%' } },\n  ],\n  rows, getRowId: r => r.id, totals: true, rowNumbers: true, sideBar: true,\n  plugins: [plugins.summary({ by: ['client'] }), plugins.pivot(), plugins.csv(), plugins.excel()],\n};\n\nexport default function Demo() {\n  return <GGrid {...options} height={430} />;\n}",
           "vue": "import { GGrid } from '@ggrid/vue';\nimport { plugins } from 'gworks';\n\nconst C = ['가나상사', '나다물산', '다라유통'], CH = ['온라인', '오프라인', '제휴'];\nconst rows = C.flatMap((c, ci) => CH.flatMap((ch, mi) => [0, 1, 2].map(k => ({\n  id: ci * 100 + mi * 10 + k, client: c, ch, item: '항목 ' + (k + 1),\n  spend: (ci + 1) * (mi + 2) * (k + 1) * 137000, budget: (ci + 2) * (mi + 1) * 900000,\n  cnt: (ci * 7 + mi * 3 + k) % 40, rate: ((ci * 13 + mi * 7 + k) % 900) / 100,\n}))));\n\nconst options = {\n  columns: [\n    { field: 'client', header: '거래처', width: 110 }, { field: 'ch', header: '채널', width: 96 },\n    { field: 'item', header: '항목', flex: 1 },\n    { field: 'spend', header: '지출', type: 'number', width: 150, aggregate: 'sum', secondary: { field: 'budget', header: '예산', aggregate: 'sum' } },\n    { field: 'cnt', header: '건수', type: 'number', width: 120, aggregate: 'sum', secondary: { field: 'rate', header: '전환율', aggregate: 'avg', formatter: v => v == null ? '' : v.toFixed(2) + '%' } },\n  ],\n  rows, getRowId: r => r.id, totals: true, rowNumbers: true, sideBar: true,\n  plugins: [plugins.summary({ by: ['client'] }), plugins.pivot(), plugins.csv(), plugins.excel()],\n};\n\n// <template>\n//   <GGrid :options=\"options\" :height=\"430\" />\n// </template>",
           "svelte": "import { ggrid } from '@ggrid/svelte';\nimport { plugins } from 'gworks';\n\nconst C = ['가나상사', '나다물산', '다라유통'], CH = ['온라인', '오프라인', '제휴'];\nconst rows = C.flatMap((c, ci) => CH.flatMap((ch, mi) => [0, 1, 2].map(k => ({\n  id: ci * 100 + mi * 10 + k, client: c, ch, item: '항목 ' + (k + 1),\n  spend: (ci + 1) * (mi + 2) * (k + 1) * 137000, budget: (ci + 2) * (mi + 1) * 900000,\n  cnt: (ci * 7 + mi * 3 + k) % 40, rate: ((ci * 13 + mi * 7 + k) % 900) / 100,\n}))));\n\nconst options = {\n  columns: [\n    { field: 'client', header: '거래처', width: 110 }, { field: 'ch', header: '채널', width: 96 },\n    { field: 'item', header: '항목', flex: 1 },\n    { field: 'spend', header: '지출', type: 'number', width: 150, aggregate: 'sum', secondary: { field: 'budget', header: '예산', aggregate: 'sum' } },\n    { field: 'cnt', header: '건수', type: 'number', width: 120, aggregate: 'sum', secondary: { field: 'rate', header: '전환율', aggregate: 'avg', formatter: v => v == null ? '' : v.toFixed(2) + '%' } },\n  ],\n  rows, getRowId: r => r.id, totals: true, rowNumbers: true, sideBar: true,\n  plugins: [plugins.summary({ by: ['client'] }), plugins.pivot(), plugins.csv(), plugins.excel()],\n};\n\n// <div style=\"height:430px\" use:ggrid={options}></div>"
-        }
+        },
+        "widget": 430
       },
       {
         "h": "상품 목록 — 편집·필터·내보내기",
         "md": "가장 흔한 관리 화면. 더블클릭 편집, ⋮ 메뉴의 값/조건 필터, 오른쪽 클릭으로 CSV·엑셀.",
         "code": "const grid = ggrid.createGrid(el, {\n  columns: [\n    { field: 'id', header: 'ID', type: 'number', width: 80, pinned: 'left' },\n    { field: 'name', header: '상품명', flex: 1, editable: true },\n    { field: 'cat', header: '분류', width: 110, editable: true, editor: 'select', editorParams: { options: CATS } },\n    { field: 'price', header: '단가', type: 'number', width: 120, editable: true, aggregate: 'sum' },\n    { field: 'qty', header: '수량', type: 'number', width: 90, editable: true, aggregate: 'sum' },\n    { field: 'ok', header: '검수', type: 'boolean', width: 70, renderer: 'checkbox', editable: true, align: 'center' },\n    { field: 'status', header: '상태', width: 90, renderer: 'badge', pinned: 'right',\n      rendererParams: { colors: { 완료: 'green', 대기: 'orange', 취소: 'gray' } }, sortOrder: ['대기', '완료', '취소'] },\n  ],\n  rows: sample(20000), getRowId: r => r.id, selectionMode: 'range', totals: true, striped: true, sideBar: true,\n  plugins: [ggridCsv.csvPlugin({ filename: '상품' }), ggridStatusBar.statusBarPlugin()],\n});",
         "height": 400,
-        "combined": "const grid = gworks.grid(el, {\n  columns: [\n    { field: 'id', header: 'ID', type: 'number', width: 80, pinned: 'left' },\n    { field: 'name', header: '상품명', flex: 1, editable: true },\n    { field: 'cat', header: '분류', width: 110, editable: true, editor: 'select', editorParams: { options: CATS } },\n    { field: 'price', header: '단가', type: 'number', width: 120, editable: true, aggregate: 'sum' },\n    { field: 'qty', header: '수량', type: 'number', width: 90, editable: true, aggregate: 'sum' },\n    { field: 'ok', header: '검수', type: 'boolean', width: 70, renderer: 'checkbox', editable: true, align: 'center' },\n    { field: 'status', header: '상태', width: 90, renderer: 'badge', pinned: 'right',\n      rendererParams: { colors: { 완료: 'green', 대기: 'orange', 취소: 'gray' } }, sortOrder: ['대기', '완료', '취소'] },\n  ],\n  rows: sample(20000), getRowId: r => r.id, selectionMode: 'range', totals: true, striped: true, sideBar: true,\n  plugins: [gworks.plugins.csv({ filename: '상품' }), gworks.plugins.excel(), gworks.plugins.statusBar()],\n});"
+        "combined": "const grid = gworks.grid(el, { theme: 'dark',\n  columns: [\n    { field: 'id', header: 'ID', type: 'number', width: 80, pinned: 'left' },\n    { field: 'name', header: '상품명', flex: 1, editable: true },\n    { field: 'cat', header: '분류', width: 110, editable: true, editor: 'select', editorParams: { options: CATS } },\n    { field: 'price', header: '단가', type: 'number', width: 120, editable: true, aggregate: 'sum' },\n    { field: 'qty', header: '수량', type: 'number', width: 90, editable: true, aggregate: 'sum' },\n    { field: 'ok', header: '검수', type: 'boolean', width: 70, renderer: 'checkbox', editable: true, align: 'center' },\n    { field: 'status', header: '상태', width: 90, renderer: 'badge', pinned: 'right',\n      rendererParams: { colors: { 완료: 'green', 대기: 'orange', 취소: 'gray' } }, sortOrder: ['대기', '완료', '취소'] },\n  ],\n  rows: sample(20000), getRowId: r => r.id, selectionMode: 'range', totals: true, striped: true, sideBar: true,\n  plugins: [gworks.plugins.csv({ filename: '상품' }), gworks.plugins.excel(), gworks.plugins.statusBar()],\n});"
       },
       {
         "h": "견적서 — 그리드 안의 엑셀",
         "md": "같은 그리드에 [엑셀 모드](/sheet) 플러그인 하나를 끼운 것이다. 아무 칸이나 눌러 `=B5*C5` 처럼 쳐 보라. `=SUM(` 까지 치고 **셀을 끌면** 주소가 들어가고, 수식 칸을 열면 **보고 있는 칸이 색으로** 표시된다. 붙여넣기·복사는 엑셀과 그대로 오간다.",
-        "code": "const grid = gworks.grid(el, {\n  columns: [], rows: [], rowHeight: 28, headerHeight: 30,\n  plugins: [gworks.plugins.sheet({\n    rows: 40, cols: 8, colWidth: 104,\n    data: {\n      A1: '견적서',                 D1: '작성일', E1: '=TEXT(TODAY(),\"yyyy-mm-dd\")',\n      A3: '품목',  B3: '규격',      C3: '단가',   D3: '수량', E3: '금액',\n      A4: '설치비', B4: '기본',      C4: '450000', D4: '1',   E4: '=C4*D4',\n      A5: '월 이용료', B5: '10인',   C5: '89000',  D5: '12',  E5: '=C5*D5',\n      A6: '추가 좌석', B6: '1인/월',  C6: '7900',   D6: '36',  E6: '=C6*D6',\n      A7: '교육',   B7: '2시간',     C7: '300000', D7: '2',   E7: '=C7*D7',\n      A9: '',      D9: '소계',      E9: '=SUM(E4:E7)',\n      A10: '',     D10: '할인 5%',  E10: '=-ROUND(E9*0.05,0)',\n      A11: '',     D11: '부가세',   E11: '=ROUND((E9+E10)*0.1,0)',\n      A12: '',     D12: '합계',     E12: '=E9+E10+E11',\n      A14: '가장 큰 항목', B14: '=INDEX(A4:A7,MATCH(MAX(E4:E7),E4:E7,0))',\n      A15: '월 이용료 비중', B15: '=TEXT(E5/E9,\"0.0%\")',\n    },\n  })],\n});\ntoolbar(el, {\n  '수식 보기': () => grid.api.sheetShowFormulas(true),\n  '값 보기': () => grid.api.sheetShowFormulas(false),\n  '합계 읽기': () => log(el, '합계 = ' + grid.api.sheetGet('E12')),\n});",
-        "preview": "ko-examples-3.webp",
+        "code": "const grid = gworks.grid(el, { theme: 'dark',\n  columns: [], rows: [], rowHeight: 28, headerHeight: 30,\n  plugins: [gworks.plugins.sheet({\n    rows: 40, cols: 8, colWidth: 104,\n    data: {\n      A1: '견적서',                 D1: '작성일', E1: '=TEXT(TODAY(),\"yyyy-mm-dd\")',\n      A3: '품목',  B3: '규격',      C3: '단가',   D3: '수량', E3: '금액',\n      A4: '설치비', B4: '기본',      C4: '450000', D4: '1',   E4: '=C4*D4',\n      A5: '월 이용료', B5: '10인',   C5: '89000',  D5: '12',  E5: '=C5*D5',\n      A6: '추가 좌석', B6: '1인/월',  C6: '7900',   D6: '36',  E6: '=C6*D6',\n      A7: '교육',   B7: '2시간',     C7: '300000', D7: '2',   E7: '=C7*D7',\n      A9: '',      D9: '소계',      E9: '=SUM(E4:E7)',\n      A10: '',     D10: '할인 5%',  E10: '=-ROUND(E9*0.05,0)',\n      A11: '',     D11: '부가세',   E11: '=ROUND((E9+E10)*0.1,0)',\n      A12: '',     D12: '합계',     E12: '=E9+E10+E11',\n      A14: '가장 큰 항목', B14: '=INDEX(A4:A7,MATCH(MAX(E4:E7),E4:E7,0))',\n      A15: '월 이용료 비중', B15: '=TEXT(E5/E9,\"0.0%\")',\n    },\n  })],\n});\ntoolbar(el, {\n  '수식 보기': () => grid.api.sheetShowFormulas(true),\n  '값 보기': () => grid.api.sheetShowFormulas(false),\n  '합계 읽기': () => log(el, '합계 = ' + grid.api.sheetGet('E12')),\n});",
         "variants": {
           "ts": "import { grid, plugins } from 'gworks';\n\nconst grid = createGrid(el, {\n  columns: [], rows: [], rowHeight: 28, headerHeight: 30,\n  plugins: [plugins.sheet({\n    rows: 40, cols: 8, colWidth: 104,\n    data: {\n      A1: '견적서',                 D1: '작성일', E1: '=TEXT(TODAY(),\"yyyy-mm-dd\")',\n      A3: '품목',  B3: '규격',      C3: '단가',   D3: '수량', E3: '금액',\n      A4: '설치비', B4: '기본',      C4: '450000', D4: '1',   E4: '=C4*D4',\n      A5: '월 이용료', B5: '10인',   C5: '89000',  D5: '12',  E5: '=C5*D5',\n      A6: '추가 좌석', B6: '1인/월',  C6: '7900',   D6: '36',  E6: '=C6*D6',\n      A7: '교육',   B7: '2시간',     C7: '300000', D7: '2',   E7: '=C7*D7',\n      A9: '',      D9: '소계',      E9: '=SUM(E4:E7)',\n      A10: '',     D10: '할인 5%',  E10: '=-ROUND(E9*0.05,0)',\n      A11: '',     D11: '부가세',   E11: '=ROUND((E9+E10)*0.1,0)',\n      A12: '',     D12: '합계',     E12: '=E9+E10+E11',\n      A14: '가장 큰 항목', B14: '=INDEX(A4:A7,MATCH(MAX(E4:E7),E4:E7,0))',\n      A15: '월 이용료 비중', B15: '=TEXT(E5/E9,\"0.0%\")',\n    },\n  })],\n});",
           "react": "import { GGrid } from '@ggrid/react';\nimport { plugins } from 'gworks';\n\nconst options = {\n  columns: [], rows: [], rowHeight: 28, headerHeight: 30,\n  plugins: [plugins.sheet({\n    rows: 40, cols: 8, colWidth: 104,\n    data: {\n      A1: '견적서',                 D1: '작성일', E1: '=TEXT(TODAY(),\"yyyy-mm-dd\")',\n      A3: '품목',  B3: '규격',      C3: '단가',   D3: '수량', E3: '금액',\n      A4: '설치비', B4: '기본',      C4: '450000', D4: '1',   E4: '=C4*D4',\n      A5: '월 이용료', B5: '10인',   C5: '89000',  D5: '12',  E5: '=C5*D5',\n      A6: '추가 좌석', B6: '1인/월',  C6: '7900',   D6: '36',  E6: '=C6*D6',\n      A7: '교육',   B7: '2시간',     C7: '300000', D7: '2',   E7: '=C7*D7',\n      A9: '',      D9: '소계',      E9: '=SUM(E4:E7)',\n      A10: '',     D10: '할인 5%',  E10: '=-ROUND(E9*0.05,0)',\n      A11: '',     D11: '부가세',   E11: '=ROUND((E9+E10)*0.1,0)',\n      A12: '',     D12: '합계',     E12: '=E9+E10+E11',\n      A14: '가장 큰 항목', B14: '=INDEX(A4:A7,MATCH(MAX(E4:E7),E4:E7,0))',\n      A15: '월 이용료 비중', B15: '=TEXT(E5/E9,\"0.0%\")',\n    },\n  })],\n};\n\nexport default function Demo() {\n  return <GGrid {...options} height={460} />;\n}",
           "vue": "import { GGrid } from '@ggrid/vue';\nimport { plugins } from 'gworks';\n\nconst options = {\n  columns: [], rows: [], rowHeight: 28, headerHeight: 30,\n  plugins: [plugins.sheet({\n    rows: 40, cols: 8, colWidth: 104,\n    data: {\n      A1: '견적서',                 D1: '작성일', E1: '=TEXT(TODAY(),\"yyyy-mm-dd\")',\n      A3: '품목',  B3: '규격',      C3: '단가',   D3: '수량', E3: '금액',\n      A4: '설치비', B4: '기본',      C4: '450000', D4: '1',   E4: '=C4*D4',\n      A5: '월 이용료', B5: '10인',   C5: '89000',  D5: '12',  E5: '=C5*D5',\n      A6: '추가 좌석', B6: '1인/월',  C6: '7900',   D6: '36',  E6: '=C6*D6',\n      A7: '교육',   B7: '2시간',     C7: '300000', D7: '2',   E7: '=C7*D7',\n      A9: '',      D9: '소계',      E9: '=SUM(E4:E7)',\n      A10: '',     D10: '할인 5%',  E10: '=-ROUND(E9*0.05,0)',\n      A11: '',     D11: '부가세',   E11: '=ROUND((E9+E10)*0.1,0)',\n      A12: '',     D12: '합계',     E12: '=E9+E10+E11',\n      A14: '가장 큰 항목', B14: '=INDEX(A4:A7,MATCH(MAX(E4:E7),E4:E7,0))',\n      A15: '월 이용료 비중', B15: '=TEXT(E5/E9,\"0.0%\")',\n    },\n  })],\n};\n\n// <template>\n//   <GGrid :options=\"options\" :height=\"460\" />\n// </template>",
           "svelte": "import { ggrid } from '@ggrid/svelte';\nimport { plugins } from 'gworks';\n\nconst options = {\n  columns: [], rows: [], rowHeight: 28, headerHeight: 30,\n  plugins: [plugins.sheet({\n    rows: 40, cols: 8, colWidth: 104,\n    data: {\n      A1: '견적서',                 D1: '작성일', E1: '=TEXT(TODAY(),\"yyyy-mm-dd\")',\n      A3: '품목',  B3: '규격',      C3: '단가',   D3: '수량', E3: '금액',\n      A4: '설치비', B4: '기본',      C4: '450000', D4: '1',   E4: '=C4*D4',\n      A5: '월 이용료', B5: '10인',   C5: '89000',  D5: '12',  E5: '=C5*D5',\n      A6: '추가 좌석', B6: '1인/월',  C6: '7900',   D6: '36',  E6: '=C6*D6',\n      A7: '교육',   B7: '2시간',     C7: '300000', D7: '2',   E7: '=C7*D7',\n      A9: '',      D9: '소계',      E9: '=SUM(E4:E7)',\n      A10: '',     D10: '할인 5%',  E10: '=-ROUND(E9*0.05,0)',\n      A11: '',     D11: '부가세',   E11: '=ROUND((E9+E10)*0.1,0)',\n      A12: '',     D12: '합계',     E12: '=E9+E10+E11',\n      A14: '가장 큰 항목', B14: '=INDEX(A4:A7,MATCH(MAX(E4:E7),E4:E7,0))',\n      A15: '월 이용료 비중', B15: '=TEXT(E5/E9,\"0.0%\")',\n    },\n  })],\n};\n\n// <div style=\"height:460px\" use:ggrid={options}></div>"
-        }
+        },
+        "widget": 460
       },
       {
         "h": "주문 관리 — 걸러서 고치고 한 번에 저장",
         "md": "업무 화면이 실제로 요구하는 한 벌. 머리 아래 **필터 행**에 바로 치고, 칸을 더블클릭해 고치면 모서리에 표시가 남는다. 다 고친 뒤 아래 막대에서 **한 번에** 저장하거나 되돌린다. 단가·수량에는 [조건부 서식](/conditional-format)이 걸려 있다.",
         "code": "const grid = ggrid.createGrid(el, {\n  columns: [\n    { field: 'id', header: '주문번호', type: 'number', width: 100, pinned: 'left' },\n    { field: 'name', header: '상품명', flex: 1, editable: true },\n    { field: 'cat', header: '분류', width: 100, editable: true, editor: 'select', editorParams: { options: CATS } },\n    { field: 'price', header: '단가', type: 'number', width: 120, editable: true, aggregate: 'sum' },\n    { field: 'qty', header: '수량', type: 'number', width: 110, editable: true, aggregate: 'sum' },\n    { field: 'status', header: '상태', width: 90, renderer: 'badge', pinned: 'right',\n      rendererParams: { colors: { 완료: 'green', 대기: 'orange', 취소: 'gray' } } },\n  ],\n  rows: sample(3000), getRowId: r => r.id, totals: true, striped: true, selectionMode: 'range',\n  plugins: [\n    ggridFilterRow.filterRowPlugin({ debounce: 200, skip: ['id'] }),\n    ggridEditState.editStatePlugin({ warnOnLeave: false, save: async (changes) => {\n      log(el, changes.length + '건 저장');\n      await new Promise(r => setTimeout(r, 400));\n    } }),\n    ggridStatusBar.statusBarPlugin(), ggridPrint.printPlugin(), ggridCsv.csvPlugin({ filename: '주문' }),\n  ],\n});\ntoolbar(el, {\n  '인쇄 · PDF': () => grid.api.print({ title: '주문 목록' }),\n  '고친 것 되돌리기': () => grid.api.revertChanges(),\n});",
         "height": 460,
-        "combined": "const grid = gworks.grid(el, {\n  columns: [\n    { field: 'id', header: '주문번호', type: 'number', width: 100, pinned: 'left' },\n    { field: 'name', header: '상품명', flex: 1, editable: true },\n    { field: 'cat', header: '분류', width: 100, editable: true, editor: 'select', editorParams: { options: CATS } },\n    { field: 'price', header: '단가', type: 'number', width: 120, editable: true, aggregate: 'sum' },\n    { field: 'qty', header: '수량', type: 'number', width: 110, editable: true, aggregate: 'sum' },\n    { field: 'status', header: '상태', width: 90, renderer: 'badge', pinned: 'right',\n      rendererParams: { colors: { 완료: 'green', 대기: 'orange', 취소: 'gray' } } },\n  ],\n  rows: sample(3000), getRowId: r => r.id, totals: true, striped: true, selectionMode: 'range',\n  plugins: [\n    gworks.plugins.filterRow({ debounce: 200, skip: ['id'] }),\n    gworks.plugins.editState({ warnOnLeave: false, save: async (changes) => {\n      log(el, changes.length + '건 저장');\n      await new Promise(r => setTimeout(r, 400));\n    } }),\n    gworks.plugins.format({ rules: [\n      { columnId: 'price', when: { op: 'top', value: 20 }, style: { color: '#b91c1c', bold: true } },\n      { columnId: 'qty', paint: 'bar', color: '#2563eb' },\n    ] }),\n    gworks.plugins.statusBar(), gworks.plugins.print(), gworks.plugins.csv({ filename: '주문' }),\n  ],\n});\ntoolbar(el, {\n  '인쇄 · PDF': () => grid.api.print({ title: '주문 목록' }),\n  '고친 것 되돌리기': () => grid.api.revertChanges(),\n});"
+        "combined": "const grid = gworks.grid(el, { theme: 'dark',\n  columns: [\n    { field: 'id', header: '주문번호', type: 'number', width: 100, pinned: 'left' },\n    { field: 'name', header: '상품명', flex: 1, editable: true },\n    { field: 'cat', header: '분류', width: 100, editable: true, editor: 'select', editorParams: { options: CATS } },\n    { field: 'price', header: '단가', type: 'number', width: 120, editable: true, aggregate: 'sum' },\n    { field: 'qty', header: '수량', type: 'number', width: 110, editable: true, aggregate: 'sum' },\n    { field: 'status', header: '상태', width: 90, renderer: 'badge', pinned: 'right',\n      rendererParams: { colors: { 완료: 'green', 대기: 'orange', 취소: 'gray' } } },\n  ],\n  rows: sample(3000), getRowId: r => r.id, totals: true, striped: true, selectionMode: 'range',\n  plugins: [\n    gworks.plugins.filterRow({ debounce: 200, skip: ['id'] }),\n    gworks.plugins.editState({ warnOnLeave: false, save: async (changes) => {\n      log(el, changes.length + '건 저장');\n      await new Promise(r => setTimeout(r, 400));\n    } }),\n    gworks.plugins.format({ rules: [\n      { columnId: 'price', when: { op: 'top', value: 20 }, style: { color: '#b91c1c', bold: true } },\n      { columnId: 'qty', paint: 'bar', color: '#2563eb' },\n    ] }),\n    gworks.plugins.statusBar(), gworks.plugins.print(), gworks.plugins.csv({ filename: '주문' }),\n  ],\n});\ntoolbar(el, {\n  '인쇄 · PDF': () => grid.api.print({ title: '주문 목록' }),\n  '고친 것 되돌리기': () => grid.api.revertChanges(),\n});"
       },
       {
         "h": "거래처 실적 — 펼치면 상세가 열린다",
         "md": "왼쪽 `›` 를 눌러 보라. 그 줄만 키워 **그 안에 또 그리드**를 그린다 — 가짜 줄을 끼워 넣지 않으므로 정렬·복사가 상세를 데이터로 착각하지 않는다. 접으면 안쪽 그리드는 버린다.",
-        "code": "const C = ['가나상사', '나다물산', '다라유통', '라마코리아', '마바테크'];\nconst rows = C.map((client, i) => ({\n  id: i + 1, client, spend: (i + 1) * 1370000, cnt: 40 + i * 23, rate: 2.4 + i * 0.7,\n  months: [1, 2, 3, 4].map(m => ({ id: i * 10 + m, m: m + '월', spend: (i + 1) * m * 342000, cnt: 10 + i * 5 + m })),\n}));\nconst grid = gworks.grid(el, {\n  columns: [\n    { field: 'client', header: '거래처', flex: 1 },\n    { field: 'spend', header: '지출', type: 'number', width: 150, aggregate: 'sum' },\n    { field: 'cnt', header: '건수', type: 'number', width: 120, aggregate: 'sum' },\n    { field: 'rate', header: '전환율', type: 'number', width: 120, formatter: v => v.toFixed(1) + '%' },\n  ],\n  rows, getRowId: r => r.id, totals: true, rowHeight: 40,\n  plugins: [\n    gworks.plugins.format({ rules: [{ columnId: 'spend', paint: 'bar', color: 'var(--gg-accent)' }] }),\n    gworks.plugins.detail({ height: 230, render: (box, row) => {\n      const inner = document.createElement('div');\n      inner.style.height = '200px';\n      box.appendChild(inner);\n      const g = gworks.grid(inner, {\n        columns: [\n          { field: 'm', header: '월', width: 90 },\n          { field: 'spend', header: '지출', type: 'number', flex: 1, aggregate: 'sum' },\n          { field: 'cnt', header: '건수', type: 'number', width: 100, aggregate: 'sum' },\n        ],\n        rows: row.months, getRowId: r => r.id, rowHeight: 30, headerHeight: 30, totals: true,\n      });\n      return () => g.destroy();          // 접을 때 버린다\n    } }),\n  ],\n});",
-        "preview": "ko-examples-5.webp",
+        "code": "const C = ['가나상사', '나다물산', '다라유통', '라마코리아', '마바테크'];\nconst rows = C.map((client, i) => ({\n  id: i + 1, client, spend: (i + 1) * 1370000, cnt: 40 + i * 23, rate: 2.4 + i * 0.7,\n  months: [1, 2, 3, 4].map(m => ({ id: i * 10 + m, m: m + '월', spend: (i + 1) * m * 342000, cnt: 10 + i * 5 + m })),\n}));\nconst grid = gworks.grid(el, { theme: 'dark',\n  columns: [\n    { field: 'client', header: '거래처', flex: 1 },\n    { field: 'spend', header: '지출', type: 'number', width: 150, aggregate: 'sum' },\n    { field: 'cnt', header: '건수', type: 'number', width: 120, aggregate: 'sum' },\n    { field: 'rate', header: '전환율', type: 'number', width: 120, formatter: v => v.toFixed(1) + '%' },\n  ],\n  rows, getRowId: r => r.id, totals: true, rowHeight: 40,\n  plugins: [\n    gworks.plugins.format({ rules: [{ columnId: 'spend', paint: 'bar', color: 'var(--gg-accent)' }] }),\n    gworks.plugins.detail({ height: 230, render: (box, row) => {\n      const inner = document.createElement('div');\n      inner.style.height = '200px';\n      box.appendChild(inner);\n      const g = gworks.grid(inner, {\n        columns: [\n          { field: 'm', header: '월', width: 90 },\n          { field: 'spend', header: '지출', type: 'number', flex: 1, aggregate: 'sum' },\n          { field: 'cnt', header: '건수', type: 'number', width: 100, aggregate: 'sum' },\n        ],\n        rows: row.months, getRowId: r => r.id, rowHeight: 30, headerHeight: 30, totals: true,\n      });\n      return () => g.destroy();          // 접을 때 버린다\n    } }),\n  ],\n});",
         "variants": {
           "ts": "import { grid, plugins } from 'gworks';\n\nconst C = ['가나상사', '나다물산', '다라유통', '라마코리아', '마바테크'];\nconst rows = C.map((client, i) => ({\n  id: i + 1, client, spend: (i + 1) * 1370000, cnt: 40 + i * 23, rate: 2.4 + i * 0.7,\n  months: [1, 2, 3, 4].map(m => ({ id: i * 10 + m, m: m + '월', spend: (i + 1) * m * 342000, cnt: 10 + i * 5 + m })),\n}));\n\nconst grid = createGrid(el, {\n  columns: [\n    { field: 'client', header: '거래처', flex: 1 },\n    { field: 'spend', header: '지출', type: 'number', width: 150, aggregate: 'sum' },\n    { field: 'cnt', header: '건수', type: 'number', width: 120, aggregate: 'sum' },\n    { field: 'rate', header: '전환율', type: 'number', width: 120, formatter: v => v.toFixed(1) + '%' },\n  ],\n  rows, getRowId: r => r.id, totals: true, rowHeight: 40,\n  plugins: [\n    plugins.format({ rules: [{ columnId: 'spend', paint: 'bar', color: 'var(--gg-accent)' }] }),\n    plugins.detail({ height: 230, render: (box, row) => {\n      const inner = document.createElement('div');\n      inner.style.height = '200px';\n      box.appendChild(inner);\n      const g = grid(inner, {\n        columns: [\n          { field: 'm', header: '월', width: 90 },\n          { field: 'spend', header: '지출', type: 'number', flex: 1, aggregate: 'sum' },\n          { field: 'cnt', header: '건수', type: 'number', width: 100, aggregate: 'sum' },\n        ],\n        rows: row.months, getRowId: r => r.id, rowHeight: 30, headerHeight: 30, totals: true,\n      });\n      return () => g.destroy();          // 접을 때 버린다\n    } }),\n  ],\n});",
           "react": "import { GGrid } from '@ggrid/react';\nimport { grid, plugins } from 'gworks';\n\nconst C = ['가나상사', '나다물산', '다라유통', '라마코리아', '마바테크'];\nconst rows = C.map((client, i) => ({\n  id: i + 1, client, spend: (i + 1) * 1370000, cnt: 40 + i * 23, rate: 2.4 + i * 0.7,\n  months: [1, 2, 3, 4].map(m => ({ id: i * 10 + m, m: m + '월', spend: (i + 1) * m * 342000, cnt: 10 + i * 5 + m })),\n}));\n\nconst options = {\n  columns: [\n    { field: 'client', header: '거래처', flex: 1 },\n    { field: 'spend', header: '지출', type: 'number', width: 150, aggregate: 'sum' },\n    { field: 'cnt', header: '건수', type: 'number', width: 120, aggregate: 'sum' },\n    { field: 'rate', header: '전환율', type: 'number', width: 120, formatter: v => v.toFixed(1) + '%' },\n  ],\n  rows, getRowId: r => r.id, totals: true, rowHeight: 40,\n  plugins: [\n    plugins.format({ rules: [{ columnId: 'spend', paint: 'bar', color: 'var(--gg-accent)' }] }),\n    plugins.detail({ height: 230, render: (box, row) => {\n      const inner = document.createElement('div');\n      inner.style.height = '200px';\n      box.appendChild(inner);\n      const g = grid(inner, {\n        columns: [\n          { field: 'm', header: '월', width: 90 },\n          { field: 'spend', header: '지출', type: 'number', flex: 1, aggregate: 'sum' },\n          { field: 'cnt', header: '건수', type: 'number', width: 100, aggregate: 'sum' },\n        ],\n        rows: row.months, getRowId: r => r.id, rowHeight: 30, headerHeight: 30, totals: true,\n      });\n      return () => g.destroy();          // 접을 때 버린다\n    } }),\n  ],\n};\n\nexport default function Demo() {\n  return <GGrid {...options} height={460} />;\n}",
           "vue": "import { GGrid } from '@ggrid/vue';\nimport { grid, plugins } from 'gworks';\n\nconst C = ['가나상사', '나다물산', '다라유통', '라마코리아', '마바테크'];\nconst rows = C.map((client, i) => ({\n  id: i + 1, client, spend: (i + 1) * 1370000, cnt: 40 + i * 23, rate: 2.4 + i * 0.7,\n  months: [1, 2, 3, 4].map(m => ({ id: i * 10 + m, m: m + '월', spend: (i + 1) * m * 342000, cnt: 10 + i * 5 + m })),\n}));\n\nconst options = {\n  columns: [\n    { field: 'client', header: '거래처', flex: 1 },\n    { field: 'spend', header: '지출', type: 'number', width: 150, aggregate: 'sum' },\n    { field: 'cnt', header: '건수', type: 'number', width: 120, aggregate: 'sum' },\n    { field: 'rate', header: '전환율', type: 'number', width: 120, formatter: v => v.toFixed(1) + '%' },\n  ],\n  rows, getRowId: r => r.id, totals: true, rowHeight: 40,\n  plugins: [\n    plugins.format({ rules: [{ columnId: 'spend', paint: 'bar', color: 'var(--gg-accent)' }] }),\n    plugins.detail({ height: 230, render: (box, row) => {\n      const inner = document.createElement('div');\n      inner.style.height = '200px';\n      box.appendChild(inner);\n      const g = grid(inner, {\n        columns: [\n          { field: 'm', header: '월', width: 90 },\n          { field: 'spend', header: '지출', type: 'number', flex: 1, aggregate: 'sum' },\n          { field: 'cnt', header: '건수', type: 'number', width: 100, aggregate: 'sum' },\n        ],\n        rows: row.months, getRowId: r => r.id, rowHeight: 30, headerHeight: 30, totals: true,\n      });\n      return () => g.destroy();          // 접을 때 버린다\n    } }),\n  ],\n};\n\n// <template>\n//   <GGrid :options=\"options\" :height=\"460\" />\n// </template>",
           "svelte": "import { ggrid } from '@ggrid/svelte';\nimport { grid, plugins } from 'gworks';\n\nconst C = ['가나상사', '나다물산', '다라유통', '라마코리아', '마바테크'];\nconst rows = C.map((client, i) => ({\n  id: i + 1, client, spend: (i + 1) * 1370000, cnt: 40 + i * 23, rate: 2.4 + i * 0.7,\n  months: [1, 2, 3, 4].map(m => ({ id: i * 10 + m, m: m + '월', spend: (i + 1) * m * 342000, cnt: 10 + i * 5 + m })),\n}));\n\nconst options = {\n  columns: [\n    { field: 'client', header: '거래처', flex: 1 },\n    { field: 'spend', header: '지출', type: 'number', width: 150, aggregate: 'sum' },\n    { field: 'cnt', header: '건수', type: 'number', width: 120, aggregate: 'sum' },\n    { field: 'rate', header: '전환율', type: 'number', width: 120, formatter: v => v.toFixed(1) + '%' },\n  ],\n  rows, getRowId: r => r.id, totals: true, rowHeight: 40,\n  plugins: [\n    plugins.format({ rules: [{ columnId: 'spend', paint: 'bar', color: 'var(--gg-accent)' }] }),\n    plugins.detail({ height: 230, render: (box, row) => {\n      const inner = document.createElement('div');\n      inner.style.height = '200px';\n      box.appendChild(inner);\n      const g = grid(inner, {\n        columns: [\n          { field: 'm', header: '월', width: 90 },\n          { field: 'spend', header: '지출', type: 'number', flex: 1, aggregate: 'sum' },\n          { field: 'cnt', header: '건수', type: 'number', width: 100, aggregate: 'sum' },\n        ],\n        rows: row.months, getRowId: r => r.id, rowHeight: 30, headerHeight: 30, totals: true,\n      });\n      return () => g.destroy();          // 접을 때 버린다\n    } }),\n  ],\n};\n\n// <div style=\"height:460px\" use:ggrid={options}></div>"
-        }
+        },
+        "widget": 460
       },
       {
         "h": "월별 집계 — 반복은 묶고, 고른 범위는 차트로",
         "md": "거래처 열은 위아래로 값이 같으면 **한 칸으로 합친다**(`spanRows`). 표에서 **범위를 끌어 고르고** 오른쪽 클릭 → 차트를 눌러 보라 — 고른 곳만 그린다. 아래 단추는 거른 뒤에 그리는 것이고, **차트는 늘 지금 화면에 있는 것**을 따라간다. 의존성 없이 SVG 로 직접 그리고 PNG 로도 받는다.",
-        "code": "const C = ['가나상사', '나다물산', '다라유통', '라마코리아'];\nconst rows = C.flatMap((client, i) => [1, 2, 3, 4, 5, 6].map(m => ({\n  id: i * 10 + m, client, month: m + '월',\n  spend: (i + 1) * (m + 2) * 210000, cnt: 20 + i * 11 + m * 3,\n})));\nconst grid = gworks.grid(el, {\n  columns: [\n    { field: 'client', header: '거래처', width: 130, spanRows: true },\n    { field: 'month', header: '월', width: 90 },\n    { field: 'spend', header: '지출', type: 'number', flex: 1, aggregate: 'sum' },\n    { field: 'cnt', header: '건수', type: 'number', width: 120, aggregate: 'sum' },\n  ],\n  rows, getRowId: r => r.id, totals: true, selectionMode: 'range',\n  plugins: [\n    gworks.plugins.chart(),\n    gworks.plugins.format({ rules: [{ columnId: 'cnt', paint: 'scale', color: 'var(--gg-accent)' }] }),\n  ],\n});\n// 차트는 **지금 화면에 있는 것**을 그린다 — 거르면 차트도 따라 바뀐다\ntoolbar(el, {\n  '한 거래처의 월별 흐름': () => {\n    grid.api.setFilter({ columnId: 'client', op: 'equals', value: '가나상사' });\n    // 축은 하나다 — 지출(백만)과 건수(수십)를 같이 그리면 건수가 바닥에 눌린다\n    grid.api.showChart({ type: 'line', selectedOnly: false, labelColumn: 'month', valueColumns: ['spend'] });\n  },\n  '한 달의 거래처 비교': () => {\n    grid.api.setFilter({ columnId: 'month', op: 'equals', value: '6월' });\n    grid.api.showChart({ type: 'bar', selectedOnly: false, labelColumn: 'client', valueColumns: ['spend'] });\n  },\n  '거르기 해제': () => grid.api.clearFilters(),\n});",
-        "preview": "ko-examples-6.webp",
+        "code": "const C = ['가나상사', '나다물산', '다라유통', '라마코리아'];\nconst rows = C.flatMap((client, i) => [1, 2, 3, 4, 5, 6].map(m => ({\n  id: i * 10 + m, client, month: m + '월',\n  spend: (i + 1) * (m + 2) * 210000, cnt: 20 + i * 11 + m * 3,\n})));\nconst grid = gworks.grid(el, { theme: 'dark',\n  columns: [\n    { field: 'client', header: '거래처', width: 130, spanRows: true },\n    { field: 'month', header: '월', width: 90 },\n    { field: 'spend', header: '지출', type: 'number', flex: 1, aggregate: 'sum' },\n    { field: 'cnt', header: '건수', type: 'number', width: 120, aggregate: 'sum' },\n  ],\n  rows, getRowId: r => r.id, totals: true, selectionMode: 'range',\n  plugins: [\n    gworks.plugins.chart(),\n    gworks.plugins.format({ rules: [{ columnId: 'cnt', paint: 'scale', color: 'var(--gg-accent)' }] }),\n  ],\n});\n// 차트는 **지금 화면에 있는 것**을 그린다 — 거르면 차트도 따라 바뀐다\ntoolbar(el, {\n  '한 거래처의 월별 흐름': () => {\n    grid.api.setFilter({ columnId: 'client', op: 'equals', value: '가나상사' });\n    // 축은 하나다 — 지출(백만)과 건수(수십)를 같이 그리면 건수가 바닥에 눌린다\n    grid.api.showChart({ type: 'line', selectedOnly: false, labelColumn: 'month', valueColumns: ['spend'] });\n  },\n  '한 달의 거래처 비교': () => {\n    grid.api.setFilter({ columnId: 'month', op: 'equals', value: '6월' });\n    grid.api.showChart({ type: 'bar', selectedOnly: false, labelColumn: 'client', valueColumns: ['spend'] });\n  },\n  '거르기 해제': () => grid.api.clearFilters(),\n});",
         "variants": {
           "ts": "import { grid, plugins } from 'gworks';\n\nconst C = ['가나상사', '나다물산', '다라유통', '라마코리아'];\nconst rows = C.flatMap((client, i) => [1, 2, 3, 4, 5, 6].map(m => ({\n  id: i * 10 + m, client, month: m + '월',\n  spend: (i + 1) * (m + 2) * 210000, cnt: 20 + i * 11 + m * 3,\n})));\n\nconst grid = createGrid(el, {\n  columns: [\n    { field: 'client', header: '거래처', width: 130, spanRows: true },\n    { field: 'month', header: '월', width: 90 },\n    { field: 'spend', header: '지출', type: 'number', flex: 1, aggregate: 'sum' },\n    { field: 'cnt', header: '건수', type: 'number', width: 120, aggregate: 'sum' },\n  ],\n  rows, getRowId: r => r.id, totals: true, selectionMode: 'range',\n  plugins: [\n    plugins.chart(),\n    plugins.format({ rules: [{ columnId: 'cnt', paint: 'scale', color: 'var(--gg-accent)' }] }),\n  ],\n});\n\n// 차트는 **지금 화면에 있는 것**을 그린다 — 거르면 차트도 따라 바뀐다",
           "react": "import { GGrid } from '@ggrid/react';\nimport { plugins } from 'gworks';\n\nconst C = ['가나상사', '나다물산', '다라유통', '라마코리아'];\nconst rows = C.flatMap((client, i) => [1, 2, 3, 4, 5, 6].map(m => ({\n  id: i * 10 + m, client, month: m + '월',\n  spend: (i + 1) * (m + 2) * 210000, cnt: 20 + i * 11 + m * 3,\n})));\n\nconst options = {\n  columns: [\n    { field: 'client', header: '거래처', width: 130, spanRows: true },\n    { field: 'month', header: '월', width: 90 },\n    { field: 'spend', header: '지출', type: 'number', flex: 1, aggregate: 'sum' },\n    { field: 'cnt', header: '건수', type: 'number', width: 120, aggregate: 'sum' },\n  ],\n  rows, getRowId: r => r.id, totals: true, selectionMode: 'range',\n  plugins: [\n    plugins.chart(),\n    plugins.format({ rules: [{ columnId: 'cnt', paint: 'scale', color: 'var(--gg-accent)' }] }),\n  ],\n};\n\nexport default function Demo() {\n  return <GGrid {...options} height={460} />;\n}\n\n// 차트는 **지금 화면에 있는 것**을 그린다 — 거르면 차트도 따라 바뀐다",
           "vue": "import { GGrid } from '@ggrid/vue';\nimport { plugins } from 'gworks';\n\nconst C = ['가나상사', '나다물산', '다라유통', '라마코리아'];\nconst rows = C.flatMap((client, i) => [1, 2, 3, 4, 5, 6].map(m => ({\n  id: i * 10 + m, client, month: m + '월',\n  spend: (i + 1) * (m + 2) * 210000, cnt: 20 + i * 11 + m * 3,\n})));\n\nconst options = {\n  columns: [\n    { field: 'client', header: '거래처', width: 130, spanRows: true },\n    { field: 'month', header: '월', width: 90 },\n    { field: 'spend', header: '지출', type: 'number', flex: 1, aggregate: 'sum' },\n    { field: 'cnt', header: '건수', type: 'number', width: 120, aggregate: 'sum' },\n  ],\n  rows, getRowId: r => r.id, totals: true, selectionMode: 'range',\n  plugins: [\n    plugins.chart(),\n    plugins.format({ rules: [{ columnId: 'cnt', paint: 'scale', color: 'var(--gg-accent)' }] }),\n  ],\n};\n\n// <template>\n//   <GGrid :options=\"options\" :height=\"460\" />\n// </template>\n\n// 차트는 **지금 화면에 있는 것**을 그린다 — 거르면 차트도 따라 바뀐다",
           "svelte": "import { ggrid } from '@ggrid/svelte';\nimport { plugins } from 'gworks';\n\nconst C = ['가나상사', '나다물산', '다라유통', '라마코리아'];\nconst rows = C.flatMap((client, i) => [1, 2, 3, 4, 5, 6].map(m => ({\n  id: i * 10 + m, client, month: m + '월',\n  spend: (i + 1) * (m + 2) * 210000, cnt: 20 + i * 11 + m * 3,\n})));\n\nconst options = {\n  columns: [\n    { field: 'client', header: '거래처', width: 130, spanRows: true },\n    { field: 'month', header: '월', width: 90 },\n    { field: 'spend', header: '지출', type: 'number', flex: 1, aggregate: 'sum' },\n    { field: 'cnt', header: '건수', type: 'number', width: 120, aggregate: 'sum' },\n  ],\n  rows, getRowId: r => r.id, totals: true, selectionMode: 'range',\n  plugins: [\n    plugins.chart(),\n    plugins.format({ rules: [{ columnId: 'cnt', paint: 'scale', color: 'var(--gg-accent)' }] }),\n  ],\n};\n\n// <div style=\"height:460px\" use:ggrid={options}></div>\n\n// 차트는 **지금 화면에 있는 것**을 그린다 — 거르면 차트도 따라 바뀐다"
-        }
+        },
+        "widget": 460
       }
     ]
   },
@@ -2415,7 +2459,8 @@
           "value": -12000,
           "confirm": false
         },
-        "preview": "ko-advanced-0.webp"
+        "widget": 200,
+        "example": "const choices=ids=>ids.map(id=>({id,name:id}));gworks.grid(el,{theme:'dark',rows:[{amount:120,tags:['A'],owner:'Sam',task:'Review',dates:['2026-12-01','2026-12-03']}],columns:['amount','tags','owner','task','dates'].map(field=>({field,editable:true,editor:field,width:field==='dates'?315:124})),editors:{amount:studioEditor('money'),tags:studioEditor('tags'),owner:studioEditor('person',()=>choices(['Sam','Lee'])),task:studioEditor('choice',row=>choices(row.owner==='Sam'?['Review','Plan']:['Report','Test'])),dates:studioEditor('dates')}});"
       },
       {
         "anchor": "merge",

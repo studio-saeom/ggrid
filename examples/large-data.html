@@ -7,17 +7,23 @@
   <link rel="stylesheet" href="../downloads/style.css">
   <style>
     * { box-sizing: border-box; }
-    body { margin: 0; background: #f4f6fb; color: #18223a; font: 14px/1.5 system-ui, sans-serif; }
+    :root { color-scheme: dark; }
+    body { margin: 0; background: #0a0d14; color: #e6edf7; font: 14px/1.5 system-ui, sans-serif; }
     main { max-width: 1040px; margin: 5vh auto; padding: 0 16px; }
     h1 { font-size: 24px; letter-spacing: -.5px; margin: 0; }
-    p { color: #53627f; margin: 4px 0 20px; }
+    p { color: #a5b1c3; margin: 4px 0 20px; }
     nav { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin: 16px 0; }
     label { margin-right: auto; font-weight: 600; }
-    button, select { font: inherit; padding: 7px 14px; background: white; border: 1px solid #ccd4e2; border-radius: 6px; color: inherit; cursor: pointer; }
+    button, select { font: inherit; padding: 7px 14px; background: #101721; border: 1px solid #354459; border-radius: 6px; color: inherit; cursor: pointer; }
     select { margin-left: 8px; }
-    button:hover, button:focus-visible { border-color: #5146d7; color: #4235c8; }
-    #grid { height: clamp(300px, 65vh, 650px); background: white; font-variant-numeric: tabular-nums; }
-    #grid .gg-root { --gg-accent: #5146d7; border-radius: 8px; }
+    button:hover, button:focus-visible { border-color: #5ab9fc; color: #8bd1ff; }
+    #grid { height: clamp(300px, 65vh, 650px); background: #101721; font-variant-numeric: tabular-nums; }
+    .gg-root.gg-theme-dark, .gg-popup.gg-theme-dark {
+      --gg-bg: #101721; --gg-fg: #edf3fc; --gg-row-line: #222e3e;
+      --gg-header-bg: #151e2b; --gg-header-fg: #b2bfd2; --gg-border: #293648;
+      --gg-focus: #60c1ff; --gg-accent: #5ab9fc; --gg-menu-bg: #151e2b;
+    }
+    #grid .gg-root { --gg-accent: #5ab9fc; border-radius: 8px; }
   </style>
 </head>
 <body>
@@ -42,6 +48,7 @@
   <script>
     const regions = ['East', 'West', 'North', 'South'];
     const grid = ggrid.createGrid('#grid', {
+      theme: 'dark',
       locale: ggrid.en,
       columns: [
         { field: 'id', header: 'Row', type: 'number', width: 140, pinned: 'left' },

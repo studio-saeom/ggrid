@@ -17,13 +17,13 @@
         "h": "해 보기",
         "md": "아래는 **달력 그 자체**다. 빈 칸을 눌러 넣고, 일정을 끌어 옮겨 보라.",
         "code": "const T = new Date(); T.setHours(0, 0, 0, 0);\nconst t = T.getTime(), H = 3600000, D = 86400000;\nconst cal = gworks.calendar(el, {\n  events: [\n    { id: 'a', title: '주간 회의', start: t + 10 * H, end: t + 11 * H, color: '#4f46e5' },\n    { id: 'b', title: '지방 출장', start: t + 2 * D, end: t + 5 * D, allDay: true, color: '#d97706' },\n  ],\n  onChange: (all, ch) => log(el, ch.type + ' · ' + ch.event.title),\n});\ntoolbar(el, { '오늘': () => cal.goto(), '일정 추가': () => cal.add() });",
-        "preview": "ko-work-start-0.webp",
         "variants": {
           "ts": "import { calendar } from 'gworks';\n\nconst T = new Date(); T.setHours(0, 0, 0, 0);\nconst t = T.getTime(), H = 3600000, D = 86400000;\n\nconst cal = calendar(el, {\n  events: [\n    { id: 'a', title: '주간 회의', start: t + 10 * H, end: t + 11 * H, color: '#4f46e5' },\n    { id: 'b', title: '지방 출장', start: t + 2 * D, end: t + 5 * D, allDay: true, color: '#d97706' },\n  ],\n});\n\ntoolbar(el, { '오늘': () => cal.goto(), '일정 추가': () => cal.add() });",
           "react": "import { useEffect, useRef } from 'react';\nimport { calendar } from 'gworks';\n\nconst T = new Date(); T.setHours(0, 0, 0, 0);\nconst t = T.getTime(), H = 3600000, D = 86400000;\n\nconst options = {\n  events: [\n    { id: 'a', title: '주간 회의', start: t + 10 * H, end: t + 11 * H, color: '#4f46e5' },\n    { id: 'b', title: '지방 출장', start: t + 2 * D, end: t + 5 * D, allDay: true, color: '#d97706' },\n  ],\n};\n\nexport default function Demo() {\n  const box = useRef(null);\n  useEffect(() => {\n    const cal = calendar(box.current, options);\n    return () => cal.destroy?.();\n  }, []);\n  return <div ref={box} style={{ height: 520 }} />;\n}\n\ntoolbar(el, { '오늘': () => cal.goto(), '일정 추가': () => cal.add() });",
           "vue": "import { onMounted, onBeforeUnmount, ref } from 'vue';\nimport { calendar } from 'gworks';\n\nconst T = new Date(); T.setHours(0, 0, 0, 0);\nconst t = T.getTime(), H = 3600000, D = 86400000;\n\nconst box = ref(null);\nlet cal;\nconst options = {\n  events: [\n    { id: 'a', title: '주간 회의', start: t + 10 * H, end: t + 11 * H, color: '#4f46e5' },\n    { id: 'b', title: '지방 출장', start: t + 2 * D, end: t + 5 * D, allDay: true, color: '#d97706' },\n  ],\n};\n\nonMounted(() => { cal = calendar(box.value, options); });\nonBeforeUnmount(() => cal?.destroy?.());\n\n// <template>\n//   <div ref=\"box\" :style=\"{ height: '520px' }\" />\n// </template>\n\ntoolbar(el, { '오늘': () => cal.goto(), '일정 추가': () => cal.add() });",
           "svelte": "import { onMount } from 'svelte';\nimport { calendar } from 'gworks';\n\nconst T = new Date(); T.setHours(0, 0, 0, 0);\nconst t = T.getTime(), H = 3600000, D = 86400000;\n\nlet box;\nconst options = {\n  events: [\n    { id: 'a', title: '주간 회의', start: t + 10 * H, end: t + 11 * H, color: '#4f46e5' },\n    { id: 'b', title: '지방 출장', start: t + 2 * D, end: t + 5 * D, allDay: true, color: '#d97706' },\n  ],\n};\n\nonMount(() => {\n  const cal = calendar(box, options);\n  return () => cal.destroy?.();\n});\n\n// <div bind:this={box} style=\"height:520px\"></div>\n\ntoolbar(el, { '오늘': () => cal.goto(), '일정 추가': () => cal.add() });"
-        }
+        },
+        "widget": 520
       },
       {
         "h": "무엇을 부를 수 있나",
@@ -74,7 +74,8 @@
             "en": "Month view",
             "sym": "view: 'month'",
             "doc": "calendar",
-            "description": "한 칸이 하루, 한 줄이 이레. 끌어 옮기면 가로는 날짜, 세로는 주가 바뀐다."
+            "description": "한 칸이 하루, 한 줄이 이레. 끌어 옮기면 가로는 날짜, 세로는 주가 바뀐다.",
+            "markup": "<div class=\"dm-cal\"><i>1</i><i>2</i><i>3</i><i>4</i><i>5</i><i>6</i><i>7</i><i>8</i><i>9</i><i class=\"today\">10</i><i>11</i><i>12</i><i>13</i><i>14</i><i>15</i><i>16</i><i>17</i><i>18</i><i>19</i><i>20</i><i>21</i></div>"
           },
           {
             "id": "cal-week",
@@ -83,7 +84,8 @@
             "en": "Week view",
             "sym": "view: 'week'",
             "doc": "calendar",
-            "description": "세로가 시각이다. 빈 자리를 끌면 그 시간만큼의 일정이 새로 생긴다."
+            "description": "세로가 시각이다. 빈 자리를 끌면 그 시간만큼의 일정이 새로 생긴다.",
+            "markup": "<div class=\"dm-week\"><div class=\"dm-allday\">종일 · 휴무</div><div class=\"dm-hours\"><i></i><i class=\"has\"><b>10:00</b></i><i></i><i></i></div></div>"
           },
           {
             "id": "cal-event",
@@ -92,7 +94,8 @@
             "en": "Event bar",
             "sym": "events[]",
             "doc": "calendar",
-            "description": "여러 날에 걸친 일정 하나를 한 막대로 잇는다. 끌면 통째로 다른 날로 간다."
+            "description": "여러 날에 걸친 일정 하나를 한 막대로 잇는다. 끌면 통째로 다른 날로 간다.",
+            "markup": "<div class=\"dm-cal\"><i>10</i><i>11</i><i>12</i><i>13</i><i>14</i><i>15</i><i>16</i><i>17</i><i>18</i><i>19</i><i>20</i><i>21</i><i>22</i><i>23</i></div><div class=\"dm-span\">지방 출장</div>"
           },
           {
             "id": "cal-grip",
@@ -101,7 +104,8 @@
             "en": "Resize grip",
             "sym": ".ggc-ev-grip",
             "doc": "calendar",
-            "description": "막대 아래 끝의 잡는 자리. 여기만 끌면 시작은 그대로 두고 길이만 는다."
+            "description": "막대 아래 끝의 잡는 자리. 여기만 끌면 시작은 그대로 두고 길이만 는다.",
+            "markup": "<div class=\"dm-ev\"><b>주간 회의</b><span>17:00 – 18:00</span><i class=\"dm-grip-bar\"></i></div>"
           },
           {
             "id": "cal-allday",
@@ -110,7 +114,8 @@
             "en": "All-day row",
             "sym": "allDay: true",
             "doc": "calendar",
-            "description": "시각표 위에 따로 난 줄. 시간이 없는 일정이 여기 눕는다."
+            "description": "시각표 위에 따로 난 줄. 시간이 없는 일정이 여기 눕는다.",
+            "markup": "<div class=\"dm-week\"><div class=\"dm-allday\">종일 · 휴무</div><div class=\"dm-hours\"><i></i><i></i><i></i><i></i></div></div>"
           },
           {
             "id": "cal-repeat",
@@ -119,7 +124,8 @@
             "en": "Recurrence",
             "sym": "repeat: { every }",
             "doc": "calendar",
-            "description": "규칙 하나로 여러 날에 서는 일정. 낱낱이 저장하지 않는다 — 6년치는 백만 줄이다."
+            "description": "규칙 하나로 여러 날에 서는 일정. 낱낱이 저장하지 않는다 — 6년치는 백만 줄이다.",
+            "markup": "<div class=\"dm-ev\"><b>주간 회의</b><span>↻ 매주 월요일</span></div>"
           },
           {
             "id": "cal-exception",
@@ -128,7 +134,8 @@
             "en": "Exception (this one only)",
             "sym": "repeat.skipDay[]",
             "doc": "calendar",
-            "description": "되풀이 중 **하루만** 옮기거나 지운 것. 규칙은 그대로 두고 그 날만 떼어 낸다."
+            "description": "되풀이 중 **하루만** 옮기거나 지운 것. 규칙은 그대로 두고 그 날만 떼어 낸다.",
+            "markup": "<div style=\"width:206px\"><div class=\"dm-modal\" style=\"position:static\"><b>이 일정만 옮길까요?</b><div class=\"gw-btns\" style=\"margin-top:8px\"><button class=\"gw-btn gw-sm gw-primary\">이 일정만</button><button class=\"gw-btn gw-sm\">전체</button></div></div></div>"
           },
           {
             "id": "cal-category",
@@ -137,7 +144,8 @@
             "en": "Category colour",
             "sym": "categories[]",
             "doc": "calendar",
-            "description": "일정의 종류를 색으로 가른다. 🔴 색만으로는 못 읽는 사람이 있어 이름이 늘 같이 간다."
+            "description": "일정의 종류를 색으로 가른다. 🔴 색만으로는 못 읽는 사람이 있어 이름이 늘 같이 간다.",
+            "markup": "<div class=\"gw-stack\"><span class=\"gw-inline\"><i class=\"gw-dot\" style=\"background:#4f46e5\"></i><span>회의</span></span><span class=\"gw-inline\"><i class=\"gw-dot\" style=\"background:#d97706\"></i><span>출장</span></span><span class=\"gw-inline\"><i class=\"gw-dot\" style=\"background:#059669\"></i><span>휴무</span></span></div>"
           },
           {
             "id": "cal-more",
@@ -146,7 +154,8 @@
             "en": "Overflow link",
             "sym": "+N",
             "doc": "calendar",
-            "description": "한 칸에 다 못 들어간 일정 수. 누르면 그 날만 따로 펼친다."
+            "description": "한 칸에 다 못 들어간 일정 수. 누르면 그 날만 따로 펼친다.",
+            "markup": "<div class=\"dm-daycell\"><b>12</b><i>회의</i><i>점검</i><span>+3 더</span></div>"
           },
           {
             "id": "cal-now",
@@ -155,7 +164,8 @@
             "en": "Now line",
             "sym": ".ggc-now",
             "doc": "calendar",
-            "description": "오늘 칸을 가로지르는 가는 선. 지금이 어디인지 한 눈에 안다."
+            "description": "오늘 칸을 가로지르는 가는 선. 지금이 어디인지 한 눈에 안다.",
+            "markup": "<div class=\"dm-week\"><div class=\"dm-hours now\"><i></i><i></i><i></i><i></i><span class=\"dm-nowline\"></span></div></div>"
           },
           {
             "id": "todo-link",
@@ -164,7 +174,8 @@
             "en": "Todo ↔ calendar",
             "sym": "gworks.todoCalendar()",
             "doc": "todo-calendar",
-            "description": "할 일 하나를 달력 위로 끌면 일정이 된다. 날짜를 지우면 다시 할 일로 돌아온다."
+            "description": "할 일 하나를 달력 위로 끌면 일정이 된다. 날짜를 지우면 다시 할 일로 돌아온다.",
+            "markup": "<div class=\"dm-todo\"><div><b>할 일</b><i>재고 확인</i><i class=\"drag\">발주</i></div><div class=\"dm-cal mini\"><i>8</i><i>9</i><i>10</i><i class=\"on\">11</i><i>12</i><i>13</i><i>14</i></div></div>"
           },
           {
             "id": "flow-node",
@@ -173,7 +184,8 @@
             "en": "Node",
             "sym": "gworks.flow()",
             "doc": "workflow",
-            "description": "흐름에서 일 하나를 맡는 상자. 왼쪽으로 받고 오른쪽으로 넘긴다."
+            "description": "흐름에서 일 하나를 맡는 상자. 왼쪽으로 받고 오른쪽으로 넘긴다.",
+            "markup": "<div class=\"dm-node\"><span class=\"dm-port in\"></span><b>HTTP 요청</b><div class=\"gw-help\">GET /orders</div><span class=\"dm-port out\"></span></div>"
           },
           {
             "id": "flow-port",
@@ -182,7 +194,8 @@
             "en": "Port",
             "sym": "inputs · outputs",
             "doc": "workflow",
-            "description": "노드 옆구리의 동그란 꼭지. 선은 아무 데나 아니라 여기에만 붙는다."
+            "description": "노드 옆구리의 동그란 꼭지. 선은 아무 데나 아니라 여기에만 붙는다.",
+            "markup": "<svg width=\"196\" height=\"70\" viewBox=\"0 0 196 70\"><rect x=\"30\" y=\"18\" width=\"88\" height=\"34\" rx=\"7\" fill=\"var(--gw-paper)\" stroke=\"var(--gw-line)\"/><circle cx=\"30\" cy=\"35\" r=\"5\" fill=\"var(--gw-paper)\" stroke=\"var(--gw-accent)\" stroke-width=\"2\"/><circle cx=\"118\" cy=\"26\" r=\"5\" fill=\"var(--gw-paper)\" stroke=\"var(--gw-accent)\" stroke-width=\"2\"/><circle cx=\"118\" cy=\"44\" r=\"5\" fill=\"var(--gw-paper)\" stroke=\"var(--gw-accent)\" stroke-width=\"2\"/><text x=\"138\" y=\"29\" font-size=\"9\" fill=\"var(--gw-muted)\">ok</text><text x=\"138\" y=\"48\" font-size=\"9\" fill=\"var(--gw-muted)\">err</text></svg>"
           },
           {
             "id": "flow-wire",
@@ -191,7 +204,8 @@
             "en": "Wire (edge)",
             "sym": "edges[]",
             "doc": "workflow",
-            "description": "노드와 노드를 잇는 곡선. 고리가 되는 선은 **놓기 전에** 막고 까닭을 말한다."
+            "description": "노드와 노드를 잇는 곡선. 고리가 되는 선은 **놓기 전에** 막고 까닭을 말한다.",
+            "markup": "<svg width=\"212\" height=\"70\" viewBox=\"0 0 212 70\"><rect x=\"2\" y=\"22\" width=\"66\" height=\"26\" rx=\"6\" fill=\"var(--gw-paper-2)\" stroke=\"var(--gw-line)\"/><rect x=\"144\" y=\"22\" width=\"66\" height=\"26\" rx=\"6\" fill=\"var(--gw-paper-2)\" stroke=\"var(--gw-line)\"/><path d=\"M68 35 C 104 35, 108 35, 144 35\" fill=\"none\" stroke=\"var(--gw-accent)\" stroke-width=\"2\"/><circle cx=\"68\" cy=\"35\" r=\"3.5\" fill=\"var(--gw-accent)\"/><circle cx=\"144\" cy=\"35\" r=\"3.5\" fill=\"var(--gw-accent)\"/></svg>"
           },
           {
             "id": "flow-loop",
@@ -200,7 +214,8 @@
             "en": "Cycle guard",
             "sym": "reaches()",
             "doc": "workflow",
-            "description": "제자리로 돌아오는 선은 놓을 수 없다. 🔴 \"안 된다\" 만 말하면 안 되고 **왜**를 같이 말한다."
+            "description": "제자리로 돌아오는 선은 놓을 수 없다. 🔴 \"안 된다\" 만 말하면 안 되고 **왜**를 같이 말한다.",
+            "markup": "<div class=\"dm-warn\">⃠ 여기로 이으면 고리가 됩니다<span>B → C → B</span></div>"
           },
           {
             "id": "flow-minimap",
@@ -209,7 +224,8 @@
             "en": "Minimap",
             "sym": "minimap: true",
             "doc": "workflow",
-            "description": "판 구석의 작은 전체 지도. 지금 보고 있는 네모가 그 안에서 움직인다."
+            "description": "판 구석의 작은 전체 지도. 지금 보고 있는 네모가 그 안에서 움직인다.",
+            "markup": "<div class=\"dm-map\"><i style=\"left:8px;top:8px\"></i><i style=\"left:34px;top:22px\"></i><i style=\"left:62px;top:12px\"></i><span class=\"dm-map-view\"></span></div>"
           },
           {
             "id": "flow-run",
@@ -218,7 +234,8 @@
             "en": "Run badge",
             "sym": "run()",
             "doc": "workflow",
-            "description": "노드마다 붙는 결과 표시 — 기다림 · 도는 중 · 됨 · 안 됨. 어디서 멈췄는지 한 눈에 본다."
+            "description": "노드마다 붙는 결과 표시 — 기다림 · 도는 중 · 됨 · 안 됨. 어디서 멈췄는지 한 눈에 본다.",
+            "markup": "<div class=\"gw-stack\" style=\"width:186px\"><span class=\"gw-inline\"><i class=\"gw-dot gw-ok\"></i><span>읽기 · 0.3s</span></span><span class=\"gw-inline\"><i class=\"gw-dot gw-warn\"></i><span>거르기 · 도는 중</span></span><span class=\"gw-inline\"><i class=\"gw-dot gw-bad\"></i><span>보내기 · 401</span></span></div>"
           },
           {
             "id": "flow-drawer",
@@ -227,7 +244,8 @@
             "en": "Node drawer",
             "sym": "nodeTypes",
             "doc": "workflow",
-            "description": "놓을 수 있는 노드를 갈래로 모아 둔 옆칸. 끌어다 판에 놓는다."
+            "description": "놓을 수 있는 노드를 갈래로 모아 둔 옆칸. 끌어다 판에 놓는다.",
+            "markup": "<div class=\"dm-drawer2\"><input class=\"gw-input gw-sm\" placeholder=\"노드 찾기\" readonly><div class=\"gw-navgroup\" style=\"margin-top:6px\">주고받기</div><a class=\"gw-navitem\">HTTP</a><a class=\"gw-navitem\">파일</a><div class=\"gw-navgroup\">흐름</div><a class=\"gw-navitem\">갈림</a></div>"
           },
           {
             "id": "kan-column",
@@ -236,7 +254,8 @@
             "en": "Kanban column",
             "sym": "gworks.kanban()",
             "doc": "kanban",
-            "description": "상태 하나가 세로 한 줄. 카드를 옆으로 옮기는 것이 곧 상태를 바꾸는 일이다."
+            "description": "상태 하나가 세로 한 줄. 카드를 옆으로 옮기는 것이 곧 상태를 바꾸는 일이다.",
+            "markup": "<div class=\"dm-kan\"><div><b>할 일<span class=\"gw-count\">3</span></b><i></i><i></i></div><div><b>하는 중<span class=\"gw-count\">1</span></b><i class=\"drag\"></i></div><div><b>끝<span class=\"gw-count\">2</span></b><i></i></div></div>"
           },
           {
             "id": "kan-slot",
@@ -245,7 +264,8 @@
             "en": "Drop placeholder",
             "sym": ".ggk-slot",
             "doc": "kanban",
-            "description": "끌고 있는 카드가 **떨어질 자리**를 미리 벌려 보여 준다. 놓아 봐야 아는 일이 없게."
+            "description": "끌고 있는 카드가 **떨어질 자리**를 미리 벌려 보여 준다. 놓아 봐야 아는 일이 없게.",
+            "markup": "<div class=\"dm-kan\"><div><b>할 일</b><i></i><i class=\"slot\"></i><i></i></div><div><b>하는 중</b><i></i></div></div>"
           },
           {
             "id": "kan-wip",
@@ -254,7 +274,8 @@
             "en": "WIP limit",
             "sym": "limit",
             "doc": "kanban",
-            "description": "한 열에 둘 수 있는 카드 수. 넘으면 머리글이 붉어진다 — 막지는 않고 알린다."
+            "description": "한 열에 둘 수 있는 카드 수. 넘으면 머리글이 붉어진다 — 막지는 않고 알린다.",
+            "markup": "<div class=\"dm-kan\"><div><b>하는 중<span class=\"gw-count\">2/3</span></b><i></i><i></i></div><div class=\"over\"><b>검수<span class=\"gw-count gw-bad\">4/3</span></b><i></i><i></i></div></div>"
           },
           {
             "id": "gantt-bar",
@@ -263,7 +284,8 @@
             "en": "Gantt bar",
             "sym": "gworks.gantt()",
             "doc": "gantt",
-            "description": "세로는 일, 가로는 시간. 막대 하나가 일 하나의 시작과 끝이다."
+            "description": "세로는 일, 가로는 시간. 막대 하나가 일 하나의 시작과 끝이다.",
+            "markup": "<div class=\"dm-gantt\"><div><span>설계</span><i style=\"left:0;width:38%\"></i></div><div><span>구현</span><i style=\"left:40%;width:44%\" class=\"b\"></i></div><div><span>검수</span><i style=\"left:86%;width:14%\" class=\"c\"></i></div></div>"
           },
           {
             "id": "gantt-dep",
@@ -272,7 +294,8 @@
             "en": "Dependency arrow",
             "sym": "deps[]",
             "doc": "gantt",
-            "description": "막대와 막대를 잇는 선. 앞엣것이 끝나야 뒤엣것이 시작한다는 뜻이다."
+            "description": "막대와 막대를 잇는 선. 앞엣것이 끝나야 뒤엣것이 시작한다는 뜻이다.",
+            "markup": "<svg width=\"200\" height=\"70\" viewBox=\"0 0 200 70\"><rect x=\"8\" y=\"14\" width=\"70\" height=\"13\" rx=\"3\" fill=\"var(--gw-accent)\"/><rect x=\"104\" y=\"44\" width=\"80\" height=\"13\" rx=\"3\" fill=\"var(--gw-info,#2563eb)\"/><path d=\"M78 20 H 92 V 50 H 100\" fill=\"none\" stroke=\"var(--gw-muted)\" stroke-width=\"1.4\"/><path d=\"M100 50 l -5 -3 v 6 z\" fill=\"var(--gw-muted)\"/></svg>"
           },
           {
             "id": "gantt-scale",
@@ -281,7 +304,8 @@
             "en": "Time scale",
             "sym": "scale: 'week'",
             "doc": "gantt",
-            "description": "가로 한 칸이 며칠인지. 단위를 바꾸면 막대 길이가 아니라 **자**가 바뀐다."
+            "description": "가로 한 칸이 며칠인지. 단위를 바꾸면 막대 길이가 아니라 **자**가 바뀐다.",
+            "markup": "<div style=\"width:206px\"><div class=\"gw-seg gw-sm\"><button>일</button><button class=\"gw-on\">주</button><button>달</button></div><div class=\"dm-ruler\"><i>W32</i><i>W33</i><i>W34</i><i>W35</i></div></div>"
           },
           {
             "id": "chat-bubble",
@@ -290,7 +314,8 @@
             "en": "Chat bubble",
             "sym": "gworks.chat()",
             "doc": "chat",
-            "description": "보낸 쪽과 받은 쪽을 좌우로 가른다. 🔴 내 쪽 글자색은 **글자 요소에 직접** 박는다."
+            "description": "보낸 쪽과 받은 쪽을 좌우로 가른다. 🔴 내 쪽 글자색은 **글자 요소에 직접** 박는다.",
+            "markup": "<div class=\"dm-chat\"><div class=\"me\">배송비 규칙이 뭐죠?</div><div class=\"bot\">매장 설정에서 상속됩니다.</div></div>"
           },
           {
             "id": "chat-think",
@@ -299,7 +324,8 @@
             "en": "Thinking dots",
             "sym": ".gwc-think",
             "doc": "chat",
-            "description": "첫 글자가 오기 전의 점 세 개. 이것이 없으면 사람은 고장 난 줄 안다."
+            "description": "첫 글자가 오기 전의 점 세 개. 이것이 없으면 사람은 고장 난 줄 안다.",
+            "markup": "<div class=\"dm-chat\"><div class=\"bot think\"><i></i><i></i><i></i></div></div>"
           },
           {
             "id": "chat-stream",
@@ -308,7 +334,8 @@
             "en": "Streaming answer",
             "sym": "ask()",
             "doc": "chat",
-            "description": "답이 한꺼번에 오지 않고 글자 단위로 쌓인다. 다 오기 전에 읽기 시작할 수 있다."
+            "description": "답이 한꺼번에 오지 않고 글자 단위로 쌓인다. 다 오기 전에 읽기 시작할 수 있다.",
+            "markup": "<div class=\"dm-chat\"><div class=\"bot\">매장 설정에서 상속<span class=\"dm-caret\"></span></div></div>"
           },
           {
             "id": "chat-source",
@@ -317,7 +344,8 @@
             "en": "Source chip",
             "sym": "sources[]",
             "doc": "chat",
-            "description": "답 밑에 붙는 출처. 어디서 나온 말인지 못 대면 그 답은 쓸 수 없다."
+            "description": "답 밑에 붙는 출처. 어디서 나온 말인지 못 대면 그 답은 쓸 수 없다.",
+            "markup": "<div class=\"dm-chat\"><div class=\"bot\">매장 설정에서 상속됩니다.</div><div class=\"gw-inline\" style=\"margin-top:4px\"><span class=\"gw-badge\">배송비 규칙</span><span class=\"gw-badge\">설정 안내</span></div></div>"
           },
           {
             "id": "chat-followup",
@@ -326,7 +354,8 @@
             "en": "Follow-up",
             "sym": "suggest[]",
             "doc": "chat",
-            "description": "답 아래 붙는 다음 질문 후보. 처음 온 사람은 무엇을 물어야 할지 모른다."
+            "description": "답 아래 붙는 다음 질문 후보. 처음 온 사람은 무엇을 물어야 할지 모른다.",
+            "markup": "<div class=\"gw-stack\" style=\"width:200px\"><button class=\"gw-btn gw-sm\" style=\"justify-content:flex-start\">매장마다 다르게 둘 수 있나요?</button><button class=\"gw-btn gw-sm\" style=\"justify-content:flex-start\">무료 배송 조건은?</button></div>"
           },
           {
             "id": "imp-drop",
@@ -335,7 +364,8 @@
             "en": "Drop zone",
             "sym": "gworks.importer()",
             "doc": "importer",
-            "description": "파일을 끌어다 놓는 자리. 누르면 고르는 창도 열려야 한다 — 끌기를 못 하는 사람이 있다."
+            "description": "파일을 끌어다 놓는 자리. 누르면 고르는 창도 열려야 한다 — 끌기를 못 하는 사람이 있다.",
+            "markup": "<div class=\"dm-drop\">⤓<div>엑셀 · CSV 를 여기에 놓기</div><span class=\"gw-help\">또는 눌러서 고르기</span></div>"
           },
           {
             "id": "imp-map",
@@ -344,7 +374,8 @@
             "en": "Column mapping",
             "sym": "fields[]",
             "doc": "importer",
-            "description": "남의 파일 머리글을 우리 칸에 맞춰 잇는 화면. 여기를 건너뛰면 값이 엉뚱한 칸에 들어간다."
+            "description": "남의 파일 머리글을 우리 칸에 맞춰 잇는 화면. 여기를 건너뛰면 값이 엉뚱한 칸에 들어간다.",
+            "markup": "<div class=\"dm-map2\"><div><span>상품이름</span><b>→</b><span class=\"on\">상품명</span></div><div><span>금액</span><b>→</b><span class=\"on\">단가</span></div><div><span>비고</span><b>→</b><span class=\"off\">안 씀</span></div></div>"
           },
           {
             "id": "imp-error",
@@ -353,7 +384,8 @@
             "en": "Error row",
             "sym": "validate",
             "doc": "importer",
-            "description": "올리기 전에 걸러 낸 줄. 몇 번째 줄이 왜 틀렸는지를 **파일을 열기 전에** 말해 준다."
+            "description": "올리기 전에 걸러 낸 줄. 몇 번째 줄이 왜 틀렸는지를 **파일을 열기 전에** 말해 준다.",
+            "markup": "<div class=\"dm-grid2\"><div class=\"dm-gr\"><i>3</i><i>정기권</i><i>90,000</i></div><div class=\"dm-gr bad\"><i>4</i><i>체험권</i><i class=\"bad\">빈 칸</i></div><div class=\"dm-gr\"><i>5</i><i>대여</i><i>7,000</i></div></div>"
           },
           {
             "id": "rep-fields",
@@ -362,7 +394,8 @@
             "en": "Field list",
             "sym": "gworks.report()",
             "doc": "report",
-            "description": "끌어다 쓸 수 있는 열의 목록. 여기서 아래 세 자리(줄 · 열 · 값)로 옮긴다."
+            "description": "끌어다 쓸 수 있는 열의 목록. 여기서 아래 세 자리(줄 · 열 · 값)로 옮긴다.",
+            "markup": "<div class=\"dm-rows\" style=\"width:150px\"><div><span class=\"dm-grip\">⠿</span>매장</div><div><span class=\"dm-grip\">⠿</span>채널</div><div class=\"on\"><span class=\"dm-grip\">⠿</span>지출</div></div>"
           },
           {
             "id": "rep-axis",
@@ -371,7 +404,8 @@
             "en": "Drop axis",
             "sym": "rows · cols · values",
             "doc": "report",
-            "description": "줄 · 열 · 값 세 통. 어디에 넣느냐가 곧 표 모양이라, 넣어 보면 바로 바뀐다."
+            "description": "줄 · 열 · 값 세 통. 어디에 넣느냐가 곧 표 모양이라, 넣어 보면 바로 바뀐다.",
+            "markup": "<div class=\"dm-axis\"><div><b>줄</b><span>매장</span></div><div><b>열</b><span>채널</span></div><div><b>값</b><span>지출 합</span></div></div>"
           },
           {
             "id": "headless",
@@ -380,7 +414,8 @@
             "en": "Headless",
             "sym": "gworks.headless()",
             "doc": "headless",
-            "description": "화면 없이 계산만 한다. 서버에서 같은 합을 내야 할 때 같은 코드를 쓴다."
+            "description": "화면 없이 계산만 한다. 서버에서 같은 합을 내야 할 때 같은 코드를 쓴다.",
+            "markup": "<div class=\"dm-code\">const h = gworks.headless({<br>&nbsp;&nbsp;columns, rows });<br>h.totals();&nbsp;<span>// { spend: 240000 }</span></div>"
           }
         ]
       },
@@ -423,13 +458,13 @@
         "h": "해 보기",
         "md": "아래 칸에 csv 나 xlsx 를 **끌어다 놓아** 보라. 열 이름이 달라도 비슷한 것은 미리 맞혀 둔다. 문제 있는 칸은 빨갛게 보이고 **그 자리에서 고칠 수 있다.**",
         "code": "const imp = gworks.importer(el, {\n  fields: [\n    { key: 'name',  label: '이름',  required: true, aliases: ['성명', '사원명'] },\n    { key: 'email', label: '메일',  type: 'email', required: true, aliases: ['e-mail', '이메일', '메일주소'] },\n    { key: 'phone', label: '연락처', type: 'phone', aliases: ['휴대폰', '전화번호'] },\n    { key: 'team',  label: '부서',  type: 'select', options: ['영업', '개발', '디자인', '운영'] },\n    { key: 'joined', label: '입사일', type: 'date' },\n    { key: 'pay',   label: '연봉',  type: 'integer', transform: v => String(v ?? '').replace(/,/g, '') },\n  ],\n  unique: ['email'],\n  onSubmit: async (rows) => { await new Promise(r => setTimeout(r, 120)); log(el, rows.length + '줄 보냄'); },\n});\n// 시험용 파일 — 일부러 틀린 줄을 섞었다\ntoolbar(el, {\n  '예시 파일 만들기': () => {\n    const csv = ['이름,이메일,휴대폰,부서,입사일,연봉',\n      '김서준,seojun@example.com,010-0000-0001,개발,2023-03-02,52,000,000'.replace(/,000,000/, '000000'),\n      '이하은,haeun@example.com,01000000002,디자인,2022-11-15,48000000',\n      '박도윤,not-an-email,010-0000-0003,총무,2021-07-01,61000000',\n      '최시아,haeun@example.com,010-0000-0004,영업,어제,57000000'].join('\\n');\n    const a = document.createElement('a');\n    a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv' }));\n    a.download = '사원명부.csv'; a.click();\n  },\n});",
-        "preview": "ko-importer-0.webp",
         "variants": {
           "ts": "import { importer } from 'gworks';\n\nconst imp = importer(el, {\n  fields: [\n    { key: 'name',  label: '이름',  required: true, aliases: ['성명', '사원명'] },\n    { key: 'email', label: '메일',  type: 'email', required: true, aliases: ['e-mail', '이메일', '메일주소'] },\n    { key: 'phone', label: '연락처', type: 'phone', aliases: ['휴대폰', '전화번호'] },\n    { key: 'team',  label: '부서',  type: 'select', options: ['영업', '개발', '디자인', '운영'] },\n    { key: 'joined', label: '입사일', type: 'date' },\n    { key: 'pay',   label: '연봉',  type: 'integer', transform: v => String(v ?? '').replace(/,/g, '') },\n  ],\n  unique: ['email'],\n  onSubmit: async (rows) => { await new Promise(r => setTimeout(r, 120));  },\n});\n\n// 시험용 파일 — 일부러 틀린 줄을 섞었다",
           "react": "import { useEffect, useRef } from 'react';\nimport { importer } from 'gworks';\n\nconst options = {\n  fields: [\n    { key: 'name',  label: '이름',  required: true, aliases: ['성명', '사원명'] },\n    { key: 'email', label: '메일',  type: 'email', required: true, aliases: ['e-mail', '이메일', '메일주소'] },\n    { key: 'phone', label: '연락처', type: 'phone', aliases: ['휴대폰', '전화번호'] },\n    { key: 'team',  label: '부서',  type: 'select', options: ['영업', '개발', '디자인', '운영'] },\n    { key: 'joined', label: '입사일', type: 'date' },\n    { key: 'pay',   label: '연봉',  type: 'integer', transform: v => String(v ?? '').replace(/,/g, '') },\n  ],\n  unique: ['email'],\n  onSubmit: async (rows) => { await new Promise(r => setTimeout(r, 120));  },\n};\n\nexport default function Demo() {\n  const box = useRef(null);\n  useEffect(() => {\n    const imp = importer(box.current, options);\n    return () => imp.destroy?.();\n  }, []);\n  return <div ref={box} style={{ height: 560 }} />;\n}\n\n// 시험용 파일 — 일부러 틀린 줄을 섞었다",
           "vue": "import { onMounted, onBeforeUnmount, ref } from 'vue';\nimport { importer } from 'gworks';\n\nconst box = ref(null);\nlet imp;\nconst options = {\n  fields: [\n    { key: 'name',  label: '이름',  required: true, aliases: ['성명', '사원명'] },\n    { key: 'email', label: '메일',  type: 'email', required: true, aliases: ['e-mail', '이메일', '메일주소'] },\n    { key: 'phone', label: '연락처', type: 'phone', aliases: ['휴대폰', '전화번호'] },\n    { key: 'team',  label: '부서',  type: 'select', options: ['영업', '개발', '디자인', '운영'] },\n    { key: 'joined', label: '입사일', type: 'date' },\n    { key: 'pay',   label: '연봉',  type: 'integer', transform: v => String(v ?? '').replace(/,/g, '') },\n  ],\n  unique: ['email'],\n  onSubmit: async (rows) => { await new Promise(r => setTimeout(r, 120));  },\n};\n\nonMounted(() => { imp = importer(box.value, options); });\nonBeforeUnmount(() => imp?.destroy?.());\n\n// <template>\n//   <div ref=\"box\" :style=\"{ height: '560px' }\" />\n// </template>\n\n// 시험용 파일 — 일부러 틀린 줄을 섞었다",
           "svelte": "import { onMount } from 'svelte';\nimport { importer } from 'gworks';\n\nlet box;\nconst options = {\n  fields: [\n    { key: 'name',  label: '이름',  required: true, aliases: ['성명', '사원명'] },\n    { key: 'email', label: '메일',  type: 'email', required: true, aliases: ['e-mail', '이메일', '메일주소'] },\n    { key: 'phone', label: '연락처', type: 'phone', aliases: ['휴대폰', '전화번호'] },\n    { key: 'team',  label: '부서',  type: 'select', options: ['영업', '개발', '디자인', '운영'] },\n    { key: 'joined', label: '입사일', type: 'date' },\n    { key: 'pay',   label: '연봉',  type: 'integer', transform: v => String(v ?? '').replace(/,/g, '') },\n  ],\n  unique: ['email'],\n  onSubmit: async (rows) => { await new Promise(r => setTimeout(r, 120));  },\n};\n\nonMount(() => {\n  const imp = importer(box, options);\n  return () => imp.destroy?.();\n});\n\n// <div bind:this={box} style=\"height:560px\"></div>\n\n// 시험용 파일 — 일부러 틀린 줄을 섞었다"
-        }
+        },
+        "widget": 560
       },
       {
         "h": "왜 브라우저에서 읽나",
@@ -523,13 +558,13 @@
         "h": "해 보기",
         "md": "왼쪽 칸을 **행 · 열 · 값 · 거르기** 로 끌어다 놓아 보라. 값 칸에서는 접는 방법(합계·평균·최소·최대·개수)을 고를 수 있고, 아래 차트도 같이 바뀐다.",
         "code": "const 지역 = ['서울', '경기', '부산', '대구'];\nconst 채널 = ['온라인', '앱', '전화', '제휴'];\nconst 분류 = ['의류', '식품', '가전', '리빙'];\nconst 분기 = ['1분기', '2분기', '3분기', '4분기'];\nconst data = [];\nlet n = 0;\nfor (const r of 지역) for (const c of 채널) for (const k of 분류) for (const q of 분기) {\n  n++;\n  data.push({ 지역: r, 채널: c, 분류: k, 분기: q,\n              매출: (n * 733) % 90 * 100000 + 1200000,\n              건수: (n * 37) % 140 + 12,\n              반품: (n * 11) % 9 });\n}\nconst report = gworks.report(el, {\n  data,\n  spec: { rows: ['지역'], cols: ['분기'], values: [{ key: '매출', agg: 'sum' }], chart: 'bar' },\n});\ntoolbar(el, {\n  '지금 모양 보기': () => log(el, JSON.stringify(report.getSpec())),\n  '분류별로 다시': () => report.setSpec({ rows: ['분류'], cols: ['채널'], values: [{ key: '건수', agg: 'sum' }] }),\n});",
-        "preview": "ko-report-0.webp",
         "variants": {
           "ts": "import { report } from 'gworks';\n\nconst 지역 = ['서울', '경기', '부산', '대구'];\nconst 채널 = ['온라인', '앱', '전화', '제휴'];\nconst 분류 = ['의류', '식품', '가전', '리빙'];\nconst 분기 = ['1분기', '2분기', '3분기', '4분기'];\nconst data = [];\nlet n = 0;\nfor (const r of 지역) for (const c of 채널) for (const k of 분류) for (const q of 분기) {\n  n++;\n  data.push({ 지역: r, 채널: c, 분류: k, 분기: q,\n              매출: (n * 733) % 90 * 100000 + 1200000,\n              건수: (n * 37) % 140 + 12,\n              반품: (n * 11) % 9 });\n}\n\nconst report = report(el, {\n  data,\n  spec: { rows: ['지역'], cols: ['분기'], values: [{ key: '매출', agg: 'sum' }], chart: 'bar' },\n});",
           "react": "import { useEffect, useRef } from 'react';\nimport { report } from 'gworks';\n\nconst 지역 = ['서울', '경기', '부산', '대구'];\nconst 채널 = ['온라인', '앱', '전화', '제휴'];\nconst 분류 = ['의류', '식품', '가전', '리빙'];\nconst 분기 = ['1분기', '2분기', '3분기', '4분기'];\nconst data = [];\nlet n = 0;\nfor (const r of 지역) for (const c of 채널) for (const k of 분류) for (const q of 분기) {\n  n++;\n  data.push({ 지역: r, 채널: c, 분류: k, 분기: q,\n              매출: (n * 733) % 90 * 100000 + 1200000,\n              건수: (n * 37) % 140 + 12,\n              반품: (n * 11) % 9 });\n}\n\nconst options = {\n  data,\n  spec: { rows: ['지역'], cols: ['분기'], values: [{ key: '매출', agg: 'sum' }], chart: 'bar' },\n};\n\nexport default function Demo() {\n  const box = useRef(null);\n  useEffect(() => {\n    const report = report(box.current, options);\n    return () => report.destroy?.();\n  }, []);\n  return <div ref={box} style={{ height: 540 }} />;\n}",
           "vue": "import { onMounted, onBeforeUnmount, ref } from 'vue';\nimport { report } from 'gworks';\n\nconst 지역 = ['서울', '경기', '부산', '대구'];\nconst 채널 = ['온라인', '앱', '전화', '제휴'];\nconst 분류 = ['의류', '식품', '가전', '리빙'];\nconst 분기 = ['1분기', '2분기', '3분기', '4분기'];\nconst data = [];\nlet n = 0;\nfor (const r of 지역) for (const c of 채널) for (const k of 분류) for (const q of 분기) {\n  n++;\n  data.push({ 지역: r, 채널: c, 분류: k, 분기: q,\n              매출: (n * 733) % 90 * 100000 + 1200000,\n              건수: (n * 37) % 140 + 12,\n              반품: (n * 11) % 9 });\n}\n\nconst box = ref(null);\nlet report;\nconst options = {\n  data,\n  spec: { rows: ['지역'], cols: ['분기'], values: [{ key: '매출', agg: 'sum' }], chart: 'bar' },\n};\n\nonMounted(() => { report = report(box.value, options); });\nonBeforeUnmount(() => report?.destroy?.());\n\n// <template>\n//   <div ref=\"box\" :style=\"{ height: '540px' }\" />\n// </template>",
           "svelte": "import { onMount } from 'svelte';\nimport { report } from 'gworks';\n\nconst 지역 = ['서울', '경기', '부산', '대구'];\nconst 채널 = ['온라인', '앱', '전화', '제휴'];\nconst 분류 = ['의류', '식품', '가전', '리빙'];\nconst 분기 = ['1분기', '2분기', '3분기', '4분기'];\nconst data = [];\nlet n = 0;\nfor (const r of 지역) for (const c of 채널) for (const k of 분류) for (const q of 분기) {\n  n++;\n  data.push({ 지역: r, 채널: c, 분류: k, 분기: q,\n              매출: (n * 733) % 90 * 100000 + 1200000,\n              건수: (n * 37) % 140 + 12,\n              반품: (n * 11) % 9 });\n}\n\nlet box;\nconst options = {\n  data,\n  spec: { rows: ['지역'], cols: ['분기'], values: [{ key: '매출', agg: 'sum' }], chart: 'bar' },\n};\n\nonMount(() => {\n  const report = report(box, options);\n  return () => report.destroy?.();\n});\n\n// <div bind:this={box} style=\"height:540px\"></div>"
-        }
+        },
+        "widget": 540
       },
       {
         "h": "왜 축을 손에 쥐여 주나",
@@ -580,13 +615,13 @@
         "h": "해 보기",
         "md": "왼쪽 서랍에서 노드를 **끌어다 놓고**, 오른쪽 동그라미를 잡아 다음 노드로 **줄을 이어** 보라. 노드를 두 번 누르면 설정 판이 열린다. 위의 `▶ 실행` 을 누르면 순서대로 돌면서 **노드마다 상태**가 붙는다.\n\n⌘휠로 확대, 빈 곳을 끌면 화면이 움직인다. `Delete` 로 지우고 `⌘D` 로 복제한다.",
         "code": "const 흐름 = gworks.flow(el, {\n  value: {\n    nodes: [\n      { id: 'n1', kind: 'form', x: 40, y: 120, params: { source: '주문 접수' } },\n      { id: 'n2', kind: 'if', x: 280, y: 120, params: { left: '{{ 접수.금액 }}', op: '>', right: '300000' } },\n      { id: 'n3', kind: 'slack', x: 540, y: 56, params: { channel: '#영업', text: '큰 건 들어왔습니다' } },\n      { id: 'n4', kind: 'sheet', x: 540, y: 190, params: { tab: '접수', op: '줄 더하기' } },\n      { id: 'n5', kind: 'mail', x: 790, y: 120, params: { to: '{{ 접수.email }}', subject: '접수했습니다' } },\n    ],\n    edges: [\n      { id: 'e1', from: 'n1', to: 'n2' },\n      { id: 'e2', from: 'n2', fromPort: 0, to: 'n3' },\n      { id: 'e3', from: 'n2', fromPort: 1, to: 'n4' },\n      { id: 'e4', from: 'n3', to: 'n5' },\n      { id: 'e5', from: 'n4', to: 'n5' },\n    ],\n  },\n  onChange: (f) => log(el, '노드 ' + f.nodes.length + '개 · 줄 ' + f.edges.length + '개'),\n  onRunEnd: (r) => log(el, r.ok ? '다 돌았습니다' : '도중에 멈췄습니다'),\n});\ntoolbar(el, {\n  '실행': () => 흐름.run(), '맞춤': () => 흐름.fit(),\n  'HTTP 노드 놓기': () => 흐름.add('http', { x: 300, y: 330 }),\n});",
-        "preview": "ko-workflow-0.webp",
         "variants": {
           "ts": "import { flow } from 'gworks';\n\nconst 흐름 = flow(el, {\n  value: {\n    nodes: [\n      { id: 'n1', kind: 'form', x: 40, y: 120, params: { source: '주문 접수' } },\n      { id: 'n2', kind: 'if', x: 280, y: 120, params: { left: '{{ 접수.금액 }}', op: '>', right: '300000' } },\n      { id: 'n3', kind: 'slack', x: 540, y: 56, params: { channel: '#영업', text: '큰 건 들어왔습니다' } },\n      { id: 'n4', kind: 'sheet', x: 540, y: 190, params: { tab: '접수', op: '줄 더하기' } },\n      { id: 'n5', kind: 'mail', x: 790, y: 120, params: { to: '{{ 접수.email }}', subject: '접수했습니다' } },\n    ],\n    edges: [\n      { id: 'e1', from: 'n1', to: 'n2' },\n      { id: 'e2', from: 'n2', fromPort: 0, to: 'n3' },\n      { id: 'e3', from: 'n2', fromPort: 1, to: 'n4' },\n      { id: 'e4', from: 'n3', to: 'n5' },\n      { id: 'e5', from: 'n4', to: 'n5' },\n    ],\n  },\n});",
           "react": "import { useEffect, useRef } from 'react';\nimport { flow } from 'gworks';\n\nconst options = {\n  value: {\n    nodes: [\n      { id: 'n1', kind: 'form', x: 40, y: 120, params: { source: '주문 접수' } },\n      { id: 'n2', kind: 'if', x: 280, y: 120, params: { left: '{{ 접수.금액 }}', op: '>', right: '300000' } },\n      { id: 'n3', kind: 'slack', x: 540, y: 56, params: { channel: '#영업', text: '큰 건 들어왔습니다' } },\n      { id: 'n4', kind: 'sheet', x: 540, y: 190, params: { tab: '접수', op: '줄 더하기' } },\n      { id: 'n5', kind: 'mail', x: 790, y: 120, params: { to: '{{ 접수.email }}', subject: '접수했습니다' } },\n    ],\n    edges: [\n      { id: 'e1', from: 'n1', to: 'n2' },\n      { id: 'e2', from: 'n2', fromPort: 0, to: 'n3' },\n      { id: 'e3', from: 'n2', fromPort: 1, to: 'n4' },\n      { id: 'e4', from: 'n3', to: 'n5' },\n      { id: 'e5', from: 'n4', to: 'n5' },\n    ],\n  },\n};\n\nexport default function Demo() {\n  const box = useRef(null);\n  useEffect(() => {\n    const 흐름 = flow(box.current, options);\n    return () => 흐름.destroy?.();\n  }, []);\n  return <div ref={box} style={{ height: 560 }} />;\n}",
           "vue": "import { onMounted, onBeforeUnmount, ref } from 'vue';\nimport { flow } from 'gworks';\n\nconst box = ref(null);\nlet 흐름;\nconst options = {\n  value: {\n    nodes: [\n      { id: 'n1', kind: 'form', x: 40, y: 120, params: { source: '주문 접수' } },\n      { id: 'n2', kind: 'if', x: 280, y: 120, params: { left: '{{ 접수.금액 }}', op: '>', right: '300000' } },\n      { id: 'n3', kind: 'slack', x: 540, y: 56, params: { channel: '#영업', text: '큰 건 들어왔습니다' } },\n      { id: 'n4', kind: 'sheet', x: 540, y: 190, params: { tab: '접수', op: '줄 더하기' } },\n      { id: 'n5', kind: 'mail', x: 790, y: 120, params: { to: '{{ 접수.email }}', subject: '접수했습니다' } },\n    ],\n    edges: [\n      { id: 'e1', from: 'n1', to: 'n2' },\n      { id: 'e2', from: 'n2', fromPort: 0, to: 'n3' },\n      { id: 'e3', from: 'n2', fromPort: 1, to: 'n4' },\n      { id: 'e4', from: 'n3', to: 'n5' },\n      { id: 'e5', from: 'n4', to: 'n5' },\n    ],\n  },\n};\n\nonMounted(() => { 흐름 = flow(box.value, options); });\nonBeforeUnmount(() => 흐름?.destroy?.());\n\n// <template>\n//   <div ref=\"box\" :style=\"{ height: '560px' }\" />\n// </template>",
           "svelte": "import { onMount } from 'svelte';\nimport { flow } from 'gworks';\n\nlet box;\nconst options = {\n  value: {\n    nodes: [\n      { id: 'n1', kind: 'form', x: 40, y: 120, params: { source: '주문 접수' } },\n      { id: 'n2', kind: 'if', x: 280, y: 120, params: { left: '{{ 접수.금액 }}', op: '>', right: '300000' } },\n      { id: 'n3', kind: 'slack', x: 540, y: 56, params: { channel: '#영업', text: '큰 건 들어왔습니다' } },\n      { id: 'n4', kind: 'sheet', x: 540, y: 190, params: { tab: '접수', op: '줄 더하기' } },\n      { id: 'n5', kind: 'mail', x: 790, y: 120, params: { to: '{{ 접수.email }}', subject: '접수했습니다' } },\n    ],\n    edges: [\n      { id: 'e1', from: 'n1', to: 'n2' },\n      { id: 'e2', from: 'n2', fromPort: 0, to: 'n3' },\n      { id: 'e3', from: 'n2', fromPort: 1, to: 'n4' },\n      { id: 'e4', from: 'n3', to: 'n5' },\n      { id: 'e5', from: 'n4', to: 'n5' },\n    ],\n  },\n};\n\nonMount(() => {\n  const 흐름 = flow(box, options);\n  return () => 흐름.destroy?.();\n});\n\n// <div bind:this={box} style=\"height:560px\"></div>"
-        }
+        },
+        "widget": 560
       },
       {
         "h": "놓을 수 있는 것",
@@ -669,26 +704,26 @@
       {
         "h": "해 보기",
         "md": "아래 예시를 눌러 보거나 직접 물어보라. 답은 **한 글자씩 흘러 나온다**. 아래 `보는 자료` 칩을 끄면 그 자료는 정말로 안 넘어간다.",
-        "code": "const 답 = {\n  '이번 달 매출': '**3월 매출은 1억 2,400만 원**입니다. 지난달보다 8.2% 늘었습니다.\\n\\n- 온라인 7,800만 원 (63%)\\n- 매장 4,600만 원 (37%)\\n\\n가장 많이 팔린 것은 `정기권 6개월` 입니다.',\n  '재고': '재고가 20개 아래인 품목은 **네 가지**입니다.\\n\\n1. 교체용 필터 — 12개\\n2. 휴대용 거치대 — 15개\\n3. 보관 가방 — 18개\\n4. 충전 어댑터 — 19개\\n\\n> 필터는 주문에서 입고까지 보통 2주 걸립니다.',\n};\nconst chat = gworks.chat(el, {\n  title: '업무 도우미', subtitle: '표와 문서를 보고 답합니다',\n  greeting: '무엇을 도와드릴까요?',\n  sources: [\n    { id: 's1', label: '매출 표', hint: '2026년 1월~3월' },\n    { id: 's2', label: '재고 표', hint: '어제 07:00 기준' },\n    { id: 's3', label: '사내 규정', hint: 'PDF 14쪽' },\n  ],\n  starters: [\n    { label: '이번 달 매출', about: '지난달과 견줘서', icon: '📈' },\n    { label: '재고', about: '20개 아래인 것', icon: '📦' },\n    { label: '연차 규정 알려 줘', about: '사내 규정에서', icon: '📄' },\n  ],\n  ask: async function* (물음, ctx) {\n    const 찾음 = Object.keys(답).find((k) => 물음.includes(k));\n    const 글 = 찾음 ? 답[찾음] : '**' + ctx.sources.map((s) => s.label).join(', ') + '** 에서는 못 찾았습니다.';\n    for (const 조각 of 글.match(/.{1,4}/gs)) {\n      await new Promise((r) => setTimeout(r, 16));\n      yield 조각;\n    }\n    // 글자 말고 덩어리를 흘리면 근거와 이어 묻기가 같이 붙는다\n    yield { sources: ctx.sources.slice(0, 2), next: ['지난달과 견줘 줘', '매장별로 나눠 줘'] };\n  },\n});\ntoolbar(el, {\n  '알림 넣기': () => chat.say('새 접수가 3건 들어왔습니다.', [{ label: '접수 표' }]),\n  '새 대화': () => chat.clear(),\n});",
-        "preview": "ko-chat-0.webp",
+        "code": "const 답 = {\n  '이번 달 매출': '**3월 매출은 1억 2,400만 원**입니다. 지난달보다 8.2% 늘었습니다.\\n\\n- 온라인 7,800만 원 (63%)\\n- 매장 4,600만 원 (37%)\\n\\n가장 많이 팔린 것은 `정기권 6개월` 입니다.',\n  '재고': '재고가 20개 아래인 품목은 **네 가지**입니다.\\n\\n1. 교체용 필터 — 12개\\n2. 휴대용 거치대 — 15개\\n3. 보관 가방 — 18개\\n4. 충전 어댑터 — 19개\\n\\n> 필터는 주문에서 입고까지 보통 2주 걸립니다.',\n};\nconst chat = gworks.chat(el, {\n  skin: 'dark', title: '업무 도우미', subtitle: '표와 문서를 보고 답합니다',\n  greeting: '무엇을 도와드릴까요?',\n  sources: [\n    { id: 's1', label: '매출 표', hint: '2026년 1월~3월' },\n    { id: 's2', label: '재고 표', hint: '어제 07:00 기준' },\n    { id: 's3', label: '사내 규정', hint: 'PDF 14쪽' },\n  ],\n  starters: [\n    { label: '이번 달 매출', about: '지난달과 견줘서', icon: '📈' },\n    { label: '재고', about: '20개 아래인 것', icon: '📦' },\n    { label: '연차 규정 알려 줘', about: '사내 규정에서', icon: '📄' },\n  ],\n  ask: async function* (물음, ctx) {\n    const 찾음 = Object.keys(답).find((k) => 물음.includes(k));\n    const 글 = 찾음 ? 답[찾음] : '**' + ctx.sources.map((s) => s.label).join(', ') + '** 에서는 못 찾았습니다.';\n    for (const 조각 of 글.match(/.{1,4}/gs)) {\n      await new Promise((r) => setTimeout(r, 16));\n      yield 조각;\n    }\n    // 글자 말고 덩어리를 흘리면 근거와 이어 묻기가 같이 붙는다\n    yield { sources: ctx.sources.slice(0, 2), next: ['지난달과 견줘 줘', '매장별로 나눠 줘'] };\n  },\n});\ntoolbar(el, {\n  '알림 넣기': () => chat.say('새 접수가 3건 들어왔습니다.', [{ label: '접수 표' }]),\n  '새 대화': () => chat.clear(),\n});",
         "variants": {
           "ts": "import { chat } from 'gworks';\n\nconst 답 = {\n  '이번 달 매출': '**3월 매출은 1억 2,400만 원**입니다. 지난달보다 8.2% 늘었습니다.\\n\\n- 온라인 7,800만 원 (63%)\\n- 매장 4,600만 원 (37%)\\n\\n가장 많이 팔린 것은 `정기권 6개월` 입니다.',\n  '재고': '재고가 20개 아래인 품목은 **네 가지**입니다.\\n\\n1. 교체용 필터 — 12개\\n2. 휴대용 거치대 — 15개\\n3. 보관 가방 — 18개\\n4. 충전 어댑터 — 19개\\n\\n> 필터는 주문에서 입고까지 보통 2주 걸립니다.',\n};\n\nconst chat = chat(el, {\n  title: '업무 도우미', subtitle: '표와 문서를 보고 답합니다',\n  greeting: '무엇을 도와드릴까요?',\n  sources: [\n    { id: 's1', label: '매출 표', hint: '2026년 1월~3월' },\n    { id: 's2', label: '재고 표', hint: '어제 07:00 기준' },\n    { id: 's3', label: '사내 규정', hint: 'PDF 14쪽' },\n  ],\n  starters: [\n    { label: '이번 달 매출', about: '지난달과 견줘서', icon: '📈' },\n    { label: '재고', about: '20개 아래인 것', icon: '📦' },\n    { label: '연차 규정 알려 줘', about: '사내 규정에서', icon: '📄' },\n  ],\n  ask: async function* (물음, ctx) {\n    const 찾음 = Object.keys(답).find((k) => 물음.includes(k));\n    const 글 = 찾음 ? 답[찾음] : '**' + ctx.sources.map((s) => s.label).join(', ') + '** 에서는 못 찾았습니다.';\n    for (const 조각 of 글.match(/.{1,4}/gs)) {\n      await new Promise((r) => setTimeout(r, 16));\n      yield 조각;\n    }\n    // 글자 말고 덩어리를 흘리면 근거와 이어 묻기가 같이 붙는다\n    yield { sources: ctx.sources.slice(0, 2), next: ['지난달과 견줘 줘', '매장별로 나눠 줘'] };\n  },\n});",
           "react": "import { useEffect, useRef } from 'react';\nimport { chat } from 'gworks';\n\nconst 답 = {\n  '이번 달 매출': '**3월 매출은 1억 2,400만 원**입니다. 지난달보다 8.2% 늘었습니다.\\n\\n- 온라인 7,800만 원 (63%)\\n- 매장 4,600만 원 (37%)\\n\\n가장 많이 팔린 것은 `정기권 6개월` 입니다.',\n  '재고': '재고가 20개 아래인 품목은 **네 가지**입니다.\\n\\n1. 교체용 필터 — 12개\\n2. 휴대용 거치대 — 15개\\n3. 보관 가방 — 18개\\n4. 충전 어댑터 — 19개\\n\\n> 필터는 주문에서 입고까지 보통 2주 걸립니다.',\n};\n\nconst options = {\n  title: '업무 도우미', subtitle: '표와 문서를 보고 답합니다',\n  greeting: '무엇을 도와드릴까요?',\n  sources: [\n    { id: 's1', label: '매출 표', hint: '2026년 1월~3월' },\n    { id: 's2', label: '재고 표', hint: '어제 07:00 기준' },\n    { id: 's3', label: '사내 규정', hint: 'PDF 14쪽' },\n  ],\n  starters: [\n    { label: '이번 달 매출', about: '지난달과 견줘서', icon: '📈' },\n    { label: '재고', about: '20개 아래인 것', icon: '📦' },\n    { label: '연차 규정 알려 줘', about: '사내 규정에서', icon: '📄' },\n  ],\n  ask: async function* (물음, ctx) {\n    const 찾음 = Object.keys(답).find((k) => 물음.includes(k));\n    const 글 = 찾음 ? 답[찾음] : '**' + ctx.sources.map((s) => s.label).join(', ') + '** 에서는 못 찾았습니다.';\n    for (const 조각 of 글.match(/.{1,4}/gs)) {\n      await new Promise((r) => setTimeout(r, 16));\n      yield 조각;\n    }\n    // 글자 말고 덩어리를 흘리면 근거와 이어 묻기가 같이 붙는다\n    yield { sources: ctx.sources.slice(0, 2), next: ['지난달과 견줘 줘', '매장별로 나눠 줘'] };\n  },\n};\n\nexport default function Demo() {\n  const box = useRef(null);\n  useEffect(() => {\n    const chat = chat(box.current, options);\n    return () => chat.destroy?.();\n  }, []);\n  return <div ref={box} style={{ height: 560 }} />;\n}",
           "vue": "import { onMounted, onBeforeUnmount, ref } from 'vue';\nimport { chat } from 'gworks';\n\nconst 답 = {\n  '이번 달 매출': '**3월 매출은 1억 2,400만 원**입니다. 지난달보다 8.2% 늘었습니다.\\n\\n- 온라인 7,800만 원 (63%)\\n- 매장 4,600만 원 (37%)\\n\\n가장 많이 팔린 것은 `정기권 6개월` 입니다.',\n  '재고': '재고가 20개 아래인 품목은 **네 가지**입니다.\\n\\n1. 교체용 필터 — 12개\\n2. 휴대용 거치대 — 15개\\n3. 보관 가방 — 18개\\n4. 충전 어댑터 — 19개\\n\\n> 필터는 주문에서 입고까지 보통 2주 걸립니다.',\n};\n\nconst box = ref(null);\nlet chat;\nconst options = {\n  title: '업무 도우미', subtitle: '표와 문서를 보고 답합니다',\n  greeting: '무엇을 도와드릴까요?',\n  sources: [\n    { id: 's1', label: '매출 표', hint: '2026년 1월~3월' },\n    { id: 's2', label: '재고 표', hint: '어제 07:00 기준' },\n    { id: 's3', label: '사내 규정', hint: 'PDF 14쪽' },\n  ],\n  starters: [\n    { label: '이번 달 매출', about: '지난달과 견줘서', icon: '📈' },\n    { label: '재고', about: '20개 아래인 것', icon: '📦' },\n    { label: '연차 규정 알려 줘', about: '사내 규정에서', icon: '📄' },\n  ],\n  ask: async function* (물음, ctx) {\n    const 찾음 = Object.keys(답).find((k) => 물음.includes(k));\n    const 글 = 찾음 ? 답[찾음] : '**' + ctx.sources.map((s) => s.label).join(', ') + '** 에서는 못 찾았습니다.';\n    for (const 조각 of 글.match(/.{1,4}/gs)) {\n      await new Promise((r) => setTimeout(r, 16));\n      yield 조각;\n    }\n    // 글자 말고 덩어리를 흘리면 근거와 이어 묻기가 같이 붙는다\n    yield { sources: ctx.sources.slice(0, 2), next: ['지난달과 견줘 줘', '매장별로 나눠 줘'] };\n  },\n};\n\nonMounted(() => { chat = chat(box.value, options); });\nonBeforeUnmount(() => chat?.destroy?.());\n\n// <template>\n//   <div ref=\"box\" :style=\"{ height: '560px' }\" />\n// </template>",
           "svelte": "import { onMount } from 'svelte';\nimport { chat } from 'gworks';\n\nconst 답 = {\n  '이번 달 매출': '**3월 매출은 1억 2,400만 원**입니다. 지난달보다 8.2% 늘었습니다.\\n\\n- 온라인 7,800만 원 (63%)\\n- 매장 4,600만 원 (37%)\\n\\n가장 많이 팔린 것은 `정기권 6개월` 입니다.',\n  '재고': '재고가 20개 아래인 품목은 **네 가지**입니다.\\n\\n1. 교체용 필터 — 12개\\n2. 휴대용 거치대 — 15개\\n3. 보관 가방 — 18개\\n4. 충전 어댑터 — 19개\\n\\n> 필터는 주문에서 입고까지 보통 2주 걸립니다.',\n};\n\nlet box;\nconst options = {\n  title: '업무 도우미', subtitle: '표와 문서를 보고 답합니다',\n  greeting: '무엇을 도와드릴까요?',\n  sources: [\n    { id: 's1', label: '매출 표', hint: '2026년 1월~3월' },\n    { id: 's2', label: '재고 표', hint: '어제 07:00 기준' },\n    { id: 's3', label: '사내 규정', hint: 'PDF 14쪽' },\n  ],\n  starters: [\n    { label: '이번 달 매출', about: '지난달과 견줘서', icon: '📈' },\n    { label: '재고', about: '20개 아래인 것', icon: '📦' },\n    { label: '연차 규정 알려 줘', about: '사내 규정에서', icon: '📄' },\n  ],\n  ask: async function* (물음, ctx) {\n    const 찾음 = Object.keys(답).find((k) => 물음.includes(k));\n    const 글 = 찾음 ? 답[찾음] : '**' + ctx.sources.map((s) => s.label).join(', ') + '** 에서는 못 찾았습니다.';\n    for (const 조각 of 글.match(/.{1,4}/gs)) {\n      await new Promise((r) => setTimeout(r, 16));\n      yield 조각;\n    }\n    // 글자 말고 덩어리를 흘리면 근거와 이어 묻기가 같이 붙는다\n    yield { sources: ctx.sources.slice(0, 2), next: ['지난달과 견줘 줘', '매장별로 나눠 줘'] };\n  },\n};\n\nonMount(() => {\n  const chat = chat(box, options);\n  return () => chat.destroy?.();\n});\n\n// <div bind:this={box} style=\"height:560px\"></div>"
-        }
+        },
+        "widget": 560
       },
       {
         "h": "겉모습 네 가지",
         "md": "마크업은 같고 **클래스 하나만** 다르다. 위 단추로 바꿔 보라.\n\n`plain` 은 답을 글처럼 흘려 긴 답을 읽기 좋고, `bubble` 은 짧게 주고받는 상담창, `compact` 는 이름이 앞에 오는 업무 채널, `dark` 는 야간 근무용이다. 브랜드 색은 `accent` 하나로 바꾼다.",
-        "code": "let chat;\nconst 겉모습 = ['plain', 'bubble', 'compact', 'dark'];\nconst 보기 = (skin) => {\n  chat?.destroy();\n  chat = gworks.chat(el, {\n    skin,\n    title: '업무 도우미', names: { me: '나', bot: '도우미' },\n    value: [\n      { id: 'm1', role: 'me', text: '이번 주 주문 몇 건이야?', at: Date.now() - 90000 },\n      { id: 'm2', role: 'bot', at: Date.now() - 80000,\n        text: '이번 주 주문은 **128건**입니다. 지난주보다 12건 늘었습니다.',\n        sources: [{ label: '주문 표' }], next: ['매장별로 나눠 줘'] },\n    ],\n  });\n};\n보기('plain');\ntoolbar(el, Object.fromEntries(겉모습.map((s) => [s, () => 보기(s)])));",
-        "preview": "ko-chat-1.webp",
+        "code": "let chat;\nconst 겉모습 = ['plain', 'bubble', 'compact', 'dark'];\nconst 보기 = (skin) => {\n  chat?.destroy();\n  chat = gworks.chat(el, {\n      skin,\n    title: '업무 도우미', names: { me: '나', bot: '도우미' },\n    value: [\n      { id: 'm1', role: 'me', text: '이번 주 주문 몇 건이야?', at: Date.now() - 90000 },\n      { id: 'm2', role: 'bot', at: Date.now() - 80000,\n        text: '이번 주 주문은 **128건**입니다. 지난주보다 12건 늘었습니다.',\n        sources: [{ label: '주문 표' }], next: ['매장별로 나눠 줘'] },\n    ],\n  });\n};\n보기('dark');\ntoolbar(el, Object.fromEntries(겉모습.map((s) => [s, () => 보기(s)])));",
         "variants": {
           "ts": "import { chat } from 'gworks';\n\nlet chat;\nconst 겉모습 = ['plain', 'bubble', 'compact', 'dark'];\nconst 보기 = (skin) => {\n  chat?.destroy();\n  chat =\n\nconst grid = chat(el, {\n    skin,\n    title: '업무 도우미', names: { me: '나', bot: '도우미' },\n    value: [\n      { id: 'm1', role: 'me', text: '이번 주 주문 몇 건이야?', at: Date.now() - 90000 },\n      { id: 'm2', role: 'bot', at: Date.now() - 80000,\n        text: '이번 주 주문은 **128건**입니다. 지난주보다 12건 늘었습니다.',\n        sources: [{ label: '주문 표' }], next: ['매장별로 나눠 줘'] },\n    ],\n  });\n\n};\n보기('plain');\ntoolbar(el, Object.fromEntries(겉모습.map((s) => [s, () => 보기(s)])));",
           "react": "import { useEffect, useRef } from 'react';\nimport { chat } from 'gworks';\n\nlet chat;\nconst 겉모습 = ['plain', 'bubble', 'compact', 'dark'];\nconst 보기 = (skin) => {\n  chat?.destroy();\n  chat =\n\nconst options = {\n    skin,\n    title: '업무 도우미', names: { me: '나', bot: '도우미' },\n    value: [\n      { id: 'm1', role: 'me', text: '이번 주 주문 몇 건이야?', at: Date.now() - 90000 },\n      { id: 'm2', role: 'bot', at: Date.now() - 80000,\n        text: '이번 주 주문은 **128건**입니다. 지난주보다 12건 늘었습니다.',\n        sources: [{ label: '주문 표' }], next: ['매장별로 나눠 줘'] },\n    ],\n  };\n\nexport default function Demo() {\n  const box = useRef(null);\n  useEffect(() => {\n    const grid = chat(box.current, options);\n    return () => grid.destroy?.();\n  }, []);\n  return <div ref={box} style={{ height: 520 }} />;\n}\n\n};\n보기('plain');\ntoolbar(el, Object.fromEntries(겉모습.map((s) => [s, () => 보기(s)])));",
           "vue": "import { onMounted, onBeforeUnmount, ref } from 'vue';\nimport { chat } from 'gworks';\n\nlet chat;\nconst 겉모습 = ['plain', 'bubble', 'compact', 'dark'];\nconst 보기 = (skin) => {\n  chat?.destroy();\n  chat =\n\nconst box = ref(null);\nlet grid;\nconst options = {\n    skin,\n    title: '업무 도우미', names: { me: '나', bot: '도우미' },\n    value: [\n      { id: 'm1', role: 'me', text: '이번 주 주문 몇 건이야?', at: Date.now() - 90000 },\n      { id: 'm2', role: 'bot', at: Date.now() - 80000,\n        text: '이번 주 주문은 **128건**입니다. 지난주보다 12건 늘었습니다.',\n        sources: [{ label: '주문 표' }], next: ['매장별로 나눠 줘'] },\n    ],\n  };\n\nonMounted(() => { grid = chat(box.value, options); });\nonBeforeUnmount(() => grid?.destroy?.());\n\n// <template>\n//   <div ref=\"box\" :style=\"{ height: '520px' }\" />\n// </template>\n\n};\n보기('plain');\ntoolbar(el, Object.fromEntries(겉모습.map((s) => [s, () => 보기(s)])));",
           "svelte": "import { onMount } from 'svelte';\nimport { chat } from 'gworks';\n\nlet chat;\nconst 겉모습 = ['plain', 'bubble', 'compact', 'dark'];\nconst 보기 = (skin) => {\n  chat?.destroy();\n  chat =\n\nlet box;\nconst options = {\n    skin,\n    title: '업무 도우미', names: { me: '나', bot: '도우미' },\n    value: [\n      { id: 'm1', role: 'me', text: '이번 주 주문 몇 건이야?', at: Date.now() - 90000 },\n      { id: 'm2', role: 'bot', at: Date.now() - 80000,\n        text: '이번 주 주문은 **128건**입니다. 지난주보다 12건 늘었습니다.',\n        sources: [{ label: '주문 표' }], next: ['매장별로 나눠 줘'] },\n    ],\n  };\n\nonMount(() => {\n  const grid = chat(box, options);\n  return () => grid.destroy?.();\n});\n\n// <div bind:this={box} style=\"height:520px\"></div>\n\n};\n보기('plain');\ntoolbar(el, Object.fromEntries(겉모습.map((s) => [s, () => 보기(s)])));"
-        }
+        },
+        "widget": 520
       },
       {
         "h": "들어오는 글은 남이 쓴 글이다",
@@ -748,13 +783,13 @@
         "h": "해 보기",
         "md": "빈 칸을 **눌러** 일정을 넣고, 일정을 **끌어서 다른 날로 옮겨** 보라. **이틀 이상 가는 일정은 한 막대로 이어진다.** 모달에서 `반복` 과 `갈래` 를 정할 수 있고, 위쪽 갈래 단추로 걸러 볼 수 있다.\n\n모달은 `Esc` 로 닫고 `⌘Enter` 로 저장한다.",
         "code": "const 오늘 = new Date(); 오늘.setHours(0, 0, 0, 0);\nconst T = 오늘.getTime();\nconst H = 3600000, D = 86400000;\nconst cal = gworks.calendar(el, {\n  view: 'month',\n  categories: [\n    { id: 'meet', label: '회의', color: '#4f46e5' },\n    { id: 'trip', label: '출장', color: '#d97706' },\n    { id: 'off', label: '휴가', color: '#16a34a' },\n    { id: 'due', label: '마감', color: '#db2777' },\n  ],\n  events: [\n    { id: 'e1', title: '주간 회의', start: T + 10 * H, end: T + 11 * H, category: 'meet', color: '#4f46e5',\n      repeat: { every: 'week', byWeekday: [1] } },\n    { id: 'e2', title: '디자인 리뷰', start: T + 14 * H, end: T + 15.5 * H, category: 'meet', color: '#4f46e5' },\n    { id: 'e3', title: '지방 출장', start: T + 2 * D, end: T + 5 * D, allDay: true, category: 'trip', color: '#d97706' },\n    { id: 'e4', title: '여름 휴가', start: T + 9 * D, end: T + 14 * D, allDay: true, category: 'off', color: '#16a34a' },\n    { id: 'e5', title: '월간 보고', start: T + 5 * D + 9 * H, end: T + 5 * D + 10 * H, category: 'due', color: '#db2777',\n      repeat: { every: 'month' } },\n    { id: 'e6', title: '점검', start: T - 2 * D + 16 * H, end: T - 2 * D + 17 * H, category: 'meet', color: '#4f46e5' },\n  ],\n  onChange: (all, ch) => log(el, ch.type + ' · ' + ch.event.title + ' · 모두 ' + all.length + '개'),\n});\ntoolbar(el, {\n  '월': () => cal.setView('month'), '주': () => cal.setView('week'), '연': () => cal.setView('year'),\n  '오늘': () => cal.goto(), '일정 추가': () => cal.add(),\n});",
-        "preview": "ko-calendar-0.webp",
         "variants": {
           "ts": "import { calendar } from 'gworks';\n\nconst 오늘 = new Date(); 오늘.setHours(0, 0, 0, 0);\nconst T = 오늘.getTime();\nconst H = 3600000, D = 86400000;\n\nconst cal = calendar(el, {\n  view: 'month',\n  categories: [\n    { id: 'meet', label: '회의', color: '#4f46e5' },\n    { id: 'trip', label: '출장', color: '#d97706' },\n    { id: 'off', label: '휴가', color: '#16a34a' },\n    { id: 'due', label: '마감', color: '#db2777' },\n  ],\n  events: [\n    { id: 'e1', title: '주간 회의', start: T + 10 * H, end: T + 11 * H, category: 'meet', color: '#4f46e5',\n      repeat: { every: 'week', byWeekday: [1] } },\n    { id: 'e2', title: '디자인 리뷰', start: T + 14 * H, end: T + 15.5 * H, category: 'meet', color: '#4f46e5' },\n    { id: 'e3', title: '지방 출장', start: T + 2 * D, end: T + 5 * D, allDay: true, category: 'trip', color: '#d97706' },\n    { id: 'e4', title: '여름 휴가', start: T + 9 * D, end: T + 14 * D, allDay: true, category: 'off', color: '#16a34a' },\n    { id: 'e5', title: '월간 보고', start: T + 5 * D + 9 * H, end: T + 5 * D + 10 * H, category: 'due', color: '#db2777',\n      repeat: { every: 'month' } },\n    { id: 'e6', title: '점검', start: T - 2 * D + 16 * H, end: T - 2 * D + 17 * H, category: 'meet', color: '#4f46e5' },\n  ],\n});",
           "react": "import { useEffect, useRef } from 'react';\nimport { calendar } from 'gworks';\n\nconst 오늘 = new Date(); 오늘.setHours(0, 0, 0, 0);\nconst T = 오늘.getTime();\nconst H = 3600000, D = 86400000;\n\nconst options = {\n  view: 'month',\n  categories: [\n    { id: 'meet', label: '회의', color: '#4f46e5' },\n    { id: 'trip', label: '출장', color: '#d97706' },\n    { id: 'off', label: '휴가', color: '#16a34a' },\n    { id: 'due', label: '마감', color: '#db2777' },\n  ],\n  events: [\n    { id: 'e1', title: '주간 회의', start: T + 10 * H, end: T + 11 * H, category: 'meet', color: '#4f46e5',\n      repeat: { every: 'week', byWeekday: [1] } },\n    { id: 'e2', title: '디자인 리뷰', start: T + 14 * H, end: T + 15.5 * H, category: 'meet', color: '#4f46e5' },\n    { id: 'e3', title: '지방 출장', start: T + 2 * D, end: T + 5 * D, allDay: true, category: 'trip', color: '#d97706' },\n    { id: 'e4', title: '여름 휴가', start: T + 9 * D, end: T + 14 * D, allDay: true, category: 'off', color: '#16a34a' },\n    { id: 'e5', title: '월간 보고', start: T + 5 * D + 9 * H, end: T + 5 * D + 10 * H, category: 'due', color: '#db2777',\n      repeat: { every: 'month' } },\n    { id: 'e6', title: '점검', start: T - 2 * D + 16 * H, end: T - 2 * D + 17 * H, category: 'meet', color: '#4f46e5' },\n  ],\n};\n\nexport default function Demo() {\n  const box = useRef(null);\n  useEffect(() => {\n    const cal = calendar(box.current, options);\n    return () => cal.destroy?.();\n  }, []);\n  return <div ref={box} style={{ height: 620 }} />;\n}",
           "vue": "import { onMounted, onBeforeUnmount, ref } from 'vue';\nimport { calendar } from 'gworks';\n\nconst 오늘 = new Date(); 오늘.setHours(0, 0, 0, 0);\nconst T = 오늘.getTime();\nconst H = 3600000, D = 86400000;\n\nconst box = ref(null);\nlet cal;\nconst options = {\n  view: 'month',\n  categories: [\n    { id: 'meet', label: '회의', color: '#4f46e5' },\n    { id: 'trip', label: '출장', color: '#d97706' },\n    { id: 'off', label: '휴가', color: '#16a34a' },\n    { id: 'due', label: '마감', color: '#db2777' },\n  ],\n  events: [\n    { id: 'e1', title: '주간 회의', start: T + 10 * H, end: T + 11 * H, category: 'meet', color: '#4f46e5',\n      repeat: { every: 'week', byWeekday: [1] } },\n    { id: 'e2', title: '디자인 리뷰', start: T + 14 * H, end: T + 15.5 * H, category: 'meet', color: '#4f46e5' },\n    { id: 'e3', title: '지방 출장', start: T + 2 * D, end: T + 5 * D, allDay: true, category: 'trip', color: '#d97706' },\n    { id: 'e4', title: '여름 휴가', start: T + 9 * D, end: T + 14 * D, allDay: true, category: 'off', color: '#16a34a' },\n    { id: 'e5', title: '월간 보고', start: T + 5 * D + 9 * H, end: T + 5 * D + 10 * H, category: 'due', color: '#db2777',\n      repeat: { every: 'month' } },\n    { id: 'e6', title: '점검', start: T - 2 * D + 16 * H, end: T - 2 * D + 17 * H, category: 'meet', color: '#4f46e5' },\n  ],\n};\n\nonMounted(() => { cal = calendar(box.value, options); });\nonBeforeUnmount(() => cal?.destroy?.());\n\n// <template>\n//   <div ref=\"box\" :style=\"{ height: '620px' }\" />\n// </template>",
           "svelte": "import { onMount } from 'svelte';\nimport { calendar } from 'gworks';\n\nconst 오늘 = new Date(); 오늘.setHours(0, 0, 0, 0);\nconst T = 오늘.getTime();\nconst H = 3600000, D = 86400000;\n\nlet box;\nconst options = {\n  view: 'month',\n  categories: [\n    { id: 'meet', label: '회의', color: '#4f46e5' },\n    { id: 'trip', label: '출장', color: '#d97706' },\n    { id: 'off', label: '휴가', color: '#16a34a' },\n    { id: 'due', label: '마감', color: '#db2777' },\n  ],\n  events: [\n    { id: 'e1', title: '주간 회의', start: T + 10 * H, end: T + 11 * H, category: 'meet', color: '#4f46e5',\n      repeat: { every: 'week', byWeekday: [1] } },\n    { id: 'e2', title: '디자인 리뷰', start: T + 14 * H, end: T + 15.5 * H, category: 'meet', color: '#4f46e5' },\n    { id: 'e3', title: '지방 출장', start: T + 2 * D, end: T + 5 * D, allDay: true, category: 'trip', color: '#d97706' },\n    { id: 'e4', title: '여름 휴가', start: T + 9 * D, end: T + 14 * D, allDay: true, category: 'off', color: '#16a34a' },\n    { id: 'e5', title: '월간 보고', start: T + 5 * D + 9 * H, end: T + 5 * D + 10 * H, category: 'due', color: '#db2777',\n      repeat: { every: 'month' } },\n    { id: 'e6', title: '점검', start: T - 2 * D + 16 * H, end: T - 2 * D + 17 * H, category: 'meet', color: '#4f46e5' },\n  ],\n};\n\nonMount(() => {\n  const cal = calendar(box, options);\n  return () => cal.destroy?.();\n});\n\n// <div bind:this={box} style=\"height:620px\"></div>"
-        }
+        },
+        "widget": 620
       },
       {
         "h": "여러 날 일정은 한 막대로",
@@ -854,25 +889,25 @@
         "h": "해 보기",
         "md": "막대를 **끌어 옮기고**, 양 끝을 잡아 늘려 보라. 하루 단위로 딱 떨어지게 붙는다. 위 단추로 눈금(일·주·월·분기)을 바꿔도 **보던 자리**는 그대로다.",
         "code": "const DAY = 86400000;\nconst 오늘 = new Date(); 오늘.setHours(0, 0, 0, 0);\nconst T = 오늘.getTime();\nconst 팀 = [\n  ['기획', '박서연'], ['디자인', '이준호'], ['프론트', '김하늘'],\n  ['백엔드', '정민우'], ['QA', '한소영'], ['배포', '오세진'],\n];\nconst rows = 팀.map((t, i) => ({ id: 'r' + i, label: t[0], sub: t[1] }));\nconst 일감 = [\n  ['요구 정리', 0, 5], ['화면 설계', 3, 9], ['시안', 6, 13],\n  ['컴포넌트', 10, 22], ['API 설계', 8, 16], ['서버 구현', 14, 28],\n  ['통합 시험', 26, 34], ['회귀 시험', 30, 37], ['스테이징', 35, 39], ['운영 배포', 38, 41],\n];\nconst tasks = 일감.map((t, i) => ({\n  id: 't' + i, rowId: 'r' + (i % 6), label: t[0],\n  start: T + (t[1] - 6) * DAY, end: T + (t[2] - 6) * DAY,\n  progress: Math.min(1, Math.max(0, (0 - (t[1] - 6)) / (t[2] - t[1]))),\n  deps: i > 0 ? ['t' + (i - 1)] : [],\n}));\nconst gantt = gworks.gantt(el, {\n  rows, tasks, scale: 'day',\n  onChange: (t) => log(el, t.label + ' → ' + new Date(t.start).toLocaleDateString()),\n});\ntoolbar(el, {\n  '일': () => gantt.setScale('day'), '주': () => gantt.setScale('week'),\n  '월': () => gantt.setScale('month'), '분기': () => gantt.setScale('quarter'),\n  '오늘로': () => gantt.scrollTo(),\n});",
-        "preview": "ko-gantt-0.webp",
         "variants": {
           "ts": "import { gantt } from 'gworks';\n\nconst DAY = 86400000;\nconst 오늘 = new Date(); 오늘.setHours(0, 0, 0, 0);\nconst T = 오늘.getTime();\nconst 팀 = [\n  ['기획', '박서연'], ['디자인', '이준호'], ['프론트', '김하늘'],\n  ['백엔드', '정민우'], ['QA', '한소영'], ['배포', '오세진'],\n];\nconst rows = 팀.map((t, i) => ({ id: 'r' + i, label: t[0], sub: t[1] }));\nconst 일감 = [\n  ['요구 정리', 0, 5], ['화면 설계', 3, 9], ['시안', 6, 13],\n  ['컴포넌트', 10, 22], ['API 설계', 8, 16], ['서버 구현', 14, 28],\n  ['통합 시험', 26, 34], ['회귀 시험', 30, 37], ['스테이징', 35, 39], ['운영 배포', 38, 41],\n];\nconst tasks = 일감.map((t, i) => ({\n  id: 't' + i, rowId: 'r' + (i % 6), label: t[0],\n  start: T + (t[1] - 6) * DAY, end: T + (t[2] - 6) * DAY,\n  progress: Math.min(1, Math.max(0, (0 - (t[1] - 6)) / (t[2] - t[1]))),\n  deps: i > 0 ? ['t' + (i - 1)] : [],\n}));\n\nconst gantt = gantt(el, {\n  rows, tasks, scale: 'day',\n});",
           "react": "import { useEffect, useRef } from 'react';\nimport { gantt } from 'gworks';\n\nconst DAY = 86400000;\nconst 오늘 = new Date(); 오늘.setHours(0, 0, 0, 0);\nconst T = 오늘.getTime();\nconst 팀 = [\n  ['기획', '박서연'], ['디자인', '이준호'], ['프론트', '김하늘'],\n  ['백엔드', '정민우'], ['QA', '한소영'], ['배포', '오세진'],\n];\nconst rows = 팀.map((t, i) => ({ id: 'r' + i, label: t[0], sub: t[1] }));\nconst 일감 = [\n  ['요구 정리', 0, 5], ['화면 설계', 3, 9], ['시안', 6, 13],\n  ['컴포넌트', 10, 22], ['API 설계', 8, 16], ['서버 구현', 14, 28],\n  ['통합 시험', 26, 34], ['회귀 시험', 30, 37], ['스테이징', 35, 39], ['운영 배포', 38, 41],\n];\nconst tasks = 일감.map((t, i) => ({\n  id: 't' + i, rowId: 'r' + (i % 6), label: t[0],\n  start: T + (t[1] - 6) * DAY, end: T + (t[2] - 6) * DAY,\n  progress: Math.min(1, Math.max(0, (0 - (t[1] - 6)) / (t[2] - t[1]))),\n  deps: i > 0 ? ['t' + (i - 1)] : [],\n}));\n\nconst options = {\n  rows, tasks, scale: 'day',\n};\n\nexport default function Demo() {\n  const box = useRef(null);\n  useEffect(() => {\n    const gantt = gantt(box.current, options);\n    return () => gantt.destroy?.();\n  }, []);\n  return <div ref={box} style={{ height: 470 }} />;\n}",
           "vue": "import { onMounted, onBeforeUnmount, ref } from 'vue';\nimport { gantt } from 'gworks';\n\nconst DAY = 86400000;\nconst 오늘 = new Date(); 오늘.setHours(0, 0, 0, 0);\nconst T = 오늘.getTime();\nconst 팀 = [\n  ['기획', '박서연'], ['디자인', '이준호'], ['프론트', '김하늘'],\n  ['백엔드', '정민우'], ['QA', '한소영'], ['배포', '오세진'],\n];\nconst rows = 팀.map((t, i) => ({ id: 'r' + i, label: t[0], sub: t[1] }));\nconst 일감 = [\n  ['요구 정리', 0, 5], ['화면 설계', 3, 9], ['시안', 6, 13],\n  ['컴포넌트', 10, 22], ['API 설계', 8, 16], ['서버 구현', 14, 28],\n  ['통합 시험', 26, 34], ['회귀 시험', 30, 37], ['스테이징', 35, 39], ['운영 배포', 38, 41],\n];\nconst tasks = 일감.map((t, i) => ({\n  id: 't' + i, rowId: 'r' + (i % 6), label: t[0],\n  start: T + (t[1] - 6) * DAY, end: T + (t[2] - 6) * DAY,\n  progress: Math.min(1, Math.max(0, (0 - (t[1] - 6)) / (t[2] - t[1]))),\n  deps: i > 0 ? ['t' + (i - 1)] : [],\n}));\n\nconst box = ref(null);\nlet gantt;\nconst options = {\n  rows, tasks, scale: 'day',\n};\n\nonMounted(() => { gantt = gantt(box.value, options); });\nonBeforeUnmount(() => gantt?.destroy?.());\n\n// <template>\n//   <div ref=\"box\" :style=\"{ height: '470px' }\" />\n// </template>",
           "svelte": "import { onMount } from 'svelte';\nimport { gantt } from 'gworks';\n\nconst DAY = 86400000;\nconst 오늘 = new Date(); 오늘.setHours(0, 0, 0, 0);\nconst T = 오늘.getTime();\nconst 팀 = [\n  ['기획', '박서연'], ['디자인', '이준호'], ['프론트', '김하늘'],\n  ['백엔드', '정민우'], ['QA', '한소영'], ['배포', '오세진'],\n];\nconst rows = 팀.map((t, i) => ({ id: 'r' + i, label: t[0], sub: t[1] }));\nconst 일감 = [\n  ['요구 정리', 0, 5], ['화면 설계', 3, 9], ['시안', 6, 13],\n  ['컴포넌트', 10, 22], ['API 설계', 8, 16], ['서버 구현', 14, 28],\n  ['통합 시험', 26, 34], ['회귀 시험', 30, 37], ['스테이징', 35, 39], ['운영 배포', 38, 41],\n];\nconst tasks = 일감.map((t, i) => ({\n  id: 't' + i, rowId: 'r' + (i % 6), label: t[0],\n  start: T + (t[1] - 6) * DAY, end: T + (t[2] - 6) * DAY,\n  progress: Math.min(1, Math.max(0, (0 - (t[1] - 6)) / (t[2] - t[1]))),\n  deps: i > 0 ? ['t' + (i - 1)] : [],\n}));\n\nlet box;\nconst options = {\n  rows, tasks, scale: 'day',\n};\n\nonMount(() => {\n  const gantt = gantt(box, options);\n  return () => gantt.destroy?.();\n});\n\n// <div bind:this={box} style=\"height:470px\"></div>"
-        }
+        },
+        "widget": 470
       },
       {
         "h": "태스크 1만 개",
         "md": "줄 600개에 태스크 1만 개를 얹었다. **만들어지는 막대는 화면에 보이는 만큼**이라 스크롤이 그대로다 — 아래에서 굴려 보라.",
         "code": "const DAY = 86400000;\nconst T = Date.now() - 30 * DAY;\nconst rows = Array.from({ length: 600 }, (_, i) => ({ id: 'r' + i, label: '설비 ' + (i + 1), sub: '라인 ' + (i % 12 + 1) }));\nconst tasks = Array.from({ length: 10000 }, (_, i) => {\n  const s = T + ((i * 37) % 220) * DAY;\n  return { id: 't' + i, rowId: 'r' + (i % 600), label: '작업 ' + i, start: s, end: s + (1 + (i % 9)) * DAY };\n});\nconst gantt = gworks.gantt(el, { rows, tasks, scale: 'week', rowHeight: 30 });\nlog(el, '줄 ' + rows.length + ' · 태스크 ' + tasks.length + ' · 지금 그려진 막대 ' + el.querySelectorAll('.ggt-bar').length + '개');",
-        "preview": "ko-gantt-1.webp",
         "variants": {
           "ts": "import { gantt } from 'gworks';\n\nconst DAY = 86400000;\nconst T = Date.now() - 30 * DAY;\nconst rows = Array.from({ length: 600 }, (_, i) => ({ id: 'r' + i, label: '설비 ' + (i + 1), sub: '라인 ' + (i % 12 + 1) }));\nconst tasks = Array.from({ length: 10000 }, (_, i) => {\n  const s = T + ((i * 37) % 220) * DAY;\n  return { id: 't' + i, rowId: 'r' + (i % 600), label: '작업 ' + i, start: s, end: s + (1 + (i % 9)) * DAY };\n});\n\nconst gantt = gantt(el, { rows, tasks, scale: 'week', rowHeight: 30 });",
           "react": "import { useEffect, useRef } from 'react';\nimport { gantt } from 'gworks';\n\nconst DAY = 86400000;\nconst T = Date.now() - 30 * DAY;\nconst rows = Array.from({ length: 600 }, (_, i) => ({ id: 'r' + i, label: '설비 ' + (i + 1), sub: '라인 ' + (i % 12 + 1) }));\nconst tasks = Array.from({ length: 10000 }, (_, i) => {\n  const s = T + ((i * 37) % 220) * DAY;\n  return { id: 't' + i, rowId: 'r' + (i % 600), label: '작업 ' + i, start: s, end: s + (1 + (i % 9)) * DAY };\n});\n\nconst options = { rows, tasks, scale: 'week', rowHeight: 30 };\n\nexport default function Demo() {\n  const box = useRef(null);\n  useEffect(() => {\n    const gantt = gantt(box.current, options);\n    return () => gantt.destroy?.();\n  }, []);\n  return <div ref={box} style={{ height: 430 }} />;\n}",
           "vue": "import { onMounted, onBeforeUnmount, ref } from 'vue';\nimport { gantt } from 'gworks';\n\nconst DAY = 86400000;\nconst T = Date.now() - 30 * DAY;\nconst rows = Array.from({ length: 600 }, (_, i) => ({ id: 'r' + i, label: '설비 ' + (i + 1), sub: '라인 ' + (i % 12 + 1) }));\nconst tasks = Array.from({ length: 10000 }, (_, i) => {\n  const s = T + ((i * 37) % 220) * DAY;\n  return { id: 't' + i, rowId: 'r' + (i % 600), label: '작업 ' + i, start: s, end: s + (1 + (i % 9)) * DAY };\n});\n\nconst box = ref(null);\nlet gantt;\nconst options = { rows, tasks, scale: 'week', rowHeight: 30 };\n\nonMounted(() => { gantt = gantt(box.value, options); });\nonBeforeUnmount(() => gantt?.destroy?.());\n\n// <template>\n//   <div ref=\"box\" :style=\"{ height: '430px' }\" />\n// </template>",
           "svelte": "import { onMount } from 'svelte';\nimport { gantt } from 'gworks';\n\nconst DAY = 86400000;\nconst T = Date.now() - 30 * DAY;\nconst rows = Array.from({ length: 600 }, (_, i) => ({ id: 'r' + i, label: '설비 ' + (i + 1), sub: '라인 ' + (i % 12 + 1) }));\nconst tasks = Array.from({ length: 10000 }, (_, i) => {\n  const s = T + ((i * 37) % 220) * DAY;\n  return { id: 't' + i, rowId: 'r' + (i % 600), label: '작업 ' + i, start: s, end: s + (1 + (i % 9)) * DAY };\n});\n\nlet box;\nconst options = { rows, tasks, scale: 'week', rowHeight: 30 };\n\nonMount(() => {\n  const gantt = gantt(box, options);\n  return () => gantt.destroy?.();\n});\n\n// <div bind:this={box} style=\"height:430px\"></div>"
-        }
+        },
+        "widget": 430
       },
       {
         "h": "왜 가벼운가",
@@ -932,13 +967,13 @@
         "h": "해 보기",
         "md": "카드를 **끌어서** 다른 칸으로 옮겨 보라. 놓일 자리를 선으로 먼저 보여 준다. `진행` 칸에는 한도(WIP)를 걸어 두었다 — 넘으면 숫자가 빨개진다.",
         "code": "const 담당 = ['박서연', '이준호', '김하늘', '정민우', '한소영'];\nconst 일 = ['결제 오류 확인', '가입 화면 개편', '알림 문구 정리', '검색 속도 개선', '정산 리포트',\n  '모바일 레이아웃', '쿠폰 규칙 추가', '배송 상태 연동', '회원 등급 정책', '로그 수집',\n  '이미지 최적화', '약관 갱신', '장바구니 버그', '리뷰 정렬', '재고 알림'];\nconst columns = [\n  { id: 'todo', label: '할 일', color: '#9ca3af' },\n  { id: 'doing', label: '진행', color: '#4f46e5', limit: 4 },\n  { id: 'review', label: '검토', color: '#d97706' },\n  { id: 'done', label: '완료', color: '#16a34a' },\n];\nconst cards = 일.map((t, i) => ({\n  id: 'c' + i, columnId: columns[i % 4].id, title: t,\n  sub: 담당[i % 5] + ' · ' + (i % 5 + 1) + '일 남음',\n  badge: 담당[i % 5].slice(0, 1),\n  tags: [['버그', '개선', '문서'][i % 3]],\n}));\nconst board = gworks.kanban(el, {\n  columns, cards,\n  onMove: (c, to) => log(el, c.title + ' → ' + columns.find(x => x.id === to.columnId).label),\n});",
-        "preview": "ko-kanban-0.webp",
         "variants": {
           "ts": "import { kanban } from 'gworks';\n\nconst 담당 = ['박서연', '이준호', '김하늘', '정민우', '한소영'];\nconst 일 = ['결제 오류 확인', '가입 화면 개편', '알림 문구 정리', '검색 속도 개선', '정산 리포트',\n  '모바일 레이아웃', '쿠폰 규칙 추가', '배송 상태 연동', '회원 등급 정책', '로그 수집',\n  '이미지 최적화', '약관 갱신', '장바구니 버그', '리뷰 정렬', '재고 알림'];\nconst columns = [\n  { id: 'todo', label: '할 일', color: '#9ca3af' },\n  { id: 'doing', label: '진행', color: '#4f46e5', limit: 4 },\n  { id: 'review', label: '검토', color: '#d97706' },\n  { id: 'done', label: '완료', color: '#16a34a' },\n];\nconst cards = 일.map((t, i) => ({\n  id: 'c' + i, columnId: columns[i % 4].id, title: t,\n  sub: 담당[i % 5] + ' · ' + (i % 5 + 1) + '일 남음',\n  badge: 담당[i % 5].slice(0, 1),\n  tags: [['버그', '개선', '문서'][i % 3]],\n}));\n\nconst board = kanban(el, {\n  columns, cards,\n});",
           "react": "import { useEffect, useRef } from 'react';\nimport { kanban } from 'gworks';\n\nconst 담당 = ['박서연', '이준호', '김하늘', '정민우', '한소영'];\nconst 일 = ['결제 오류 확인', '가입 화면 개편', '알림 문구 정리', '검색 속도 개선', '정산 리포트',\n  '모바일 레이아웃', '쿠폰 규칙 추가', '배송 상태 연동', '회원 등급 정책', '로그 수집',\n  '이미지 최적화', '약관 갱신', '장바구니 버그', '리뷰 정렬', '재고 알림'];\nconst columns = [\n  { id: 'todo', label: '할 일', color: '#9ca3af' },\n  { id: 'doing', label: '진행', color: '#4f46e5', limit: 4 },\n  { id: 'review', label: '검토', color: '#d97706' },\n  { id: 'done', label: '완료', color: '#16a34a' },\n];\nconst cards = 일.map((t, i) => ({\n  id: 'c' + i, columnId: columns[i % 4].id, title: t,\n  sub: 담당[i % 5] + ' · ' + (i % 5 + 1) + '일 남음',\n  badge: 담당[i % 5].slice(0, 1),\n  tags: [['버그', '개선', '문서'][i % 3]],\n}));\n\nconst options = {\n  columns, cards,\n};\n\nexport default function Demo() {\n  const box = useRef(null);\n  useEffect(() => {\n    const board = kanban(box.current, options);\n    return () => board.destroy?.();\n  }, []);\n  return <div ref={box} style={{ height: 470 }} />;\n}",
           "vue": "import { onMounted, onBeforeUnmount, ref } from 'vue';\nimport { kanban } from 'gworks';\n\nconst 담당 = ['박서연', '이준호', '김하늘', '정민우', '한소영'];\nconst 일 = ['결제 오류 확인', '가입 화면 개편', '알림 문구 정리', '검색 속도 개선', '정산 리포트',\n  '모바일 레이아웃', '쿠폰 규칙 추가', '배송 상태 연동', '회원 등급 정책', '로그 수집',\n  '이미지 최적화', '약관 갱신', '장바구니 버그', '리뷰 정렬', '재고 알림'];\nconst columns = [\n  { id: 'todo', label: '할 일', color: '#9ca3af' },\n  { id: 'doing', label: '진행', color: '#4f46e5', limit: 4 },\n  { id: 'review', label: '검토', color: '#d97706' },\n  { id: 'done', label: '완료', color: '#16a34a' },\n];\nconst cards = 일.map((t, i) => ({\n  id: 'c' + i, columnId: columns[i % 4].id, title: t,\n  sub: 담당[i % 5] + ' · ' + (i % 5 + 1) + '일 남음',\n  badge: 담당[i % 5].slice(0, 1),\n  tags: [['버그', '개선', '문서'][i % 3]],\n}));\n\nconst box = ref(null);\nlet board;\nconst options = {\n  columns, cards,\n};\n\nonMounted(() => { board = kanban(box.value, options); });\nonBeforeUnmount(() => board?.destroy?.());\n\n// <template>\n//   <div ref=\"box\" :style=\"{ height: '470px' }\" />\n// </template>",
           "svelte": "import { onMount } from 'svelte';\nimport { kanban } from 'gworks';\n\nconst 담당 = ['박서연', '이준호', '김하늘', '정민우', '한소영'];\nconst 일 = ['결제 오류 확인', '가입 화면 개편', '알림 문구 정리', '검색 속도 개선', '정산 리포트',\n  '모바일 레이아웃', '쿠폰 규칙 추가', '배송 상태 연동', '회원 등급 정책', '로그 수집',\n  '이미지 최적화', '약관 갱신', '장바구니 버그', '리뷰 정렬', '재고 알림'];\nconst columns = [\n  { id: 'todo', label: '할 일', color: '#9ca3af' },\n  { id: 'doing', label: '진행', color: '#4f46e5', limit: 4 },\n  { id: 'review', label: '검토', color: '#d97706' },\n  { id: 'done', label: '완료', color: '#16a34a' },\n];\nconst cards = 일.map((t, i) => ({\n  id: 'c' + i, columnId: columns[i % 4].id, title: t,\n  sub: 담당[i % 5] + ' · ' + (i % 5 + 1) + '일 남음',\n  badge: 담당[i % 5].slice(0, 1),\n  tags: [['버그', '개선', '문서'][i % 3]],\n}));\n\nlet box;\nconst options = {\n  columns, cards,\n};\n\nonMount(() => {\n  const board = kanban(box, options);\n  return () => board.destroy?.();\n});\n\n// <div bind:this={box} style=\"height:470px\"></div>"
-        }
+        },
+        "widget": 470
       },
       {
         "h": "한도를 넘으면 막을 수 있다",
@@ -964,7 +999,7 @@
         "h": "해 보기",
         "md": "왼쪽 카드를 **끌어** 다른 칸으로 옮기면 오른쪽 달력의 색이 바뀐다. 달력에서 일정을 **눌러 날짜를 고치면** 카드의 마감일이 따라 바뀐다.\n\n둘은 같은 목록 하나를 본다 — 화면만 둘이다.",
         "code": "const 오늘 = new Date(); 오늘.setHours(0, 0, 0, 0);\nconst T = 오늘.getTime();\nconst H = 3600000, D = 86400000;\nconst 칸 = [\n  { id: 'todo', label: '할 일', color: '#9ca3af' },\n  { id: 'doing', label: '진행', color: '#4f46e5', limit: 4 },\n  { id: 'done', label: '완료', color: '#16a34a' },\n];\nconst 색 = { todo: '#9ca3af', doing: '#4f46e5', done: '#16a34a' };\n// 🔴 자료는 **한 벌**이다. 보드와 달력은 그것을 각자 제 모양으로 그릴 뿐이다.\nlet 일 = [\n  { id: 't1', title: '결제 오류 확인', who: '박서연', col: 'doing', due: T + 10 * H, hours: 2 },\n  { id: 't2', title: '가입 화면 개편', who: '이준호', col: 'todo', due: T + D + 14 * H, hours: 3 },\n  { id: 't3', title: '정산 리포트', who: '김하늘', col: 'doing', due: T + 2 * D + 9 * H, hours: 4 },\n  { id: 't4', title: '약관 갱신', who: '정민우', col: 'done', due: T - D + 15 * H, hours: 1 },\n  { id: 't5', title: '재고 알림', who: '한소영', col: 'todo', due: T + 3 * D + 11 * H, hours: 2 },\n  { id: 't6', title: '리뷰 정렬', who: '박서연', col: 'todo', due: T + 4 * D + 16 * H, hours: 2 },\n];\n\nconst wrap = document.createElement('div');\nwrap.style.cssText = 'display:grid;grid-template-columns:minmax(0,380px) minmax(0,1fr);gap:12px;height:100%';\nconst 왼 = document.createElement('div');\nconst 오른 = document.createElement('div');\nwrap.append(왼, 오른);\nel.replaceChildren(wrap);\n\nconst 일정 = () => 일.map(t => ({\n  id: t.id, title: t.title + ' · ' + t.who,\n  start: t.due, end: t.due + t.hours * H,\n  color: 색[t.col], meta: { col: t.col },\n}));\nconst 카드 = () => 일.map(t => ({\n  id: t.id, columnId: t.col, title: t.title,\n  // ⚠️ 괄호가 없으면 '8' + 1 이 돼서 81/12 가 된다(글자 더하기가 먼저 돈다)\n  sub: t.who + ' · ' + (new Date(t.due).getMonth() + 1) + '/' + new Date(t.due).getDate(),\n  badge: t.who.slice(0, 1),\n}));\n\nconst board = gworks.kanban(왼, {\n  columns: 칸, cards: 카드(), columnWidth: 176,\n  onMove: (c, to) => {\n    const t = 일.find(x => x.id === c.id);\n    t.col = to.columnId;\n    cal.setEvents(일정());                      // 달력이 따라온다\n    log(el, t.title + ' → ' + 칸.find(x => x.id === to.columnId).label);\n  },\n});\nconst cal = gworks.calendar(오른, {\n  view: 'week', events: 일정(),\n  onChange: (all, ch) => {\n    const t = 일.find(x => x.id === ch.event.id);\n    if (!t) return;\n    if (ch.type === 'remove') { 일 = 일.filter(x => x.id !== ch.event.id); }\n    else { t.due = ch.event.start; t.hours = Math.max(1, Math.round((ch.event.end - ch.event.start) / H)); }\n    board.setCards(카드());                     // 보드가 따라온다\n    log(el, ch.type + ' · ' + ch.event.title);\n  },\n});",
-        "preview": "ko-todo-calendar-0.webp"
+        "widget": 620
       },
       {
         "h": "한쪽이 주인이다",

@@ -53,10 +53,13 @@ try {
       await p.route('https://grid.saeom.com/cdn/ggrid.js',route=>route.fulfill({contentType:'application/javascript',body:files.get('/cdn/ggrid.js')}));
       for (const page of engine===chromium ? pages : ['/','/en/']) {
         await p.goto(origin+page);
-        assert.ok(await p.locator('h1').count()===1);
+        assert.ok(await p.locator('h1:not([data-demo] *)').count()===1);
         if (articles.has(page)) {
           assert.equal(await p.locator('[data-demo]:not([data-ready="true"])').count(),0,page);
           assert.equal(await p.locator('[data-topic]').count(),101,page);
+          assert.equal(await p.locator('article img[src*="/assets/manual/"]').count(),0,page);
+          assert.equal(await p.locator('[data-demo] .gg-root:not(.gg-theme-dark)').count(),0,page);
+          assert.equal(await p.locator('[data-demo]:empty').count(),0,page);
         }
         const widths=articles.has(page) ? [1280,360] : [1440,1024,820,768,390,320];
         for(const width of engine===chromium ? widths : [1280,390]) {

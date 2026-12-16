@@ -6,33 +6,34 @@
   <title>Inventory · ggrid</title>
   <style>
     * { box-sizing: border-box; }
-    body { margin: 0; background: #f4f6fb; color: #18223a; font: 14px system-ui, sans-serif; }
-    main { max-width: 1140px; margin: 24px auto; border: 1px solid #dfe4ef; border-radius: 14px;
-      overflow: hidden; background: white; box-shadow: 0 6px 20px #28386809; }
+    :root { color-scheme: dark; }
+    body { margin: 0; background: #0a0d14; color: #e6edf7; font: 14px system-ui, sans-serif; }
+    main { max-width: 1140px; margin: 24px auto; border: 1px solid #293648; border-radius: 14px;
+      overflow: hidden; background: #101721; box-shadow: 0 6px 20px #28386809; }
     header, label, button { display: flex; align-items: center; gap: 9px; }
-    header { padding: 18px 20px; flex-wrap: wrap; border-bottom: 1px solid #e5e9f1; }
+    header { padding: 18px 20px; flex-wrap: wrap; border-bottom: 1px solid #293648; }
     h1 { margin: 0; font-size: 20px; letter-spacing: -.6px; font-weight: 650; }
-    output { color: #66738a; margin-right: auto; font-size: 13px; }
+    output { color: #9aaabe; margin-right: auto; font-size: 13px; }
     label, button { border-radius: 7px; padding: 0 12px; height: 36px; font-size: 13px; }
-    label { border: 1px solid #dce1eb; color: #69758a; }
-    label:focus-within { outline: 2px solid #5d54d9; }
-    input { border: 0; font: inherit; width: 165px; outline: 0; }
-    button { background: #5146d7; color: white; border: 0; font-weight: 550; cursor: pointer; }
-    button:hover { background: #4338bd; }
+    label { border: 1px solid #354459; color: #aebfd5; }
+    label:focus-within { outline: 2px solid #60c1ff; }
+    input { background: transparent; color: #edf3fc; border: 0; font: inherit; width: 165px; outline: 0; }
+    button { background: #5ab9fc; color: #071523; border: 0; font-weight: 550; cursor: pointer; }
+    button:hover { background: #93d2ff; }
     svg { flex: none; }
     #grid { height: 475px; }
+    .gg-root.gg-theme-dark, .gg-popup.gg-theme-dark {
+      --gg-bg: #101721; --gg-fg: #edf3fc; --gg-row-line: #222e3e;
+      --gg-header-bg: #151e2b; --gg-header-fg: #b2bfd2; --gg-border: #293648;
+      --gg-focus: #60c1ff; --gg-accent: #5ab9fc; --gg-menu-bg: #151e2b;
+    }
     #grid .gg-root {
-      --gg-accent: #5146d7;
-      --gg-muted: #67748a;
-      --gg-header-fg: #505d74;
-      --gg-header-bg: #f8f9fc;
-      --gg-fg: #23304a;
+      --gg-muted: #9aaabe;
       --gg-font: system-ui, sans-serif;
       --gg-font-size: 14px;
       --gg-cell-pad: 0 18px;
-      --gg-border: #e7eaf1;
       --gg-pinned-shadow: #31446726;
-      --gg-surface: #f8f9fc;
+      --gg-surface: #151e2b;
       border: none; border-radius: 0;
       font-variant-numeric: tabular-nums;
     }
@@ -40,9 +41,9 @@
     #grid .gg-two-a { font-weight: 600; }
     #grid .gg-two-b { margin-top: 3px; letter-spacing: .4px; }
     #grid .gg-badge { font-size: 12px; font-weight: 550; padding: 3px 10px; }
-    #grid .gg-badge-green { background: #e0f6ef; color: #08664b; }
-    #grid .gg-badge-orange { background: #fff1d3; color: #86470b; }
-    #grid .gg-badge-red { background: #ffe5eb; color: #ac2849; }
+    #grid .gg-badge-green { background: #10362e; color: #83e1be; }
+    #grid .gg-badge-orange { background: #433323; color: #ffd08b; }
+    #grid .gg-badge-red { background: #432436; color: #ffabb9; }
     @media (max-width: 1160px) { main { margin: 12px; } }
     @media (max-width: 560px) {
       header { padding: 12px; }
@@ -86,6 +87,7 @@
 
     const available = row => row.stock - row.reserved;
     const grid = ggrid.createGrid('#grid', {
+      theme: 'dark',
       rows,
       locale: { ...ggrid.en, sum: 'Total' },
       getRowId: row => row.sku,
@@ -101,7 +103,7 @@
         { field: 'site', header: 'Warehouse', width: 156 },
         { field: 'sales', header: 'Sales · 14 days', width: 178, sortable: false, filterable: false,
           tooltip: sales => 'Daily units sold: ' + sales.join(', '),
-          renderer: 'sparkline', rendererParams: { type: 'area', color: '#635bdf', width: 128, height: 24 } },
+          renderer: 'sparkline', rendererParams: { type: 'area', color: '#76baff', width: 128, height: 24 } },
         { field: 'stock', header: 'On hand', width: 125, type: 'number', editable: true, aggregate: 'sum',
           valueSetter: ({ row }, value) => {
             if (Number.isSafeInteger(value) && value >= row.reserved) row.stock = value;

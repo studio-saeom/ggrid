@@ -33,8 +33,8 @@
       {
         "h": "해 보기",
         "md": "아래는 전부 이 디자인 시스템으로 그린 것이다. 진짜로 도는 화면이고, 코드를 그대로 복사해 쓰면 된다.",
-        "code": "// ⚠️ 예제의 `el` 은 붙일 자리다 — 만드는 함수는 `h` 로 받는다\nconst { el: h, toast, confirm } = gworks.ui;\nconst box = h('div.gw');\nbox.append(\n  h('div.gw-sec',\n    h('div.gw-h2', '매장 설정'),\n    h('p.gw-sub', '좁은 범위가 넓은 범위를 덮어씁니다.'),\n    h('hr.gw-hr')),\n  h('div.gw-row',\n    h('label.gw-field',\n      h('span.gw-label', '매장 이름'),\n      h('input.gw-input', { value: '1호점' }),\n      h('span.gw-help', '화면에 그대로 나옵니다')),\n    h('label.gw-field',\n      h('span.gw-label', '슬러그'),\n      h('input.gw-input.gw-mono', { value: 'momo_gangnam' }),\n      h('span.gw-help', '주소에 들어갑니다'))),\n  h('div.gw-btns', { style: { marginTop: '16px' } },\n    h('button.gw-btn.gw-primary', '저장', { on: { click: () => toast('저장했습니다', { tone: 'ok' }) } }),\n    h('button.gw-btn', '미리보기'),\n    h('button.gw-btn.gw-quiet', '복사'),\n    h('button.gw-btn.gw-danger', '삭제', { on: { click: async () => {\n      const yes = await confirm('되돌릴 수 없습니다. 지울까요?', { ok: '지우기', danger: true });\n      if (yes) toast('지웠습니다', { tone: 'ok', undo: { label: '되돌리기', run: () => toast('되돌렸습니다') } });\n    } } })));\nel.replaceChildren(box);",
-        "preview": "ko-design-0.webp"
+        "code": "// ⚠️ 예제의 `el` 은 붙일 자리다 — 만드는 함수는 `h` 로 받는다\nconst { el: h, toast, confirm } = gworks.ui;\nconst box = h('div.gw.gw-dark');\nbox.append(\n  h('div.gw-sec',\n    h('div.gw-h2', '매장 설정'),\n    h('p.gw-sub', '좁은 범위가 넓은 범위를 덮어씁니다.'),\n    h('hr.gw-hr')),\n  h('div.gw-row',\n    h('label.gw-field',\n      h('span.gw-label', '매장 이름'),\n      h('input.gw-input', { value: '1호점' }),\n      h('span.gw-help', '화면에 그대로 나옵니다')),\n    h('label.gw-field',\n      h('span.gw-label', '슬러그'),\n      h('input.gw-input.gw-mono', { value: 'momo_gangnam' }),\n      h('span.gw-help', '주소에 들어갑니다'))),\n  h('div.gw-btns', { style: { marginTop: '16px' } },\n    h('button.gw-btn.gw-primary', '저장', { on: { click: () => toast('저장했습니다', { tone: 'ok' }) } }),\n    h('button.gw-btn', '미리보기'),\n    h('button.gw-btn.gw-quiet', '복사'),\n    h('button.gw-btn.gw-danger', '삭제', { on: { click: async () => {\n      const yes = await confirm('되돌릴 수 없습니다. 지울까요?', { ok: '지우기', danger: true });\n      if (yes) toast('지웠습니다', { tone: 'ok', undo: { label: '되돌리기', run: () => toast('되돌렸습니다') } });\n    } } })));\nel.replaceChildren(box);",
+        "widget": 320
       },
       {
         "h": "무엇이 들어 있나",
@@ -101,8 +101,8 @@
       {
         "h": "버튼",
         "md": "주 버튼은 **화면당 하나.** 표 안에서는 테두리 없는 조용한 버튼을 쓴다.",
-        "code": "const { el: h, toast } = gworks.ui;\nconst box = h('div.gw');\nbox.append(\n  h('div.gw-btns',\n    h('button.gw-btn.gw-primary', '저장'),\n    h('button.gw-btn.gw-accent', '만들기'),\n    h('button.gw-btn', '미리보기'),\n    h('button.gw-btn.gw-quiet', '복사'),\n    h('button.gw-btn.gw-danger', '삭제'),\n    h('button.gw-btn', { disabled: true }, '못 누름'),\n    h('button.gw-btn.gw-busy', '저장 중')),\n  h('div.gw-btns', { style: { marginTop: '12px' } },\n    h('button.gw-btn.gw-sm', '작게'),\n    h('button.gw-btn', '보통'),\n    h('button.gw-btn.gw-lg', '크게'),\n    h('button.gw-btn.gw-icon', '＋'),\n    h('button.gw-btn.gw-icon.gw-sm', '⋯')),\n  h('div.gw-btns', { style: { marginTop: '12px' } },\n    h('div.gw-seg',\n      h('button.gw-on', { 'data-value': 'day' }, '일'),\n      h('button', { 'data-value': 'week' }, '주'),\n      h('button', { 'data-value': 'month' }, '월'))));\nel.replaceChildren(box);\ngworks.ui.pick(box.querySelector('.gw-seg'), (v) => toast('고른 것: ' + v, { ms: 1200 }));",
-        "preview": "ko-d-button-0.webp"
+        "code": "const { el: h, toast } = gworks.ui;\nconst box = h('div.gw.gw-dark');\nbox.append(\n  h('div.gw-btns',\n    h('button.gw-btn.gw-primary', '저장'),\n    h('button.gw-btn.gw-accent', '만들기'),\n    h('button.gw-btn', '미리보기'),\n    h('button.gw-btn.gw-quiet', '복사'),\n    h('button.gw-btn.gw-danger', '삭제'),\n    h('button.gw-btn', { disabled: true }, '못 누름'),\n    h('button.gw-btn.gw-busy', '저장 중')),\n  h('div.gw-btns', { style: { marginTop: '12px' } },\n    h('button.gw-btn.gw-sm', '작게'),\n    h('button.gw-btn', '보통'),\n    h('button.gw-btn.gw-lg', '크게'),\n    h('button.gw-btn.gw-icon', '＋'),\n    h('button.gw-btn.gw-icon.gw-sm', '⋯')),\n  h('div.gw-btns', { style: { marginTop: '12px' } },\n    h('div.gw-seg',\n      h('button.gw-on', { 'data-value': 'day' }, '일'),\n      h('button', { 'data-value': 'week' }, '주'),\n      h('button', { 'data-value': 'month' }, '월'))));\nel.replaceChildren(box);\ngworks.ui.pick(box.querySelector('.gw-seg'), (v) => toast('고른 것: ' + v, { ms: 1200 }));",
+        "widget": "auto"
       }
     ]
   },
@@ -117,8 +117,8 @@
       {
         "h": "입력",
         "md": "슬러그·키처럼 **기계가 읽는 값**에만 고정폭을 쓴다. 스위치는 **바로 반영되는 것**에만 — 저장을 눌러야 하면 체크상자가 맞다.",
-        "code": "const { el: h } = gworks.ui;\nconst box = h('div.gw');\nbox.append(\n  h('div.gw-row',\n    h('label.gw-field',\n      h('span.gw-label', '제목'),\n      h('input.gw-input', { placeholder: '가을 정기권 안내' })),\n    h('label.gw-field',\n      h('span.gw-label', '매장'),\n      h('select.gw-select', h('option', '1호점'), h('option', '2호점')))),\n  h('label.gw-field', { style: { marginTop: '12px' } },\n    h('span.gw-label', '하단 유의사항'),\n    h('textarea.gw-textarea', { value: '이벤트 기간: {기간}\\n부작용이 있을 수 있습니다.' }),\n    h('span.gw-help', '한 줄에 하나씩. {기간} 은 행사 기간으로 바뀝니다.')),\n  h('label.gw-field.gw-bad', { style: { marginTop: '12px' } },\n    h('span.gw-label', '전송 실패 사유'),\n    h('input.gw-input', { value: 'sk-...' }),\n    h('span.gw-err', '주문 API 가 401 을 반환했습니다. API 키를 확인하세요.')),\n  h('div.gw-inline', { style: { marginTop: '16px' } },\n    h('label.gw-check', h('input', { type: 'checkbox', checked: true }), h('span', '노출')),\n    h('label.gw-check', h('input', { type: 'checkbox' }), h('span', '알림 받기')),\n    h('label.gw-radio', h('input', { type: 'radio', name: 'r', checked: true }), h('span', '전체')),\n    h('label.gw-radio', h('input', { type: 'radio', name: 'r' }), h('span', '이 매장만')),\n    h('label.gw-switch', h('input', { type: 'checkbox', checked: true }), h('i'), h('span', '자동 저장'))),\n  h('div.gw-sec',\n    h('div.gw-h3', '물려받은 값'),\n    h('p.gw-sub', '왼쪽 선이 어디서 왔는지를 말합니다.')),\n  h('div.gw-stack',\n    h('div.gw-inherit',\n      h('label.gw-field',\n        h('span.gw-label', '기본 배송비'),\n        h('input.gw-input.gw-mono', { placeholder: '1029384756102938' }),\n        h('span.gw-help', '전역에서 상속됨'))),\n    h('div.gw-inherit.gw-set',\n      h('label.gw-field',\n        h('span.gw-label', '무료 배송 기준'),\n        h('input.gw-input.gw-mono', { value: '7382910473625' }),\n        h('span.gw-help', '1호점에서 재정의됨')))));\nel.replaceChildren(box);",
-        "preview": "ko-d-input-0.webp"
+        "code": "const { el: h } = gworks.ui;\nconst box = h('div.gw.gw-dark');\nbox.append(\n  h('div.gw-row',\n    h('label.gw-field',\n      h('span.gw-label', '제목'),\n      h('input.gw-input', { placeholder: '가을 정기권 안내' })),\n    h('label.gw-field',\n      h('span.gw-label', '매장'),\n      h('select.gw-select', h('option', '1호점'), h('option', '2호점')))),\n  h('label.gw-field', { style: { marginTop: '12px' } },\n    h('span.gw-label', '하단 유의사항'),\n    h('textarea.gw-textarea', { value: '이벤트 기간: {기간}\\n부작용이 있을 수 있습니다.' }),\n    h('span.gw-help', '한 줄에 하나씩. {기간} 은 행사 기간으로 바뀝니다.')),\n  h('label.gw-field.gw-bad', { style: { marginTop: '12px' } },\n    h('span.gw-label', '전송 실패 사유'),\n    h('input.gw-input', { value: 'sk-...' }),\n    h('span.gw-err', '주문 API 가 401 을 반환했습니다. API 키를 확인하세요.')),\n  h('div.gw-inline', { style: { marginTop: '16px' } },\n    h('label.gw-check', h('input', { type: 'checkbox', checked: true }), h('span', '노출')),\n    h('label.gw-check', h('input', { type: 'checkbox' }), h('span', '알림 받기')),\n    h('label.gw-radio', h('input', { type: 'radio', name: 'r', checked: true }), h('span', '전체')),\n    h('label.gw-radio', h('input', { type: 'radio', name: 'r' }), h('span', '이 매장만')),\n    h('label.gw-switch', h('input', { type: 'checkbox', checked: true }), h('i'), h('span', '자동 저장'))),\n  h('div.gw-sec',\n    h('div.gw-h3', '물려받은 값'),\n    h('p.gw-sub', '왼쪽 선이 어디서 왔는지를 말합니다.')),\n  h('div.gw-stack',\n    h('div.gw-inherit',\n      h('label.gw-field',\n        h('span.gw-label', '기본 배송비'),\n        h('input.gw-input.gw-mono', { placeholder: '1029384756102938' }),\n        h('span.gw-help', '전역에서 상속됨'))),\n    h('div.gw-inherit.gw-set',\n      h('label.gw-field',\n        h('span.gw-label', '무료 배송 기준'),\n        h('input.gw-input.gw-mono', { value: '7382910473625' }),\n        h('span.gw-help', '1호점에서 재정의됨')))));\nel.replaceChildren(box);",
+        "widget": "auto"
       }
     ]
   },
@@ -133,8 +133,8 @@
       {
         "h": "하나 고르기 · 여럿 고르기",
         "md": "열면 **찾기 칸에 커서**가 간다. 그러려고 여는 것이다.\n\n여럿 고르기에서 고른 것은 **늘 위로 올라온다** — 스무 줄 아래 있던 것이 닫고 나면 어디 갔는지 알 수 없다. 아래에는 고른 개수와 `보이는 항목 모두` 를 둔다.",
-        "code": "const { el: h, select, toast } = gworks.ui;\nconst 상품 = [\n  { value: 'p001', label: '가을 정기권', hint: 'p001' },\n  { value: 'p002', label: '체험권 1회', hint: 'p002' },\n  { value: 'p003', label: '주말 이용권', hint: 'p003' },\n  { value: 'p004', label: '단체 이용권', hint: 'p004' },\n  { value: 'p005', label: '대여 상품', hint: 'p005' },\n];\nconst 묶음 = [\n  { value: 'g1', label: '기본 묶음', count: 11 },\n  { value: 'g2', label: '여름 기획', count: 9 },\n  { value: 'g3', label: '겨울 기획', count: 3 },\n  { value: 'g4', label: '멈춘 묶음', count: 0, off: true },\n  { value: 'g5', label: '새 묶음', count: 5 },\n];\nconst one = select({ options: 상품, placeholder: '상품 고르기', search: '상품 찾기',\n  onChange: (v, labels) => toast(labels[0] ?? '지웠습니다', { ms: 1200 }) });\nconst many = select({ options: 묶음, multi: true, value: ['g2'], placeholder: '묶음 고르기',\n  search: '묶음 찾기', onChange: (v) => toast(v.length + '개', { ms: 1200 }) });\n\nconst box = h('div.gw');\nbox.append(\n  h('div.gw-row',\n    h('label.gw-field', h('span.gw-label', '하나 고르기'), one.el,\n      h('span.gw-help', '찾기 칸이 붙는다')),\n    h('label.gw-field', h('span.gw-label', '여럿 고르기'), many.el,\n      h('span.gw-help', '고른 것이 위로 올라온다'))));\nel.replaceChildren(box);",
-        "preview": "ko-d-select-0.webp"
+        "code": "const { el: h, select, toast } = gworks.ui;\nconst 상품 = [\n  { value: 'p001', label: '가을 정기권', hint: 'p001' },\n  { value: 'p002', label: '체험권 1회', hint: 'p002' },\n  { value: 'p003', label: '주말 이용권', hint: 'p003' },\n  { value: 'p004', label: '단체 이용권', hint: 'p004' },\n  { value: 'p005', label: '대여 상품', hint: 'p005' },\n];\nconst 묶음 = [\n  { value: 'g1', label: '기본 묶음', count: 11 },\n  { value: 'g2', label: '여름 기획', count: 9 },\n  { value: 'g3', label: '겨울 기획', count: 3 },\n  { value: 'g4', label: '멈춘 묶음', count: 0, off: true },\n  { value: 'g5', label: '새 묶음', count: 5 },\n];\nconst one = select({ options: 상품, placeholder: '상품 고르기', search: '상품 찾기',\n  onChange: (v, labels) => toast(labels[0] ?? '지웠습니다', { ms: 1200 }) });\nconst many = select({ options: 묶음, multi: true, value: ['g2'], placeholder: '묶음 고르기',\n  search: '묶음 찾기', onChange: (v) => toast(v.length + '개', { ms: 1200 }) });\n\nconst box = h('div.gw.gw-dark');\nbox.append(\n  h('div.gw-row',\n    h('label.gw-field', h('span.gw-label', '하나 고르기'), one.el,\n      h('span.gw-help', '찾기 칸이 붙는다')),\n    h('label.gw-field', h('span.gw-label', '여럿 고르기'), many.el,\n      h('span.gw-help', '고른 것이 위로 올라온다'))));\nel.replaceChildren(box);",
+        "widget": "auto"
       },
       {
         "h": "언제 기본 select 를 쓰나",
@@ -179,8 +179,8 @@
       {
         "h": "표시",
         "md": "점만 두지 않는다 — **색만으로는 못 읽는 사람이 있다.** 점 옆에는 늘 글자가 붙는다.",
-        "code": "const { el: h } = gworks.ui;\nconst box = h('div.gw');\nbox.append(\n  h('div.gw-inline',\n    h('span.gw-badge', '초안'),\n    h('span.gw-badge.gw-ok', '전송완료'),\n    h('span.gw-badge.gw-warn', '대기 (2)'),\n    h('span.gw-badge.gw-bad', '실패'),\n    h('span.gw-badge.gw-info', '검토'),\n    h('span.gw-badge.gw-accent', 'NEW')),\n  h('div.gw-inline', { style: { marginTop: '12px' } },\n    h('span.gw-inline', h('i.gw-dot.gw-ok'), h('span', '운영 중')),\n    h('span.gw-inline', h('i.gw-dot.gw-warn'), h('span', '점검')),\n    h('span.gw-inline', h('i.gw-dot.gw-bad'), h('span', '중단')),\n    h('span.gw-avatar', '박'),\n    h('span.gw-avatar', '이'),\n    h('span.gw-kbd', '⌘'), h('span.gw-kbd', 'K')),\n  h('div.gw-inline', { style: { marginTop: '12px' } },\n    h('span.gw-tip', { 'data-tip': '툴팁에만 있는 정보는 두지 않습니다' }, h('span.gw-badge', '툴팁 올려 보기'))));\nel.replaceChildren(box);",
-        "preview": "ko-d-badge-0.webp"
+        "code": "const { el: h } = gworks.ui;\nconst box = h('div.gw.gw-dark');\nbox.append(\n  h('div.gw-inline',\n    h('span.gw-badge', '초안'),\n    h('span.gw-badge.gw-ok', '전송완료'),\n    h('span.gw-badge.gw-warn', '대기 (2)'),\n    h('span.gw-badge.gw-bad', '실패'),\n    h('span.gw-badge.gw-info', '검토'),\n    h('span.gw-badge.gw-accent', 'NEW')),\n  h('div.gw-inline', { style: { marginTop: '12px' } },\n    h('span.gw-inline', h('i.gw-dot.gw-ok'), h('span', '운영 중')),\n    h('span.gw-inline', h('i.gw-dot.gw-warn'), h('span', '점검')),\n    h('span.gw-inline', h('i.gw-dot.gw-bad'), h('span', '중단')),\n    h('span.gw-avatar', '박'),\n    h('span.gw-avatar', '이'),\n    h('span.gw-kbd', '⌘'), h('span.gw-kbd', 'K')),\n  h('div.gw-inline', { style: { marginTop: '12px' } },\n    h('span.gw-tip', { 'data-tip': '툴팁에만 있는 정보는 두지 않습니다' }, h('span.gw-badge', '툴팁 올려 보기'))));\nel.replaceChildren(box);",
+        "widget": "auto"
       }
     ]
   },
@@ -195,8 +195,8 @@
       {
         "h": "알림 · 모달",
         "md": "**지나가는 결과**는 토스트, **머물러야 하는 상태**는 알림 줄. 🔴 실패한 토스트는 스스로 안 닫힌다 — 못 본 사람이 생긴다.",
-        "code": "const { el: h, toast, modal, drawer, notice, menu } = gworks.ui;\nconst box = h('div.gw');\nbox.append(\n  h('div.gw-stack',\n    notice('공개 페이지 방문과 가입 완료가 광고 파트너로 전송될 수 있습니다.', { tone: 'info', title: '광고 성과 측정' }),\n    notice('7건이 전송되지 않았습니다.', { tone: 'bad', title: '전송 실패', action: { label: '다시 보내기', run: () => toast('다시 보냅니다') } })),\n  h('div.gw-btns', { style: { marginTop: '16px' } },\n    h('button.gw-btn', '성공', { on: { click: () => toast('저장했습니다', { tone: 'ok' }) } }),\n    h('button.gw-btn', '되돌리기 딸린 것', { on: { click: () => toast('지웠습니다', { tone: 'ok', undo: { label: '되돌리기', run: () => toast('되돌렸습니다') } }) } }),\n    h('button.gw-btn', '진행 중', { on: { click: () => toast('보내는 중…', { ms: 2000 }) } }),\n    h('button.gw-btn', '실패', { on: { click: () => toast('주문 API 가 401 을 반환했습니다', { tone: 'bad' }) } })),\n  h('div.gw-btns', { style: { marginTop: '12px' } },\n    h('button.gw-btn', 'sm · 확인', { on: { click: () => modal({ title: '지울까요?', body: '되돌릴 수 없습니다.', actions: [{ label: '취소' }, { label: '지우기', kind: 'danger' }] }) } }),\n    h('button.gw-btn', 'md · 짧은 폼', { on: { click: () => {\n      const form = h('div.gw-stack',\n        h('label.gw-field', h('span.gw-label', '슬러그'), h('input.gw-input.gw-mono', { placeholder: 'page_012' }), h('span.gw-help', '주소에 그대로 들어갑니다')),\n        h('label.gw-field', h('span.gw-label', '제목'), h('input.gw-input', { placeholder: '가을 정기권 안내' })));\n      modal({ title: '새 상품', size: 'md', body: form, actions: [{ label: '취소' }, { label: '만들고 에디터 열기', kind: 'primary' }] });\n    } } }),\n    h('button.gw-btn', '서랍', { on: { click: () => drawer({ title: '주문 상세', body: '오른쪽에서 들어옵니다. 목록을 두고 하나를 볼 때 씁니다.' }) } }),\n    h('button.gw-btn', '차림표', { on: { click: (e) => menu(e.currentTarget, [\n      { label: '이름 바꾸기' }, { label: '복제' }, { sep: true }, { label: '삭제', danger: true },\n    ]) } })));\nel.replaceChildren(box);",
-        "preview": "ko-d-dialog-0.webp"
+        "code": "const { el: h, toast, modal, drawer, notice, menu } = gworks.ui;\nconst box = h('div.gw.gw-dark');\nbox.append(\n  h('div.gw-stack',\n    notice('공개 페이지 방문과 가입 완료가 광고 파트너로 전송될 수 있습니다.', { tone: 'info', title: '광고 성과 측정' }),\n    notice('7건이 전송되지 않았습니다.', { tone: 'bad', title: '전송 실패', action: { label: '다시 보내기', run: () => toast('다시 보냅니다') } })),\n  h('div.gw-btns', { style: { marginTop: '16px' } },\n    h('button.gw-btn', '성공', { on: { click: () => toast('저장했습니다', { tone: 'ok' }) } }),\n    h('button.gw-btn', '되돌리기 딸린 것', { on: { click: () => toast('지웠습니다', { tone: 'ok', undo: { label: '되돌리기', run: () => toast('되돌렸습니다') } }) } }),\n    h('button.gw-btn', '진행 중', { on: { click: () => toast('보내는 중…', { ms: 2000 }) } }),\n    h('button.gw-btn', '실패', { on: { click: () => toast('주문 API 가 401 을 반환했습니다', { tone: 'bad' }) } })),\n  h('div.gw-btns', { style: { marginTop: '12px' } },\n    h('button.gw-btn', 'sm · 확인', { on: { click: () => modal({ title: '지울까요?', body: '되돌릴 수 없습니다.', actions: [{ label: '취소' }, { label: '지우기', kind: 'danger' }] }) } }),\n    h('button.gw-btn', 'md · 짧은 폼', { on: { click: () => {\n      const form = h('div.gw-stack',\n        h('label.gw-field', h('span.gw-label', '슬러그'), h('input.gw-input.gw-mono', { placeholder: 'page_012' }), h('span.gw-help', '주소에 그대로 들어갑니다')),\n        h('label.gw-field', h('span.gw-label', '제목'), h('input.gw-input', { placeholder: '가을 정기권 안내' })));\n      modal({ title: '새 상품', size: 'md', body: form, actions: [{ label: '취소' }, { label: '만들고 에디터 열기', kind: 'primary' }] });\n    } } }),\n    h('button.gw-btn', '서랍', { on: { click: () => drawer({ title: '주문 상세', body: '오른쪽에서 들어옵니다. 목록을 두고 하나를 볼 때 씁니다.' }) } }),\n    h('button.gw-btn', '차림표', { on: { click: (e) => menu(e.currentTarget, [\n      { label: '이름 바꾸기' }, { label: '복제' }, { sep: true }, { label: '삭제', danger: true },\n    ]) } })));\nel.replaceChildren(box);",
+        "widget": "auto"
       }
     ]
   },
@@ -211,8 +211,8 @@
       {
         "h": "길 · 탭",
         "md": "탭은 **한 대상의 여러 면**이다. 다른 대상으로 가는 것은 옆줄이 한다.",
-        "code": "const { el: h, toast } = gworks.ui;\nconst box = h('div.gw');\nconst body = h('div', { style: { padding: '16px 0', color: 'var(--gw-muted)' } }, '예약 시간표');\nconst tabs = h('div.gw-tabs',\n  h('button.gw-on', { 'data-value': '예약 시간표' }, '예약 시간표'),\n  h('button', { 'data-value': '휴무일' }, '휴무일', h('span.gw-count', '4')),\n  h('button', { 'data-value': '유의사항' }, '유의사항'),\n  h('button', { 'data-value': '컴포넌트' }, '컴포넌트'));\nbox.append(\n  h('nav.gw-crumb', h('a', { href: '#' }, '설정'), h('i', '›'), h('a', { href: '#' }, '매장'), h('i', '›'), h('b', '1호점')),\n  h('div', { style: { marginTop: '16px' } }, tabs, body),\n  h('div.gw-pager', { style: { marginTop: '12px' } },\n    h('button', '‹'), h('button.gw-on', '1'), h('button', '2'), h('button', '3'), h('button', '›')));\nel.replaceChildren(box);\ngworks.ui.pick(tabs, (v) => { body.textContent = v; });",
-        "preview": "ko-d-nav-0.webp"
+        "code": "const { el: h, toast } = gworks.ui;\nconst box = h('div.gw.gw-dark');\nconst body = h('div', { style: { padding: '16px 0', color: 'var(--gw-muted)' } }, '예약 시간표');\nconst tabs = h('div.gw-tabs',\n  h('button.gw-on', { 'data-value': '예약 시간표' }, '예약 시간표'),\n  h('button', { 'data-value': '휴무일' }, '휴무일', h('span.gw-count', '4')),\n  h('button', { 'data-value': '유의사항' }, '유의사항'),\n  h('button', { 'data-value': '컴포넌트' }, '컴포넌트'));\nbox.append(\n  h('nav.gw-crumb', h('a', { href: '#' }, '설정'), h('i', '›'), h('a', { href: '#' }, '매장'), h('i', '›'), h('b', '1호점')),\n  h('div', { style: { marginTop: '16px' } }, tabs, body),\n  h('div.gw-pager', { style: { marginTop: '12px' } },\n    h('button', '‹'), h('button.gw-on', '1'), h('button', '2'), h('button', '3'), h('button', '›')));\nel.replaceChildren(box);\ngworks.ui.pick(tabs, (v) => { body.textContent = v; });",
+        "widget": "auto"
       }
     ]
   },
@@ -227,8 +227,8 @@
       {
         "h": "상자 · 표",
         "md": "카드는 **따로 저장되는 단위**일 때만 쓴다. 문단을 나누는 용도가 아니다. 표는 세로 줄을 안 긋고, 줄 동작은 마우스를 올렸을 때만 보인다.",
-        "code": "const { el: h, toast } = gworks.ui;\nconst box = h('div.gw');\nconst tiles = h('div.gw-tiles',\n  h('div.gw-tile.gw-pick.gw-on', h('div.gw-tile-k', '이번 주 주문'), h('div.gw-tile-v', '126', h('small', '건')), h('div.gw-tile-d', '+12%')),\n  h('div.gw-tile.gw-pick', h('div.gw-tile-k', '문의'), h('div.gw-tile-v', '48', h('small', '건')), h('div.gw-tile-d', '-4%')),\n  h('div.gw-tile.gw-pick', h('div.gw-tile-k', '주문 전송 성공률'), h('div.gw-tile-v', '94', h('small', '%')), h('div.gw-tile-d', '실패 7건')),\n  h('div.gw-tile.gw-pick', h('div.gw-tile-k', '판매 중 상품'), h('div.gw-tile-v', '6', h('small', '개')), h('div.gw-tile-d', '전체 8개')));\nconst rows = [\n  ['09-08 14:02', 'page_002', '홍*동', '010-****-2231', 'ok', '전송완료'],\n  ['09-08 11:47', 'page_005', '김**희', '010-****-9902', 'warn', '대기 (2)'],\n  ['09-07 19:20', 'page_002', '이*', '010-****-4415', 'bad', '실패'],\n];\nconst table = h('table.gw-table',\n  h('thead', h('tr', ...['주문', '상품', '이름', '전화', '전송', ''].map(t => h('th', t)))),\n  h('tbody', ...rows.map(r => h('tr',\n    h('td.gw-mono', r[0]),\n    h('td', h('span.gw-badge', r[1])),\n    h('td', r[2]),\n    h('td.gw-mono', r[3]),\n    h('td', h('span.gw-inline', h('i.gw-dot.gw-' + r[4]), h('span', r[5]))),\n    h('td.gw-right', h('button.gw-btn.gw-quiet.gw-sm.gw-actions', '⋯', { on: { click: (e) => gworks.ui.menu(e.currentTarget, [{ label: '다시 보내기' }, { label: '상세' }]) } }))))));\nbox.append(tiles,\n  h('div', { style: { marginTop: '16px' } }, table),\n  h('div.gw-card', { style: { marginTop: '16px' } },\n    h('div.gw-card-head', h('b.gw-h3', '매장 안내 문구'), h('div.gw-spacer'), h('span.gw-badge', '1호점')),\n    h('div.gw-card-body', h('textarea.gw-textarea', { placeholder: '비우면 기본 문구를 씁니다' })),\n    h('div.gw-card-foot', h('div.gw-spacer'), h('button.gw-btn.gw-quiet', '되돌리기'), h('button.gw-btn.gw-primary', '저장'))));\nel.replaceChildren(box);\ngworks.ui.pick(tiles, () => {});",
-        "preview": "ko-d-box-0.webp"
+        "code": "const { el: h, toast } = gworks.ui;\nconst box = h('div.gw.gw-dark');\nconst tiles = h('div.gw-tiles',\n  h('div.gw-tile.gw-pick.gw-on', h('div.gw-tile-k', '이번 주 주문'), h('div.gw-tile-v', '126', h('small', '건')), h('div.gw-tile-d', '+12%')),\n  h('div.gw-tile.gw-pick', h('div.gw-tile-k', '문의'), h('div.gw-tile-v', '48', h('small', '건')), h('div.gw-tile-d', '-4%')),\n  h('div.gw-tile.gw-pick', h('div.gw-tile-k', '주문 전송 성공률'), h('div.gw-tile-v', '94', h('small', '%')), h('div.gw-tile-d', '실패 7건')),\n  h('div.gw-tile.gw-pick', h('div.gw-tile-k', '판매 중 상품'), h('div.gw-tile-v', '6', h('small', '개')), h('div.gw-tile-d', '전체 8개')));\nconst rows = [\n  ['09-08 14:02', 'page_002', '홍*동', '010-****-2231', 'ok', '전송완료'],\n  ['09-08 11:47', 'page_005', '김**희', '010-****-9902', 'warn', '대기 (2)'],\n  ['09-07 19:20', 'page_002', '이*', '010-****-4415', 'bad', '실패'],\n];\nconst table = h('table.gw-table',\n  h('thead', h('tr', ...['주문', '상품', '이름', '전화', '전송', ''].map(t => h('th', t)))),\n  h('tbody', ...rows.map(r => h('tr',\n    h('td.gw-mono', r[0]),\n    h('td', h('span.gw-badge', r[1])),\n    h('td', r[2]),\n    h('td.gw-mono', r[3]),\n    h('td', h('span.gw-inline', h('i.gw-dot.gw-' + r[4]), h('span', r[5]))),\n    h('td.gw-right', h('button.gw-btn.gw-quiet.gw-sm.gw-actions', '⋯', { on: { click: (e) => gworks.ui.menu(e.currentTarget, [{ label: '다시 보내기' }, { label: '상세' }]) } }))))));\nbox.append(tiles,\n  h('div', { style: { marginTop: '16px' } }, table),\n  h('div.gw-card', { style: { marginTop: '16px' } },\n    h('div.gw-card-head', h('b.gw-h3', '매장 안내 문구'), h('div.gw-spacer'), h('span.gw-badge', '1호점')),\n    h('div.gw-card-body', h('textarea.gw-textarea', { placeholder: '비우면 기본 문구를 씁니다' })),\n    h('div.gw-card-foot', h('div.gw-spacer'), h('button.gw-btn.gw-quiet', '되돌리기'), h('button.gw-btn.gw-primary', '저장'))));\nel.replaceChildren(box);\ngworks.ui.pick(tiles, () => {});",
+        "widget": "auto"
       }
     ]
   },
@@ -243,8 +243,8 @@
       {
         "h": "진행 · 빈 화면 · 접기",
         "md": "🔴 빈 화면에서는 **사과하지 않는다.** 무엇을 하면 되는지 말한다.",
-        "code": "const { el: h } = gworks.ui;\nconst box = h('div.gw');\nconst bar = h('div.gw-bar', h('i', { style: { width: '62%' } }));\nbox.append(\n  h('div.gw-stack',\n    h('div', h('div.gw-label', '보내는 중 · 78 / 126'), bar),\n    h('div.gw-inline',\n      h('div.gw-skel', { style: { width: '120px', height: '12px' } }),\n      h('div.gw-skel', { style: { width: '200px', height: '12px' } }),\n      h('div.gw-skel', { style: { width: '60px', height: '12px' } }))),\n  h('div.gw-empty', { style: { marginTop: '16px' } },\n    h('div.gw-empty-t', '아직 상품이 없습니다'),\n    h('div', '새 상품을 만들면 여기에 쌓입니다.'),\n    h('button.gw-btn.gw-primary', { style: { marginTop: '8px' } }, '＋ 새 상품')),\n  h('div.gw-acc', { style: { marginTop: '16px' } },\n    h('details', { open: true }, h('summary', '배송비는 어디서 상속되나요?'),\n      h('div.gw-acc-body', '전역 → 조직 → 매장 → 상품 순으로 내려옵니다. 비어 있는 상태가 곧 상속입니다.')),\n    h('details', h('summary', '전송 실패는 어떻게 되나요?'),\n      h('div.gw-acc-body', '실패한 건은 대기열에 남고, 다시 보내기를 누르면 같은 값으로 재전송합니다.'))));\nel.replaceChildren(box);",
-        "preview": "ko-d-state-0.webp"
+        "code": "const { el: h } = gworks.ui;\nconst box = h('div.gw.gw-dark');\nconst bar = h('div.gw-bar', h('i', { style: { width: '62%' } }));\nbox.append(\n  h('div.gw-stack',\n    h('div', h('div.gw-label', '보내는 중 · 78 / 126'), bar),\n    h('div.gw-inline',\n      h('div.gw-skel', { style: { width: '120px', height: '12px' } }),\n      h('div.gw-skel', { style: { width: '200px', height: '12px' } }),\n      h('div.gw-skel', { style: { width: '60px', height: '12px' } }))),\n  h('div.gw-empty', { style: { marginTop: '16px' } },\n    h('div.gw-empty-t', '아직 상품이 없습니다'),\n    h('div', '새 상품을 만들면 여기에 쌓입니다.'),\n    h('button.gw-btn.gw-primary', { style: { marginTop: '8px' } }, '＋ 새 상품')),\n  h('div.gw-acc', { style: { marginTop: '16px' } },\n    h('details', { open: true }, h('summary', '배송비는 어디서 상속되나요?'),\n      h('div.gw-acc-body', '전역 → 조직 → 매장 → 상품 순으로 내려옵니다. 비어 있는 상태가 곧 상속입니다.')),\n    h('details', h('summary', '전송 실패는 어떻게 되나요?'),\n      h('div.gw-acc-body', '실패한 건은 대기열에 남고, 다시 보내기를 누르면 같은 값으로 재전송합니다.'))));\nel.replaceChildren(box);",
+        "widget": "auto"
       }
     ]
   },
@@ -260,7 +260,7 @@
         "h": "테마",
         "md": "테마를 바꾸는 것은 **변수를 덮어쓰는 일**이다. 아래 넷은 전부 같은 마크업이고 클래스 하나만 다르다.",
         "code": "const { el: h } = gworks.ui;\nconst box = h('div');\nconst demo = (cls, name) => h('div.gw' + cls, { style: { padding: '14px', border: '1px solid var(--gw-line)', borderRadius: '12px' } },\n  h('div.gw-h3', name),\n  h('p.gw-sub', '같은 마크업, 클래스 하나 차이'),\n  h('div.gw-btns', { style: { marginTop: '10px' } },\n    h('button.gw-btn.gw-primary', '저장'),\n    h('button.gw-btn', '취소'),\n    h('span.gw-badge.gw-ok', '완료')),\n  h('label.gw-field', { style: { marginTop: '10px' } },\n    h('span.gw-label', '이름'), h('input.gw-input', { value: '1호점' })));\nbox.style.cssText = 'display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px';\nbox.append(demo('', '기본'), demo('.gw-dark', '어두운 판'), demo('.gw-tight', '촘촘한 판'), demo('.gw-brand', '브랜드 색'));\nel.replaceChildren(box);",
-        "preview": "ko-d-theme-0.webp"
+        "widget": "auto"
       }
     ]
   },
@@ -287,7 +287,8 @@
             "en": "Button",
             "sym": ".gw-btn",
             "doc": "d-button",
-            "description": "누르면 일이 벌어지는 자리. 한 화면에 으뜸 버튼은 하나다."
+            "description": "누르면 일이 벌어지는 자리. 한 화면에 으뜸 버튼은 하나다.",
+            "markup": "<div class=\"gw-btns\"><button class=\"gw-btn gw-primary\">저장</button><button class=\"gw-btn\">취소</button><button class=\"gw-btn gw-quiet\">나중에</button></div>"
           },
           {
             "id": "icon-button",
@@ -296,7 +297,8 @@
             "en": "Icon button",
             "sym": ".gw-btn.gw-icon",
             "doc": "d-button",
-            "description": "그림만 있는 버튼. 이름은 안 보여도 aria-label 로 남아 있어야 한다."
+            "description": "그림만 있는 버튼. 이름은 안 보여도 aria-label 로 남아 있어야 한다.",
+            "markup": "<div class=\"gw-btns\"><button class=\"gw-btn gw-icon\" aria-label=\"더 보기\">⋯</button><button class=\"gw-btn gw-icon\" aria-label=\"지우기\">🗑</button><button class=\"gw-btn gw-icon gw-primary\" aria-label=\"추가\">＋</button></div>"
           },
           {
             "id": "segmented",
@@ -305,7 +307,8 @@
             "en": "Segmented control",
             "sym": ".gw-seg",
             "doc": "d-button",
-            "description": "서넛을 한 줄에 붙여 놓고 그중 하나만 켠다. 다섯을 넘으면 고르개로 바꾼다."
+            "description": "서넛을 한 줄에 붙여 놓고 그중 하나만 켠다. 다섯을 넘으면 고르개로 바꾼다.",
+            "markup": "<div class=\"gw-seg\"><button>일</button><button class=\"gw-on\">주</button><button>달</button><button>해</button></div>"
           },
           {
             "id": "input",
@@ -314,7 +317,8 @@
             "en": "Text field",
             "sym": ".gw-input",
             "doc": "d-input",
-            "description": "한 줄을 받는 칸. 이름표는 칸 위에 두고 안내는 아래에 둔다."
+            "description": "한 줄을 받는 칸. 이름표는 칸 위에 두고 안내는 아래에 둔다.",
+            "markup": "<label class=\"gw-field\" style=\"width:190px\"><span class=\"gw-label\">상품명</span><input class=\"gw-input\" value=\"가을 정기권\" readonly><span class=\"gw-help\">목록에 그대로 보입니다</span></label>"
           },
           {
             "id": "placeholder",
@@ -323,7 +327,8 @@
             "en": "Placeholder",
             "sym": "::placeholder",
             "doc": "d-input",
-            "description": "칸이 비었을 때만 보이는 흐린 글. 이름표 대신 쓰면 입력하는 순간 이름이 사라진다."
+            "description": "칸이 비었을 때만 보이는 흐린 글. 이름표 대신 쓰면 입력하는 순간 이름이 사라진다.",
+            "markup": "<div style=\"width:190px\"><input class=\"gw-input\" placeholder=\"page_012\"><div class=\"gw-help\" style=\"margin-top:6px\">치는 순간 사라진다</div></div>"
           },
           {
             "id": "help-error",
@@ -332,7 +337,8 @@
             "en": "Help text / error",
             "sym": ".gw-help · .gw-err",
             "doc": "d-input",
-            "description": "칸 밑에 붙는 한 줄. 오류는 무엇이 틀렸는지가 아니라 무엇을 하면 되는지를 적는다."
+            "description": "칸 밑에 붙는 한 줄. 오류는 무엇이 틀렸는지가 아니라 무엇을 하면 되는지를 적는다.",
+            "markup": "<div style=\"width:200px\"><label class=\"gw-field\"><span class=\"gw-label\">전화</span><input class=\"gw-input\" value=\"010-12\" readonly><span class=\"gw-err\">번호를 11자리로 채워 주세요</span></label></div>"
           },
           {
             "id": "textarea",
@@ -341,7 +347,8 @@
             "en": "Textarea",
             "sym": ".gw-textarea",
             "doc": "d-input",
-            "description": "문단을 받는 칸. 줄 수가 내용보다 적으면 사람은 짧게 쓴다."
+            "description": "문단을 받는 칸. 줄 수가 내용보다 적으면 사람은 짧게 쓴다.",
+            "markup": "<textarea class=\"gw-textarea\" style=\"width:200px;height:74px\" readonly>비우면 기본 문구를 씁니다.</textarea>"
           },
           {
             "id": "select",
@@ -350,7 +357,8 @@
             "en": "Select",
             "sym": "gworks.ui.select()",
             "doc": "d-select",
-            "description": "목록에서 하나를 고른다. 스무 줄이 넘으면 찾기 칸이 붙는다."
+            "description": "목록에서 하나를 고른다. 스무 줄이 넘으면 찾기 칸이 붙는다.",
+            "markup": "<div style=\"width:196px\"><div class=\"gw-select-face\"><span class=\"gw-select-text\">주말 이용권</span><span class=\"gw-select-caret\">▾</span></div>\n      <div class=\"dm-pop\" style=\"margin-top:4px\"><div class=\"gw-select-search\"><input class=\"gw-input gw-sm\" placeholder=\"상품 찾기\" readonly></div>\n      <div class=\"gw-opt gw-cur\"><span class=\"gw-opt-label\">주말 이용권</span><span class=\"gw-opt-hint\">p003</span></div></div></div>"
           },
           {
             "id": "multi-select",
@@ -359,7 +367,8 @@
             "en": "Multi-select",
             "sym": "select({ multi: true })",
             "doc": "d-select",
-            "description": "여럿 고른다. 고른 것은 늘 맨 위로 올라온다 — 안 그러면 닫은 뒤 어디 갔는지 모른다."
+            "description": "여럿 고른다. 고른 것은 늘 맨 위로 올라온다 — 안 그러면 닫은 뒤 어디 갔는지 모른다.",
+            "markup": "<div style=\"width:196px\"><div class=\"gw-select-face\"><span class=\"gw-select-text\">2개 고름</span><span class=\"gw-select-caret\">▾</span></div>\n      <div class=\"dm-pop\" style=\"margin-top:4px\">\n      <div class=\"gw-opt gw-cur\"><span class=\"gw-check-box gw-on\">✓</span><span class=\"gw-opt-label\">여름 기획</span><span class=\"gw-opt-count\">9</span></div>\n      <div class=\"gw-opt\"><span class=\"gw-check-box gw-on\">✓</span><span class=\"gw-opt-label\">겨울 기획</span><span class=\"gw-opt-count\">3</span></div>\n      <div class=\"gw-opt\"><span class=\"gw-check-box\"></span><span class=\"gw-opt-label\">기본 묶음</span><span class=\"gw-opt-count\">11</span></div></div></div>"
           },
           {
             "id": "checkbox",
@@ -368,7 +377,8 @@
             "en": "Checkbox",
             "sym": ".gw-check",
             "doc": "d-input",
-            "description": "서로 상관없는 것을 여럿 켠다. 하나만 켜야 하면 라디오다."
+            "description": "서로 상관없는 것을 여럿 켠다. 하나만 켜야 하면 라디오다.",
+            "markup": "<div class=\"gw-stack\"><label class=\"gw-check\"><input type=\"checkbox\" checked disabled><span>주문 알림</span></label><label class=\"gw-check\"><input type=\"checkbox\" disabled><span>야간 알림</span></label></div>"
           },
           {
             "id": "radio",
@@ -377,7 +387,8 @@
             "en": "Radio",
             "sym": ".gw-radio",
             "doc": "d-input",
-            "description": "갈래 중 하나만. 한 번 고르면 아무것도 안 고른 상태로는 못 돌아간다."
+            "description": "갈래 중 하나만. 한 번 고르면 아무것도 안 고른 상태로는 못 돌아간다.",
+            "markup": "<div class=\"gw-stack\"><label class=\"gw-radio\"><input type=\"radio\" name=\"dr\" checked disabled><span>바로 보내기</span></label><label class=\"gw-radio\"><input type=\"radio\" name=\"dr\" disabled><span>예약 발송</span></label></div>"
           },
           {
             "id": "switch",
@@ -386,7 +397,8 @@
             "en": "Switch (toggle)",
             "sym": ".gw-switch",
             "doc": "d-input",
-            "description": "켜고 끄면 바로 먹는 것. 저장 버튼을 눌러야 먹는다면 스위치가 아니라 체크상자다."
+            "description": "켜고 끄면 바로 먹는 것. 저장 버튼을 눌러야 먹는다면 스위치가 아니라 체크상자다.",
+            "markup": "<div class=\"gw-stack\"><label class=\"gw-switch\"><input type=\"checkbox\" checked disabled><i></i><span>상담 받기</span></label><label class=\"gw-switch\"><input type=\"checkbox\" disabled><i></i><span>가격 감추기</span></label></div>"
           },
           {
             "id": "slider",
@@ -395,7 +407,8 @@
             "en": "Slider",
             "sym": "<input type=\"range\">",
             "doc": "d-input",
-            "description": "범위에서 값을 끌어 고른다. 정확한 숫자가 필요하면 옆에 숫자칸을 같이 둔다."
+            "description": "범위에서 값을 끌어 고른다. 정확한 숫자가 필요하면 옆에 숫자칸을 같이 둔다.",
+            "markup": "<div style=\"width:190px\"><div class=\"gw-label\">투명도</div><input type=\"range\" value=\"62\" style=\"width:100%;accent-color:var(--gw-accent)\" disabled><div class=\"gw-help\">62%</div></div>"
           },
           {
             "id": "date-picker",
@@ -404,7 +417,8 @@
             "en": "Date picker",
             "sym": "<input type=\"date\">",
             "doc": "calendar",
-            "description": "칸을 누르면 뜨는 작은 달력. 기간이면 시작과 끝 사이가 통째로 물든다."
+            "description": "칸을 누르면 뜨는 작은 달력. 기간이면 시작과 끝 사이가 통째로 물든다.",
+            "markup": "<div class=\"dm-pop\" style=\"width:186px;padding:8px\">\n      <div class=\"dm-cal-h\"><b>7월</b><span>‹ ›</span></div>\n      <div class=\"dm-cal\"><i class=\"\">1</i><i class=\"\">2</i><i class=\"\">3</i><i class=\"\">4</i><i class=\" on cap\">5</i><i class=\" on\">6</i><i class=\" on\">7</i><i class=\" on\">8</i><i class=\" on\">9</i><i class=\" on\">10</i><i class=\" on\">11</i><i class=\" on cap\">12</i><i class=\"\">13</i><i class=\"\">14</i><i class=\"\">15</i><i class=\"\">16</i><i class=\"\">17</i><i class=\"\">18</i><i class=\"\">19</i><i class=\"\">20</i><i class=\"\">21</i></div></div>"
           },
           {
             "id": "file-drop",
@@ -413,7 +427,8 @@
             "en": "Drop zone",
             "sym": "gworks.importer()",
             "doc": "importer",
-            "description": "파일을 끌어다 놓는 자리. 누르면 고르는 창도 열려야 한다 — 끌기를 못 하는 사람이 있다."
+            "description": "파일을 끌어다 놓는 자리. 누르면 고르는 창도 열려야 한다 — 끌기를 못 하는 사람이 있다.",
+            "markup": "<div class=\"dm-drop\">⤓<div>엑셀 · CSV 를 여기에 놓기</div><span class=\"gw-help\">또는 눌러서 고르기</span></div>"
           },
           {
             "id": "keycap",
@@ -422,7 +437,8 @@
             "en": "Keycap",
             "sym": ".gw-kbd",
             "doc": "d-badge",
-            "description": "단축키를 글 속에 박아 넣는 작은 자판 모양."
+            "description": "단축키를 글 속에 박아 넣는 작은 자판 모양.",
+            "markup": "<div class=\"gw-inline\"><span class=\"gw-kbd\">⌘</span><span class=\"gw-kbd\">K</span><span style=\"color:var(--gw-muted)\">로 찾기</span></div>"
           },
           {
             "id": "topbar",
@@ -431,7 +447,8 @@
             "en": "Top bar",
             "sym": ".gw-topbar",
             "doc": "design",
-            "description": "화면 맨 위에 늘 붙어 있는 줄. 지금 어디인지와 계정이 산다."
+            "description": "화면 맨 위에 늘 붙어 있는 줄. 지금 어디인지와 계정이 산다.",
+            "markup": "<div class=\"gw-topbar\" style=\"width:220px\"><b>매장 관리</b><div class=\"gw-spacer\"></div><span class=\"gw-badge\">1호점</span><span class=\"gw-avatar\">박</span></div>"
           },
           {
             "id": "sidebar",
@@ -440,7 +457,8 @@
             "en": "Sidebar",
             "sym": ".gw-side",
             "doc": "design",
-            "description": "왼쪽에 선 차례. 다른 대상으로 건너갈 때 쓴다 — 한 대상의 여러 면은 탭이 맡는다."
+            "description": "왼쪽에 선 차례. 다른 대상으로 건너갈 때 쓴다 — 한 대상의 여러 면은 탭이 맡는다.",
+            "markup": "<div class=\"gw-side\" style=\"width:160px;padding:8px\"><div class=\"gw-navgroup\">설정</div><a class=\"gw-navitem gw-on\">매장</a><a class=\"gw-navitem\">상품</a><a class=\"gw-navitem\">주문</a></div>"
           },
           {
             "id": "tabs",
@@ -449,7 +467,8 @@
             "en": "Tabs",
             "sym": ".gw-tabs",
             "doc": "d-nav",
-            "description": "한 대상의 여러 면. 탭을 옮겨도 보고 있는 대상은 그대로다."
+            "description": "한 대상의 여러 면. 탭을 옮겨도 보고 있는 대상은 그대로다.",
+            "markup": "<div class=\"gw-tabs\" style=\"width:230px\"><button class=\"gw-on\">예약</button><button>휴무일<span class=\"gw-count\">4</span></button><button>안내</button></div>"
           },
           {
             "id": "breadcrumb",
@@ -458,7 +477,8 @@
             "en": "Breadcrumb",
             "sym": ".gw-crumb",
             "doc": "d-nav",
-            "description": "지금 자리까지 내려온 길. 마지막 조각은 링크가 아니다 — 이미 거기다."
+            "description": "지금 자리까지 내려온 길. 마지막 조각은 링크가 아니다 — 이미 거기다.",
+            "markup": "<nav class=\"gw-crumb\"><a>설정</a><i>›</i><a>매장</a><i>›</i><b>1호점</b></nav>"
           },
           {
             "id": "pagination",
@@ -467,7 +487,8 @@
             "en": "Pagination",
             "sym": ".gw-pager",
             "doc": "pagination",
-            "description": "목록 밑의 번호 줄. 지금 쪽은 눌리지 않는다."
+            "description": "목록 밑의 번호 줄. 지금 쪽은 눌리지 않는다.",
+            "markup": "<div class=\"gw-pager\"><button>‹</button><button>1</button><button class=\"gw-on\">2</button><button>3</button><button>…</button><button>8</button><button>›</button></div>"
           },
           {
             "id": "menu",
@@ -476,7 +497,8 @@
             "en": "Menu",
             "sym": "gworks.ui.menu()",
             "doc": "d-dialog",
-            "description": "버튼에서 떨어져 나오는 목록. 위험한 것은 선 아래로 내리고 붉게 둔다."
+            "description": "버튼에서 떨어져 나오는 목록. 위험한 것은 선 아래로 내리고 붉게 둔다.",
+            "markup": "<div class=\"gw-menu\" style=\"width:150px\"><button>이름 바꾸기</button><button>복제</button><hr><button class=\"gw-danger\">삭제</button></div>"
           },
           {
             "id": "context-menu",
@@ -485,7 +507,8 @@
             "en": "Context menu",
             "sym": "contextmenu",
             "doc": "d-dialog",
-            "description": "누른 자리에서 바로 뜨는 차림표. 무엇을 눌렀는지에 따라 항목이 달라진다."
+            "description": "누른 자리에서 바로 뜨는 차림표. 무엇을 눌렀는지에 따라 항목이 달라진다.",
+            "markup": "<div class=\"dm-stage\"><span class=\"dm-cur\">↖</span><div class=\"gw-menu\" style=\"width:132px;margin:14px 0 0 22px\"><button>복사</button><button>이 열만 보기</button><button>CSV 로 내보내기</button></div></div>"
           },
           {
             "id": "drawer",
@@ -494,7 +517,8 @@
             "en": "Drawer",
             "sym": "gworks.ui.drawer()",
             "doc": "d-dialog",
-            "description": "옆에서 밀려 들어오는 판. 목록은 그대로 두고 하나를 자세히 볼 때 쓴다."
+            "description": "옆에서 밀려 들어오는 판. 목록은 그대로 두고 하나를 자세히 볼 때 쓴다.",
+            "markup": "<div class=\"dm-stage\" style=\"width:214px\"><div class=\"dm-dim\"></div><div class=\"dm-drawer\"><b>주문 상세</b><div class=\"gw-help\">오른쪽에서 들어온다</div><div class=\"gw-skel\" style=\"height:9px;margin-top:8px\"></div><div class=\"gw-skel\" style=\"height:9px;margin-top:6px;width:70%\"></div></div></div>"
           },
           {
             "id": "accordion",
@@ -503,7 +527,8 @@
             "en": "Accordion",
             "sym": ".gw-acc",
             "doc": "d-state",
-            "description": "제목만 두고 접어 둔 칸. 안의 글을 검색으로는 못 찾는다는 것을 잊지 않는다."
+            "description": "제목만 두고 접어 둔 칸. 안의 글을 검색으로는 못 찾는다는 것을 잊지 않는다.",
+            "markup": "<div class=\"gw-acc\" style=\"width:210px\"><details open><summary>배송비는 어디서 오나요?</summary><div class=\"gw-acc-body\">전역 → 매장 → 상품 순으로 내려온다.</div></details><details><summary>실패한 주문은?</summary></details></div>"
           },
           {
             "id": "scrollspy",
@@ -512,7 +537,8 @@
             "en": "Scrollspy",
             "sym": "IntersectionObserver",
             "doc": "design",
-            "description": "읽고 있는 자리를 따라 저 혼자 옮겨 붙는 오른쪽 목차."
+            "description": "읽고 있는 자리를 따라 저 혼자 옮겨 붙는 오른쪽 목차.",
+            "markup": "<div class=\"dm-spy\"><div><div class=\"gw-skel\" style=\"height:8px\"></div><div class=\"gw-skel\" style=\"height:8px;margin-top:6px\"></div><div class=\"gw-skel\" style=\"height:8px;margin-top:6px;width:72%\"></div><div class=\"gw-skel\" style=\"height:8px;margin-top:14px\"></div></div><ul><li>개요</li><li class=\"on\">붙이기</li><li>테마</li></ul></div>"
           },
           {
             "id": "badge",
@@ -521,7 +547,8 @@
             "en": "Badge",
             "sym": ".gw-badge",
             "doc": "d-badge",
-            "description": "줄 안에 붙는 작은 상태표. 색은 거들 뿐이고 읽히는 것은 글자다."
+            "description": "줄 안에 붙는 작은 상태표. 색은 거들 뿐이고 읽히는 것은 글자다.",
+            "markup": "<div class=\"gw-inline\"><span class=\"gw-badge\">초안</span><span class=\"gw-badge gw-ok\">전송완료</span><span class=\"gw-badge gw-warn\">대기 (2)</span><span class=\"gw-badge gw-bad\">실패</span></div>"
           },
           {
             "id": "dot",
@@ -530,7 +557,8 @@
             "en": "Status dot",
             "sym": ".gw-dot",
             "doc": "d-badge",
-            "description": "동그란 색 점. 색만으로는 못 읽는 사람이 있어 옆에 늘 글자가 붙는다."
+            "description": "동그란 색 점. 색만으로는 못 읽는 사람이 있어 옆에 늘 글자가 붙는다.",
+            "markup": "<div class=\"gw-stack\"><span class=\"gw-inline\"><i class=\"gw-dot gw-ok\"></i><span>운영 중</span></span><span class=\"gw-inline\"><i class=\"gw-dot gw-warn\"></i><span>점검</span></span><span class=\"gw-inline\"><i class=\"gw-dot gw-bad\"></i><span>중단</span></span></div>"
           },
           {
             "id": "count-badge",
@@ -539,7 +567,8 @@
             "en": "Count badge",
             "sym": ".gw-count",
             "doc": "d-badge",
-            "description": "탭이나 아이콘 위에 얹는 숫자. 0이면 아예 안 그린다."
+            "description": "탭이나 아이콘 위에 얹는 숫자. 0이면 아예 안 그린다.",
+            "markup": "<div class=\"gw-inline\"><button class=\"gw-btn\">알림<span class=\"gw-count\">12</span></button><span class=\"dm-badge-ico\">🔔<i>3</i></span></div>"
           },
           {
             "id": "avatar",
@@ -548,7 +577,8 @@
             "en": "Avatar",
             "sym": ".gw-avatar",
             "doc": "d-badge",
-            "description": "사람을 나타내는 동그라미. 사진이 없으면 이름 첫 글자가 들어간다."
+            "description": "사람을 나타내는 동그라미. 사진이 없으면 이름 첫 글자가 들어간다.",
+            "markup": "<div class=\"gw-inline\"><span class=\"gw-avatar\">박</span><span class=\"gw-avatar\">이</span><span class=\"dm-avstack\"><i>박</i><i>이</i><i>최</i><i class=\"more\">+4</i></span></div>"
           },
           {
             "id": "tooltip",
@@ -557,7 +587,8 @@
             "en": "Tooltip",
             "sym": ".gw-tip[data-tip]",
             "doc": "d-badge",
-            "description": "올려놓으면 뜨는 쪽지. 손가락에는 안 뜨므로 여기에만 있는 정보는 두지 않는다."
+            "description": "올려놓으면 뜨는 쪽지. 손가락에는 안 뜨므로 여기에만 있는 정보는 두지 않는다.",
+            "markup": "<div class=\"dm-tip-wrap\"><span class=\"dm-tip\">전송에 실패한 건수</span><button class=\"gw-btn gw-sm\">실패 7</button></div>"
           },
           {
             "id": "toast",
@@ -566,7 +597,8 @@
             "en": "Toast",
             "sym": "gworks.ui.toast()",
             "doc": "d-dialog",
-            "description": "구석에 떴다가 스스로 사라지는 알림. 실패한 것은 안 사라진다 — 못 본 사람이 생긴다."
+            "description": "구석에 떴다가 스스로 사라지는 알림. 실패한 것은 안 사라진다 — 못 본 사람이 생긴다.",
+            "markup": "<div class=\"gw-stack\" style=\"width:216px\"><div class=\"gw-toast\"><span>저장했습니다</span><button class=\"gw-btn gw-quiet gw-sm gw-toast-x\">✕</button></div><div class=\"gw-toast gw-bad\"><span>주문 API 가 401</span><button class=\"gw-btn gw-quiet gw-sm gw-toast-x\">✕</button></div></div>"
           },
           {
             "id": "notice",
@@ -575,7 +607,8 @@
             "en": "Inline notice",
             "sym": ".gw-notice",
             "doc": "d-dialog",
-            "description": "고칠 곳 바로 옆에 눌러앉는 알림. 사라지지 않는 것이 토스트와 다른 점이다."
+            "description": "고칠 곳 바로 옆에 눌러앉는 알림. 사라지지 않는 것이 토스트와 다른 점이다.",
+            "markup": "<div class=\"gw-notice gw-bad\" style=\"width:224px\"><div><div class=\"gw-notice-t\">전송 실패</div><div>7건이 전송되지 않았습니다.</div></div></div>"
           },
           {
             "id": "modal",
@@ -584,7 +617,8 @@
             "en": "Modal",
             "sym": "gworks.ui.modal()",
             "doc": "d-dialog",
-            "description": "뒤를 어둡게 덮고 뜨는 판. 답하기 전에는 아무것도 못 한다 — 그래서 아껴 쓴다."
+            "description": "뒤를 어둡게 덮고 뜨는 판. 답하기 전에는 아무것도 못 한다 — 그래서 아껴 쓴다.",
+            "markup": "<div class=\"dm-stage\" style=\"width:214px\"><div class=\"dm-dim\"></div><div class=\"dm-modal\"><b>지울까요?</b><div class=\"gw-help\">되돌릴 수 없습니다.</div><div class=\"gw-btns\" style=\"margin-top:8px;justify-content:flex-end\"><button class=\"gw-btn gw-sm\">취소</button><button class=\"gw-btn gw-sm gw-danger\">지우기</button></div></div></div>"
           },
           {
             "id": "confirm",
@@ -593,7 +627,8 @@
             "en": "Confirm dialog",
             "sym": "gworks.ui.confirm()",
             "doc": "d-dialog",
-            "description": "되돌릴 수 없는 일 앞에서만 묻는다. 버튼 글자는 \"예\"가 아니라 할 일 그 자체다."
+            "description": "되돌릴 수 없는 일 앞에서만 묻는다. 버튼 글자는 \"예\"가 아니라 할 일 그 자체다.",
+            "markup": "<div class=\"dm-modal\" style=\"width:206px;position:static\"><b>주문 3건을 지웁니다</b><div class=\"gw-help\">되돌릴 수 없습니다.</div><div class=\"gw-btns\" style=\"margin-top:8px;justify-content:flex-end\"><button class=\"gw-btn gw-sm\">그만두기</button><button class=\"gw-btn gw-sm gw-danger\">3건 지우기</button></div></div>"
           },
           {
             "id": "progress",
@@ -602,7 +637,8 @@
             "en": "Progress bar",
             "sym": ".gw-bar",
             "doc": "d-state",
-            "description": "얼마나 왔는지 아는 일에만 쓴다. 모르면 도는 표시다."
+            "description": "얼마나 왔는지 아는 일에만 쓴다. 모르면 도는 표시다.",
+            "markup": "<div style=\"width:200px\"><div class=\"gw-label\">보내는 중 · 78 / 126</div><div class=\"gw-bar\"><i style=\"width:62%\"></i></div></div>"
           },
           {
             "id": "spinner",
@@ -611,7 +647,8 @@
             "en": "Spinner",
             "sym": ".gw-busy",
             "doc": "d-state",
-            "description": "끝을 모르는 기다림. 삼 초를 넘기면 무엇을 기다리는지 글로 적어 준다."
+            "description": "끝을 모르는 기다림. 삼 초를 넘기면 무엇을 기다리는지 글로 적어 준다.",
+            "markup": "<button class=\"gw-btn gw-busy\">보내는 중</button>"
           },
           {
             "id": "skeleton",
@@ -620,7 +657,8 @@
             "en": "Skeleton",
             "sym": ".gw-skel",
             "doc": "d-state",
-            "description": "올 내용의 자리를 미리 잡아 두는 회색 덩이. 화면이 덜컥 밀리는 것을 막는다."
+            "description": "올 내용의 자리를 미리 잡아 두는 회색 덩이. 화면이 덜컥 밀리는 것을 막는다.",
+            "markup": "<div style=\"width:200px\"><div class=\"gw-skel\" style=\"height:11px\"></div><div class=\"gw-skel\" style=\"height:11px;margin-top:8px\"></div><div class=\"gw-skel\" style=\"height:11px;margin-top:8px;width:64%\"></div></div>"
           },
           {
             "id": "empty",
@@ -629,7 +667,8 @@
             "en": "Empty state",
             "sym": ".gw-empty",
             "doc": "d-state",
-            "description": "아직 아무것도 없을 때의 화면. 사과하지 않고, 무엇을 하면 되는지 말한다."
+            "description": "아직 아무것도 없을 때의 화면. 사과하지 않고, 무엇을 하면 되는지 말한다.",
+            "markup": "<div class=\"gw-empty\" style=\"width:212px\"><div class=\"gw-empty-t\">아직 상품이 없습니다</div><div>만들면 여기에 쌓입니다.</div><button class=\"gw-btn gw-primary gw-sm\">＋ 새 상품</button></div>"
           },
           {
             "id": "card",
@@ -638,7 +677,8 @@
             "en": "Card",
             "sym": ".gw-card",
             "doc": "d-box",
-            "description": "따로 저장되는 한 덩이. 글을 나누는 용도로 쓰면 화면이 상자밭이 된다."
+            "description": "따로 저장되는 한 덩이. 글을 나누는 용도로 쓰면 화면이 상자밭이 된다.",
+            "markup": "<div class=\"gw-card\" style=\"width:212px\"><div class=\"gw-card-head\"><b class=\"gw-h3\">안내 문구</b><div class=\"gw-spacer\"></div><span class=\"gw-badge\">1호점</span></div><div class=\"gw-card-body\"><div class=\"gw-skel\" style=\"height:9px\"></div><div class=\"gw-skel\" style=\"height:9px;margin-top:6px;width:70%\"></div></div><div class=\"gw-card-foot\"><div class=\"gw-spacer\"></div><button class=\"gw-btn gw-sm gw-primary\">저장</button></div></div>"
           },
           {
             "id": "stat-tile",
@@ -647,7 +687,8 @@
             "en": "Stat tile",
             "sym": ".gw-tile",
             "doc": "d-box",
-            "description": "큰 숫자 하나와 그 변화. 견줄 것이 없는 숫자는 타일로 만들지 않는다."
+            "description": "큰 숫자 하나와 그 변화. 견줄 것이 없는 숫자는 타일로 만들지 않는다.",
+            "markup": "<div class=\"gw-tiles\" style=\"width:216px\"><div class=\"gw-tile gw-pick gw-on\"><div class=\"gw-tile-k\">이번 주 주문</div><div class=\"gw-tile-v\">126<small>건</small></div><div class=\"gw-tile-d\">+12%</div></div><div class=\"gw-tile gw-pick\"><div class=\"gw-tile-k\">문의</div><div class=\"gw-tile-v\">48<small>건</small></div><div class=\"gw-tile-d\">-4%</div></div></div>"
           },
           {
             "id": "table",
@@ -656,7 +697,8 @@
             "en": "Table",
             "sym": ".gw-table",
             "doc": "d-box",
-            "description": "보기만 하는 표. 세로 줄은 긋지 않고, 줄 동작은 마우스를 올렸을 때만 보인다."
+            "description": "보기만 하는 표. 세로 줄은 긋지 않고, 줄 동작은 마우스를 올렸을 때만 보인다.",
+            "markup": "<table class=\"gw-table\" style=\"width:216px\"><thead><tr><th>주문</th><th>상품</th><th>전송</th></tr></thead><tbody><tr><td class=\"gw-mono\">14:02</td><td>정기권</td><td><span class=\"gw-inline\"><i class=\"gw-dot gw-ok\"></i>완료</span></td></tr><tr><td class=\"gw-mono\">11:47</td><td>체험권</td><td><span class=\"gw-inline\"><i class=\"gw-dot gw-warn\"></i>대기</span></td></tr></tbody></table>"
           },
           {
             "id": "field",
@@ -665,7 +707,8 @@
             "en": "Field",
             "sym": ".gw-field",
             "doc": "d-input",
-            "description": "이름표 · 칸 · 딸림 글을 한 덩이로 묶은 것. 폼의 최소 단위다."
+            "description": "이름표 · 칸 · 딸림 글을 한 덩이로 묶은 것. 폼의 최소 단위다.",
+            "markup": "<label class=\"gw-field\" style=\"width:196px\"><span class=\"gw-label\">슬러그</span><input class=\"gw-input gw-mono\" value=\"page_012\" readonly><span class=\"gw-help\">주소에 그대로 들어갑니다</span></label>"
           },
           {
             "id": "divider",
@@ -674,7 +717,8 @@
             "en": "Divider",
             "sym": ".gw-hr",
             "doc": "d-box",
-            "description": "사이를 가르는 가는 선. 여백으로 갈라지면 선은 안 긋는 편이 낫다."
+            "description": "사이를 가르는 가는 선. 여백으로 갈라지면 선은 안 긋는 편이 낫다.",
+            "markup": "<div style=\"width:200px\"><div class=\"gw-sub\">기본</div><hr class=\"gw-hr\"><div class=\"gw-sub\">고급</div></div>"
           },
           {
             "id": "app-shell",
@@ -683,7 +727,8 @@
             "en": "App shell",
             "sym": ".gw-app",
             "doc": "design",
-            "description": "띠 · 옆줄 · 본문으로 짜인 바깥 뼈대. 안이 무엇이든 이 틀은 안 흔들린다."
+            "description": "띠 · 옆줄 · 본문으로 짜인 바깥 뼈대. 안이 무엇이든 이 틀은 안 흔들린다.",
+            "markup": "<div class=\"dm-shell\"><div class=\"dm-shell-top\"></div><div class=\"dm-shell-row\"><div class=\"dm-shell-side\"></div><div class=\"dm-shell-main\"></div></div></div>"
           },
           {
             "id": "focus-ring",
@@ -692,7 +737,8 @@
             "en": "Focus ring",
             "sym": ":focus-visible",
             "doc": "a11y",
-            "description": "자판으로 짚고 있는 자리에 둘리는 테. 없애면 마우스 없는 사람은 길을 잃는다."
+            "description": "자판으로 짚고 있는 자리에 둘리는 테. 없애면 마우스 없는 사람은 길을 잃는다.",
+            "markup": "<div class=\"gw-inline\"><input class=\"gw-input gw-sm dm-focus\" value=\"찾기\" readonly style=\"width:92px\"><label class=\"gw-check\"><input type=\"checkbox\" checked disabled><span>켜짐</span></label><button class=\"gw-btn gw-sm\">저장</button></div>"
           },
           {
             "id": "caret",
@@ -701,7 +747,8 @@
             "en": "Caret (insertion point)",
             "sym": "caret-color",
             "doc": "ed-api",
-            "description": "다음 글자가 들어갈 자리를 알리는 깜빡이는 선. 마우스 커서와는 다른 것이다."
+            "description": "다음 글자가 들어갈 자리를 알리는 깜빡이는 선. 마우스 커서와는 다른 것이다.",
+            "markup": "<div class=\"dm-line\" style=\"width:190px\">이름을 적으<span class=\"dm-caret\"></span></div>"
           },
           {
             "id": "cursor",
@@ -710,7 +757,8 @@
             "en": "Pointer (cursor)",
             "sym": "cursor",
             "doc": "design-rules",
-            "description": "가리키는 그림이 곧 약속이다. 손 모양은 눌린다는 뜻, 十자는 고른다는 뜻이다."
+            "description": "가리키는 그림이 곧 약속이다. 손 모양은 눌린다는 뜻, 十자는 고른다는 뜻이다.",
+            "markup": "<div class=\"dm-curs\"><i>↖</i><i>I</i><i>☞</i><i>✛</i><i>↔</i><i>⟳</i></div>"
           },
           {
             "id": "scrollbar",
@@ -719,7 +767,8 @@
             "en": "Scrollbar",
             "sym": "::-webkit-scrollbar",
             "doc": "design-rules",
-            "description": "얼마나 남았는지 알려 주는 유일한 표시. 감추면 끝이 어딘지 아무도 모른다."
+            "description": "얼마나 남았는지 알려 주는 유일한 표시. 감추면 끝이 어딘지 아무도 모른다.",
+            "markup": "<div class=\"dm-sbar\"><div class=\"gw-skel\" style=\"height:9px\"></div><div class=\"gw-skel\" style=\"height:9px;margin-top:6px\"></div><div class=\"gw-skel\" style=\"height:9px;margin-top:6px;width:70%\"></div><span class=\"dm-thumb\"></span></div>"
           },
           {
             "id": "infinite-scroll",
@@ -728,7 +777,8 @@
             "en": "Infinite scroll",
             "sym": "plugins.server()",
             "doc": "server-side",
-            "description": "끝에 닿으면 다음 묶음을 가져온다. 바닥글이 영영 안 잡히는 것이 값이다."
+            "description": "끝에 닿으면 다음 묶음을 가져온다. 바닥글이 영영 안 잡히는 것이 값이다.",
+            "markup": "<div class=\"dm-inf\"><div class=\"gw-skel\" style=\"height:9px\"></div><div class=\"gw-skel\" style=\"height:9px;margin-top:6px\"></div><div class=\"dm-inf-b\"><span class=\"gw-busy dm-mini-busy\"></span>더 가져오는 중</div></div>"
           },
           {
             "id": "drag-handle",
@@ -737,7 +787,8 @@
             "en": "Drag handle",
             "sym": "cursor: grab",
             "doc": "row-drag",
-            "description": "여기를 잡으라고 알리는 자리. 아무 데나 끌리면 글을 고르려다 줄이 옮겨진다."
+            "description": "여기를 잡으라고 알리는 자리. 아무 데나 끌리면 글을 고르려다 줄이 옮겨진다.",
+            "markup": "<div class=\"dm-rows\"><div><span class=\"dm-grip\">⠿</span>정기권</div><div class=\"on\"><span class=\"dm-grip\">⠿</span>체험권</div><div><span class=\"dm-grip\">⠿</span>대여 상품</div></div>"
           }
         ]
       },

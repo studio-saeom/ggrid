@@ -100,7 +100,7 @@ pnpm run verify
 
 ### Build the documentation site
 
-Browse the [visual dictionary](https://grid.saeom.com/en/grid/g-dictionary/), [theme builder](https://grid.saeom.com/en/grid/theme-builder/) and [advanced guide](https://grid.saeom.com/en/grid/advanced/). Entries marked as separate modules provide usage examples and previews. Their implementations are outside this repository.
+Browse the [visual dictionary](https://grid.saeom.com/en/grid/g-dictionary/), [theme builder](https://grid.saeom.com/en/grid/theme-builder/) and [advanced guide](https://grid.saeom.com/en/grid/advanced/). Try the live [work](https://grid.saeom.com/en/work/calendar/), [editor](https://grid.saeom.com/en/editor/ed-getting-started/) and [design](https://grid.saeom.com/en/design/d-dialog/) examples. Demos for modules outside this repository load from the official site and require a network connection.
 
 Run `pnpm run build:site` to generate the English and Korean [website](https://grid.saeom.com/en/) in `dist/`. Run `pnpm run test:site` to check the examples and documentation links.
 

@@ -93,13 +93,21 @@ html[lang=en] .lead{line-height:1.52}
 .csv{width:auto;gap:6px;font-size:13px;font-weight:500;padding:0 7px}
 #inventory{height:448px}
 #inventory .gg-root,.perf .gg-root,#preview .gg-root{border-radius:0;border:0}
-.inventory .gg-root,.perf .gg-root,#tutorial .gg-root,.workspace .gg-theme-dark,.gg-popup.gg-theme-dark{
+.gg-root.gg-theme-dark,.gg-popup.gg-theme-dark{
  --gg-bg:#101721;--gg-surface:#151d2b;--gg-header-bg:#151e2b;--gg-header-fg:#b2bfd2;--gg-row-line:#222e3e;
  --gg-fg:#edf3fc;--gg-muted:#9aaabe;--gg-border:#293648;--gg-accent:#5ab9fc;--gg-focus:#60c1ff;--gg-range:#329dff22;--gg-row-selected:#329dff1f;
+ --gg-border-strong:#414f63;--gg-row-hover:#19304a;--gg-pinned-shadow:#03081066;
  --gg-font:var(--font-text);--gg-font-size:14px;--gg-cell-pad:0 14px;letter-spacing:-.01em;--gg-menu-bg:#151e2b
 }
 .gg-root,.gg-popup{color-scheme:normal}
-.gg-theme-dark,.gg-theme-nord{color-scheme:dark}
+.gg-theme-dark,.gg-theme-nord,.gg-theme-midnight,.gg-theme-dracula,.gg-theme-solarized-dark,.gg-theme-contrast{color-scheme:dark}
+.gg-theme-dark .gg-btn-primary,.gg-theme-dark .gg-sidebar-badge{color:#071523}
+.gg-theme-dark .gg-editor-select option{background:var(--gg-menu-bg);color:var(--gg-fg)}
+.gg-theme-dark .gg-badge-green{background:#10362e;color:#83e1be}
+.gg-theme-dark .gg-badge-orange{background:#433323;color:#ffd08b}
+.gg-theme-dark .gg-badge-red{background:#432436;color:#ffabb9}
+.gg-theme-dark .gg-badge-blue{background:#1b3859;color:#9bd4ff}
+.gg-theme-dark .gg-badge-purple{background:#302a4d;color:#cbb5ff}
 #inventory .gg-hcell{font-size:13px}
 #inventory .gg-cell[data-col="item"],#inventory .gg-hcell[data-col="item"]{padding-left:20px;gap:10px}
 #inventory .gg-cell[data-col="stock"]{font-variant-numeric:tabular-nums;font-weight:530}
@@ -136,7 +144,7 @@ input{accent-color:var(--p-accent)}
 .options output{color:var(--light);font-size:13px;font-family:var(--font-mono);min-width:4ch}
 .pair{display:grid;grid-template-columns:1.1fr 1fr}
 #preview,.pair .codebox{height:clamp(390px,48vh,535px);min-width:0}
-#preview{background:white}
+#preview{background:var(--panel)}
 .pair .codebox{border:none;border-left:1px solid var(--line);border-radius:0;display:flex;flex-direction:column}
 .codebox{background:#0c121c;min-width:0}
 .bar{gap:10px;padding:3px 10px 3px 20px;color:#c1d1e3;font-size:14px;font-weight:500;background:#161f2c;border-bottom:1px solid var(--line)}

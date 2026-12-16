@@ -33,7 +33,7 @@ for (const file of ['site.css', 'site.js', 'manual.css', 'manual.js', 'mark.svg'
 copy('docs/inventory.png', 'assets/inventory.png');
 copy('LICENSE', 'downloads/LICENSE.txt');
 await prepare({root, out, copy, write, domain});
-const rev = createHash('sha256').update(read('site/manual.js')).update(read('site/manual.css')).update(read('site/manual.mjs')).update(read('site/site.js')).update(read('site/site.css')).digest('hex').slice(0, 10);
+const rev = createHash('sha256').update(read('site/labs.mjs')).update(read('site/widgets.css')).update(read('site/terms.css')).update(read('site/manual.js')).update(read('site/manual.css')).update(read('site/manual.mjs')).update(read('site/site.js')).update(read('site/site.css')).digest('hex').slice(0, 10);
 const checksums = files.map(f => createHash('sha256').update(read('downloads/' + f)).digest('hex') + '  ' + f);
 write('downloads/SHA256SUMS.txt', checksums.join('\n') + '\n');
 const icons = {
@@ -182,7 +182,7 @@ ${!path || path==='demo/'?`<script defer src="/cdn/csv.umd.js?v=${version}"></sc
 <script defer src="/assets/site.js?v=${rev}"></script>
 ${book?.head || ''}
 </head>
-<body class="${path?'inner':'home'}">
+<body data-article="${book?.article || ''}" class="${path?'inner':'home'}">
 <!-- Software · split · blue-black-cornflower · Geist · stack · silk-folds · letters-assemble -->
 ${header}
 <main id="top" tabindex="-1">${path?`<div class="wrap page">${content}</div>`:home}</main>

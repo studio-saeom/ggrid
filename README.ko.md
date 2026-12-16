@@ -99,7 +99,7 @@ pnpm run verify
 
 ### 문서 사이트 빌드
 
-[전체 문서](https://grid.saeom.com/grid/)에서 [낱말 사전](https://grid.saeom.com/grid/g-dictionary/), [테마 만들기](https://grid.saeom.com/grid/theme-builder/), [고급 가이드](https://grid.saeom.com/grid/advanced/)를 볼 수 있습니다. 별도 모듈로 표시된 문서는 사용 예시와 화면을 제공하며, 해당 모듈의 구현은 이 저장소에 포함되지 않습니다.
+[전체 문서](https://grid.saeom.com/grid/)에서 [낱말 사전](https://grid.saeom.com/grid/g-dictionary/), [테마 만들기](https://grid.saeom.com/grid/theme-builder/), [고급 가이드](https://grid.saeom.com/grid/advanced/)를 볼 수 있습니다. [워크](https://grid.saeom.com/work/calendar/), [에디터](https://grid.saeom.com/editor/ed-getting-started/), [디자인](https://grid.saeom.com/design/d-dialog/) 예제는 문서에서 바로 실행됩니다. 이 저장소에 포함되지 않은 별도 모듈의 데모는 공식 사이트에서 불러오므로 인터넷 연결이 필요합니다.
 
 `pnpm run build:site`로 [공식 사이트](https://grid.saeom.com/)의 한국어·영어 HTML을 `dist/`에 생성합니다. `pnpm run test:site`로 예제와 문서 링크를 확인할 수 있습니다.
 
