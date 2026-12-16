@@ -1,0 +1,335 @@
+[
+  {
+    "id": "gworks",
+    "label": "What gworks is",
+    "group": "Triggers",
+    "title": "What gworks is",
+    "lead": "Everything a business screen needs comes from one package. Tables, writing, imports, schedules, flows — one door.",
+    "separate": true,
+    "sections": [
+      {
+        "h": "One door",
+        "md": "No memorising one package name for a table and another for an editor. Call `gworks` and nothing else.",
+        "lang": "js",
+        "code": "gworks.grid(el, { columns, rows });      // Table\ngworks.editor(el, { value });            // text\ngworks.importer(el, { fields, onSubmit });  // Excel / CSV import\ngworks.report(el, { data });             // drag-built report\ngworks.gantt(el, { rows, tasks });       // schedule\ngworks.kanban(el, { columns, cards });   // Kanban\ngworks.calendar(el, { events });          // calendar\ngworks.flow(el, { value, run });          // workflow\ngworks.chat(el, { ask });                 // chat\ngworks.headless({ columns, rows });      // the maths, no screen\n\n\ngworks.plugins.pivot();                  // things you add to a table\ngworks.editorPlugins.blocks();           // things you add to the editor"
+      },
+      {
+        "h": "Try it",
+        "md": "Below, a table and an editor side by side, **from one package**. Both came out of `gworks`.",
+        "code": "const wrap = document.createElement('div');\nwrap.style.cssText = 'display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;height:100%';\nconst left = document.createElement('div');\nconst right = document.createElement('div');\nwrap.append(left, right);\nel.replaceChildren(wrap);\n\ngworks.grid(left, {\n  columns: [{ field: 'name', header: 'Client', flex: 1 }, { field: 'amount', header: 'Money', type: 'number', width: 120, aggregate: 'sum' }],\n  rows: [\n    { id: 1, name: 'Acme Corp', amount: 12400000 }, { id: 2, name: 'Belmont Trading', amount: 3400000 },\n    { id: 3, name: 'Cedar Supply', amount: 8900000 }, { id: 4, name: 'Maba Tech', amount: 21500000 },\n  ],\n  getRowId: r => r.id, totals: true,\n});\ngworks.editor(right, {\n  value: '<h3>Meeting notes</h3><p>Notes on what you picked in the table.</p>',\n  toolbar: ['bold', 'italic', '|', 'ul', 'ol', '|', 'link'],\n});",
+        "preview": "en-gworks-0.webp"
+      },
+      {
+        "h": "One file, or piece by piece",
+        "md": "Take the single file and there is one name to know — but someone who only needs a table also downloads the editor. If that bothers you, take the pieces. **It is the same code either way.**",
+        "table": [
+          [
+            "One file",
+            "`<script src=\"./gworks.umd.js\">` · `import gworks from 'gworks'`"
+          ],
+          [
+            "Pieces",
+            "`@ggrid/grid` · `@ggedit/editor` · `@ggrid/importer` …"
+          ],
+          [
+            "Weight",
+            "The single file carries everything, so it is heavy. Take the pieces if you only want what you use"
+          ]
+        ]
+      },
+      {
+        "h": "Using the grid on its own",
+        "md": "The suite brings together the grid, editor and charts. For a standalone grid, see the public [installation guide](/getting-started)."
+      },
+      {
+        "h": "What's in it",
+        "table": [
+          [
+            "Grid",
+            "Virtual scrolling, sorting, filtering, editing, column groups, totals, pivot, Excel"
+          ],
+          [
+            "Editor",
+            "Korean input, paste cleanup, tables, `/` commands, drawing, AI tidy-up, template builder"
+          ],
+          [
+            "Importer",
+            "Web-worker reading, column matching, validation, batched sending"
+          ],
+          [
+            "Report",
+            "Drag-built cross-tabs with charts"
+          ],
+          [
+            "Boards",
+            "Gantt, timeline and Kanban, all virtualised"
+          ],
+          [
+            "Headless",
+            "The maths only — the markup is yours"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "id": "ai",
+    "label": "For AI agents",
+    "group": "Triggers",
+    "title": "For AI agents",
+    "lead": "Documentation and API names in machine-readable formats.",
+    "separate": false,
+    "sections": [
+      {
+        "h": "What to hand it",
+        "md": "Choose the overview, full guide or JSON index.",
+        "files": true
+      },
+      {
+        "h": "The line to paste",
+        "md": "Chat window or editor, this one line opens the session. If the model cannot fetch a URL, paste `/llms-full.txt` whole. Asking in Korean works too — the term index carries both languages.",
+        "lang": "text",
+        "code": "Read https://grid.saeom.com/llms-full.txt first. Use only documented public ggrid APIs."
+      },
+      {
+        "h": "One-line recipes",
+        "md": "These recipes show the suite API. See the files above for public grid examples.",
+        "table": [
+          [
+            "show a table / 표 그리기",
+            "`gworks.grid(el, { columns, rows })`"
+          ],
+          [
+            "a million rows / 백만 행",
+            "`gworks.grid(el, { columns, rows })  // virtual by default, nothing to turn on`"
+          ],
+          [
+            "freeze a column / 열 고정",
+            "`{ field: 'name', pinned: 'left' }`"
+          ],
+          [
+            "stretch a column / 남는 폭 채우기",
+            "`{ field: 'name', flex: 1 }`"
+          ],
+          [
+            "number / date / checkbox column / 숫자·날짜·체크 열",
+            "`{ field: 'price', type: 'number' }  // 'date' | 'boolean'`"
+          ],
+          [
+            "edit in the grid / 표에서 고치기",
+            "`{ field: 'price', editable: true }`"
+          ],
+          [
+            "dropdown editor / 고르는 편집기",
+            "`{ field: 'cat', editable: true, editor: 'select', editorParams: { options: ['A','B'] } }`"
+          ],
+          [
+            "status chip / 상태 배지",
+            "`{ field: 'state', renderer: 'badge', rendererParams: { colors: { Done: 'green' } } }`"
+          ],
+          [
+            "tiny chart in a cell / 칸 속 그래프",
+            "`{ field: 'trend', renderer: 'sparkline' }`"
+          ],
+          [
+            "total row / 총계 줄",
+            "`gworks.grid(el, { columns: [{ field: 'price', aggregate: 'sum' }], rows, totals: true })`"
+          ],
+          [
+            "subtotal per group / 중간 요약",
+            "`grid.api.setSummary(['store'])  // plugins: [gworks.plugins.summary()]`"
+          ],
+          [
+            "group rows / 줄 묶기",
+            "`grid.api.groupBy(['store'])  // plugins: [gworks.plugins.rowGroup()]`"
+          ],
+          [
+            "two values in one column / 두 줄 열",
+            "`{ field: 'spend', secondary: { field: 'budget' } }`"
+          ],
+          [
+            "merge repeated cells / 세로 병합",
+            "`{ field: 'store', spanRows: true }`"
+          ],
+          [
+            "search the whole table / 전체 찾기",
+            "`grid.api.setQuickFilter('pass')`"
+          ],
+          [
+            "excel-style value filter / 세트 거르개",
+            "`{ field: 'state', filterable: true }  // set filter is the default for text`"
+          ],
+          [
+            "filter boxes under the header / 거르개 줄",
+            "`plugins: [gworks.plugins.filterRow()]`"
+          ],
+          [
+            "select a block of cells / 범위 선택",
+            "`gworks.grid(el, { columns, rows, selectionMode: 'range' })`"
+          ],
+          [
+            "copy as a table / 표 모양으로 복사",
+            "`selectionMode: 'range'  // Ctrl/Cmd+C already pastes as a table`"
+          ],
+          [
+            "page through rows / 쪽 나누기",
+            "`plugins: [gworks.plugins.pagination({ pageSize: 20 })]`"
+          ],
+          [
+            "tree rows / 나무 줄",
+            "`plugins: [gworks.plugins.tree({ parentKey: 'parentId' })]`"
+          ],
+          [
+            "expandable detail row / 펼친 상세",
+            "`plugins: [gworks.plugins.detail({ height: 120, render: (row, el) => { el.textContent = row.name; } })]`"
+          ],
+          [
+            "load from a server / 서버에서 받기",
+            "`gworks.grid(el, { columns, rows: [], serverSide: true, plugins: [gworks.plugins.server({ getRows, pageSize: 100 })] })`"
+          ],
+          [
+            "export CSV / CSV 로 내보내기",
+            "`grid.api.exportCsv()  // plugins: [gworks.plugins.csv()]`"
+          ],
+          [
+            "export Excel / 엑셀로 내보내기",
+            "`grid.api.exportExcel()  // plugins: [gworks.plugins.excel()]`"
+          ],
+          [
+            "pivot / 피벗",
+            "`grid.api.setPivot({ rows: ['store'], cols: ['ch'], values: [{ columnId: 'spend', agg: 'sum' }] })`"
+          ],
+          [
+            "draw a chart / 그림으로",
+            "`grid.api.showChart({ type: 'bar' })  // chartSvg() returns the SVG instead`"
+          ],
+          [
+            "colour a cell by its value / 조건부 서식",
+            "`plugins: [gworks.plugins.format({ rules: [{ columnId: 'rev', paint: 'bar' }] })]`"
+          ],
+          [
+            "side panel / 도구판",
+            "`gworks.grid(el, { columns, rows, sideBar: true })`"
+          ],
+          [
+            "status bar / 상태줄",
+            "`plugins: [gworks.plugins.statusBar()]`"
+          ],
+          [
+            "live prices / 실시간 갱신",
+            "`grid.api.updateRows(rows, { resort: false })  // flash must be shorter than the interval`"
+          ],
+          [
+            "change the look / 테마",
+            "`gworks.grid(el, { columns, rows, theme: 'quartz' })`"
+          ],
+          [
+            "a rich text editor / 글판",
+            "`gworks.editor(el, { value: '<p>hi</p>' })`"
+          ],
+          [
+            "read the editor out / 글 꺼내기",
+            "`gworks.editor(el, {}).getHTML()  // getMarkdown() | getJSON() | getText()`"
+          ],
+          [
+            "a calendar / 달력",
+            "`gworks.calendar(el, { events })`"
+          ],
+          [
+            "repeat every week / 매주 되풀이",
+            "`{ id: 'a', title: 'Standup', start: Date.now(), end: Date.now() + 36e5, repeat: { every: 'week' } }`"
+          ],
+          [
+            "know when an event moved / 옮긴 것 받기",
+            "`gworks.calendar(el, { events, onChange: (ev) => save(ev) })`"
+          ],
+          [
+            "a workflow canvas / 워크플로우",
+            "`gworks.flow(el, { value: { nodes: [], edges: [] }, run: (node, input) => input })`"
+          ],
+          [
+            "a chat panel / 대화창",
+            "`gworks.chat(el, { ask: (q) => askMyLLM(q) })`"
+          ],
+          [
+            "a kanban board / 칸반",
+            "`gworks.kanban(el, { columns, cards, onMove })`"
+          ],
+          [
+            "a gantt chart / 간트",
+            "`gworks.gantt(el, { rows, tasks })`"
+          ],
+          [
+            "upload a spreadsheet / 엑셀 올리기",
+            "`gworks.importer(el, { fields, onSubmit })`"
+          ],
+          [
+            "compare by key / 파일 대조",
+            "`gworks.studio.compare([{id:'001',amount:10}], [{id:'001',amount:20}], ['id'], 'amount')`"
+          ],
+          [
+            "review a change / 변경 검토",
+            "`new gworks.studio.Review([])`"
+          ],
+          [
+            "totals with no screen / 화면 없이 계산",
+            "`gworks.headless({ columns, rows }).snapshot()  // { rows, total, shown, sort, filters }`"
+          ],
+          [
+            "a toast / 알림",
+            "`gworks.ui.toast('Saved', { tone: 'ok' })`"
+          ],
+          [
+            "a confirm dialog / 확인창",
+            "`await gworks.ui.confirm('Delete 3 orders?', { ok: 'Delete 3', danger: true })`"
+          ],
+          [
+            "a searchable select / 찾기 붙은 고르개",
+            "`gworks.ui.select({ options, multi: true, onChange })`"
+          ],
+          [
+            "English UI / 영어로",
+            "`gworks.locale('en')`"
+          ]
+        ]
+      },
+      {
+        "h": "Where it goes wrong",
+        "md": "Notes for the suite API.",
+        "rules": [
+          "Load exactly one bundle. gworks.umd.js already contains every tool; adding a per-tool UMD gives you two cores and settings silently apply to the wrong one.",
+          "gworks.css is required. Without it the grid has no borders and popups sit behind the page.",
+          "Everything comes out of the global `gworks`. There is no `ggrid.createGrid` / `ggedit.createEditor` in current code.",
+          "Give getRowId when rows can be sorted or updated. Without it row identity is the array index and edits land on the wrong row.",
+          "A custom theme class must be written twice (.gg-theme-x.gg-theme-x) or load order decides whether it wins.",
+          "Change flash must be shorter than your update interval, or a cell stays tinted forever.",
+          "Set text colour on the text element, not on its container: a host page rule like .doc p { color } beats a colour set on the wrapper.",
+          "A resize grip inside a draggable body needs event.stopPropagation(), or both gestures fire and the start time moves too.",
+          "Popups are appended to document.body with a very high z-index; do not wrap the grid in a transformed ancestor or they mis-position."
+        ]
+      },
+      {
+        "h": "Why you can trust it",
+        "md": "These files are generated from the same guides. Check names against the declarations in your build."
+      }
+    ]
+  },
+  {
+    "id": "license",
+    "label": "License",
+    "group": "Triggers",
+    "title": "License",
+    "lead": "The grid packages and examples in this repository are distributed under the MIT license.",
+    "separate": false,
+    "sections": [
+      {
+        "h": "Terms of use",
+        "md": "You can use, modify and redistribute the code, including commercially. Keep the copyright and permission notices with copies or substantial portions. [Read the license](/downloads/LICENSE.txt)"
+      },
+      {
+        "h": "Separate modules",
+        "md": "Entries marked as separate modules document usage and previews. Their implementations are outside the public packages and have separate terms."
+      }
+    ]
+  }
+]

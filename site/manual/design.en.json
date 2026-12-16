@@ -1,0 +1,872 @@
+[
+  {
+    "id": "design",
+    "label": "Getting started",
+    "group": "Design system",
+    "title": "Getting started",
+    "lead": "The gworks design system — one sheet of CSS for business screens, plus the minimum behaviour. Zero dependencies, every class starts with `gw-`.",
+    "separate": true,
+    "sections": [
+      {
+        "h": "Wiring it up",
+        "md": "One line of CSS and, if you want it, one line of script. That is all.",
+        "lang": "html",
+        "code": "<link rel=\"stylesheet\" href=\"./gworks.css\">\n<script src=\"./gworks.umd.js\"></script>   <!-- only when you need modals, toasts or menus -->\n\n<div class=\"gw\">                          <!-- everything inside is ours -->\n  <button class=\"gw-btn gw-primary\">save</button>\n</div>"
+      },
+      {
+        "h": "Three rules",
+        "table": [
+          [
+            "Colour means state",
+            "The brand colour is not painted everywhere. **If you see colour on the screen, it is a state**"
+          ],
+          [
+            "One thin line, one kind",
+            "Shadows never divide areas. Shadows are for things that **float**"
+          ],
+          [
+            "One primary button per screen",
+            "Put two side by side and nobody knows which one to press"
+          ]
+        ]
+      },
+      {
+        "h": "Try it",
+        "md": "Everything below is drawn with this design system. It is running, and the code copies straight out.",
+        "code": "// ⚠️ `el` is where it mounts — the builder comes in as `h`\nconst { el: h, toast, confirm } = gworks.ui;\nconst box = h('div.gw');\nbox.append(\n  h('div.gw-sec',\n    h('div.gw-h2', 'store Settings'),\n    h('p.gw-sub', 'The narrower scope overrides the wider one.'),\n    h('hr.gw-hr')),\n  h('div.gw-row',\n    h('label.gw-field',\n      h('span.gw-label', 'store Name'),\n      h('input.gw-input', { value: 'Store 1' }),\n      h('span.gw-help', 'shown exactly as typed')),\n    h('label.gw-field',\n      h('span.gw-label', 'Slug'),\n      h('input.gw-input.gw-mono', { value: 'momo_gangnam' }),\n      h('span.gw-help', 'goes into the URL'))),\n  h('div.gw-btns', { style: { marginTop: '16px' } },\n    h('button.gw-btn.gw-primary', 'save', { on: { click: () => toast('Saved', { tone: 'ok' }) } }),\n    h('button.gw-btn', 'Preview'),\n    h('button.gw-btn.gw-quiet', 'Copy'),\n    h('button.gw-btn.gw-danger', 'Delete', { on: { click: async () => {\n      const yes = await confirm('This cannot be undone. Delete it?', { ok: 'Delete', danger: true });\n      if (yes) toast('Cleared', { tone: 'ok', undo: { label: 'Undo', run: () => toast('Restored') } });\n    } } })));\nel.replaceChildren(box);",
+        "preview": "en-design-0.webp"
+      },
+      {
+        "h": "What's in it",
+        "md": "Every part has its own page — press through and try them.",
+        "table": [
+          [
+            "[Buttons](/d-button)",
+            "Default · primary · accent · danger · quiet · three sizes · busy · segmented"
+          ],
+          [
+            "[Inputs](/d-input)",
+            "Text box · textarea · checkbox · radio · switch · field (`gw-field`) · inherited value"
+          ],
+          [
+            "[Select](/d-select)",
+            "Single and multiple, with a search box"
+          ],
+          [
+            "[Markers](/d-badge)",
+            "Badge · dot · avatar · keycap"
+          ],
+          [
+            "[Messages and modals](/d-dialog)",
+            "Notice bar · toast · three modal widths · drawer · menu · tooltip"
+          ],
+          [
+            "[Wayfinding and tabs](/d-nav)",
+            "Breadcrumb · tabs · pager · sidebar"
+          ],
+          [
+            "[Containers and tables](/d-box)",
+            "Card · number tile · table · accordion"
+          ],
+          [
+            "[Progress and empty states](/d-state)",
+            "Progress bar · skeleton · empty state"
+          ],
+          [
+            "[Themes](/d-theme)",
+            "Dark · tight · roomy · brand colour"
+          ],
+          [
+            "[Visual dictionary](/d-dictionary)",
+            "The **name** of everything on a screen — the part, both names, the symbol and one line, in one card"
+          ]
+        ]
+      },
+      {
+        "h": "A theme overrides variables, nothing else",
+        "md": "Changing a theme must be **overriding variables**. A theme that rewrites rules is not a theme, it is another stylesheet.\n\n⚠️ The class is written twice (`.gw-dark.gw-dark`). The defaults also live on `:root`, so written once it wins or loses **depending on load order** — the same thing happened with the grid themes.",
+        "lang": "css",
+        "code": ".gw-mine.gw-mine {\n  --gw-accent: #e11d48;\n  --gw-accent-soft: #fff1f2;\n  --gw-r: 4px;          /* square */\n}"
+      }
+    ]
+  },
+  {
+    "id": "d-button",
+    "label": "Buttons",
+    "group": "Design system",
+    "title": "Buttons",
+    "lead": "One primary button per screen. The rest are quiet.",
+    "separate": true,
+    "sections": [
+      {
+        "h": "Buttons",
+        "md": "**One primary button per screen.** Inside a table, use the quiet borderless one.",
+        "code": "const { el: h, toast } = gworks.ui;\nconst box = h('div.gw');\nbox.append(\n  h('div.gw-btns',\n    h('button.gw-btn.gw-primary', 'save'),\n    h('button.gw-btn.gw-accent', 'Create'),\n    h('button.gw-btn', 'Preview'),\n    h('button.gw-btn.gw-quiet', 'Copy'),\n    h('button.gw-btn.gw-danger', 'Delete'),\n    h('button.gw-btn', { disabled: true }, 'Disabled'),\n    h('button.gw-btn.gw-busy', 'Saving')),\n  h('div.gw-btns', { style: { marginTop: '12px' } },\n    h('button.gw-btn.gw-sm', 'Small'),\n    h('button.gw-btn', 'Default'),\n    h('button.gw-btn.gw-lg', 'Large'),\n    h('button.gw-btn.gw-icon', '＋'),\n    h('button.gw-btn.gw-icon.gw-sm', '⋯')),\n  h('div.gw-btns', { style: { marginTop: '12px' } },\n    h('div.gw-seg',\n      h('button.gw-on', { 'data-value': 'day' }, 'tasks'),\n      h('button', { 'data-value': 'week' }, 'W'),\n      h('button', { 'data-value': 'month' }, 'm'))));\nel.replaceChildren(box);\ngworks.ui.pick(box.querySelector('.gw-seg'), (v) => toast('Picked: ' + v, { ms: 1200 }));",
+        "preview": "en-d-button-0.webp"
+      }
+    ]
+  },
+  {
+    "id": "d-input",
+    "label": "Inputs",
+    "group": "Design system",
+    "title": "Inputs",
+    "lead": "Text box, select, checkbox, switch — and when to use which.",
+    "separate": true,
+    "sections": [
+      {
+        "h": "Inputs",
+        "md": "Monospace is for values **a machine reads** — slugs and keys. A switch is for things that **take effect at once**; if it needs a save button, it is a checkbox.",
+        "code": "const { el: h } = gworks.ui;\nconst box = h('div.gw');\nbox.append(\n  h('div.gw-row',\n    h('label.gw-field',\n      h('span.gw-label', 'Title'),\n      h('input.gw-input', { placeholder: 'Autumn pass — notice' })),\n    h('label.gw-field',\n      h('span.gw-label', 'store'),\n      h('select.gw-select', h('option', 'Store 1'), h('option', 'Store 2')))),\n  h('label.gw-field', { style: { marginTop: '12px' } },\n    h('span.gw-label', 'Footer notice'),\n    h('textarea.gw-textarea', { value: 'Runs {period}.\\nTerms and conditions apply.' }),\n    h('span.gw-help', 'One per line. {period} is replaced with the dates.')),\n  h('label.gw-field.gw-bad', { style: { marginTop: '12px' } },\n    h('span.gw-label', 'Why the send failed'),\n    h('input.gw-input', { value: 'sk-...' }),\n    h('span.gw-err', 'The order API returned 401. Check the API key.')),\n  h('div.gw-inline', { style: { marginTop: '16px' } },\n    h('label.gw-check', h('input', { type: 'checkbox', checked: true }), h('span', 'Visible')),\n    h('label.gw-check', h('input', { type: 'checkbox' }), h('span', 'Send me notices')),\n    h('label.gw-radio', h('input', { type: 'radio', name: 'r', checked: true }), h('span', 'All')),\n    h('label.gw-radio', h('input', { type: 'radio', name: 'r' }), h('span', 'This store only')),\n    h('label.gw-switch', h('input', { type: 'checkbox', checked: true }), h('i'), h('span', 'Autosave'))),\n  h('div.gw-sec',\n    h('div.gw-h3', 'Inherited value'),\n    h('p.gw-sub', 'The bar on the left says where it came from.')),\n  h('div.gw-stack',\n    h('div.gw-inherit',\n      h('label.gw-field',\n        h('span.gw-label', 'Default delivery fee'),\n        h('input.gw-input.gw-mono', { placeholder: '1029384756102938' }),\n        h('span.gw-help', 'inherited from global'))),\n    h('div.gw-inherit.gw-set',\n      h('label.gw-field',\n        h('span.gw-label', 'Free delivery over'),\n        h('input.gw-input.gw-mono', { value: '7382910473625' }),\n        h('span.gw-help', 'overridden at Store 1')))));\nel.replaceChildren(box);",
+        "preview": "en-d-input-0.webp"
+      }
+    ]
+  },
+  {
+    "id": "d-select",
+    "label": "Select",
+    "group": "Design system",
+    "title": "Select",
+    "lead": "A plain select has no search. Past twenty rows people start scanning with their eyes.",
+    "separate": true,
+    "sections": [
+      {
+        "h": "Single and multiple",
+        "md": "Opening it **puts the cursor in the search box**. That is what it was opened for.\n\nIn a multiple select what you picked **always rises to the top** — something twenty rows down disappears the moment you close it. The count and `select all shown` sit along the bottom.",
+        "code": "const { el: h, select, toast } = gworks.ui;\nconst Product = [\n  { value: 'p001', label: 'Autumn pass', hint: 'p001' },\n  { value: 'p002', label: 'Single trial pass', hint: 'p002' },\n  { value: 'p003', label: 'Weekend pass', hint: 'p003' },\n  { value: 'p004', label: 'Group pass', hint: 'p004' },\n  { value: 'p005', label: 'Rental item', hint: 'p005' },\n];\nconst group = [\n  { value: 'g1', label: 'Default group', count: 11 },\n  { value: 'g2', label: 'Summer set', count: 9 },\n  { value: 'g3', label: 'Winter set', count: 3 },\n  { value: 'g4', label: 'Paused group', count: 0, off: true },\n  { value: 'g5', label: 'New group', count: 5 },\n];\nconst one = select({ options: Product, placeholder: 'Choose a product', search: 'Find a product',\n  onChange: (v, labels) => toast(labels[0] ?? 'Cleared', { ms: 1200 }) });\nconst many = select({ options: group, multi: true, value: ['g2'], placeholder: 'Choose a group',\n  search: 'Find a group', onChange: (v) => toast(v.length + '', { ms: 1200 }) });\n\nconst box = h('div.gw');\nbox.append(\n  h('div.gw-row',\n    h('label.gw-field', h('span.gw-label', 'Single'), one.el,\n      h('span.gw-help', 'a search box comes with it')),\n    h('label.gw-field', h('span.gw-label', 'multiple'), many.el,\n      h('span.gw-help', 'picks rise to the top'))));\nel.replaceChildren(box);",
+        "preview": "en-d-select-0.webp"
+      },
+      {
+        "h": "When a plain select is enough",
+        "table": [
+          [
+            "Fewer than seven",
+            "A plain `<select>` does. A search box only adds work"
+          ],
+          [
+            "Many items",
+            "`select({ options })` — a search box comes with it"
+          ],
+          [
+            "Picking several",
+            "`multi: true` — checkboxes and a count"
+          ],
+          [
+            "When the pick scrolls away",
+            "A multiple select **keeps what is picked at the top**"
+          ],
+          [
+            "At the bottom of the screen",
+            "With no room below it **opens upwards**, so it is never clipped into uselessness"
+          ]
+        ]
+      },
+      {
+        "h": "Using it",
+        "lang": "ts",
+        "code": "const s = gworks.ui.select({\n  options: [{ value: 'a', label: '', hint: 'A-1', count: 3 }],\n  multi: true,              // multiple\n  value: ['a'],\n  placeholder: 'choose',\n  search: 'Find',            // '' leaves the search box off\n  onChange: (values, labels) => save(values),\n});\nbox.appendChild(s.el);\ns.get();                     // ['a']\ns.set(['a', 'b']);"
+      }
+    ]
+  },
+  {
+    "id": "d-badge",
+    "label": "Markers",
+    "group": "Design system",
+    "title": "Markers",
+    "lead": "Badge, dot, avatar, keycap. Some people cannot read colour alone.",
+    "separate": true,
+    "sections": [
+      {
+        "h": "Markers",
+        "md": "Never a dot alone — **some people cannot read colour.** A dot always carries a word beside it.",
+        "code": "const { el: h } = gworks.ui;\nconst box = h('div.gw');\nbox.append(\n  h('div.gw-inline',\n    h('span.gw-badge', 'Draft'),\n    h('span.gw-badge.gw-ok', 'Sent'),\n    h('span.gw-badge.gw-warn', 'Waiting (2)'),\n    h('span.gw-badge.gw-bad', 'Failed'),\n    h('span.gw-badge.gw-info', 'Review'),\n    h('span.gw-badge.gw-accent', 'NEW')),\n  h('div.gw-inline', { style: { marginTop: '12px' } },\n    h('span.gw-inline', h('i.gw-dot.gw-ok'), h('span', 'Live')),\n    h('span.gw-inline', h('i.gw-dot.gw-warn'), h('span', 'Maintenance')),\n    h('span.gw-inline', h('i.gw-dot.gw-bad'), h('span', 'Paused')),\n    h('span.gw-avatar', 'P'),\n    h('span.gw-avatar', ''),\n    h('span.gw-kbd', '⌘'), h('span.gw-kbd', 'K')),\n  h('div.gw-inline', { style: { marginTop: '12px' } },\n    h('span.gw-tip', { 'data-tip': 'Nothing lives only in a tooltip' }, h('span.gw-badge', 'Hover me'))));\nel.replaceChildren(box);",
+        "preview": "en-d-badge-0.webp"
+      }
+    ]
+  },
+  {
+    "id": "d-dialog",
+    "label": "Messages and modals",
+    "group": "Design system",
+    "title": "Messages and modals",
+    "lead": "A result that passes is a toast; a state that must stay is a notice bar.",
+    "separate": true,
+    "sections": [
+      {
+        "h": "Messages and modals",
+        "md": "A **result that passes** is a toast; a **state that must stay** is a notice bar. 🔴 A failure toast never closes itself — otherwise someone misses it.",
+        "code": "const { el: h, toast, modal, drawer, notice, menu } = gworks.ui;\nconst box = h('div.gw');\nbox.append(\n  h('div.gw-stack',\n    notice('Page visits and completed sign-ups may be sent to advertising partners.', { tone: 'info', title: 'Conversion tracking' }),\n    notice('Seven of them were not sent.', { tone: 'bad', title: 'Send failed', action: { label: 'Send again', run: () => toast('Sending again') } })),\n  h('div.gw-btns', { style: { marginTop: '16px' } },\n    h('button.gw-btn', 'Done', { on: { click: () => toast('Saved', { tone: 'ok' }) } }),\n    h('button.gw-btn', 'with undo', { on: { click: () => toast('Cleared', { tone: 'ok', undo: { label: 'Undo', run: () => toast('Restored') } }) } }),\n    h('button.gw-btn', 'In progress', { on: { click: () => toast('Sending…', { ms: 2000 }) } }),\n    h('button.gw-btn', 'Failed', { on: { click: () => toast('The order API returned 401', { tone: 'bad' }) } })),\n  h('div.gw-btns', { style: { marginTop: '12px' } },\n    h('button.gw-btn', 'sm · confirm', { on: { click: () => modal({ title: 'Delete it?', body: 'This cannot be undone.', actions: [{ label: 'Cancel' }, { label: 'Delete', kind: 'danger' }] }) } }),\n    h('button.gw-btn', 'md · short form', { on: { click: () => {\n      const form = h('div.gw-stack',\n        h('label.gw-field', h('span.gw-label', 'Slug'), h('input.gw-input.gw-mono', { placeholder: 'page_012' }), h('span.gw-help', 'This goes straight into the URL')),\n        h('label.gw-field', h('span.gw-label', 'Title'), h('input.gw-input', { placeholder: 'Autumn pass — notice' })));\n      modal({ title: 'New product', size: 'md', body: form, actions: [{ label: 'Cancel' }, { label: 'Create and open the editor', kind: 'primary' }] });\n    } } }),\n    h('button.gw-btn', 'Drawer', { on: { click: () => drawer({ title: 'Order detail', body: 'It comes in from the right, for looking at one item without leaving the list.' }) } }),\n    h('button.gw-btn', 'Menu', { on: { click: (e) => menu(e.currentTarget, [\n      { label: 'Rename' }, { label: 'Duplicate' }, { sep: true }, { label: 'Delete', danger: true },\n    ]) } })));\nel.replaceChildren(box);",
+        "preview": "en-d-dialog-0.webp"
+      }
+    ]
+  },
+  {
+    "id": "d-nav",
+    "label": "Wayfinding and tabs",
+    "group": "Design system",
+    "title": "Wayfinding and tabs",
+    "lead": "Breadcrumb, tabs, pager, sidebar.",
+    "separate": true,
+    "sections": [
+      {
+        "h": "Wayfinding and tabs",
+        "md": "Tabs are **several faces of one thing**. Going to a different thing is the sidebar's job.",
+        "code": "const { el: h, toast } = gworks.ui;\nconst box = h('div.gw');\nconst body = h('div', { style: { padding: '16px 0', color: 'var(--gw-muted)' } }, 'Booking timetable');\nconst tabs = h('div.gw-tabs',\n  h('button.gw-on', { 'data-value': 'Booking timetable' }, 'Booking timetable'),\n  h('button', { 'data-value': 'Closing days' }, 'Closing days', h('span.gw-count', '4')),\n  h('button', { 'data-value': 'Notices' }, 'Notices'),\n  h('button', { 'data-value': 'Components' }, 'Components'));\nbox.append(\n  h('nav.gw-crumb', h('a', { href: '#' }, 'Settings'), h('i', '›'), h('a', { href: '#' }, 'store'), h('i', '›'), h('b', 'Store 1')),\n  h('div', { style: { marginTop: '16px' } }, tabs, body),\n  h('div.gw-pager', { style: { marginTop: '12px' } },\n    h('button', '‹'), h('button.gw-on', '1'), h('button', '2'), h('button', '3'), h('button', '›')));\nel.replaceChildren(box);\ngworks.ui.pick(tabs, (v) => { body.textContent = v; });",
+        "preview": "en-d-nav-0.webp"
+      }
+    ]
+  },
+  {
+    "id": "d-box",
+    "label": "Containers and tables",
+    "group": "Design system",
+    "title": "Containers and tables",
+    "lead": "Card, number tile, table, accordion.",
+    "separate": true,
+    "sections": [
+      {
+        "h": "Containers and tables",
+        "md": "A card is for **a unit that saves on its own**, not for separating paragraphs. Tables draw no vertical rules, and row actions appear on hover.",
+        "code": "const { el: h, toast } = gworks.ui;\nconst box = h('div.gw');\nconst tiles = h('div.gw-tiles',\n  h('div.gw-tile.gw-pick.gw-on', h('div.gw-tile-k', 'Orders this week'), h('div.gw-tile-v', '126', h('small', '')), h('div.gw-tile-d', '+12%')),\n  h('div.gw-tile.gw-pick', h('div.gw-tile-k', 'Enquiries'), h('div.gw-tile-v', '48', h('small', '')), h('div.gw-tile-d', '-4%')),\n  h('div.gw-tile.gw-pick', h('div.gw-tile-k', 'Order delivery rate'), h('div.gw-tile-v', '94', h('small', '%')), h('div.gw-tile-d', '7 failed')),\n  h('div.gw-tile.gw-pick', h('div.gw-tile-k', 'Products on sale'), h('div.gw-tile-v', '6', h('small', '')), h('div.gw-tile-d', '8 in total')));\nconst rows = [\n  ['09-08 14:02', 'page_002', 'J*** S**', '010-****-2231', 'ok', 'Sent'],\n  ['09-08 11:47', 'page_005', 'M** H***', '010-****-9902', 'warn', 'Waiting (2)'],\n  ['09-07 19:20', 'page_002', 'L**', '010-****-4415', 'bad', 'Failed'],\n];\nconst table = h('table.gw-table',\n  h('thead', h('tr', ...['Order', 'Product', 'Name', 'Phone', 'Sent', ''].map(t => h('th', t)))),\n  h('tbody', ...rows.map(r => h('tr',\n    h('td.gw-mono', r[0]),\n    h('td', h('span.gw-badge', r[1])),\n    h('td', r[2]),\n    h('td.gw-mono', r[3]),\n    h('td', h('span.gw-inline', h('i.gw-dot.gw-' + r[4]), h('span', r[5]))),\n    h('td.gw-right', h('button.gw-btn.gw-quiet.gw-sm.gw-actions', '⋯', { on: { click: (e) => gworks.ui.menu(e.currentTarget, [{ label: 'Send again' }, { label: 'Detail' }]) } }))))));\nbox.append(tiles,\n  h('div', { style: { marginTop: '16px' } }, table),\n  h('div.gw-card', { style: { marginTop: '16px' } },\n    h('div.gw-card-head', h('b.gw-h3', 'Store notice'), h('div.gw-spacer'), h('span.gw-badge', 'Store 1')),\n    h('div.gw-card-body', h('textarea.gw-textarea', { placeholder: 'Leave it empty to use the default wording' })),\n    h('div.gw-card-foot', h('div.gw-spacer'), h('button.gw-btn.gw-quiet', 'Undo'), h('button.gw-btn.gw-primary', 'save'))));\nel.replaceChildren(box);\ngworks.ui.pick(tiles, () => {});",
+        "preview": "en-d-box-0.webp"
+      }
+    ]
+  },
+  {
+    "id": "d-state",
+    "label": "Progress and empty states",
+    "group": "Design system",
+    "title": "Progress and empty states",
+    "lead": "Progress bar, skeleton, empty state. An empty state does not apologise.",
+    "separate": true,
+    "sections": [
+      {
+        "h": "Progress, empty states, accordion",
+        "md": "🔴 An empty state **does not apologise.** It says what to do.",
+        "code": "const { el: h } = gworks.ui;\nconst box = h('div.gw');\nconst bar = h('div.gw-bar', h('i', { style: { width: '62%' } }));\nbox.append(\n  h('div.gw-stack',\n    h('div', h('div.gw-label', 'Sending · 78 / 126'), bar),\n    h('div.gw-inline',\n      h('div.gw-skel', { style: { width: '120px', height: '12px' } }),\n      h('div.gw-skel', { style: { width: '200px', height: '12px' } }),\n      h('div.gw-skel', { style: { width: '60px', height: '12px' } }))),\n  h('div.gw-empty', { style: { marginTop: '16px' } },\n    h('div.gw-empty-t', 'No products yet'),\n    h('div', 'New products will collect here.'),\n    h('button.gw-btn.gw-primary', { style: { marginTop: '8px' } }, '＋ New product')),\n  h('div.gw-acc', { style: { marginTop: '16px' } },\n    h('details', { open: true }, h('summary', 'Where does the delivery fee come from?'),\n      h('div.gw-acc-body', 'It comes down global → organisation → store → product. Leaving it empty is what inheriting means.')),\n    h('details', h('summary', 'What happens to a failed send?'),\n      h('div.gw-acc-body', 'Failures stay in the queue, and send again re-posts the same values.'))));\nel.replaceChildren(box);",
+        "preview": "en-d-state-0.webp"
+      }
+    ]
+  },
+  {
+    "id": "d-theme",
+    "label": "Themes",
+    "group": "Design system",
+    "title": "Themes",
+    "lead": "Changing a theme is overriding variables.",
+    "separate": true,
+    "sections": [
+      {
+        "h": "Themes",
+        "md": "Changing a theme is **overriding variables**. The four below are the same markup with one different class.",
+        "code": "const { el: h } = gworks.ui;\nconst box = h('div');\nconst demo = (cls, name) => h('div.gw' + cls, { style: { padding: '14px', border: '1px solid var(--gw-line)', borderRadius: '12px' } },\n  h('div.gw-h3', name),\n  h('p.gw-sub', 'Same markup, one class apart'),\n  h('div.gw-btns', { style: { marginTop: '10px' } },\n    h('button.gw-btn.gw-primary', 'save'),\n    h('button.gw-btn', 'Cancel'),\n    h('span.gw-badge.gw-ok', 'Done')),\n  h('label.gw-field', { style: { marginTop: '10px' } },\n    h('span.gw-label', 'Name'), h('input.gw-input', { value: 'Store 1' })));\nbox.style.cssText = 'display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px';\nbox.append(demo('', 'Default'), demo('.gw-dark', 'Dark'), demo('.gw-tight', 'Tight'), demo('.gw-brand', 'Brand colour'));\nel.replaceChildren(box);",
+        "preview": "en-d-theme-0.webp"
+      }
+    ]
+  },
+  {
+    "id": "d-dictionary",
+    "label": "Visual dictionary",
+    "group": "Design system",
+    "title": "Visual dictionary",
+    "lead": "The name of everything on a screen — the thing itself, its name, its symbol and one line, all in one card.",
+    "separate": true,
+    "sections": [
+      {
+        "h": "Why a name matters",
+        "md": "People say **\"you know, the thing that pops up underneath\"**. Without a name you cannot search for it, ask for it, or find it in any documentation.\n\nEvery card carries **the part itself, its English name, its Korean name, our symbol and one line**. Press the symbol to copy it. Put a term in the address, like `#w-toast`, and the page jumps to that card — so you can point someone at exactly one word."
+      },
+      {
+        "h": "The dictionary",
+        "md": "🔴 **Not one picture below.** Every card is the real part drawn by this site's real CSS — break a part and the dictionary breaks first.",
+        "terms": [
+          {
+            "id": "button",
+            "cat": "Input",
+            "ko": "버튼",
+            "en": "Button",
+            "sym": ".gw-btn",
+            "doc": "d-button",
+            "description": "The thing you press to make something happen. One primary per screen."
+          },
+          {
+            "id": "icon-button",
+            "cat": "Input",
+            "ko": "아이콘 버튼",
+            "en": "Icon button",
+            "sym": ".gw-btn.gw-icon",
+            "doc": "d-button",
+            "description": "A button with only a glyph. The name still has to live in aria-label."
+          },
+          {
+            "id": "segmented",
+            "cat": "Input",
+            "ko": "분절 고르개",
+            "en": "Segmented control",
+            "sym": ".gw-seg",
+            "doc": "d-button",
+            "description": "Three or four choices welded into one strip, exactly one lit. Past five, use a select."
+          },
+          {
+            "id": "input",
+            "cat": "Input",
+            "ko": "입력칸",
+            "en": "Text field",
+            "sym": ".gw-input",
+            "doc": "d-input",
+            "description": "One line in. Label above the box, help below it."
+          },
+          {
+            "id": "placeholder",
+            "cat": "Input",
+            "ko": "흐린 안내글",
+            "en": "Placeholder",
+            "sym": "::placeholder",
+            "doc": "d-input",
+            "description": "Grey text shown only while the box is empty. Used as a label, it vanishes the moment you type."
+          },
+          {
+            "id": "help-error",
+            "cat": "Input",
+            "ko": "딸림 글 · 오류 글",
+            "en": "Help text / error",
+            "sym": ".gw-help · .gw-err",
+            "doc": "d-input",
+            "description": "The line under the box. An error says what to do next, not just what broke."
+          },
+          {
+            "id": "textarea",
+            "cat": "Input",
+            "ko": "여러 줄 입력",
+            "en": "Textarea",
+            "sym": ".gw-textarea",
+            "doc": "d-input",
+            "description": "The multi-line box. Make it too short and people write less than they meant to."
+          },
+          {
+            "id": "select",
+            "cat": "Input",
+            "ko": "고르개",
+            "en": "Select",
+            "sym": "gworks.ui.select()",
+            "doc": "d-select",
+            "description": "Pick one from a list. Past twenty rows it grows a search box."
+          },
+          {
+            "id": "multi-select",
+            "cat": "Input",
+            "ko": "여럿 고르개",
+            "en": "Multi-select",
+            "sym": "select({ multi: true })",
+            "doc": "d-select",
+            "description": "Pick several. Chosen rows float to the top, or you lose them the moment the list closes."
+          },
+          {
+            "id": "checkbox",
+            "cat": "Input",
+            "ko": "체크상자",
+            "en": "Checkbox",
+            "sym": ".gw-check",
+            "doc": "d-input",
+            "description": "Several independent things on at once. If only one may be on, that is a radio."
+          },
+          {
+            "id": "radio",
+            "cat": "Input",
+            "ko": "라디오",
+            "en": "Radio",
+            "sym": ".gw-radio",
+            "doc": "d-input",
+            "description": "Exactly one of a set. Once chosen, there is no going back to nothing chosen."
+          },
+          {
+            "id": "switch",
+            "cat": "Input",
+            "ko": "스위치",
+            "en": "Switch (toggle)",
+            "sym": ".gw-switch",
+            "doc": "d-input",
+            "description": "Flip it and it is already in effect. If you must press Save, it should be a checkbox."
+          },
+          {
+            "id": "slider",
+            "cat": "Input",
+            "ko": "슬라이더",
+            "en": "Slider",
+            "sym": "<input type=\"range\">",
+            "doc": "d-input",
+            "description": "Drag a knob along a track. If the exact number matters, put a number box beside it."
+          },
+          {
+            "id": "date-picker",
+            "cat": "Input",
+            "ko": "날짜 고르개",
+            "en": "Date picker",
+            "sym": "<input type=\"date\">",
+            "doc": "calendar",
+            "description": "The little calendar that drops out of a date box. For a range, the days between fill in."
+          },
+          {
+            "id": "file-drop",
+            "cat": "Input",
+            "ko": "끌어 놓는 칸",
+            "en": "Drop zone",
+            "sym": "gworks.importer()",
+            "doc": "importer",
+            "description": "Where a file lands when you drag it. It must also open a file picker on click."
+          },
+          {
+            "id": "keycap",
+            "cat": "Input",
+            "ko": "자판 표시",
+            "en": "Keycap",
+            "sym": ".gw-kbd",
+            "doc": "d-badge",
+            "description": "The little key-shaped chip that puts a shortcut inside a sentence."
+          },
+          {
+            "id": "topbar",
+            "cat": "Navigation",
+            "ko": "위쪽 띠",
+            "en": "Top bar",
+            "sym": ".gw-topbar",
+            "doc": "design",
+            "description": "The strip pinned to the top of the app: where you are, and who you are."
+          },
+          {
+            "id": "sidebar",
+            "cat": "Navigation",
+            "ko": "옆줄",
+            "en": "Sidebar",
+            "sym": ".gw-side",
+            "doc": "design",
+            "description": "The list down the left. It moves you between things; tabs move you within one."
+          },
+          {
+            "id": "tabs",
+            "cat": "Navigation",
+            "ko": "탭",
+            "en": "Tabs",
+            "sym": ".gw-tabs",
+            "doc": "d-nav",
+            "description": "Several faces of one thing. Switching tabs never changes which thing you are looking at."
+          },
+          {
+            "id": "breadcrumb",
+            "cat": "Navigation",
+            "ko": "빵부스러기",
+            "en": "Breadcrumb",
+            "sym": ".gw-crumb",
+            "doc": "d-nav",
+            "description": "The trail down to where you stand. The last crumb is not a link; you are already there."
+          },
+          {
+            "id": "pagination",
+            "cat": "Navigation",
+            "ko": "쪽 넘김",
+            "en": "Pagination",
+            "sym": ".gw-pager",
+            "doc": "pagination",
+            "description": "The numbered strip under a list. The page you are on is not clickable."
+          },
+          {
+            "id": "menu",
+            "cat": "Navigation",
+            "ko": "차림표",
+            "en": "Menu",
+            "sym": "gworks.ui.menu()",
+            "doc": "d-dialog",
+            "description": "The list that drops out of a button. Dangerous items sit below a rule, in red."
+          },
+          {
+            "id": "context-menu",
+            "cat": "Navigation",
+            "ko": "오른쪽 차림표",
+            "en": "Context menu",
+            "sym": "contextmenu",
+            "doc": "d-dialog",
+            "description": "The menu that opens at the pointer, its items decided by what sits under it."
+          },
+          {
+            "id": "drawer",
+            "cat": "Navigation",
+            "ko": "서랍",
+            "en": "Drawer",
+            "sym": "gworks.ui.drawer()",
+            "doc": "d-dialog",
+            "description": "A panel that slides in from the edge, so the list behind it stays put."
+          },
+          {
+            "id": "accordion",
+            "cat": "Navigation",
+            "ko": "접는 칸",
+            "en": "Accordion",
+            "sym": ".gw-acc",
+            "doc": "d-state",
+            "description": "Titles with the bodies folded away. Remember: nobody can search what is folded."
+          },
+          {
+            "id": "scrollspy",
+            "cat": "Navigation",
+            "ko": "따라오는 목차",
+            "en": "Scrollspy",
+            "sym": "IntersectionObserver",
+            "doc": "design",
+            "description": "The on-this-page list whose highlight follows what you are reading."
+          },
+          {
+            "id": "badge",
+            "cat": "Feedback",
+            "ko": "배지",
+            "en": "Badge",
+            "sym": ".gw-badge",
+            "doc": "d-badge",
+            "description": "A small status chip inside a line. The colour helps; the word carries it."
+          },
+          {
+            "id": "dot",
+            "cat": "Feedback",
+            "ko": "점 표시",
+            "en": "Status dot",
+            "sym": ".gw-dot",
+            "doc": "d-badge",
+            "description": "A coloured dot. Some people cannot read colour, so a word always rides beside it."
+          },
+          {
+            "id": "count-badge",
+            "cat": "Feedback",
+            "ko": "개수 표시",
+            "en": "Count badge",
+            "sym": ".gw-count",
+            "doc": "d-badge",
+            "description": "The number pinned to a tab or icon. At zero it is not drawn at all."
+          },
+          {
+            "id": "avatar",
+            "cat": "Feedback",
+            "ko": "아바타",
+            "en": "Avatar",
+            "sym": ".gw-avatar",
+            "doc": "d-badge",
+            "description": "The circle that stands for a person; with no photo, the first letter of the name."
+          },
+          {
+            "id": "tooltip",
+            "cat": "Feedback",
+            "ko": "툴팁",
+            "en": "Tooltip",
+            "sym": ".gw-tip[data-tip]",
+            "doc": "d-badge",
+            "description": "The note that appears on hover. Fingers never hover, so nothing may live only here."
+          },
+          {
+            "id": "toast",
+            "cat": "Feedback",
+            "ko": "토스트",
+            "en": "Toast",
+            "sym": "gworks.ui.toast()",
+            "doc": "d-dialog",
+            "description": "A note that appears in the corner and leaves on its own. Failures do not leave."
+          },
+          {
+            "id": "notice",
+            "cat": "Feedback",
+            "ko": "자리 알림",
+            "en": "Inline notice",
+            "sym": ".gw-notice",
+            "doc": "d-dialog",
+            "description": "A notice that sits down next to the thing it is about, and does not leave."
+          },
+          {
+            "id": "modal",
+            "cat": "Feedback",
+            "ko": "모달",
+            "en": "Modal",
+            "sym": "gworks.ui.modal()",
+            "doc": "d-dialog",
+            "description": "A panel over a dimmed page. Nothing else works until you answer, so spend it sparingly."
+          },
+          {
+            "id": "confirm",
+            "cat": "Feedback",
+            "ko": "확인창",
+            "en": "Confirm dialog",
+            "sym": "gworks.ui.confirm()",
+            "doc": "d-dialog",
+            "description": "Asked only before what cannot be undone. The button says the deed, never \"Yes\"."
+          },
+          {
+            "id": "progress",
+            "cat": "Feedback",
+            "ko": "진행 막대",
+            "en": "Progress bar",
+            "sym": ".gw-bar",
+            "doc": "d-state",
+            "description": "Only for work whose end you can see. If you cannot, that is a spinner."
+          },
+          {
+            "id": "spinner",
+            "cat": "Feedback",
+            "ko": "도는 표시",
+            "en": "Spinner",
+            "sym": ".gw-busy",
+            "doc": "d-state",
+            "description": "Waiting with no known end. Past three seconds, say in words what is being waited on."
+          },
+          {
+            "id": "skeleton",
+            "cat": "Feedback",
+            "ko": "뼈대",
+            "en": "Skeleton",
+            "sym": ".gw-skel",
+            "doc": "d-state",
+            "description": "Grey blocks holding the shape of what is coming, so the page does not jump."
+          },
+          {
+            "id": "empty",
+            "cat": "Feedback",
+            "ko": "빈 화면",
+            "en": "Empty state",
+            "sym": ".gw-empty",
+            "doc": "d-state",
+            "description": "The screen with nothing in it yet. It does not apologise; it says what to do."
+          },
+          {
+            "id": "card",
+            "cat": "Layout",
+            "ko": "카드",
+            "en": "Card",
+            "sym": ".gw-card",
+            "doc": "d-box",
+            "description": "One thing that saves on its own. Used to break up prose, it turns a page into boxes."
+          },
+          {
+            "id": "stat-tile",
+            "cat": "Layout",
+            "ko": "숫자 타일",
+            "en": "Stat tile",
+            "sym": ".gw-tile",
+            "doc": "d-box",
+            "description": "One big number and how it moved. A number with nothing to compare to is not a tile."
+          },
+          {
+            "id": "table",
+            "cat": "Layout",
+            "ko": "표",
+            "en": "Table",
+            "sym": ".gw-table",
+            "doc": "d-box",
+            "description": "A table you only read. No vertical rules; row actions appear on hover."
+          },
+          {
+            "id": "field",
+            "cat": "Layout",
+            "ko": "칸 묶음",
+            "en": "Field",
+            "sym": ".gw-field",
+            "doc": "d-input",
+            "description": "Label, box and help welded into one unit. The smallest piece a form is made of."
+          },
+          {
+            "id": "divider",
+            "cat": "Layout",
+            "ko": "나눔선",
+            "en": "Divider",
+            "sym": ".gw-hr",
+            "doc": "d-box",
+            "description": "A hairline between two things. If space already separates them, leave the line out."
+          },
+          {
+            "id": "app-shell",
+            "cat": "Layout",
+            "ko": "화면 틀",
+            "en": "App shell",
+            "sym": ".gw-app",
+            "doc": "design",
+            "description": "Bar, side, body: the frame that never moves no matter what loads inside it."
+          },
+          {
+            "id": "focus-ring",
+            "cat": "Web",
+            "ko": "포커스 링",
+            "en": "Focus ring",
+            "sym": ":focus-visible",
+            "doc": "a11y",
+            "description": "The ring around whatever the keyboard is pointing at. Remove it and keyboards go blind."
+          },
+          {
+            "id": "caret",
+            "cat": "Web",
+            "ko": "글자 깜빡이",
+            "en": "Caret (insertion point)",
+            "sym": "caret-color",
+            "doc": "ed-api",
+            "description": "The blinking line marking where the next character lands. Not the mouse pointer."
+          },
+          {
+            "id": "cursor",
+            "cat": "Web",
+            "ko": "마우스 커서",
+            "en": "Pointer (cursor)",
+            "sym": "cursor",
+            "doc": "design-rules",
+            "description": "The pointer shape is a promise: a hand means clickable, a crosshair means selectable."
+          },
+          {
+            "id": "scrollbar",
+            "cat": "Web",
+            "ko": "스크롤바",
+            "en": "Scrollbar",
+            "sym": "::-webkit-scrollbar",
+            "doc": "design-rules",
+            "description": "The only sign of how much is left. Hide it and nobody can tell where the end is."
+          },
+          {
+            "id": "infinite-scroll",
+            "cat": "Web",
+            "ko": "무한 스크롤",
+            "en": "Infinite scroll",
+            "sym": "plugins.server()",
+            "doc": "server-side",
+            "description": "Hit the end and the next page loads. The price is a footer nobody can ever reach."
+          },
+          {
+            "id": "drag-handle",
+            "cat": "Web",
+            "ko": "끄는 손잡이",
+            "en": "Drag handle",
+            "sym": "cursor: grab",
+            "doc": "row-drag",
+            "description": "The spot that says grab here. Without it, selecting text moves the row instead."
+          }
+        ]
+      },
+      {
+        "h": "Pairs people mix up",
+        "table": [
+          [
+            "Toast vs. inline notice",
+            "A toast **leaves on its own.** Anything you must act on belongs in a notice that sits beside it"
+          ],
+          [
+            "Tabs vs. sidebar",
+            "Tabs are **faces of one thing**; the sidebar takes you **to another thing**"
+          ],
+          [
+            "Switch vs. checkbox",
+            "A switch takes effect the instant you flip it. If you must **press Save**, it is a checkbox"
+          ],
+          [
+            "Modal vs. drawer",
+            "A modal stops everything until you answer. If the page behind must stay readable, use a drawer"
+          ],
+          [
+            "Progress bar vs. spinner",
+            "If you **know** where it ends, a bar; if you do not, a spinner"
+          ],
+          [
+            "Caret vs. cursor",
+            "The caret is **where the next character lands**; the cursor is the shape the mouse wears"
+          ],
+          [
+            "Total row vs. subtotal",
+            "A total is **one row at the foot**; a subtotal is **slipped in** wherever the group changes"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "id": "design-rules",
+    "label": "How to use it",
+    "group": "Design system",
+    "title": "How to use it",
+    "lead": "The page to read when you cannot decide. These rules change a screen more than the parts do.",
+    "separate": true,
+    "sections": [
+      {
+        "h": "Toast, notice bar, modal",
+        "table": [
+          [
+            "Toast",
+            "**A result that passes.** Saved, copied. A failure never closes itself"
+          ],
+          [
+            "Notice bar",
+            "**A state that must stay.** Seven sends failed, the key expired. It stays until someone closes it"
+          ],
+          [
+            "Modal",
+            "**Confirming something irreversible** and **short forms.** If it needs to be bigger, it is a screen, not a modal"
+          ],
+          [
+            "Drawer",
+            "**Looking at one item** without leaving the list. Only when the list must stay behind"
+          ]
+        ]
+      },
+      {
+        "h": "Choosing a button",
+        "table": [
+          [
+            "Primary (`gw-primary`)",
+            "The one thing to do on this screen. **One per screen**"
+          ],
+          [
+            "Accent (`gw-accent`)",
+            "Creating something new"
+          ],
+          [
+            "Basics",
+            "Everything else"
+          ],
+          [
+            "Quiet (`gw-quiet`)",
+            "In tables and toolbars — places a row must not get loud"
+          ],
+          [
+            "Danger (`gw-danger`)",
+            "Things that cannot be undone. Pale border, red text only"
+          ]
+        ]
+      },
+      {
+        "h": "Where colour goes",
+        "md": "🔴 **If you see colour on the screen, it is a state.** The brand colour does not decorate.\n\n- green = finished\n- yellow = waiting\n- red = needs a person\n- indigo = currently selected\n\nA chart with a single series **uses no colour** — it is drawn in ink. Colour separates series, nothing else."
+      },
+      {
+        "h": "Touch screens",
+        "md": "- Buttons never go below 44px (`--gw-tap-lg`)\n- **Nothing lives only in a tooltip** — a finger has no hover\n- The sidebar collapses and modals fill the screen\n- Tables scroll sideways, but **the page itself never overflows**"
+      },
+      {
+        "h": "How to write the words",
+        "table": [
+          [
+            "Labels",
+            "A short noun — “Store name”, “Slug”"
+          ],
+          [
+            "Help text",
+            "**What it is for.** “This goes straight into the URL”"
+          ],
+          [
+            "Errors",
+            "What failed, why, and **what to do.** “It returned 401. Check the API key”"
+          ],
+          [
+            "Empty state",
+            "No apology. “New products will collect here”"
+          ],
+          [
+            "Buttons",
+            "One verb — “Save”, “Send”. “OK” never says what is being confirmed"
+          ]
+        ]
+      },
+      {
+        "h": "What was left out",
+        "md": "An accordion inside an accordion, a modal on a modal, tabs inside tabs — **left out on purpose.** If one seems necessary, the screen is usually split wrong.\n\nThe grid and the editor share **the same tone** as this system but carry their own CSS — dropped into someone else’s site they have to look right without this file."
+      }
+    ]
+  }
+]

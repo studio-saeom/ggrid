@@ -15,9 +15,14 @@ for (const file of await readdir(dir,{recursive:true,withFileTypes:true})) {
   files.set(key, await readFile(full));
 }
 const pages = Array.from(files.keys()).filter(k=>k.endsWith('/'));
-assert.equal(pages.length,14);
+const manifest = JSON.parse(files.get('/llms.json')).pages;
+assert.equal(manifest.length,202);
+assert.equal(pages.length,14+manifest.length);
+const articles = new Set(manifest.map(doc=>new URL(doc.url).pathname));
+assert.equal(articles.size,manifest.length);
+for (const path of articles) assert.ok(files.has(path));
 for (const page of pages) {
-  const html = files.get(page).toString();
+  const html = files.get(page).toString().replace(/<pre\b[\s\S]*?<\/pre>/g,'');
   for (const [,href] of html.matchAll(/(?:src|href)="([^"]+)"/g)) {
     if (href.startsWith('https:')) continue;
     const url = new URL(href,'http://localhost'+page);
@@ -25,7 +30,7 @@ for (const page of pages) {
     if (url.hash) assert.ok(files.get(url.pathname).includes('id="'+url.hash.slice(1)+'"'),page+' missing '+href);
   }
 }
-const types = {'.js':'application/javascript','.css':'text/css','.svg':'image/svg+xml','.woff2':'font/woff2','.png':'image/png','.html':'text/html'};
+const types = {'.js':'application/javascript','.css':'text/css','.svg':'image/svg+xml','.woff2':'font/woff2','.png':'image/png','.webp':'image/webp','.json':'application/json','.html':'text/html'};
 const server = createServer((req,res) => {
   const url = new URL(req.url,'http://localhost').pathname;
   if (!files.has(url)) return res.writeHead(404).end();
@@ -49,7 +54,12 @@ try {
       for (const page of engine===chromium ? pages : ['/','/en/']) {
         await p.goto(origin+page);
         assert.ok(await p.locator('h1').count()===1);
-        for(const width of engine===chromium ? [1440,1024,820,768,390,320] : [1280,390]) {
+        if (articles.has(page)) {
+          assert.equal(await p.locator('[data-demo]:not([data-ready="true"])').count(),0,page);
+          assert.equal(await p.locator('[data-topic]').count(),101,page);
+        }
+        const widths=articles.has(page) ? [1280,360] : [1440,1024,820,768,390,320];
+        for(const width of engine===chromium ? widths : [1280,390]) {
           await p.setViewportSize({width,height:850});
           const wide = await p.evaluate(() => {
             if (document.documentElement.scrollWidth <= innerWidth+1) return [];

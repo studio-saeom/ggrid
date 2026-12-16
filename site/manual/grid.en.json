@@ -1,0 +1,2569 @@
+[
+  {
+    "id": "getting-started",
+    "label": "Getting started",
+    "group": "Triggers",
+    "title": "Getting started",
+    "lead": "Start with HTML or build the packages you need from source.",
+    "separate": false,
+    "sections": [
+      {
+        "h": "The shortest start",
+        "md": "Load the stylesheet and the script, then pass the host and your data to `ggrid.createGrid`.",
+        "lang": "html",
+        "code": "<link rel=\"stylesheet\" href=\"https://grid.saeom.com/cdn/style.css\">\n<script src=\"https://grid.saeom.com/cdn/ggrid.umd.js\"></script>\n<div id=\"grid\" style=\"height:360px\"></div>\n<script>\n  ggrid.createGrid('#grid', {\n    columns: [\n      { field: 'name', header: 'Product', flex: 1 },\n      { field: 'price', header: 'Price', type: 'number' },\n      { field: 'when', header: 'Received', type: 'date' },\n    ],\n    rows: [\n      { name: 'Apple', price: 1200, when: '2026-01-03' },\n      { name: 'Banana', price: 800, when: '2026-02-10' },\n    ],\n  });\n</script>"
+      },
+      {
+        "h": "A live example",
+        "md": "Every example here is **the code as written, actually running**. 100,000 rows appear instantly because only visible rows are drawn. Try the ⋮ on a column header.",
+        "code": "ggrid.createGrid(el, {\n  columns: [\n    { field: 'id', header: 'ID', type: 'number', width: 80, pinned: 'left' },\n    { field: 'name', header: 'Product', flex: 1, editable: true },\n    { field: 'cat', header: 'Category', width: 110 },\n    { field: 'price', header: 'Price', type: 'number', width: 120, editable: true },\n    { field: 'qty', header: 'Qty', type: 'number', width: 90 },\n    { field: 'when', header: 'Received', type: 'date', width: 130 },\n    { field: 'status', header: 'Status', width: 90, renderer: 'badge',\n      rendererParams: { colors: { Done: 'green', Pending: 'orange', Cancel: 'gray' } } },\n  ],\n  rows: sample(100000),\n  getRowId: r => r.id,\n  selectionMode: 'range',\n  striped: true,\n});",
+        "height": 400
+      },
+      {
+        "h": "Build from source",
+        "md": "Package names below refer to workspaces in this repository.",
+        "lang": "sh",
+        "code": "git clone https://github.com/studio-saeom/ggrid.git\ncd ggrid\npnpm install --frozen-lockfile\npnpm run build"
+      },
+      {
+        "lang": "ts",
+        "code": "import { createGrid as grid } from '@ggrid/grid';\nimport '@ggrid/grid/style.css';\n\nconst g = grid('#grid', { columns, rows, sideBar: true });\ng.api.setSort([{ columnId: 'price', dir: 'desc' }]);\ng.api.on('cellClick', ({ row, cell }) => console.log(row, cell));"
+      },
+      {
+        "h": "Height",
+        "md": "The grid **fills its parent’s height.** If the parent has no height you only get 120px — virtual scrolling works out \"how many rows to draw\" from that height."
+      }
+    ]
+  },
+  {
+    "id": "g-dictionary",
+    "label": "Visual dictionary",
+    "group": "Triggers",
+    "title": "Grid dictionary",
+    "lead": "One table carries more than forty names. Here they are, one card each, with the part beside them.",
+    "separate": false,
+    "sections": [
+      {
+        "h": "Why a name matters",
+        "md": "What people say about a table is usually **\"that strip stuck to the left\"**. Without a name you cannot find it in the docs or write it up as a bug.\n\nEvery card carries **the part, its English name, its Korean name, our symbol and one line**. Press the symbol to copy it."
+      },
+      {
+        "h": "The dictionary",
+        "md": "Sorted into columns, rows, cells, sort & filter, group & total, chrome, and scale. Search sweeps **both languages and the symbols**.",
+        "terms": [
+          {
+            "id": "header-cell",
+            "cat": "Columns",
+            "ko": "머리글 칸",
+            "en": "Header cell",
+            "sym": ".gg-hcell",
+            "doc": "columns",
+            "description": "Where one column puts its name. Sorting, the menu and resizing all start here."
+          },
+          {
+            "id": "column-menu",
+            "cat": "Columns",
+            "ko": "열 메뉴",
+            "en": "Column menu",
+            "sym": ".gg-menu-btn",
+            "doc": "columns",
+            "description": "The button that surfaces on a header. Everything that applies to just that column lives in it."
+          },
+          {
+            "id": "grid-resizer",
+            "cat": "Columns",
+            "ko": "폭 손잡이",
+            "en": "Column resizer",
+            "sym": ".gg-resizer",
+            "doc": "columns",
+            "description": "The invisible seam between headers. Double-click and it shrinks to fit the content."
+          },
+          {
+            "id": "grid-pinned",
+            "cat": "Columns",
+            "ko": "고정 열",
+            "en": "Pinned column",
+            "sym": "pinned: 'left'",
+            "doc": "column-state",
+            "description": "A column that stays put while the rest scrolls, so you never lose the row you are in."
+          },
+          {
+            "id": "grid-colgroup",
+            "cat": "Columns",
+            "ko": "열 그룹",
+            "en": "Column group",
+            "sym": "columns[].children",
+            "doc": "column-layout",
+            "description": "A second header row above the first, gathering columns that belong together."
+          },
+          {
+            "id": "grid-twoline",
+            "cat": "Columns",
+            "ko": "두 줄 열",
+            "en": "Two-line column",
+            "sym": "column.secondary",
+            "doc": "two-line",
+            "description": "Two values stacked in one column: spend over budget, the pair you always read together."
+          },
+          {
+            "id": "column-state",
+            "cat": "Columns",
+            "ko": "열 상태",
+            "en": "Column state",
+            "sym": "api.getColumnState()",
+            "doc": "column-state",
+            "description": "Width, order, hidden and pinned taken out as one lump — how each person keeps their own layout."
+          },
+          {
+            "id": "row-number",
+            "cat": "Rows",
+            "ko": "행 번호",
+            "en": "Row number",
+            "sym": "rowNumbers: true",
+            "doc": "columns",
+            "description": "The number column on the far left, so a row can be named out loud."
+          },
+          {
+            "id": "row-check",
+            "cat": "Rows",
+            "ko": "고르기 칸",
+            "en": "Selection checkbox",
+            "sym": "selectionMode: 'row'",
+            "doc": "row-selection",
+            "description": "The checkbox that picks a row. The one in the header picks every row you can see."
+          },
+          {
+            "id": "row-drag",
+            "cat": "Rows",
+            "ko": "줄 끄는 손잡이",
+            "en": "Row drag handle",
+            "sym": "rowDrag: true",
+            "doc": "row-drag",
+            "description": "The grip that moves a row. Without it, selecting text drags the row instead."
+          },
+          {
+            "id": "row-group",
+            "cat": "Group & total",
+            "ko": "묶음 줄",
+            "en": "Group row",
+            "sym": "plugins.rowGroup()",
+            "doc": "tree",
+            "description": "Rows folded into one by a shared value. The twisty opens what is inside."
+          },
+          {
+            "id": "twisty",
+            "cat": "Group & total",
+            "ko": "펼침 삼각",
+            "en": "Twisty",
+            "sym": ".gg-twisty",
+            "doc": "tree",
+            "description": "The little triangle before a group or tree row: open or shut, said in one glyph."
+          },
+          {
+            "id": "master-detail",
+            "cat": "Rows",
+            "ko": "펼친 상세",
+            "en": "Master detail",
+            "sym": "detail: (row) => …",
+            "doc": "master-detail",
+            "description": "A panel that pushes the rows apart when one is opened, so detail never costs a page load."
+          },
+          {
+            "id": "row-height",
+            "cat": "Rows",
+            "ko": "줄 높이",
+            "en": "Row height",
+            "sym": "rowHeight",
+            "doc": "row-height",
+            "description": "How tall one row stands. On a screen meant for fingers, never under 44px."
+          },
+          {
+            "id": "grid-cell-editor",
+            "cat": "Cells",
+            "ko": "칸 편집기",
+            "en": "Cell editor",
+            "sym": "editable: true",
+            "doc": "editing",
+            "description": "Double-click and the box opens in place, so editing never leaves the table."
+          },
+          {
+            "id": "dirty-mark",
+            "cat": "Cells",
+            "ko": "고친 표시",
+            "en": "Dirty mark",
+            "sym": ".gg-dirty",
+            "doc": "edit-state",
+            "description": "The corner wedge on a cell not yet saved. It leaves by itself once the save lands."
+          },
+          {
+            "id": "cell-invalid",
+            "cat": "Cells",
+            "ko": "틀린 칸",
+            "en": "Invalid cell",
+            "sym": "validate()",
+            "doc": "edit-state",
+            "description": "A cell holding a value the rules refuse. Hover says why."
+          },
+          {
+            "id": "grid-range",
+            "cat": "Cells",
+            "ko": "범위 선택",
+            "en": "Range selection",
+            "sym": "selectionMode: 'range'",
+            "doc": "range-clipboard",
+            "description": "Drag a rectangle of cells. Copy, and it pastes as a table, the way a spreadsheet does."
+          },
+          {
+            "id": "fill-handle",
+            "cat": "Cells",
+            "ko": "채우기 손잡이",
+            "en": "Fill handle",
+            "sym": ".gg-fill",
+            "doc": "range-clipboard",
+            "description": "The dot at the bottom-right of a selection. Drag it down and the values carry on."
+          },
+          {
+            "id": "cell-merge",
+            "cat": "Cells",
+            "ko": "세로 병합",
+            "en": "Row span",
+            "sym": "spanRows: true",
+            "doc": "cell-merge",
+            "description": "Repeated values collapse into one cell, so the eye reads the word once."
+          },
+          {
+            "id": "conditional-format",
+            "cat": "Cells",
+            "ko": "조건부 서식",
+            "en": "Conditional format",
+            "sym": "plugins.format()",
+            "doc": "conditional-format",
+            "description": "Rules that paint a cell by its value — and, if you like, by the value beside it."
+          },
+          {
+            "id": "data-bar",
+            "cat": "Cells",
+            "ko": "칸 속 막대",
+            "en": "Data bar",
+            "sym": "paint: 'bar'",
+            "doc": "conditional-format",
+            "description": "A bar filling the cell in proportion to the value — the big rows show before you read them."
+          },
+          {
+            "id": "grid-badge",
+            "cat": "Cells",
+            "ko": "배지 렌더러",
+            "en": "Badge renderer",
+            "sym": "renderer: 'badge'",
+            "doc": "renderers",
+            "description": "Draws a status word as a chip — and sorts it in your order, not the alphabet."
+          },
+          {
+            "id": "grid-sparkline",
+            "cat": "Cells",
+            "ko": "칸 속 그래프",
+            "en": "Sparkline",
+            "sym": "renderer: 'sparkline'",
+            "doc": "renderers",
+            "description": "A tiny axis-less line inside one cell. You read the shape, not the values."
+          },
+          {
+            "id": "flash",
+            "cat": "Cells",
+            "ko": "바뀐 칸 반짝임",
+            "en": "Change flash",
+            "sym": "updateRows()",
+            "doc": "live-updates",
+            "description": "A changed cell tints for a moment. ⚠️ Longer than the update interval and it never fades."
+          },
+          {
+            "id": "sort-indicator",
+            "cat": "Sort & filter",
+            "ko": "정렬 표시",
+            "en": "Sort indicator",
+            "sym": "sortable",
+            "doc": "sorting",
+            "description": "The arrow on a header. Sort by several and a number says which rank it holds."
+          },
+          {
+            "id": "grid-setfilter",
+            "cat": "Sort & filter",
+            "ko": "세트 거르개",
+            "en": "Set filter",
+            "sym": "filter: 'set'",
+            "doc": "set-filter",
+            "description": "Every value actually present in the column, listed with checkboxes. The Excel one."
+          },
+          {
+            "id": "condition-filter",
+            "cat": "Sort & filter",
+            "ko": "조건 거르개",
+            "en": "Condition filter",
+            "sym": "filter: 'number'",
+            "doc": "condition-filter",
+            "description": "Greater than, less than, between — rules rather than a list, and two of them at once."
+          },
+          {
+            "id": "filter-row",
+            "cat": "Sort & filter",
+            "ko": "거르개 줄",
+            "en": "Filter row",
+            "sym": "filterRow: true",
+            "doc": "filter-row",
+            "description": "A row of boxes welded under the headers, so filtering costs no menu."
+          },
+          {
+            "id": "quick-filter",
+            "cat": "Sort & filter",
+            "ko": "전체 찾기",
+            "en": "Quick filter",
+            "sym": "api.setQuickFilter()",
+            "doc": "quick-filter",
+            "description": "One box that sweeps every column at once, for when you cannot say where it is."
+          },
+          {
+            "id": "grid-totals",
+            "cat": "Group & total",
+            "ko": "총계 줄",
+            "en": "Total row",
+            "sym": "totals: true",
+            "doc": "totals",
+            "description": "The row welded to the bottom of the table, following whatever filter is on."
+          },
+          {
+            "id": "grid-subtotal",
+            "cat": "Group & total",
+            "ko": "중간 요약",
+            "en": "Subtotal row",
+            "sym": "plugins.summary()",
+            "doc": "summary-rows",
+            "description": "A subtotal slipped in wherever the group changes, without folding the table away."
+          },
+          {
+            "id": "grid-pivot",
+            "cat": "Group & total",
+            "ko": "피벗",
+            "en": "Pivot",
+            "sym": "api.setPivot()",
+            "doc": "pivot",
+            "description": "Stand one column up as the across-axis and the table becomes a cross-tab."
+          },
+          {
+            "id": "aggregate",
+            "cat": "Group & total",
+            "ko": "모으는 법",
+            "en": "Aggregate",
+            "sym": "aggregate: 'sum'",
+            "doc": "totals",
+            "description": "The rule that folds many rows into one value: sum, average, count, max."
+          },
+          {
+            "id": "grid-chart",
+            "cat": "Group & total",
+            "ko": "표에서 그린 그림",
+            "en": "Chart from the grid",
+            "sym": "api.chartSvg()",
+            "doc": "chart",
+            "description": "Draws exactly what is on screen — a folded table comes out folded."
+          },
+          {
+            "id": "grid-statusbar",
+            "cat": "Chrome",
+            "ko": "상태줄",
+            "en": "Status bar",
+            "sym": "plugins.statusBar()",
+            "doc": "plugins",
+            "description": "The strip under the table: count, sum and average of whatever is selected right now."
+          },
+          {
+            "id": "grid-toolpanel",
+            "cat": "Chrome",
+            "ko": "도구판",
+            "en": "Tool panel",
+            "sym": "sideBar: true",
+            "doc": "tool-panels",
+            "description": "The panel folded against the right of the grid: columns, grouping, pivot."
+          },
+          {
+            "id": "grid-context",
+            "cat": "Chrome",
+            "ko": "오른쪽 차림표",
+            "en": "Context menu",
+            "sym": "contextMenu",
+            "doc": "keyboard",
+            "description": "Right-click a cell. What you clicked decides what the menu offers."
+          },
+          {
+            "id": "grid-pager",
+            "cat": "Chrome",
+            "ko": "쪽 나누기",
+            "en": "Pagination",
+            "sym": "plugins.page()",
+            "doc": "pagination",
+            "description": "The table cut into pages of twenty, numbers in blocks of ten, total alongside."
+          },
+          {
+            "id": "grid-empty",
+            "cat": "Chrome",
+            "ko": "빈 표 안내",
+            "en": "Empty overlay",
+            "sym": "emptyText",
+            "doc": "getting-started",
+            "description": "What shows when a filter leaves nothing. It offers the way back out."
+          },
+          {
+            "id": "grid-virtual",
+            "cat": "Scale & state",
+            "ko": "가상 스크롤",
+            "en": "Virtual scroll",
+            "sym": "rowBuffer",
+            "doc": "live-updates",
+            "description": "Only the visible rows exist in the DOM. A million rows, thirty live elements."
+          },
+          {
+            "id": "server-side",
+            "cat": "Scale & state",
+            "ko": "서버 쪽 묶음",
+            "en": "Server-side block",
+            "sym": "plugins.server()",
+            "doc": "server-side",
+            "description": "Blocks fetched from the server as the scroll reaches them; rows not yet in stand as skeletons."
+          },
+          {
+            "id": "grid-a11y",
+            "cat": "Scale & state",
+            "ko": "줄 · 열 번호 알림",
+            "en": "aria-rowindex",
+            "sym": "aria-rowcount",
+            "doc": "a11y",
+            "description": "Says the real position even though only sixteen rows exist. Virtual scrolling needs it to be readable at all."
+          },
+          {
+            "id": "grid-theme",
+            "cat": "Scale & state",
+            "ko": "테마 클래스",
+            "en": "Theme class",
+            "sym": ".gg-theme-x",
+            "doc": "theming",
+            "description": "One look for the grid. ⚠️ Write it twice (`.gg-theme-x.gg-theme-x`) or load order decides."
+          }
+        ]
+      },
+      {
+        "h": "Pairs people mix up",
+        "table": [
+          [
+            "Pinned vs. column group",
+            "Pinning stops a column **scrolling**; a group adds **a layer above** the headers"
+          ],
+          [
+            "Total row vs. subtotal",
+            "A total is **one row at the foot**; a subtotal is **slipped in** wherever the group changes"
+          ],
+          [
+            "Set vs. condition filter",
+            "A set filter **lists the values present**; a condition filter states **a rule** (greater than, between)"
+          ],
+          [
+            "Group row vs. tree row",
+            "Groups fold because **the values match**; trees fold because **the data names a parent**"
+          ],
+          [
+            "Range vs. row selection",
+            "A range takes **cells** as a rectangle; row selection takes **whole rows** — and they copy differently"
+          ],
+          [
+            "Virtual scroll vs. pagination",
+            "Neither draws everything. Virtual scrolling **runs on**; pagination **cuts**"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "id": "fw-react",
+    "label": "React",
+    "group": "Triggers",
+    "title": "React",
+    "lead": "Install from npm and use it as a component. When options change the grid is patched, not rebuilt.",
+    "separate": false,
+    "sections": [
+      {
+        "h": "React",
+        "md": "One `<GGrid>`. It updates when `rows` or `columns` change, `onCellClick`-style props bind to events, and `ref` gets you the `api`.",
+        "lang": "tsx",
+        "code": "import { useRef } from 'react';\nimport { GGrid, type GGridHandle } from '@ggrid/react';\nimport '@ggrid/grid/style.css';\n\nexport function Products({ rows }) {\n  const ref = useRef<GGridHandle>(null);\n  return (\n    <GGrid ref={ref} height={420} sideBar\n      columns={[\n        { field: 'name', header: 'Product', flex: 1, editable: true },\n        { field: 'price', header: 'Price', type: 'number', editable: true },\n      ]}\n      rows={rows} getRowId={r => r.id} selectionMode=\"row\"\n      onEditCommit={({ row, newValue }) => save(row.id, newValue)}\n      onSelectionChanged={({ selection }) => setPicked([...selection.rows])}\n    />\n  );\n}"
+      },
+      {
+        "md": "To draw a cell with a React component, use `createRoot` inside a renderer. Cells are recycled, so write renderers as if they **redraw from scratch every time**.",
+        "lang": "tsx",
+        "code": "import { createRoot } from 'react-dom/client';\nconst renderers = { avatar: ({ el, value }) => { createRoot(el).render(<Avatar user={value} />); } };\n<GGrid columns={[{ field: 'owner', renderer: 'avatar' }]} renderers={renderers} rows={rows} />"
+      }
+    ]
+  },
+  {
+    "id": "fw-vue",
+    "label": "Vue 3",
+    "group": "Triggers",
+    "title": "Vue 3",
+    "lead": "A Vue 3 component. Pass options in, listen for events — get the grid instance from `ready`.",
+    "separate": false,
+    "sections": [
+      {
+        "h": "Vue 3",
+        "md": "Built with `defineComponent`, no SFC compiler, so it works in any build setup. Events are kebab-case (`@cell-click`). ⚠️ Pass a **whole new array** for rows to trigger an update — deep-watching 100,000 rows would be slower than redrawing.",
+        "lang": "vue",
+        "code": "<script setup>\nimport { GGrid } from '@ggrid/vue';\nimport '@ggrid/grid/style.css';\nconst columns = [{ field: 'name', flex: 1 }, { field: 'price', type: 'number' }];\nconst rows = ref([...]);\n</script>\n<template>\n  <GGrid :columns=\"columns\" :rows=\"rows\" :height=\"400\"\n         :options=\"{ selectionMode: 'row', striped: true, sideBar: true }\"\n         @cell-click=\"onClick\" @edit-commit=\"onEdit\" />\n</template>"
+      }
+    ]
+  },
+  {
+    "id": "fw-svelte",
+    "label": "Svelte",
+    "group": "Triggers",
+    "title": "Svelte",
+    "lead": "A Svelte component. Reactive values repaint only what changed.",
+    "separate": false,
+    "sections": [
+      {
+        "h": "Svelte",
+        "md": "Just an action. It is a plain function rather than a `.svelte` file, so the same code runs on Svelte 3, 4 and 5.",
+        "lang": "svelte",
+        "code": "<script>\n  import { ggrid } from '@ggrid/svelte';\n  import '@ggrid/grid/style.css';\n</script>\n<div style=\"height:400px\" use:ggrid={{ columns, rows, selectionMode: 'row' }}\n     on:ggrid:cellClick={e => console.log(e.detail)} />"
+      }
+    ]
+  },
+  {
+    "id": "fw-typescript",
+    "label": "TypeScript",
+    "group": "Triggers",
+    "title": "TypeScript",
+    "lead": "It is written in TypeScript and the type definitions ship in the package. There is no `@types/...` to install.",
+    "separate": false,
+    "sections": [
+      {
+        "h": "Columns know your row type",
+        "md": "Give `grid<Row>` your row type and `field` only accepts **keys that exist on it**; `row` in `valueGetter`, `formatter` and every event is that type too. A mistyped field name fails to compile.",
+        "lang": "ts",
+        "code": "import { createGrid as grid } from '@ggrid/grid';\nimport type { ColumnDef, GridOptions } from '@ggrid/core';\nimport '@ggrid/grid/style.css';\n\ninterface Product {\n  id: number;\n  name: string;\n  price: number;\n  status: 'Pending' | 'Done' | 'Cancel';\n  when: string;\n}\n\nconst columns: ColumnDef<Product>[] = [\n  { field: 'name', header: 'Product', flex: 1 },\n  { field: 'price', header: 'Price', type: 'number', aggregate: 'sum' },\n  // ctx.row is Product — autocomplete lists its fields\n  { id: 'vat', header: 'VAT', type: 'number', valueGetter: ({ row }) => Math.round(row.price * 0.1) },\n  { field: 'status', header: 'Status', renderer: 'badge', sortOrder: ['Pending', 'Done', 'Cancel'] },\n  // { field: 'prise' }  ← a typo fails to compile here\n];\n\nconst g = grid<Product>('#grid', {\n  columns, rows, getRowId: (r) => r.id, totals: true,\n});"
+      },
+      {
+        "h": "Events are typed",
+        "md": "The handler argument of `on(name, handler)` differs per event, and its type follows from the name.",
+        "lang": "ts",
+        "code": "grid.api.on('cellClick', ({ row, cell, value }) => {\n  row.price;        // number\n  cell.columnId;    // string\n  value;            // CellValue\n});\n\ngrid.api.on('editCommit', ({ row, oldValue, newValue }) => {\n  save(row.id, newValue);\n});\n\n// an unknown event name fails to compile\n// grid.api.on('cellClicked', ...)   ← Error"
+      },
+      {
+        "h": "Writing a plugin",
+        "md": "Annotate with `GridPlugin<Row>` and the row type survives inside `ctx.api`.",
+        "lang": "ts",
+        "code": "import type { GridPlugin } from '@ggrid/core';\n\nexport function highlightExpensive<T extends { price: number }>(over: number): GridPlugin<T> {\n  return {\n    name: 'highlight-expensive',\n    version: '1.0.0',\n    setup(ctx) {\n      const off = ctx.on('cellClick', ({ row }) => {\n        if (row.price > over) console.log('expensive', row);\n      });\n      ctx.addRowTransform('filter', (rows) => rows.filter((r) => r.data.price >= 0));\n      return () => off();     // return a cleanup function and nothing is left behind\n    },\n  };\n}"
+      },
+      {
+        "h": "The types you will use",
+        "table": [
+          [
+            "`ColumnDef<T>`",
+            "One column. `field` is narrowed to the keys of `T`"
+          ],
+          [
+            "`GridOptions<T>`",
+            "Everything you pass to `ggrid.createGrid`"
+          ],
+          [
+            "`GridApiLike<T>`",
+            "`grid.api` — and what a plugin receives"
+          ],
+          [
+            "`GridPlugin<T>`",
+            "A plugin; `setup(ctx)` returns its cleanup function"
+          ],
+          [
+            "`CellRenderer<T>` · `CellEditor<T>`",
+            "Renderers and editors you write yourself"
+          ],
+          [
+            "`CellContext<T>`",
+            "What `valueGetter` and `formatter` receive (`row`, `rowIndex`, `column`, `api`)"
+          ],
+          [
+            "`GridEventMap<T>`",
+            "Event name → the payload that event carries"
+          ],
+          [
+            "`SortSpec` · `FilterSpec`",
+            "Sort and filter state — for saving and restoring"
+          ]
+        ]
+      },
+      {
+        "h": "In React",
+        "md": "The wrappers are generic too. `columns` and `rows` are tied to the same type, so changing one without the other fails to compile.",
+        "lang": "tsx",
+        "code": "import { GGrid } from '@ggrid/react';\n\nexport function ProductTable({ rows }: { rows: Product[] }) {\n  return (\n    <GGrid<Product>\n      columns={columns}\n      rows={rows}\n      height={480}\n      getRowId={(r) => r.id}\n      onCellClick={({ row }) => open(row.id)}\n    />\n  );\n}"
+      },
+      {
+        "h": "Setup",
+        "md": "Nothing to configure. With `moduleResolution` set to `bundler` (or `node16`), subpaths like `@ggrid/grid/style.css` resolve as-is. Everything is written against `strict: true`.",
+        "lang": "json",
+        "code": "{\n  \"compilerOptions\": {\n    \"strict\": true,\n    \"moduleResolution\": \"bundler\",\n    \"target\": \"ES2020\",\n    \"lib\": [\"ES2020\", \"DOM\"]\n  }\n}"
+      }
+    ]
+  },
+  {
+    "id": "fw-vanilla",
+    "label": "JavaScript",
+    "group": "Triggers",
+    "title": "JavaScript",
+    "lead": "No build tool required. Two `<script>` tags and it runs inside Django, Laravel, Rails or JSP.",
+    "separate": false,
+    "sections": [
+      {
+        "h": "Vanilla JS · server templates (Django, Laravel, Rails, JSP)",
+        "md": "Two CDN lines. Drop the JSON your server rendered into `rows`. For larger data, `fetch` it and call `grid.setRows()`.",
+        "code": "const grid = ggrid.createGrid(el, {\n  columns: [\n    { field: 'name', header: 'Product', flex: 1 }, { field: 'cat', header: 'Category', width: 100 },\n    { field: 'price', header: 'Price', type: 'number', width: 110 }, { field: 'qty', header: 'Qty', type: 'number', width: 90 },\n    { field: 'status', header: 'Status', width: 90 },\n  ],\n  rows: [], loading: true,\n});\nsetTimeout(() => { grid.setRows(sample(2000)); grid.setLoading(false); }, 600);",
+        "height": 400
+      }
+    ]
+  },
+  {
+    "id": "fw-angular",
+    "label": "Angular",
+    "group": "Triggers",
+    "title": "Angular",
+    "lead": "There is no Angular wrapper yet. Here is what to do until there is.",
+    "separate": false,
+    "sections": [
+      {
+        "h": "Angular",
+        "md": "There is no dedicated wrapper yet. Call `ggrid.createGrid(this.host.nativeElement, …)` in `ngAfterViewInit` and `destroy()` in `ngOnDestroy`, and it works as it is."
+      }
+    ]
+  },
+  {
+    "id": "columns",
+    "label": "Defining columns",
+    "group": "Columns",
+    "title": "Defining columns",
+    "lead": "A column says what to show and how. `field` pulls the value; when there is nothing to pull, `valueGetter` makes one.",
+    "separate": false,
+    "sections": [
+      {
+        "h": "Definition",
+        "md": "`field` is the data key (`a.b.c` digs in). Without a `header`, `unitPrice` becomes `Unit Price`. `type` decides sorting, filtering, alignment and the default editor.",
+        "lang": "ts",
+        "code": "{\n  field: 'price', header: 'Price', type: 'number',   // 'text' | 'number' | 'date' | 'boolean'\n  width: 120, minWidth: 60, maxWidth: 400, flex: 1,   // flex splits leftover width (wins over width)\n  pinned: 'left', hidden: false,                     // 'left' | 'right' | null\n  sortable: true, resizable: true, filterable: true, editable: true,\n  align: 'right',\n  formatter: (v) => '₩' + v.toLocaleString(),\n  valueGetter: ({ row }) => row.price * row.qty,\n  valueSetter: ({ row }, v) => { row.price = Number(v); },\n  renderer: 'badge', rendererParams: { colors: { Done: 'green' } },\n  editor: 'select', editorParams: { options: ['Fruit', 'Veg'] },\n  sortOrder: ['Pending', 'In progress', 'Done'],                // fix the value order yourself (custom sort)\n  comparator: (a, b) => a.localeCompare(b),\n  cellClass: (v) => v < 0 ? 'red' : undefined,\n  tooltip: (v, ctx) => ctx.row.memo,\n  aggregate: 'sum',                                  // used by total and group rows\n  children: [ … ],                                   // column group (two-level header)\n}"
+      }
+    ]
+  },
+  {
+    "id": "column-layout",
+    "label": "Pin, hide, reorder, resize",
+    "group": "Columns",
+    "title": "Pin, hide, reorder, resize",
+    "lead": "Pin left or right, hide, drag to reorder, resize. Leftover width is shared out by `flex`.",
+    "separate": false,
+    "sections": [
+      {
+        "h": "Pin, hide, reorder, resize",
+        "md": "Drag a header to reorder, drag its edge to resize. Pin, hide, autosize and reorder from the ⋮ menu or the \"Columns\" tool panel on the right.",
+        "code": "const grid = ggrid.createGrid(el, {\n  columns: [\n    { field: 'id', type: 'number', width: 70 }, { field: 'name', header: 'Product', flex: 2 },\n    { field: 'cat', header: 'Category', flex: 1 }, { field: 'price', header: 'Price', type: 'number' },\n    { field: 'qty', header: 'Qty', type: 'number' }, { field: 'when', header: 'Received', type: 'date' },\n    { field: 'status', header: 'Status' },\n  ],\n  rows: sample(500), getRowId: r => r.id, sideBar: { open: 'columns' },\n});\ntoolbar(el, {\n  'Pin ID left': () => grid.api.pinColumn('id', 'left'),\n  'Pin Status right': () => grid.api.pinColumn('status', 'right'),\n  'Hide Qty': () => grid.api.setColumnVisible('qty', false),\n  'Move Category first': () => grid.api.moveColumn('cat', 0),\n  'Autosize': () => grid.autoSizeAll(),\n  'Undo': () => grid.api.resetColumns(),\n});",
+        "height": 400
+      },
+      {
+        "h": "How flex works",
+        "md": "`flex` columns split the leftover width by ratio. When there is none left they fall back to their minimum and a horizontal scrollbar appears. **Dragging a column by hand clears its flex** — otherwise it would snap back on the next resize."
+      }
+    ]
+  },
+  {
+    "id": "two-line",
+    "label": "Two-line columns",
+    "group": "Columns",
+    "title": "Two-line columns",
+    "lead": "Two values in one cell (spend / budget). The header splits in two and **each line sorts on its own**.",
+    "separate": false,
+    "sections": [
+      {
+        "h": "Two-line columns, sorted per line",
+        "md": "Add `secondary` and one cell carries two values (spend above, budget below). The header splits into \"Spend / Budget\" and **clicking either half sorts by that line**. Totals and subtotals aggregate both. Row height defaults to 56 when a two-line column is present.",
+        "code": "const rows = Array.from({ length: 40 }, (_, i) => ({ id: i + 1, adv: ['Acme Corp', 'Belmont Trading', 'Cedar Supply', 'Delta Works'][i % 4], media: ['Online', 'Offline', 'Partner'][Math.floor(i / 4) % 3],\n  spend: (i * 137) % 500000 + 1000, budget: ((i * 53) % 6 + 2) * 100000, db: i % 7, dbRate: ((i * 13) % 500) / 100, rev: (i * 9973) % 900000, sales: (i * 7) % 12 }));\nconst grid = ggrid.createGrid(el, {\n  columns: [\n    { field: 'adv', header: 'Client', width: 90 }, { field: 'media', header: 'Channel', width: 90 },\n    { field: 'spend', header: 'Spend', type: 'number', width: 140, aggregate: 'sum', secondary: { field: 'budget', header: 'Budget', aggregate: 'sum' } },\n    { field: 'db', header: 'Leads', type: 'number', width: 120, aggregate: 'sum', secondary: { field: 'dbRate', header: 'Conv. rate', aggregate: 'avg', formatter: v => v == null ? '' : v.toFixed(2) + '%' } },\n    { field: 'rev', header: 'Revenue', type: 'number', width: 140, aggregate: 'sum', secondary: { field: 'sales', header: 'Deals', aggregate: 'sum' } },\n  ],\n  rows, getRowId: r => r.id, totals: true,\n});",
+        "height": 380
+      }
+    ]
+  },
+  {
+    "id": "column-state",
+    "label": "Saving state",
+    "group": "Columns",
+    "title": "Saving state",
+    "lead": "Take visibility, pinning, order and width out in one piece and put them back. This is how you remember a screen per user.",
+    "separate": false,
+    "sections": [
+      {
+        "h": "Saving state",
+        "md": "Save what the user changed — widths, order, pinning, visibility — and restore it next time.",
+        "lang": "ts",
+        "code": "const state = grid.api.getColumnState();          // [{ id, width, pinned, hidden }, …]\nlocalStorage.setItem('cols', JSON.stringify(state));\ngrid.api.setColumnState(JSON.parse(localStorage.getItem('cols')));"
+      }
+    ]
+  },
+  {
+    "id": "totals",
+    "label": "Column groups, totals, pinned rows",
+    "group": "Rows",
+    "title": "Column groups, totals, pinned rows, row numbers",
+    "lead": "Two-tier headers, a total row at the bottom, rows pinned top and bottom, row numbers — what a report screen always asks for.",
+    "separate": false,
+    "sections": [
+      {
+        "h": "Column groups, total row, row numbers, pinned rows",
+        "md": "Nest columns with `children` for a two-level header. `totals: true` folds every column that has an `aggregate` into a **total row pinned to the bottom** — filter the grid and it sums only what is left. `rowNumbers: true` adds a number column on the left. `pinnedTopRows` and `pinnedBottomRows` are rows you supply yourself.",
+        "code": "ggrid.createGrid(el, {\n  columns: [\n    { header: 'Product', children: [{ field: 'name', header: 'Name', flex: 1 }, { field: 'cat', header: 'Category', width: 90 }] },\n    { header: 'Money', children: [\n      { field: 'price', header: 'Price', type: 'number', width: 110, aggregate: 'sum' },\n      { field: 'qty', header: 'Qty', type: 'number', width: 80, aggregate: 'sum' },\n      { field: 'total', header: 'Total', type: 'number', width: 120, aggregate: 'sum', valueGetter: ({ row }) => row.price * row.qty },\n    ] },\n    { field: 'status', header: 'Status', width: 80 },\n  ],\n  rows: sample(2000), getRowId: r => r.id,\n  rowNumbers: true, totals: true,\n  pinnedTopRows: [{ name: 'Target', cat: '', price: 5000, qty: 250, total: 1250000, status: '' }],\n});",
+        "height": 400
+      }
+    ]
+  },
+  {
+    "id": "summary-rows",
+    "label": "Subtotals",
+    "group": "Rows",
+    "title": "Subtotals",
+    "lead": "A subtotal row slots in wherever a column value changes — the table stays flat, nothing collapses.",
+    "separate": false,
+    "sections": [
+      {
+        "h": "Subtotals",
+        "md": "`@ggrid/plugin-summary`. Unlike row grouping the **table stays flat**; a subtotal row is slotted in wherever the sorted column changes value — the \"subtotal\" of a printed report. Use \"Subtotal by this column\" in the column menu, or `api.setSummary([...])`. Pass several columns to nest them (channel subtotal, then client subtotal). The grand total comes from `totals` at the bottom.",
+        "code": "const rows = Array.from({ length: 36 }, (_, i) => ({ id: i + 1, adv: ['Acme Corp', 'Belmont Trading', 'Cedar Supply'][Math.floor(i / 12)], media: ['Online', 'Offline', 'Partner'][Math.floor(i / 4) % 3], term: '#' + (10000 + i * 37),\n  db: i % 5, spend: (i * 137) % 70000 + 400, cpa: (i * 31) % 40000, imp: (i * 977) % 5000, click: (i * 7) % 80 }));\nconst grid = ggrid.createGrid(el, {\n  columns: [\n    { field: 'adv', header: 'Client', width: 110 }, { field: 'media', header: 'Channel', width: 90 }, { field: 'term', header: 'term', width: 90 },\n    { field: 'db', header: 'Leads', type: 'number', width: 70, aggregate: 'sum' }, { field: 'spend', header: 'Spend', type: 'number', width: 110, aggregate: 'sum' },\n    { field: 'cpa', header: 'Cost / lead', type: 'number', width: 100, aggregate: 'avg' }, { field: 'imp', header: 'Views', type: 'number', width: 90, aggregate: 'sum' }, { field: 'click', header: 'Clicks', type: 'number', width: 80, aggregate: 'sum' },\n  ],\n  rows, getRowId: r => r.id, totals: true, rowNumbers: true,\n  plugins: [ggridSummary.summaryPlugin({ by: ['adv', 'media'] })],\n});\ntoolbar(el, { 'Subtotal by client': () => grid.api.setSummary(['adv']), 'Client → channel': () => grid.api.setSummary(['adv', 'media']), 'Clear summary': () => grid.api.setSummary([]) });",
+        "height": 420
+      }
+    ]
+  },
+  {
+    "id": "tree",
+    "label": "Tree data",
+    "group": "Rows",
+    "title": "Tree data",
+    "lead": "Expand and collapse rows that have children — org charts, taxonomies, anything with depth.",
+    "separate": false,
+    "sections": [
+      {
+        "h": "Tree data",
+        "md": "`@ggrid/plugin-tree`. Pass only the roots as rows and keep children under each row’s `children`. The first column gets ▸/▾ and indentation. Right-click to expand or collapse everything.",
+        "code": "const org = Array.from({ length: 12 }, (_, i) => ({ id: 'd' + i, name: 'Division ' + (i + 1), head: 40 + i,\n  children: Array.from({ length: 3 }, (_, j) => ({ id: 'd' + i + '-' + j, name: 'Team ' + (j + 1), head: 8 + j,\n    children: [{ id: 'd' + i + '-' + j + '-a', name: 'Unit A', head: 4 }, { id: 'd' + i + '-' + j + '-b', name: 'Unit B', head: 3 }] })) }));\nconst grid = ggrid.createGrid(el, {\n  columns: [{ field: 'name', header: 'Org', flex: 1 }, { field: 'head', header: 'Headcount', type: 'number', width: 90 }],\n  rows: org, getRowId: r => r.id,\n  plugins: [ggridTree.treePlugin({ expandDepth: 1 })],\n});\ntoolbar(el, { 'Expand all': () => grid.api.expandAllTree(), 'Collapse all': () => grid.api.collapseAllTree() });",
+        "height": 400
+      }
+    ]
+  },
+  {
+    "id": "pagination",
+    "label": "Paging & infinite scroll",
+    "group": "Rows",
+    "title": "Paging & infinite scroll",
+    "lead": "Click a page number, press load more, or let the scroll do it. One plugin, one line to switch.",
+    "separate": false,
+    "sections": [
+      {
+        "h": "Page numbers",
+        "md": "`First · Prev · [1]…[10] · Next · Last`. Numbers come in **blocks of ten**, and the block follows the current page on its own (press Next on page 10 and 11–20 appear). `Prev` and `Next` move **one page** — someone who reads the word and expects one page is lost when they land on page 11. The **total count** and the range you are looking at sit on the left at all times; without them nobody knows where they are.",
+        "code": "const grid = ggrid.createGrid(el, {\n  columns: [\n    { field: 'id', header: 'No.', type: 'number', width: 90 },\n    { field: 'name', header: 'Product', flex: 1 },\n    { field: 'cat', header: 'Category', width: 110 },\n    { field: 'price', header: 'Price', type: 'number', width: 120 },\n    { field: 'status', header: 'Status', width: 90, renderer: 'badge',\n      rendererParams: { colors: { Done: 'green', Pending: 'orange', Cancel: 'gray' } } },\n  ],\n  rows: sample(1230), getRowId: r => r.id, striped: true,\n  plugins: [ggridPagination.paginationPlugin({\n    pageSize: 20,\n    pageSizes: [10, 20, 50, 100, 0],   // 0 = All\n    blockSize: 10,                     // numbers in blocks of ten\n    jump: true,                        // a box for typing a page number\n  })],\n});",
+        "height": 420
+      },
+      {
+        "h": "Rows per page",
+        "md": "Pass `pageSizes` and a picker appears on the right. **`0` means all** — nothing is more irritating than paging through a short list. Changing the size returns you to the first page: page 3 at twenty per page is a different place at a hundred per page."
+      },
+      {
+        "h": "Load more",
+        "md": "Each press appends another batch below. It suits list-shaped screens. At the end the button changes to `That is everything` so you know **there is no more** — a button that simply stops responding reads as broken.",
+        "code": "const grid = ggrid.createGrid(el, {\n  columns: [\n    { field: 'name', header: 'Product', flex: 1 },\n    { field: 'cat', header: 'Category', width: 110 },\n    { field: 'price', header: 'Price', type: 'number', width: 120 },\n  ],\n  rows: sample(85), getRowId: r => r.id,\n  plugins: [ggridPagination.paginationPlugin({ mode: 'more', pageSize: 15 })],\n});",
+        "height": 380
+      },
+      {
+        "h": "Infinite scroll",
+        "md": "Get near the bottom and the next batch appends itself. The `Load more` button stays anyway — there are places where scrolling does not reach (a short window, a screen with the keyboard up), and one route only means a dead end.",
+        "code": "const grid = ggrid.createGrid(el, {\n  columns: [\n    { field: 'name', header: 'Product', flex: 1 },\n    { field: 'cat', header: 'Category', width: 110 },\n    { field: 'price', header: 'Price', type: 'number', width: 120 },\n  ],\n  rows: sample(300), getRowId: r => r.id,\n  plugins: [ggridPagination.paginationPlugin({\n    mode: 'infinite',\n    pageSize: 30,        // shown at first rows\n    step: 30,            // appended per batch rows\n    threshold: 320,      // append when this close to the bottom\n  })],\n});",
+        "height": 380
+      },
+      {
+        "h": "All three do the same thing",
+        "md": "All three **slice a window out of the finished table**. It happens after sorting, filtering and grouping, so switching modes changes nothing about the order or the totals. Changing a sort or a filter sends you back to the first page, otherwise you would land on an empty one."
+      },
+      {
+        "h": "It slices rows you already have",
+        "md": "What gets divided here is **what the browser already holds**. Fetching a million rows and then showing twenty is not paging, it is waste. When the server has to do the dividing, that is the [server-side row model](/server-side), and the two do not overlap.\n\nThe grid itself is [virtually scrolled](/getting-started), so a hundred thousand rows are fine with no paging at all. People still want pages, and the reason is not performance — it is that \"second row on page 3\" is something you can remember, tell a colleague, and print."
+      },
+      {
+        "h": "Narrow screens",
+        "md": "Under 560px the number block folds into a single `Page 3 of 25`. Ten numbers in a row do not fit on a 390px screen."
+      },
+      {
+        "h": "API",
+        "lang": "ts",
+        "code": "grid.api.setPage(4);          // 0from — to page 5page\ngrid.api.getPage();           // current page(0from)\ngrid.api.getPageCount();      // total pages\ngrid.api.setPageSize(50);     // 0 means all\ngrid.api.getPageSize();\ngrid.api.getRowTotal();       // total after filtering rows\ngrid.api.loadMoreRows();      // more · infinite — one more batch in(false when there is no more false)"
+      },
+      {
+        "h": "Options",
+        "table": [
+          [
+            "`mode`",
+            "`'pages'` (default), `'more'`, `'infinite'`"
+          ],
+          [
+            "`pageSize`",
+            "Rows per page (default 20)"
+          ],
+          [
+            "`pageSizes`",
+            "Values for the picker. `0` means all. Omit it and no picker is built"
+          ],
+          [
+            "`blockSize`",
+            "How many numbers per block (default 10)"
+          ],
+          [
+            "`jump`",
+            "A box for typing a page number (off by default)"
+          ],
+          [
+            "`step`",
+            "Rows appended per batch in `more` and `infinite` (defaults to `pageSize`)"
+          ],
+          [
+            "`threshold`",
+            "How many px from the bottom `infinite` appends (default 320)"
+          ],
+          [
+            "`container`",
+            "Parent for the controls. Defaults to the bottom of the grid"
+          ]
+        ]
+      },
+      {
+        "h": "Changing the wording",
+        "md": "`First · Prev · Next · Last · {n} rows · {n} / page` all come from `locale`. **Not one visible string is hard-coded** — menus, tool panels, the status bar and the chart panel all read from the same dictionary.\n\nBy default it follows the browser language, but **the app knows what language the page is in and the browser does not.** Open an English screen in a Korean browser and only the text inside the table stays Korean (this very site did that) — when the app has decided, nail it down with `setDefaultLocale()`.",
+        "lang": "ts",
+        "code": "import { setDefaultLocale } from '@ggrid/core';\n\nsetDefaultLocale('en');        // once when the app boots. 'ko' | 'en' or a dictionary\n\n// just this grid, or just a few words\nggrid.createGrid(el, {\n  locale: { first: 'Start', last: 'End', rowsTotal: 'All {n}', perPage: '{n}rows each' },\n  plugins: [paginationPlugin({ pageSizes: [20, 50, 0] })],\n});"
+      }
+    ]
+  },
+  {
+    "id": "server-side",
+    "label": "Server-side row model",
+    "group": "Rows",
+    "title": "Server-side row model",
+    "lead": "The server sorts and filters; the browser fetches only what you scroll to. A million rows never reach the page.",
+    "separate": false,
+    "sections": [
+      {
+        "h": "Jump to a block",
+        "md": "Block mode shows one page at a time. Changing the query clears the cache and cancels the active request. Indices start at zero.",
+        "lang": "ts",
+        "code": "const grid = ggrid.createGrid(el, {\n  columns: [{ field: 'id' }], rows: [], serverSide: true,\n  plugins: [ggridServer.serverPlugin({\n    mode: 'block', pageSize: 100, maxBlocks: 4,\n    getRows: async ({ start, limit, signal }) => {\n      const url = '/api/rows?start=' + start + '&limit=' + limit;\n      const response = await fetch(url, { signal });\n      if (!response.ok) throw new Error('HTTP ' + response.status);\n      return response.json();\n    }\n  })]\n});\nawait grid.api.serverSeek(999999);\ngrid.api.serverState();"
+      },
+      {
+        "h": "Server-side row model (infinite scroll)",
+        "md": "`serverSide: true` plus `@ggrid/plugin-server`. Sorting, filtering and search go to the server (the core skips local sorting), and the next page is fetched as you approach the end. You only implement `getRows`.",
+        "code": "const all = sample(20000);\nconst grid = ggrid.createGrid(el, {\n  columns: [\n    { field: 'name', header: 'Product', flex: 1 }, { field: 'cat', header: 'Category', width: 100 },\n    { field: 'price', header: 'Price', type: 'number', width: 110 }, { field: 'qty', header: 'Qty', type: 'number', width: 90 },\n    { field: 'status', header: 'Status', width: 90 },\n  ],\n  rows: [], getRowId: r => r.id, serverSide: true,\n  plugins: [ggridServer.serverPlugin({\n    pageSize: 100,\n    getRows: async ({ start, limit, sort, filters, quickFilter }) => {\n      // Call fetch('/api/rows?start=..&sort=..') here. This demo fakes the server:\n      let data = all;\n      if (sort.length) { const s = sort[0]; data = [...data].sort((a, b) => (a[s.columnId] > b[s.columnId] ? 1 : -1) * (s.dir === 'asc' ? 1 : -1)); }\n      await new Promise(r => setTimeout(r, 150));\n      log(el, 'getRows(' + start + ', ' + limit + ') sort ' + JSON.stringify(sort));\n      return { rows: data.slice(start, start + limit), total: data.length };\n    },\n  })],\n});",
+        "height": 400
+      }
+    ]
+  },
+  {
+    "id": "live-updates",
+    "label": "Live updates",
+    "group": "Rows",
+    "title": "Live updates",
+    "lead": "Dozens of cells a second change and **rows never jump**. Up flashes green, down flashes red.",
+    "separate": false,
+    "sections": [
+      {
+        "h": "Live updates",
+        "md": "`api.updateRows(rows, { resort: false })` or `api.patchRow(id, { price: 123 })`. Only changed cells flash — **green when up, red when down**. With `resort: false` rows keep their place even while sorted; on a ticker, rows that jump are rows you cannot read. Hundreds of cells a second are batched into one frame.",
+        "code": "const grid = ggrid.createGrid(el, {\n  columns: [{ field: 'name', header: 'instruments', flex: 1 }, { field: 'price', header: 'Last', type: 'number', width: 120 },\n            { field: 'chg', header: 'Change', type: 'number', width: 100, renderer: 'delta', formatter: v => (v > 0 ? '+' : '') + v.toFixed(2) },\n            { field: 'trend', header: 'Trend', width: 130, renderer: 'sparkline', rendererParams: { type: 'bar', color: '#6366f1' } }],\n  rows: sample(60).map(r => ({ ...r, chg: 0, trend: [] })), getRowId: r => r.id,\n});\nconst timer = setInterval(() => {\n  const src = grid.api.sourceRows;\n  const picks = Array.from({ length: 8 }, () => src[Math.floor(Math.random() * src.length)]);\n  grid.api.updateRows(picks.map(r => { const d = Math.round((Math.random() - .5) * 200) / 10; const price = Math.max(1, Math.round((r.price + d) * 10) / 10);\n    return { ...r, price, chg: d, trend: [...r.trend.slice(-11), price] }; }), { resort: false });\n}, 400);\ngrid.api.on('destroy', () => clearInterval(timer));",
+        "height": 400
+      }
+    ]
+  },
+  {
+    "id": "row-drag",
+    "label": "Drag to reorder",
+    "group": "Rows",
+    "title": "Drag to reorder",
+    "lead": "Grab the handle and drag a row up or down. Mouse or finger.",
+    "separate": true,
+    "sections": [
+      {
+        "h": "Try it",
+        "md": "Grab the `⠿` on the left and drag. A line shows where it will land, and the list scrolls when you reach the edge.",
+        "code": "const grid = gworks.grid(el, {\n  columns: [\n    { field: 'name', header: 'Product', flex: 1 },\n    { field: 'cat', header: 'Category', width: 110 },\n    { field: 'price', header: 'Price', type: 'number', width: 110 },\n  ],\n  rows: sample(12), getRowId: r => r.id,\n  plugins: [gworks.plugins.rowDrag({\n    onReorder: ({ row, from, to }) => log(el, row.name + ' : ' + from + ' → ' + to),\n  })],\n});\ntoolbar(el, {\n  'Sort by price (handle locks)': () => grid.api.setSort([{ columnId: 'price', dir: 'asc' }]),\n  'Clear sort': () => grid.api.setSort([]),\n});",
+        "preview": "en-row-drag-0.webp",
+        "variants": {
+          "ts": "import { grid, plugins } from 'gworks';\n\nconst grid = createGrid(el, {\n  columns: [\n    { field: 'name', header: 'Product', flex: 1 },\n    { field: 'cat', header: 'Category', width: 110 },\n    { field: 'price', header: 'Price', type: 'number', width: 110 },\n  ],\n  rows: sample(12), getRowId: r => r.id,\n  plugins: [plugins.rowDrag({\n  })],\n});",
+          "react": "import { GGrid } from '@ggrid/react';\nimport { plugins } from 'gworks';\n\nconst options = {\n  columns: [\n    { field: 'name', header: 'Product', flex: 1 },\n    { field: 'cat', header: 'Category', width: 110 },\n    { field: 'price', header: 'Price', type: 'number', width: 110 },\n  ],\n  rows: sample(12), getRowId: r => r.id,\n  plugins: [plugins.rowDrag({\n  })],\n};\n\nexport default function Demo() {\n  return <GGrid {...options} height={360} />;\n}",
+          "vue": "import { GGrid } from '@ggrid/vue';\nimport { plugins } from 'gworks';\n\nconst options = {\n  columns: [\n    { field: 'name', header: 'Product', flex: 1 },\n    { field: 'cat', header: 'Category', width: 110 },\n    { field: 'price', header: 'Price', type: 'number', width: 110 },\n  ],\n  rows: sample(12), getRowId: r => r.id,\n  plugins: [plugins.rowDrag({\n  })],\n};\n\n// <template>\n//   <GGrid :options=\"options\" :height=\"360\" />\n// </template>",
+          "svelte": "import { ggrid } from '@ggrid/svelte';\nimport { plugins } from 'gworks';\n\nconst options = {\n  columns: [\n    { field: 'name', header: 'Product', flex: 1 },\n    { field: 'cat', header: 'Category', width: 110 },\n    { field: 'price', header: 'Price', type: 'number', width: 110 },\n  ],\n  rows: sample(12), getRowId: r => r.id,\n  plugins: [plugins.rowDrag({\n  })],\n};\n\n// <div style=\"height:360px\" use:ggrid={options}></div>"
+        }
+      },
+      {
+        "h": "Locked while sorted",
+        "md": "Move a row on a sorted view and the sort puts it straight back the moment you let go. To the eye **nothing moved** — but the underlying order **did change, silently**. The silent change is the worse of the two, so while a sort is on the handle is dimmed and says why."
+      },
+      {
+        "h": "Options",
+        "lang": "ts",
+        "code": "rowDragPlugin({\n  width: 34,            // handle column width\n  pinned: 'left',       // where the handle column sits; null = not pinned\n  wholeRow: false,      // drag anywhere on the row (off by default — it fights range selection)\n  canDrag: (row) => row.status !== 'Done',    // this row cannot be moved\n  onReorder: ({ row, from, to, rows }) => save(rows),\n});"
+      },
+      {
+        "h": "Saving it",
+        "md": "`onReorder` hands you **the source array in its new order**. Usually you post that and renumber on the server. The grid changes the view and saves nothing — it has no way to know a save failed."
+      }
+    ]
+  },
+  {
+    "id": "row-height",
+    "label": "Variable row height",
+    "group": "Rows",
+    "title": "Variable row height",
+    "lead": "Give each row its own height. This one thing opens [master/detail](/master-detail), wrapped long text and full-width rows at once.",
+    "separate": false,
+    "sections": [
+      {
+        "h": "Try it",
+        "md": "Pass a **function** to `rowHeight` instead of a number. Virtual scrolling still works at a million rows — a cumulative height table is built and searched with binary search.",
+        "code": "const grid = ggrid.createGrid(el, {\n  columns: [\n    { field: 'name', header: 'Product', flex: 1 },\n    { field: 'cat', header: 'Category', width: 100 },\n    { field: 'price', header: 'Price', type: 'number', width: 120 },\n  ],\n  rows: sample(2000), getRowId: r => r.id,\n  // taller rows for bigger values — anything can be the rule\n  rowHeight: (row) => (row && row.price > 7000 ? 64 : 32),\n});\ntoolbar(el, {\n  'all 32px': () => { grid.api.options.rowHeight = 32; grid.api.refreshRowHeights(); },\n  'by value': () => { grid.api.options.rowHeight = (r) => (r && r.price > 7000 ? 64 : 32); grid.api.refreshRowHeights(); },\n});",
+        "height": 360
+      },
+      {
+        "h": "Things to know",
+        "table": [
+          [
+            "Same row, same answer",
+            "Return a different height each call and scrolling jumps. Derive it from the data, but **keep the result stable**"
+          ],
+          [
+            "When only heights change",
+            "If the row count is unchanged but heights are not, call `api.refreshRowHeights()` — otherwise the cumulative table is stale and **the rows below do not move**"
+          ],
+          [
+            "Pass a number",
+            "and it takes the fast path — two divisions. Go variable only when you need it"
+          ],
+          [
+            "`--gg-row-h`",
+            "In variable mode the height is set per row instead of through the CSS variable"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "id": "master-detail",
+    "label": "Master / detail",
+    "group": "Rows",
+    "title": "Master / detail",
+    "lead": "Expand a row and the detail opens underneath — a grid inside a grid, if you want.",
+    "separate": true,
+    "sections": [
+      {
+        "h": "Try it",
+        "code": "const grid = gworks.grid(el, {\n  columns: [\n    { field: 'name', header: 'Product', flex: 1 },\n    { field: 'cat', header: 'Category', width: 110 },\n    { field: 'price', header: 'Price', type: 'number', width: 110 },\n  ],\n  rows: sample(50), getRowId: r => r.id,\n  plugins: [gworks.plugins.detail({\n    height: 170,\n    render: (el, row) => {\n      const inner = document.createElement('div');\n      inner.style.height = '140px';\n      el.appendChild(inner);\n      const g = gworks.grid(inner, {\n        columns: [{ field: 'k', header: 'Item', flex: 1 }, { field: 'v', header: 'value', width: 160 }],\n        rows: [\n          { id: 1, k: 'Category', v: row.cat }, { id: 2, k: 'Price', v: row.price },\n          { id: 3, k: 'Qty', v: row.qty }, { id: 4, k: 'Received', v: row.when },\n        ],\n        getRowId: r => r.id, rowHeight: 30, headerHeight: 30,\n      });\n      return () => g.destroy();     // called when it collapses\n    },\n  })],\n});",
+        "preview": "en-master-detail-0.webp",
+        "variants": {
+          "ts": "import { grid, plugins } from 'gworks';\n\nconst grid = createGrid(el, {\n  columns: [\n    { field: 'name', header: 'Product', flex: 1 },\n    { field: 'cat', header: 'Category', width: 110 },\n    { field: 'price', header: 'Price', type: 'number', width: 110 },\n  ],\n  rows: sample(50), getRowId: r => r.id,\n  plugins: [plugins.detail({\n    height: 170,\n    render: (el, row) => {\n      const inner = document.createElement('div');\n      inner.style.height = '140px';\n      el.appendChild(inner);\n      const g = grid(inner, {\n        columns: [{ field: 'k', header: 'Item', flex: 1 }, { field: 'v', header: 'value', width: 160 }],\n        rows: [\n          { id: 1, k: 'Category', v: row.cat }, { id: 2, k: 'Price', v: row.price },\n          { id: 3, k: 'Qty', v: row.qty }, { id: 4, k: 'Received', v: row.when },\n        ],\n        getRowId: r => r.id, rowHeight: 30, headerHeight: 30,\n      });\n      return () => g.destroy();     // called when it collapses\n    },\n  })],\n});",
+          "react": "import { GGrid } from '@ggrid/react';\nimport { grid, plugins } from 'gworks';\n\nconst options = {\n  columns: [\n    { field: 'name', header: 'Product', flex: 1 },\n    { field: 'cat', header: 'Category', width: 110 },\n    { field: 'price', header: 'Price', type: 'number', width: 110 },\n  ],\n  rows: sample(50), getRowId: r => r.id,\n  plugins: [plugins.detail({\n    height: 170,\n    render: (el, row) => {\n      const inner = document.createElement('div');\n      inner.style.height = '140px';\n      el.appendChild(inner);\n      const g = grid(inner, {\n        columns: [{ field: 'k', header: 'Item', flex: 1 }, { field: 'v', header: 'value', width: 160 }],\n        rows: [\n          { id: 1, k: 'Category', v: row.cat }, { id: 2, k: 'Price', v: row.price },\n          { id: 3, k: 'Qty', v: row.qty }, { id: 4, k: 'Received', v: row.when },\n        ],\n        getRowId: r => r.id, rowHeight: 30, headerHeight: 30,\n      });\n      return () => g.destroy();     // called when it collapses\n    },\n  })],\n};\n\nexport default function Demo() {\n  return <GGrid {...options} height={420} />;\n}",
+          "vue": "import { GGrid } from '@ggrid/vue';\nimport { grid, plugins } from 'gworks';\n\nconst options = {\n  columns: [\n    { field: 'name', header: 'Product', flex: 1 },\n    { field: 'cat', header: 'Category', width: 110 },\n    { field: 'price', header: 'Price', type: 'number', width: 110 },\n  ],\n  rows: sample(50), getRowId: r => r.id,\n  plugins: [plugins.detail({\n    height: 170,\n    render: (el, row) => {\n      const inner = document.createElement('div');\n      inner.style.height = '140px';\n      el.appendChild(inner);\n      const g = grid(inner, {\n        columns: [{ field: 'k', header: 'Item', flex: 1 }, { field: 'v', header: 'value', width: 160 }],\n        rows: [\n          { id: 1, k: 'Category', v: row.cat }, { id: 2, k: 'Price', v: row.price },\n          { id: 3, k: 'Qty', v: row.qty }, { id: 4, k: 'Received', v: row.when },\n        ],\n        getRowId: r => r.id, rowHeight: 30, headerHeight: 30,\n      });\n      return () => g.destroy();     // called when it collapses\n    },\n  })],\n};\n\n// <template>\n//   <GGrid :options=\"options\" :height=\"420\" />\n// </template>",
+          "svelte": "import { ggrid } from '@ggrid/svelte';\nimport { grid, plugins } from 'gworks';\n\nconst options = {\n  columns: [\n    { field: 'name', header: 'Product', flex: 1 },\n    { field: 'cat', header: 'Category', width: 110 },\n    { field: 'price', header: 'Price', type: 'number', width: 110 },\n  ],\n  rows: sample(50), getRowId: r => r.id,\n  plugins: [plugins.detail({\n    height: 170,\n    render: (el, row) => {\n      const inner = document.createElement('div');\n      inner.style.height = '140px';\n      el.appendChild(inner);\n      const g = grid(inner, {\n        columns: [{ field: 'k', header: 'Item', flex: 1 }, { field: 'v', header: 'value', width: 160 }],\n        rows: [\n          { id: 1, k: 'Category', v: row.cat }, { id: 2, k: 'Price', v: row.price },\n          { id: 3, k: 'Qty', v: row.qty }, { id: 4, k: 'Received', v: row.when },\n        ],\n        getRowId: r => r.id, rowHeight: 30, headerHeight: 30,\n      });\n      return () => g.destroy();     // called when it collapses\n    },\n  })],\n};\n\n// <div style=\"height:420px\" use:ggrid={options}></div>"
+        }
+      },
+      {
+        "h": "No fake rows",
+        "md": "The usual implementation slips the detail in as a **fake row**. Then sorting, filtering, range selection and copy all mistake it for data. Here [variable row height](/row-height) simply **grows the expanded row** and the detail is drawn inside it."
+      },
+      {
+        "h": "Built, then thrown away",
+        "md": "A detail is built when you expand and thrown away when you collapse (or scroll it off screen). If `render` **returns a cleanup function** it is called then — that is where you `destroy()` the grid you made. Leave 100 rows expanded and you have 100 grids."
+      },
+      {
+        "h": "Options",
+        "lang": "ts",
+        "code": "detailPlugin({\n  render: (el, row, api) => { /* ... */ return () => cleanup(); },\n  height: 200,                       // number or (row) => number\n  single: true,                      // one at a time\n  canExpand: (row) => row.hasDetail,\n  expanded: [1, 5],                  // rows expanded from the start\n});\n\ngrid.api.toggleDetail(id);\ngrid.api.expandedDetails();\ngrid.api.collapseAllDetails();"
+      }
+    ]
+  },
+  {
+    "id": "io",
+    "label": "Excel & CSV import / export",
+    "group": "Import & export",
+    "title": "Excel & CSV",
+    "lead": "Open the file someone sent you, and hand your table back in a format they can open. Dropping a file on the grid works too.",
+    "separate": false,
+    "sections": [
+      {
+        "h": "Try it",
+        "md": "**Drag a csv or xlsx onto the table below.** Columns and their types are rebuilt from the file. Import and export are in the right-click menu too.",
+        "code": "const grid = ggrid.createGrid(el, {\n  columns: [\n    { field: 'name', header: 'Product', flex: 1 }, { field: 'cat', header: 'Category', width: 110 },\n    { field: 'price', header: 'Price', type: 'number', width: 110 }, { field: 'qty', header: 'Qty', type: 'number', width: 90 },\n  ],\n  rows: sample(200), getRowId: r => r.id, selectionMode: 'range', totals: true,\n  plugins: [ggridCsv.csvPlugin({ filename: 'Product' }), ggridStatusBar.statusBarPlugin()],\n});\ntoolbar(el, {\n  'Import CSV': () => grid.api.pickCsvFile().then(n => log(el, n + ' rows imported')),\n  'Export CSV': () => grid.api.exportCsv(),\n  'Fill from pasted text': () => grid.api.importCsv('Product\\tPrice\\npasted\\t1000'),\n});",
+        "height": 420,
+        "combined": "const grid = gworks.grid(el, {\n  columns: [\n    { field: 'name', header: 'Product', flex: 1 }, { field: 'cat', header: 'Category', width: 110 },\n    { field: 'price', header: 'Price', type: 'number', width: 110 }, { field: 'qty', header: 'Qty', type: 'number', width: 90 },\n  ],\n  rows: sample(200), getRowId: r => r.id, selectionMode: 'range', totals: true,\n  plugins: [gworks.plugins.csv({ filename: 'Product' }), gworks.plugins.excel(), gworks.plugins.statusBar()],\n});\ntoolbar(el, {\n  'Import CSV': () => grid.api.pickCsvFile().then(n => log(el, n + ' rows imported')),\n  'Import Excel': () => grid.api.pickExcelFile().then(n => log(el, n + ' rows imported')),\n  'Export CSV': () => grid.api.exportCsv(),\n  'Export Excel': () => grid.api.exportExcel({ filename: 'Product' }),\n  'Fill from pasted text': () => grid.api.importCsv('Product\\tPrice\\npasted\\t1000'),\n});"
+      },
+      {
+        "h": "CSV — free (MIT)",
+        "md": "Export alone is half a feature. People always arrive with **a csv someone else wrote**, and it was not written by us.",
+        "table": [
+          [
+            "Delimiter",
+            "`,` `;` `\\t` `|` — **picked by looking at the first line**. Commas inside quotes are not counted"
+          ],
+          [
+            "Quotes",
+            "`\"1,2\"`, newlines inside a field, `\"\"` for a literal quote"
+          ],
+          [
+            "BOM & line endings",
+            "Excel's BOM is stripped, and mixed CRLF/LF is fine"
+          ],
+          [
+            "Encoding",
+            "Read as UTF-8; if it comes out mangled, **read again as EUC-KR** (Korean Excel saves CP949)"
+          ],
+          [
+            "Values",
+            "`1,234` → number, `12%` → 0.12, `TRUE` → boolean, `2026-09-09` → date"
+          ],
+          [
+            "`007`",
+            "**Left as text.** Turn it into a number and staff ids and postcodes are ruined"
+          ],
+          [
+            "Repeated headers",
+            "Two columns called `value` become `value`, `value_2` — so the first is not silently overwritten"
+          ]
+        ]
+      },
+      {
+        "h": "Excel (.xlsx)",
+        "md": "An `.xlsx` is a handful of XML files in a zip. We read and write it ourselves — SheetJS would add 400KB and a licensing tangle. The browser already knows how to inflate (`DecompressionStream`).",
+        "table": [
+          [
+            "Reading",
+            "Multiple sheets, shared strings, inline strings, numbers, booleans, error values"
+          ],
+          [
+            "Date",
+            "The format id is checked and **the serial is turned back into a date** (46274 → 2026-09-09)"
+          ],
+          [
+            "Formulas",
+            "Comes in as **the value Excel last cached**. If you need the formula itself, see [Excel mode](/sheet)"
+          ],
+          [
+            "Not read",
+            "Styles, colours, merges, images, charts, pivots — stated rather than hidden"
+          ],
+          [
+            "Writing",
+            "Bold header, column widths, frozen header row. Selected rows only, if you want"
+          ]
+        ]
+      },
+      {
+        "h": "In code",
+        "lang": "ts",
+        "code": "// CSV — MIT\nimport { csvPlugin, parseCsv } from '@ggrid/plugin-csv';\n\nawait grid.api.importCsv(file);                       // File, Blob or a string\nawait grid.api.importCsv(text, { mode: 'append' });    // append instead of replace\nawait grid.api.pickCsvFile();                          // file picker\ngrid.api.exportCsv({ filename: 'Product', selectedOnly: true });\nparseCsv(text);                                        // parse without a grid\n\n// Excel\nimport { excelPlugin, fromXlsx } from '@ggrid/enterprise-excel';\n\nawait grid.api.importExcel(file, { sheet: 'Sales' });    // sheet name or index\nconst book = await grid.api.readExcel(file);           // look without loading it into the grid\nbook.sheets.map(s => s.name);\ngrid.api.exportExcel({ filename: 'Report' });"
+      },
+      {
+        "h": "Moving between spreadsheets",
+        "md": "Copy in Excel or Google Sheets and **paste straight in** (tab- and newline-separated text); copy from the table and it pastes straight back — see [range selection & clipboard](/range-clipboard). A **live Google Sheets sync** is not this library's job: it needs OAuth and a server, and the key must never sit in a browser. Read the sheet on your server, send it down as `rows`, and let the server handle saves from `editCommit`."
+      }
+    ]
+  },
+  {
+    "id": "print",
+    "label": "Print & PDF",
+    "group": "Import & export",
+    "title": "Print & PDF",
+    "lead": "A fresh table built for paper, not a copy of the screen. The browser's own \"Save as PDF\" does the rest.",
+    "separate": false,
+    "sections": [
+      {
+        "h": "Try it",
+        "md": "The button below opens the print dialog. Only a dozen rows are drawn on screen, but **all of them reach the paper**.",
+        "code": "const grid = ggrid.createGrid(el, {\n  columns: [\n    { field: 'name', header: 'Product', flex: 1 }, { field: 'cat', header: 'Category', width: 100 },\n    { field: 'price', header: 'Price', type: 'number', width: 110, aggregate: 'sum' },\n    { field: 'qty', header: 'Qty', type: 'number', width: 90, aggregate: 'sum' },\n  ],\n  rows: sample(120), getRowId: r => r.id, totals: true,\n  plugins: [ggridPrint.printPlugin()],\n});\ntoolbar(el, {\n  'Print / PDF': () => grid.api.print({ title: 'Stock Report', subtitle: '9m', footer: 'ggrid' }),\n  'landscape': () => grid.api.print({ title: 'Stock Report', landscape: true }),\n});",
+        "height": 340
+      },
+      {
+        "h": "Why not just print the screen",
+        "md": "The grid only draws **the rows you can see** (virtual scrolling). Print that and you get a dozen rows on paper, along with pinned columns, scrollbars and the tool panel. So a table is built for paper instead — the header repeats on every page and rows are not cut in half at the boundary."
+      },
+      {
+        "h": "No PDF library",
+        "md": "It would add hundreds of KB and a font to embed. The print dialog's **\"Save as PDF\"** already does the job. If you need PDFs on a server, take the HTML from `api.printHtml()` and hand it to a headless browser."
+      },
+      {
+        "h": "Options",
+        "lang": "ts",
+        "code": "grid.api.print({\n  title: 'Stock Report', subtitle: '2026y 9m', footer: 'company name',\n  landscape: true,        // landscape when there are many columns\n  selectedOnly: true,     // selected rows only\n  totals: true,           // totals row too(on by default)\n  repeatHeader: true,     // repeat the header on every page(on by default)\n});\nconst html = grid.api.printHtml();   // server PDF when passing to"
+      }
+    ]
+  },
+  {
+    "id": "chart",
+    "label": "Charts",
+    "group": "Import & export",
+    "title": "Charts",
+    "lead": "Turn the selected range into bars, lines or a pie — drawn directly as SVG, with no dependencies.",
+    "separate": true,
+    "sections": [
+      {
+        "h": "Try it",
+        "md": "**Drag a range** in the table and right-click → chart. The buttons below open it too.",
+        "code": "const rows = [];\n['Acme Corp', 'Belmont Trading', 'Cedar Supply', 'Delta Works', 'Maba Tech'].forEach((adv, i) => {\n  rows.push({ id: i + 1, adv, db: 120 + i * 47, cpa: 900 - i * 90, spend: (i + 1) * 1250000 });\n});\nconst grid = gworks.grid(el, {\n  columns: [\n    { field: 'adv', header: 'Client', flex: 1 },\n    { field: 'db', header: 'Leads', type: 'number', width: 110 },\n    { field: 'cpa', header: 'Price', type: 'number', width: 110 },\n  ],\n  rows, getRowId: r => r.id, selectionMode: 'range', totals: true,\n  plugins: [gworks.plugins.chart()],\n});\ntoolbar(el, {\n  'Bars': () => grid.api.showChart({ type: 'bar', selectedOnly: false }),\n  'line': () => grid.api.showChart({ type: 'line', selectedOnly: false }),\n  'pie(Leads)': () => grid.api.showChart({ type: 'pie', selectedOnly: false, valueColumns: ['db'] }),\n});",
+        "preview": "en-chart-0.webp",
+        "variants": {
+          "ts": "import { grid, plugins } from 'gworks';\n\nconst rows = [];\n['Acme Corp', 'Belmont Trading', 'Cedar Supply', 'Delta Works', 'Maba Tech'].forEach((adv, i) => {\n  rows.push({ id: i + 1, adv, db: 120 + i * 47, cpa: 900 - i * 90, spend: (i + 1) * 1250000 });\n});\n\nconst grid = createGrid(el, {\n  columns: [\n    { field: 'adv', header: 'Client', flex: 1 },\n    { field: 'db', header: 'Leads', type: 'number', width: 110 },\n    { field: 'cpa', header: 'Price', type: 'number', width: 110 },\n  ],\n  rows, getRowId: r => r.id, selectionMode: 'range', totals: true,\n  plugins: [plugins.chart()],\n});",
+          "react": "import { GGrid } from '@ggrid/react';\nimport { plugins } from 'gworks';\n\nconst rows = [];\n['Acme Corp', 'Belmont Trading', 'Cedar Supply', 'Delta Works', 'Maba Tech'].forEach((adv, i) => {\n  rows.push({ id: i + 1, adv, db: 120 + i * 47, cpa: 900 - i * 90, spend: (i + 1) * 1250000 });\n});\n\nconst options = {\n  columns: [\n    { field: 'adv', header: 'Client', flex: 1 },\n    { field: 'db', header: 'Leads', type: 'number', width: 110 },\n    { field: 'cpa', header: 'Price', type: 'number', width: 110 },\n  ],\n  rows, getRowId: r => r.id, selectionMode: 'range', totals: true,\n  plugins: [plugins.chart()],\n};\n\nexport default function Demo() {\n  return <GGrid {...options} height={400} />;\n}",
+          "vue": "import { GGrid } from '@ggrid/vue';\nimport { plugins } from 'gworks';\n\nconst rows = [];\n['Acme Corp', 'Belmont Trading', 'Cedar Supply', 'Delta Works', 'Maba Tech'].forEach((adv, i) => {\n  rows.push({ id: i + 1, adv, db: 120 + i * 47, cpa: 900 - i * 90, spend: (i + 1) * 1250000 });\n});\n\nconst options = {\n  columns: [\n    { field: 'adv', header: 'Client', flex: 1 },\n    { field: 'db', header: 'Leads', type: 'number', width: 110 },\n    { field: 'cpa', header: 'Price', type: 'number', width: 110 },\n  ],\n  rows, getRowId: r => r.id, selectionMode: 'range', totals: true,\n  plugins: [plugins.chart()],\n};\n\n// <template>\n//   <GGrid :options=\"options\" :height=\"400\" />\n// </template>",
+          "svelte": "import { ggrid } from '@ggrid/svelte';\nimport { plugins } from 'gworks';\n\nconst rows = [];\n['Acme Corp', 'Belmont Trading', 'Cedar Supply', 'Delta Works', 'Maba Tech'].forEach((adv, i) => {\n  rows.push({ id: i + 1, adv, db: 120 + i * 47, cpa: 900 - i * 90, spend: (i + 1) * 1250000 });\n});\n\nconst options = {\n  columns: [\n    { field: 'adv', header: 'Client', flex: 1 },\n    { field: 'db', header: 'Leads', type: 'number', width: 110 },\n    { field: 'cpa', header: 'Price', type: 'number', width: 110 },\n  ],\n  rows, getRowId: r => r.id, selectionMode: 'range', totals: true,\n  plugins: [plugins.chart()],\n};\n\n// <div style=\"height:400px\" use:ggrid={options}></div>"
+        }
+      },
+      {
+        "h": "What gets charted",
+        "table": [
+          [
+            "Labels",
+            "The first text column in the range (or in the table). Set it with `labelColumn`"
+          ],
+          [
+            "Values",
+            "Every number column in the range. Set it with `valueColumns`"
+          ],
+          [
+            "Range",
+            "Only what you dragged over; the whole view if nothing is selected"
+          ],
+          [
+            "Too many",
+            "Past 30 it becomes top-N plus `other` — nobody can read 200 bars"
+          ],
+          [
+            "Axis",
+            "**There is one.** Plot spend (millions) next to counts (tens) and the counts flatten against the floor — group columns of similar magnitude with `valueColumns`"
+          ]
+        ]
+      },
+      {
+        "h": "No charting library",
+        "md": "A charting library is hundreds of KB and we would use 5% of it. What is drawn here is **a picture straight off the table** — axes, legend, value labels. Ticks land on multiples of 1, 2, 5 and 10 (divide the maximum by five and you get `1,234.5678` on the axis). If you need a dashboard with configurable axes, that is a charting library's job — take the numbers from `api.chartData()` and hand them over."
+      },
+      {
+        "h": "API",
+        "lang": "ts",
+        "code": "grid.api.showChart({ type: 'bar' });        // opens the panel(PNG with saving)\nconst svg = grid.api.chartSvg({ type: 'line' });   // SVG node only\nconst data = grid.api.chartData();          // { labels, series } — when handing off to another library\ngrid.api.closeChart();                      // when code switches the view mode"
+      }
+    ]
+  },
+  {
+    "id": "renderers",
+    "label": "Cell renderers",
+    "group": "Cells",
+    "title": "Cell renderers",
+    "lead": "Bars, stars, badges, sparklines instead of bare numbers — nine come built in.",
+    "separate": false,
+    "sections": [
+      {
+        "h": "Built-in renderers",
+        "md": "`checkbox` `link` `progress` `badge` `image` `tags` `delta` `rating` `sparkline`.",
+        "code": "ggrid.createGrid(el, {\n  columns: [\n    { field: 'name', flex: 1 },\n    { field: 'ok', header: 'QC', renderer: 'checkbox', type: 'boolean', editable: true, width: 70, align: 'center' },\n    { field: 'progress', header: 'In progress', renderer: 'progress', width: 150 },\n    { field: 'status', header: 'Status', renderer: 'badge', width: 90, rendererParams: { colors: { Done: 'green', Pending: 'orange', Cancel: 'gray' } } },\n    { field: 'trend', header: 'Trend', renderer: 'sparkline', width: 120, rendererParams: { type: 'area' } },\n    { field: 'trend', id: 'bars', header: 'Bars', renderer: 'sparkline', width: 100, rendererParams: { type: 'bar' } },\n    { field: 'qty', header: 'Delta', renderer: 'delta', type: 'number', width: 90, valueGetter: ({ row }) => row.qty - 250 },\n    { field: 'progress', id: 'stars', header: 'Rating', renderer: 'rating', width: 110, valueGetter: ({ row }) => row.progress / 20 },\n    { field: 'site', header: 'Link', renderer: 'link', width: 80, formatter: () => 'Open' },\n  ],\n  rows: sample(200), getRowId: r => r.id,\n});",
+        "height": 400
+      }
+    ]
+  },
+  {
+    "id": "custom-renderers",
+    "label": "Writing a renderer",
+    "group": "Cells",
+    "title": "Writing a renderer",
+    "lead": "A renderer is one function. Draw into `el`; on the next paint you get the same element back.",
+    "separate": false,
+    "sections": [
+      {
+        "h": "Writing your own",
+        "md": "`(args) => void`, and you **append nodes to `el`**. Cell elements are recycled, so treat every call as an emptied `el`. Common things like a progress bar are already in the [built-in renderers](/renderers) (`renderer: 'progress'`) — write your own only for shapes that are not there.",
+        "code": "const div = (cls) => { const e = document.createElement('div'); e.className = cls; return e; };\nggrid.createGrid(el, {\n  renderers: {\n    money: ({ el, value }) => { el.textContent = '₩ ' + Math.round(value).toLocaleString(); if (value > 7000) el.style.color = '#2563eb'; },\n    // A progress bar, built as nodes. Put HTML in as a string and a value can become markup\n    bar: ({ el, value }) => {\n      const track = div('demo-bar'), fill = div('demo-bar-fill');\n      fill.style.width = Math.max(0, Math.min(100, value)) + '%';\n      track.appendChild(fill);\n      el.appendChild(track);\n    },\n  },\n  columns: [{ field: 'name', flex: 1 }, { field: 'price', header: 'Price', renderer: 'money', type: 'number', width: 130 }, { field: 'progress', header: 'In progress', renderer: 'bar', width: 160 }],\n  rows: sample(200), getRowId: r => r.id,\n});",
+        "height": 400
+      }
+    ]
+  },
+  {
+    "id": "editing",
+    "label": "Editing",
+    "group": "Cells",
+    "title": "Editing",
+    "lead": "Editing starts on double-click, Enter, F2, or just typing. Enter commits, Esc cancels, Tab moves along. Changed cells flash briefly.",
+    "separate": false,
+    "sections": [
+      {
+        "h": "Editors",
+        "md": "`editable: true` is enough — the editor matching the type is attached. Override it with `editor`: `text`, `number`, `date`, `select`, `checkbox`, `textarea`.",
+        "code": "const grid = ggrid.createGrid(el, {\n  columns: [\n    { field: 'name', header: 'Product', flex: 1, editable: true },\n    { field: 'cat', header: 'Category', editable: true, editor: 'select', editorParams: { options: CATS } },\n    { field: 'price', header: 'Price', type: 'number', editable: true },\n    { field: 'when', header: 'Received', type: 'date', editable: true },\n    { field: 'ok', header: 'QC', type: 'boolean', renderer: 'checkbox', editable: true, align: 'center', width: 70 },\n  ],\n  rows: sample(200), getRowId: r => r.id,\n});\ngrid.api.on('editCommit', ({ row, cell, oldValue, newValue }) =>\n  log(el, cell.columnId + ': ' + oldValue + ' → ' + newValue + '  (id ' + row.id + ')'));",
+        "height": 400
+      },
+      {
+        "h": "Validation and saving",
+        "md": "Validate (or throw) inside `valueSetter`. Send to the server on `editCommit`, and call `api.undo()` if it is rejected.",
+        "lang": "ts",
+        "code": "{ field: 'price', type: 'number', editable: true,\n  valueSetter: ({ row }, v) => { const n = Number(v); if (!(n >= 0)) throw new Error('must be 0 or more'); row.price = n; } }\n\ngrid.api.on('editCommit', async ({ row, cell, newValue }) => {\n  const ok = await fetch('/api/rows/' + row.id, { method: 'PATCH', body: JSON.stringify({ [cell.columnId]: newValue }) }).then(r => r.ok);\n  if (!ok) grid.api.undo();\n});"
+      },
+      {
+        "h": "Where the row goes, and undo",
+        "md": "After an edit the **row stays where it is** — if it jumped the moment you fixed the sorted column, you would lose it. Call `api.refresh()` to re-sort. Undo is ⌘Z / ⌘⇧Z, 200 steps deep."
+      }
+    ]
+  },
+  {
+    "id": "edit-state",
+    "label": "Edit state & saving",
+    "group": "Cells",
+    "title": "Edit state & saving",
+    "lead": "Edited cells stay marked, and you save or revert them together. A business screen is unusable without it.",
+    "separate": false,
+    "sections": [
+      {
+        "h": "Try it",
+        "md": "Double-click a cell and change it. A corner mark appears and a bar shows up below. **Put the original value back and the mark goes away** — nothing was changed after all.",
+        "code": "const grid = ggrid.createGrid(el, {\n  columns: [\n    { field: 'name', header: 'Product', flex: 1, editable: true },\n    { field: 'price', header: 'Price', type: 'number', width: 120, editable: true },\n    { field: 'qty', header: 'Qty', type: 'number', width: 100, editable: true },\n  ],\n  rows: sample(30), getRowId: r => r.id,\n  plugins: [ggridEditState.editStatePlugin({\n    warnOnLeave: false,\n    save: async (changes) => {\n      log(el, changes.length + 'changes saved: ' + changes.map(c => c.columnId + ' ' + c.before + '→' + c.after).join(', '));\n      await new Promise(r => setTimeout(r, 400));\n    },\n  })],\n});",
+        "height": 380
+      },
+      {
+        "h": "When the save fails",
+        "md": "If `save` throws, **the marks stay**. Someone has to be able to press it again. The grid does not do the saving itself for the same reason — it has no way to know a save failed."
+      },
+      {
+        "h": "API",
+        "lang": "ts",
+        "code": "grid.api.pendingChanges();     // [{ rowId, columnId, before, after, row }]\ngrid.api.hasPendingChanges();\ngrid.api.saveChanges();\ngrid.api.revertChanges();"
+      }
+    ]
+  },
+  {
+    "id": "cell-merge",
+    "label": "Cell merging",
+    "group": "Cells",
+    "title": "Cell merging",
+    "lead": "Merge cells that repeat down a column — what report screens always ask for.",
+    "separate": false,
+    "sections": [
+      {
+        "h": "Try it",
+        "md": "Set `spanRows: true` on the column. Sorting or filtering scatters what used to be adjacent, so the runs are **recomputed each time**.",
+        "code": "const rows = [];\n['Acme Corp', 'Belmont Trading', 'Cedar Supply'].forEach((adv, a) => {\n  ['Online', 'Offline', 'Partner'].forEach((media, m) => {\n    for (let k = 0; k < 3; k++) rows.push({ id: a * 9 + m * 3 + k + 1, adv, media, item: 'Campaign ' + (k + 1), db: (a + 1) * (k + 2) });\n  });\n});\nconst grid = ggrid.createGrid(el, {\n  columns: [\n    { field: 'adv', header: 'Client', width: 120, spanRows: true },\n    { field: 'media', header: 'Channel', width: 110, spanRows: true },\n    { field: 'item', header: 'Item', flex: 1 },\n    { field: 'db', header: 'Leads', type: 'number', width: 100 },\n  ],\n  rows, getRowId: r => r.id, totals: true,\n});\ntoolbar(el, {\n  'Channelkeep only': () => grid.api.setFilter({ columnId: 'media', op: 'equals', value: 'Online' }),\n  'all show': () => grid.api.clearFilters(),\n});",
+        "height": 380
+      },
+      {
+        "h": "How it is drawn",
+        "md": "Only the **first row of a run** is drawn, stretched to the height of the whole run. The same cell in the rows below is emptied but kept — remove it and that spot loses its border and striping, and the table falls apart. For your own rule, pass a function: `spanRows: (a, b) => a?.slice(0,2) === b?.slice(0,2)`."
+      }
+    ]
+  },
+  {
+    "id": "conditional-format",
+    "label": "Conditional formatting",
+    "group": "Cells",
+    "title": "Conditional formatting",
+    "lead": "Declare \"over 5000 turns red\" as a rule. Switch it on and off from the screen instead of editing code.",
+    "separate": true,
+    "sections": [
+      {
+        "h": "Try it",
+        "code": "const grid = gworks.grid(el, {\n  columns: [\n    { field: 'name', header: 'Product', flex: 1 },\n    { field: 'price', header: 'Price', type: 'number', width: 130 },\n    { field: 'qty', header: 'Qty', type: 'number', width: 130 },\n    { field: 'status', header: 'Status', width: 100 },\n  ],\n  rows: sample(200), getRowId: r => r.id,\n  plugins: [gworks.plugins.format({ rules: [\n    { columnId: 'price', when: { op: '>', value: 7000 }, style: { color: '#b91c1c', bold: true } },\n    { columnId: 'qty', paint: 'bar', color: '#2563eb' },\n    { columnId: 'status', when: { op: '=', value: 'Done' }, style: { bg: '#f0fdf4', bar: '#16a34a' } },\n  ] })],\n});\ntoolbar(el, {\n  'top 5highlight only the top': () => grid.api.setFormatRules([{ columnId: 'price', when: { op: 'top', value: 5 }, style: { bg: '#fff7ed', bold: true } }]),\n  'colour by value': () => grid.api.setFormatRules([{ columnId: 'price', paint: 'scale', color: '#2563eb' }]),\n  'Clear rules': () => grid.api.setFormatRules([]),\n});",
+        "preview": "en-conditional-format-0.webp",
+        "variants": {
+          "ts": "import { grid, plugins } from 'gworks';\n\nconst grid = createGrid(el, {\n  columns: [\n    { field: 'name', header: 'Product', flex: 1 },\n    { field: 'price', header: 'Price', type: 'number', width: 130 },\n    { field: 'qty', header: 'Qty', type: 'number', width: 130 },\n    { field: 'status', header: 'Status', width: 100 },\n  ],\n  rows: sample(200), getRowId: r => r.id,\n  plugins: [plugins.format({ rules: [\n    { columnId: 'price', when: { op: '>', value: 7000 }, style: { color: '#b91c1c', bold: true } },\n    { columnId: 'qty', paint: 'bar', color: '#2563eb' },\n    { columnId: 'status', when: { op: '=', value: 'Done' }, style: { bg: '#f0fdf4', bar: '#16a34a' } },\n  ] })],\n});",
+          "react": "import { GGrid } from '@ggrid/react';\nimport { plugins } from 'gworks';\n\nconst options = {\n  columns: [\n    { field: 'name', header: 'Product', flex: 1 },\n    { field: 'price', header: 'Price', type: 'number', width: 130 },\n    { field: 'qty', header: 'Qty', type: 'number', width: 130 },\n    { field: 'status', header: 'Status', width: 100 },\n  ],\n  rows: sample(200), getRowId: r => r.id,\n  plugins: [plugins.format({ rules: [\n    { columnId: 'price', when: { op: '>', value: 7000 }, style: { color: '#b91c1c', bold: true } },\n    { columnId: 'qty', paint: 'bar', color: '#2563eb' },\n    { columnId: 'status', when: { op: '=', value: 'Done' }, style: { bg: '#f0fdf4', bar: '#16a34a' } },\n  ] })],\n};\n\nexport default function Demo() {\n  return <GGrid {...options} height={380} />;\n}",
+          "vue": "import { GGrid } from '@ggrid/vue';\nimport { plugins } from 'gworks';\n\nconst options = {\n  columns: [\n    { field: 'name', header: 'Product', flex: 1 },\n    { field: 'price', header: 'Price', type: 'number', width: 130 },\n    { field: 'qty', header: 'Qty', type: 'number', width: 130 },\n    { field: 'status', header: 'Status', width: 100 },\n  ],\n  rows: sample(200), getRowId: r => r.id,\n  plugins: [plugins.format({ rules: [\n    { columnId: 'price', when: { op: '>', value: 7000 }, style: { color: '#b91c1c', bold: true } },\n    { columnId: 'qty', paint: 'bar', color: '#2563eb' },\n    { columnId: 'status', when: { op: '=', value: 'Done' }, style: { bg: '#f0fdf4', bar: '#16a34a' } },\n  ] })],\n};\n\n// <template>\n//   <GGrid :options=\"options\" :height=\"380\" />\n// </template>",
+          "svelte": "import { ggrid } from '@ggrid/svelte';\nimport { plugins } from 'gworks';\n\nconst options = {\n  columns: [\n    { field: 'name', header: 'Product', flex: 1 },\n    { field: 'price', header: 'Price', type: 'number', width: 130 },\n    { field: 'qty', header: 'Qty', type: 'number', width: 130 },\n    { field: 'status', header: 'Status', width: 100 },\n  ],\n  rows: sample(200), getRowId: r => r.id,\n  plugins: [plugins.format({ rules: [\n    { columnId: 'price', when: { op: '>', value: 7000 }, style: { color: '#b91c1c', bold: true } },\n    { columnId: 'qty', paint: 'bar', color: '#2563eb' },\n    { columnId: 'status', when: { op: '=', value: 'Done' }, style: { bg: '#f0fdf4', bar: '#16a34a' } },\n  ] })],\n};\n\n// <div style=\"height:380px\" use:ggrid={options}></div>"
+        }
+      },
+      {
+        "h": "Conditions",
+        "table": [
+          [
+            "Numbers",
+            "`>` `>=` `<` `<=` `between`"
+          ],
+          [
+            "Text",
+            "`=` `!=` `contains` `startsWith` `endsWith`"
+          ],
+          [
+            "Blanks",
+            "`empty` `notEmpty`"
+          ],
+          [
+            "Rank",
+            "`top` and `bottom` — against the rows currently shown (recounted when you filter)"
+          ],
+          [
+            "Your own",
+            "`when: (value, ctx) => ...` — when the decision needs other columns too"
+          ]
+        ]
+      },
+      {
+        "h": "What it draws",
+        "table": [
+          [
+            "`style`",
+            "`bg`, `color`, `bold`, `italic`, `bar` (a colour stripe on the left)"
+          ],
+          [
+            "`paint: 'bar'`",
+            "Lays a proportional bar **behind the text** — the number stays readable"
+          ],
+          [
+            "`paint: 'scale'`",
+            "Darker background the larger the value"
+          ],
+          [
+            "No `when`",
+            "applies to the whole column — how bars and colour scales work"
+          ]
+        ]
+      },
+      {
+        "h": "Speed",
+        "md": "Top-N, min and max are counted **once per column** and cached. Scanning every row for every cell freezes the screen at ten thousand rows. The cache is dropped when the view changes — a filtered table has a different maximum."
+      }
+    ]
+  },
+  {
+    "id": "sorting",
+    "label": "Sorting",
+    "group": "Sort & filter",
+    "title": "Sorting",
+    "lead": "Click a header to sort, Shift for several columns. You can dictate the value order too. **Blanks go last whichever way you sort.**",
+    "separate": false,
+    "sections": [
+      {
+        "h": "Sorting",
+        "md": "Values are compared by type. Numbers inside text sort the way people expect (`Item 2` < `Item 10`). **Empty values always go last, in both directions.** `sortOrder` lets you fix the order yourself (Pending → Done → Cancelled).",
+        "code": "const grid = ggrid.createGrid(el, {\n  columns: [{ field: 'name', flex: 1 }, { field: 'cat' }, { field: 'price', type: 'number' }, { field: 'when', type: 'date' },\n            { field: 'status', header: 'Status', sortOrder: ['Pending', 'Done', 'Cancel'] }],\n  rows: sample(300), getRowId: r => r.id, multiSort: true,\n});\ntoolbar(el, {\n  'Price, descending': () => grid.api.setSort([{ columnId: 'price', dir: 'desc' }]),\n  'Status (Pending→Done→Cancelled) → price': () => grid.api.setSort([{ columnId: 'status', dir: 'asc' }, { columnId: 'price', dir: 'desc' }]),\n  'Clear sorting': () => grid.api.setSort([]),\n});",
+        "height": 400
+      }
+    ]
+  },
+  {
+    "id": "set-filter",
+    "label": "Set filter",
+    "group": "Sort & filter",
+    "title": "Filter by value (Excel style)",
+    "lead": "Excel's checkbox list. Every value carries its count, and picking one does not make the others vanish from the list.",
+    "separate": false,
+    "sections": [
+      {
+        "h": "Filter by value (Excel style)",
+        "md": "The **Values** tab in the ⋮ menu lists distinct values with counts as checkboxes. Search to narrow, select or clear all. Counts respect other columns’ filters but **exclude this column’s own filter**, so you can always undo a choice — same as Excel.",
+        "code": "const grid = ggrid.createGrid(el, {\n  columns: [\n    { field: 'name', header: 'Product', flex: 1 }, { field: 'cat', header: 'Category', width: 100 },\n    { field: 'price', header: 'Price', type: 'number', width: 110 }, { field: 'qty', header: 'Qty', type: 'number', width: 90 },\n    { field: 'status', header: 'Status', width: 90 },\n  ],\n  rows: sample(3000), getRowId: r => r.id, sideBar: { open: 'filters' },\n});\ntoolbar(el, {\n  'Category = Fruit or Veg': () => grid.api.setFilter({ columnId: 'cat', op: 'in', value: ['Fruit', 'Veg'] }),\n  'Show distinct values': () => log(el, JSON.stringify(grid.api.distinctValues('cat').map(d => d.label + ':' + d.count))),\n  'Clear': () => grid.api.clearFilters(),\n});",
+        "height": 400
+      }
+    ]
+  },
+  {
+    "id": "condition-filter",
+    "label": "Filter by condition",
+    "group": "Sort & filter",
+    "title": "Filter by condition",
+    "lead": "Equals, contains, greater than — joined with AND / OR.",
+    "separate": false,
+    "sections": [
+      {
+        "h": "Filter by condition",
+        "md": "The **Conditions** tab joins two conditions with AND / OR. Operators depend on the type (text: contains, starts with, ends with; number and date: greater, less, between). For anything else, pass a `predicate`.",
+        "lang": "ts",
+        "code": "grid.api.setFilter({ columnId: 'price', op: 'between', value: 1000, value2: 5000 });\ngrid.api.setFilter({ columnId: 'price', op: 'gt', value: 9000,\n  conditions: [{ op: 'gt', value: 9000 }, { op: 'lt', value: 100 }], join: 'or' });   // over 9000 or under 100\ngrid.api.setFilter({ columnId: 'name', op: 'contains', predicate: (v, row) => row.qty > 10 && /Apple/.test(v) });\ngrid.api.setFilter(null, 'cat');     // clear one column\ngrid.api.clearFilters();             // clear everything"
+      }
+    ]
+  },
+  {
+    "id": "quick-filter",
+    "label": "Quick search",
+    "group": "Sort & filter",
+    "title": "Quick search",
+    "lead": "Type in one box and it searches every column. It stacks with the column filters.",
+    "separate": false,
+    "sections": [
+      {
+        "h": "Quick search",
+        "md": "Scans every visible column. **All** space-separated words must match.",
+        "code": "const grid = ggrid.createGrid(el, { columns: [\n    { field: 'name', header: 'Product', flex: 1 }, { field: 'cat', header: 'Category', width: 100 },\n    { field: 'price', header: 'Price', type: 'number', width: 110 }, { field: 'qty', header: 'Qty', type: 'number', width: 90 },\n    { field: 'status', header: 'Status', width: 90 },\n  ], rows: sample(5000), getRowId: r => r.id });\nconst input = document.createElement('input');\ninput.placeholder = 'Search — try: Fruit Done'; input.className = 'demo-input';\ninput.oninput = () => grid.api.setQuickFilter(input.value);\nel.prepend(input);",
+        "height": 400
+      }
+    ]
+  },
+  {
+    "id": "filter-row",
+    "label": "Filter row",
+    "group": "Sort & filter",
+    "title": "Filter row",
+    "lead": "A box per column, one line under the header. On a screen you filter constantly it beats digging into a menu.",
+    "separate": false,
+    "sections": [
+      {
+        "h": "Try it",
+        "code": "const grid = ggrid.createGrid(el, {\n  columns: [\n    { field: 'name', header: 'Product', flex: 1 },\n    { field: 'cat', header: 'Category', width: 110 },\n    { field: 'price', header: 'Price', type: 'number', width: 110 },\n    { field: 'ok', header: 'QC', type: 'boolean', width: 90 },\n  ],\n  rows: sample(500), getRowId: r => r.id,\n  plugins: [ggridFilterRow.filterRowPlugin({ debounce: 200 })],\n});",
+        "height": 380
+      },
+      {
+        "h": "One state, shared with the column menu",
+        "md": "What you type here shows up in the column-menu filter, and clearing it there empties the box. **Keep two copies** and the moment one is cleared nobody can work out why the filter is still on."
+      },
+      {
+        "h": "Options",
+        "lang": "ts",
+        "code": "filterRowPlugin({\n  debounce: 250,          // how many ms debounce before filtering(on every keystroke 10scanning ten thousand rows here would stall)\n  skip: ['actions'],      // columns with no filter box\n  textOp: 'contains',     // of the label column Default condition\n});"
+      }
+    ]
+  },
+  {
+    "id": "row-selection",
+    "label": "Row selection",
+    "group": "Selection & clipboard",
+    "title": "Row selection",
+    "lead": "One row, many, or all — click, Shift, Ctrl.",
+    "separate": false,
+    "sections": [
+      {
+        "h": "Row selection",
+        "md": "Click for one, ⌘/Ctrl-click to add, Shift-click for the span, Space to toggle, ⌘A for all.",
+        "code": "const grid = ggrid.createGrid(el, { columns: [\n    { field: 'name', header: 'Product', flex: 1 }, { field: 'cat', header: 'Category', width: 100 },\n    { field: 'price', header: 'Price', type: 'number', width: 110 }, { field: 'qty', header: 'Qty', type: 'number', width: 90 },\n    { field: 'status', header: 'Status', width: 90 },\n  ], rows: sample(300), getRowId: r => r.id, selectionMode: 'row' });\ngrid.api.on('selectionChanged', ({ selection }) => log(el, 'selected ' + selection.rows.size + 'rows: ' + [...selection.rows].slice(0, 8).join(', ')));",
+        "height": 400
+      }
+    ]
+  },
+  {
+    "id": "range-clipboard",
+    "label": "Range selection & clipboard",
+    "group": "Selection & clipboard",
+    "title": "Range selection & clipboard",
+    "lead": "Drag a range and copy it the way Excel does. Paste takes tab- and newline-separated text as-is.",
+    "separate": false,
+    "sections": [
+      {
+        "h": "Range selection, copy, paste",
+        "md": "Drag (or Shift+arrows) to grab a rectangle, then ⌘C. The text is tab and newline separated, so it **pastes straight into Excel**. ⌘V fills editable cells from the focused one. Delete clears the range. The status bar shows the sum and average of what you picked.",
+        "code": "const grid = ggrid.createGrid(el, {\n  columns: [{ field: 'name', flex: 1, editable: true }, { field: 'price', type: 'number', editable: true }, { field: 'qty', type: 'number', editable: true }],\n  rows: sample(300), getRowId: r => r.id, selectionMode: 'range',\n  plugins: [ggridStatusBar.statusBarPlugin(), ggridCsv.csvPlugin()],\n});\ntoolbar(el, { 'Show range as text': () => log(el, JSON.stringify(grid.api.rangeToText())) });",
+        "height": 400
+      }
+    ]
+  },
+  {
+    "id": "keyboard",
+    "label": "Keyboard & context menu",
+    "group": "Selection & clipboard",
+    "title": "Keyboard & context menu",
+    "lead": "Everything works without a mouse. Plugins add their own entries to the right-click menu.",
+    "separate": false,
+    "sections": [
+      {
+        "h": "Keyboard",
+        "table": [
+          [
+            "← ↑ → ↓",
+            "Move · **Shift+arrow extends the range**"
+          ],
+          [
+            "Tab / Shift+Tab",
+            "Next / previous cell"
+          ],
+          [
+            "Home / End",
+            "Start / end of row · with ⌘, the whole grid"
+          ],
+          [
+            "PageUp / PageDown",
+            "One screen"
+          ],
+          [
+            "Enter / F2 / any character",
+            "Start editing (Enter moves down if the cell is read-only)"
+          ],
+          [
+            "Esc",
+            "Cancel editing · clear range"
+          ],
+          [
+            "⌘C / ⌘V",
+            "Copy / paste"
+          ],
+          [
+            "⌘A",
+            "Select all"
+          ],
+          [
+            "⌘Z / ⌘⇧Z",
+            "Undo / redo"
+          ],
+          [
+            "Delete",
+            "Clear range"
+          ],
+          [
+            "Space",
+            "Toggle row (row mode)"
+          ]
+        ]
+      },
+      {
+        "h": "Right-click menu",
+        "md": "Copy, copy with headers, paste, clear, select all, select row — plus whatever plugins added (CSV, Excel, clear pivot, expand tree). Add your own with `ctx.addContextMenuItem()`."
+      }
+    ]
+  },
+  {
+    "id": "sheet",
+    "label": "Try it",
+    "group": "Excel mode",
+    "title": "Excel mode",
+    "lead": "One plugin turns the grid into a spreadsheet. A1 addressing, formulas, 60-odd functions, the fill handle, the formula bar — the habits you already have from Excel just work.",
+    "separate": true,
+    "sections": [
+      {
+        "h": "Try it",
+        "md": "Click any cell and type something like `=B2*C2`. Anything starting with `=` is a formula. **You never type the addresses** — get as far as `=SUM(` and drag across cells, and `B4:B7` lands where the caret is. **Type two letters of a function name and the list appears.** Drag the little square at the bottom-right and the formula follows down, with relative references shifted. `Ctrl` plus the backtick key switches between values and formulas; `Ctrl+Z` undoes — and the formula comes back **as a formula**, not frozen into its value.",
+        "code": "const grid = gworks.grid(el, {\n  columns: [], rows: [], rowHeight: 28, headerHeight: 30,\n  plugins: [gworks.plugins.sheet({\n    rows: 60, cols: 12,\n    data: {\n      A1: 'Quarterly revenue',\n      A3: 'Item',  B3: 'Q1', C3: 'Q2', D3: 'Q3', E3: 'Q4', F3: 'Total', G3: 'Share',\n      A4: 'Online', B4: '4200', C4: '5100', D4: '4800', E4: '6300', F4: '=SUM(B4:E4)', G4: '=TEXT(F4/$F$8,\"0.0%\")',\n      A5: 'Offline', B5: '3100', C5: '2900', D5: '3400', E5: '3600', F5: '=SUM(B5:E5)', G5: '=TEXT(F5/$F$8,\"0.0%\")',\n      A6: 'Partner',   B6: '900',  C6: '1200', D6: '1500', E6: '2100', F6: '=SUM(B6:E6)', G6: '=TEXT(F6/$F$8,\"0.0%\")',\n      A7: 'Other',   B7: '300',  C7: '250',  D7: '410',  E7: '380',  F7: '=SUM(B7:E7)', G7: '=TEXT(F7/$F$8,\"0.0%\")',\n      A8: 'Total',   B8: '=SUM(B4:B7)', C8: '=SUM(C4:C7)', D8: '=SUM(D4:D7)', E8: '=SUM(E4:E7)', F8: '=SUM(F4:F7)', G8: '=TEXT(1,\"0.0%\")',\n      A10: 'Best quarter', B10: '=MAX(B8:E8)',\n      A11: 'Average',     B11: '=ROUND(AVERAGE(B8:E8),1)',\n      A12: 'Biggest line', B12: '=INDEX(A4:A7,MATCH(MAX(F4:F7),F4:F7,0))',\n      A13: 'Cells over 2000', B13: '=COUNTIF(B4:E7,\">2000\")',\n    },\n  })],\n});\nlet asFormula = false;\ntoolbar(el, {\n  'Toggle formulas': () => grid.api.sheetShowFormulas(asFormula = !asFormula),\n  'Put a function in A15': () => grid.api.sheetSet('A15', '=TEXTJOIN(\" · \", TRUE, \"Online\", \"Offline\", \"Partner\")'),\n  'Read out as JSON': () => log(el, JSON.stringify(grid.api.sheetToJSON()).slice(0, 120) + ' …'),\n});",
+        "preview": "en-sheet-0.webp",
+        "variants": {
+          "ts": "import { grid, plugins } from 'gworks';\n\nconst grid = createGrid(el, {\n  columns: [], rows: [], rowHeight: 28, headerHeight: 30,\n  plugins: [plugins.sheet({\n    rows: 60, cols: 12,\n    data: {\n      A1: 'Quarterly revenue',\n      A3: 'Item',  B3: 'Q1', C3: 'Q2', D3: 'Q3', E3: 'Q4', F3: 'Total', G3: 'Share',\n      A4: 'Online', B4: '4200', C4: '5100', D4: '4800', E4: '6300', F4: '=SUM(B4:E4)', G4: '=TEXT(F4/$F$8,\"0.0%\")',\n      A5: 'Offline', B5: '3100', C5: '2900', D5: '3400', E5: '3600', F5: '=SUM(B5:E5)', G5: '=TEXT(F5/$F$8,\"0.0%\")',\n      A6: 'Partner',   B6: '900',  C6: '1200', D6: '1500', E6: '2100', F6: '=SUM(B6:E6)', G6: '=TEXT(F6/$F$8,\"0.0%\")',\n      A7: 'Other',   B7: '300',  C7: '250',  D7: '410',  E7: '380',  F7: '=SUM(B7:E7)', G7: '=TEXT(F7/$F$8,\"0.0%\")',\n      A8: 'Total',   B8: '=SUM(B4:B7)', C8: '=SUM(C4:C7)', D8: '=SUM(D4:D7)', E8: '=SUM(E4:E7)', F8: '=SUM(F4:F7)', G8: '=TEXT(1,\"0.0%\")',\n      A10: 'Best quarter', B10: '=MAX(B8:E8)',\n      A11: 'Average',     B11: '=ROUND(AVERAGE(B8:E8),1)',\n      A12: 'Biggest line', B12: '=INDEX(A4:A7,MATCH(MAX(F4:F7),F4:F7,0))',\n      A13: 'Cells over 2000', B13: '=COUNTIF(B4:E7,\">2000\")',\n    },\n  })],\n});\n\nlet asFormula = false;",
+          "react": "import { GGrid } from '@ggrid/react';\nimport { plugins } from 'gworks';\n\nconst options = {\n  columns: [], rows: [], rowHeight: 28, headerHeight: 30,\n  plugins: [plugins.sheet({\n    rows: 60, cols: 12,\n    data: {\n      A1: 'Quarterly revenue',\n      A3: 'Item',  B3: 'Q1', C3: 'Q2', D3: 'Q3', E3: 'Q4', F3: 'Total', G3: 'Share',\n      A4: 'Online', B4: '4200', C4: '5100', D4: '4800', E4: '6300', F4: '=SUM(B4:E4)', G4: '=TEXT(F4/$F$8,\"0.0%\")',\n      A5: 'Offline', B5: '3100', C5: '2900', D5: '3400', E5: '3600', F5: '=SUM(B5:E5)', G5: '=TEXT(F5/$F$8,\"0.0%\")',\n      A6: 'Partner',   B6: '900',  C6: '1200', D6: '1500', E6: '2100', F6: '=SUM(B6:E6)', G6: '=TEXT(F6/$F$8,\"0.0%\")',\n      A7: 'Other',   B7: '300',  C7: '250',  D7: '410',  E7: '380',  F7: '=SUM(B7:E7)', G7: '=TEXT(F7/$F$8,\"0.0%\")',\n      A8: 'Total',   B8: '=SUM(B4:B7)', C8: '=SUM(C4:C7)', D8: '=SUM(D4:D7)', E8: '=SUM(E4:E7)', F8: '=SUM(F4:F7)', G8: '=TEXT(1,\"0.0%\")',\n      A10: 'Best quarter', B10: '=MAX(B8:E8)',\n      A11: 'Average',     B11: '=ROUND(AVERAGE(B8:E8),1)',\n      A12: 'Biggest line', B12: '=INDEX(A4:A7,MATCH(MAX(F4:F7),F4:F7,0))',\n      A13: 'Cells over 2000', B13: '=COUNTIF(B4:E7,\">2000\")',\n    },\n  })],\n};\n\nexport default function Demo() {\n  return <GGrid {...options} height={460} />;\n}\n\nlet asFormula = false;",
+          "vue": "import { GGrid } from '@ggrid/vue';\nimport { plugins } from 'gworks';\n\nconst options = {\n  columns: [], rows: [], rowHeight: 28, headerHeight: 30,\n  plugins: [plugins.sheet({\n    rows: 60, cols: 12,\n    data: {\n      A1: 'Quarterly revenue',\n      A3: 'Item',  B3: 'Q1', C3: 'Q2', D3: 'Q3', E3: 'Q4', F3: 'Total', G3: 'Share',\n      A4: 'Online', B4: '4200', C4: '5100', D4: '4800', E4: '6300', F4: '=SUM(B4:E4)', G4: '=TEXT(F4/$F$8,\"0.0%\")',\n      A5: 'Offline', B5: '3100', C5: '2900', D5: '3400', E5: '3600', F5: '=SUM(B5:E5)', G5: '=TEXT(F5/$F$8,\"0.0%\")',\n      A6: 'Partner',   B6: '900',  C6: '1200', D6: '1500', E6: '2100', F6: '=SUM(B6:E6)', G6: '=TEXT(F6/$F$8,\"0.0%\")',\n      A7: 'Other',   B7: '300',  C7: '250',  D7: '410',  E7: '380',  F7: '=SUM(B7:E7)', G7: '=TEXT(F7/$F$8,\"0.0%\")',\n      A8: 'Total',   B8: '=SUM(B4:B7)', C8: '=SUM(C4:C7)', D8: '=SUM(D4:D7)', E8: '=SUM(E4:E7)', F8: '=SUM(F4:F7)', G8: '=TEXT(1,\"0.0%\")',\n      A10: 'Best quarter', B10: '=MAX(B8:E8)',\n      A11: 'Average',     B11: '=ROUND(AVERAGE(B8:E8),1)',\n      A12: 'Biggest line', B12: '=INDEX(A4:A7,MATCH(MAX(F4:F7),F4:F7,0))',\n      A13: 'Cells over 2000', B13: '=COUNTIF(B4:E7,\">2000\")',\n    },\n  })],\n};\n\n// <template>\n//   <GGrid :options=\"options\" :height=\"460\" />\n// </template>\n\nlet asFormula = false;",
+          "svelte": "import { ggrid } from '@ggrid/svelte';\nimport { plugins } from 'gworks';\n\nconst options = {\n  columns: [], rows: [], rowHeight: 28, headerHeight: 30,\n  plugins: [plugins.sheet({\n    rows: 60, cols: 12,\n    data: {\n      A1: 'Quarterly revenue',\n      A3: 'Item',  B3: 'Q1', C3: 'Q2', D3: 'Q3', E3: 'Q4', F3: 'Total', G3: 'Share',\n      A4: 'Online', B4: '4200', C4: '5100', D4: '4800', E4: '6300', F4: '=SUM(B4:E4)', G4: '=TEXT(F4/$F$8,\"0.0%\")',\n      A5: 'Offline', B5: '3100', C5: '2900', D5: '3400', E5: '3600', F5: '=SUM(B5:E5)', G5: '=TEXT(F5/$F$8,\"0.0%\")',\n      A6: 'Partner',   B6: '900',  C6: '1200', D6: '1500', E6: '2100', F6: '=SUM(B6:E6)', G6: '=TEXT(F6/$F$8,\"0.0%\")',\n      A7: 'Other',   B7: '300',  C7: '250',  D7: '410',  E7: '380',  F7: '=SUM(B7:E7)', G7: '=TEXT(F7/$F$8,\"0.0%\")',\n      A8: 'Total',   B8: '=SUM(B4:B7)', C8: '=SUM(C4:C7)', D8: '=SUM(D4:D7)', E8: '=SUM(E4:E7)', F8: '=SUM(F4:F7)', G8: '=TEXT(1,\"0.0%\")',\n      A10: 'Best quarter', B10: '=MAX(B8:E8)',\n      A11: 'Average',     B11: '=ROUND(AVERAGE(B8:E8),1)',\n      A12: 'Biggest line', B12: '=INDEX(A4:A7,MATCH(MAX(F4:F7),F4:F7,0))',\n      A13: 'Cells over 2000', B13: '=COUNTIF(B4:E7,\">2000\")',\n    },\n  })],\n};\n\n// <div style=\"height:460px\" use:ggrid={options}></div>\n\nlet asFormula = false;"
+        }
+      },
+      {
+        "h": "Using it",
+        "md": "`sheetPlugin(options)` is the whole setup. The plugin builds the columns and rows itself, so leave `columns` empty.",
+        "lang": "ts",
+        "code": "import { grid, plugins } from 'gworks';\n\nconst g = grid(el, {\n  columns: [], rows: [],\n  plugins: [plugins.sheet({\n    rows: 200,          // rows(Default 200)\n    cols: 26,           // columns A~Z A~Z(Default 26)\n    colWidth: 96,       // column width\n    data: { A1: 'Name', B1: 'Money', B2: '=SUM(B3:B9)' },\n    formulaBar: true,   // formula bar at the top(on by default)\n    fillHandle: true,   // fill handle(on by default)\n    onChange: (sheet) => localStorage.setItem('sheet', JSON.stringify(sheet.toJSON())),\n  })],\n});\n\ngrid.api.sheetSet('C1', '=B1*1.1');   // write from outside\ngrid.api.sheetGet('C1');              // the computed value\ngrid.api.sheetToJSON();               // { A1: 'Name', B2: '=SUM(B3:B9)' } — save this as it is\ngrid.api.sheet;                       // Sheet the model itself"
+      }
+    ]
+  },
+  {
+    "id": "sheet-formulas",
+    "label": "Formulas & functions",
+    "group": "Excel mode",
+    "title": "Formulas & functions",
+    "lead": "Around 60 functions — plus the rules that go against intuition because Excel really does it that way.",
+    "separate": true,
+    "sections": [
+      {
+        "h": "Functions",
+        "md": "**Around 60**, weighted towards what people actually use in Excel — argument counts, type coercion and error propagation all match.",
+        "table": [
+          [
+            "Math",
+            "`SUM` `PRODUCT` `ABS` `SQRT` `INT` `SIGN` `EXP` `LN` `LOG10` `ROUND` `ROUNDUP` `ROUNDDOWN` `MOD` `POWER` `CEILING` `FLOOR` `RAND` `RANDBETWEEN`"
+          ],
+          [
+            "Statistics",
+            "`AVERAGE` `MEDIAN` `MAX` `MIN` `COUNT` `COUNTA` `COUNTBLANK` `STDEV` `COUNTIF` `SUMIF` `AVERAGEIF`"
+          ],
+          [
+            "Logic",
+            "`IF` `IFS` `AND` `OR` `XOR` `NOT` `TRUE` `FALSE` `IFERROR` `IFNA`"
+          ],
+          [
+            "Text",
+            "`CONCAT` `CONCATENATE` `TEXTJOIN` `LEN` `LEFT` `RIGHT` `MID` `UPPER` `LOWER` `PROPER` `TRIM` `REPT` `SUBSTITUTE` `REPLACE` `FIND` `SEARCH` `VALUE` `TEXT`"
+          ],
+          [
+            "Lookup",
+            "`VLOOKUP` `HLOOKUP` `MATCH` `INDEX` `CHOOSE`"
+          ],
+          [
+            "Date",
+            "`TODAY` `NOW` `DATE` `YEAR` `MONTH` `DAY` `WEEKDAY` `DAYS` `EDATE`"
+          ],
+          [
+            "Info",
+            "`ISBLANK` `ISNUMBER` `ISTEXT` `ISLOGICAL` `ISERROR` `ISERR` `ISNA` `NA` `N` `T` `ROWS` `COLUMNS`"
+          ],
+          [
+            "References",
+            "Cell `A1` · range `A1:B9` · **whole columns `C:C` `B:D`** · **whole rows `4:4` `2:9`** · absolute `$B$4`"
+          ]
+        ]
+      },
+      {
+        "h": "Matched to Excel",
+        "md": "These go against intuition, but **Excel does it this way.** Get them wrong and a pasted sheet gives different answers.",
+        "table": [
+          [
+            "`=1/0`",
+            "Not an exception — the **value** `#DIV/0!`. That is why `IFERROR(1/0, 0)` can wrap it"
+          ],
+          [
+            "Blanks",
+            "`0` where a number is expected, `\"\"` where text is"
+          ],
+          [
+            "`=\"3\"+2`",
+            "`5` — text is pushed into a number. `=\"a\"+1` is `#VALUE!`"
+          ],
+          [
+            "`=\"A\"=\"a\"`",
+            "`TRUE` — comparison ignores case"
+          ],
+          [
+            "Errors",
+            "They **spread**. One bad argument and the result is that same error (only `IFERROR` and `ISERROR` look inside)"
+          ],
+          [
+            "`=2^3^2`",
+            "`512` — `^` binds right to left. `=-2^2` is `4`"
+          ],
+          [
+            "`=A1` cycles",
+            "`#CIRCULAR!` — when cells reference each other it stops right there instead of spinning"
+          ],
+          [
+            "A formula that will not parse",
+            "`#ERROR!` — Excel refuses it outright with a dialog, which a table cannot do. Folding it into `#NAME?` would be a lie about not knowing the function name"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "id": "sheet-keys",
+    "label": "Excel muscle memory",
+    "group": "Excel mode",
+    "title": "Excel muscle memory",
+    "lead": "The habits you already have carry over. And why sorting and filtering are switched off.",
+    "separate": true,
+    "sections": [
+      {
+        "h": "Excel muscle memory",
+        "table": [
+          [
+            "`F2` · `Enter`",
+            "Start editing — you get the **formula**, not the value"
+          ],
+          [
+            "Click or drag cells mid-formula",
+            "The address goes into the formula — drag after `=SUM(` and you get `B4:B7`. Click another cell and it replaces the last one"
+          ],
+          [
+            "Click or drag a **column header** mid-formula",
+            "You get the whole column — `C:C`, or `C:E` if you drag. Click a row number and you get `4:4`"
+          ],
+          [
+            "Double-click a formula cell · `F2`",
+            "Every referenced range gets **its own colour**, and the matching text in the formula turns the same colour — in a long formula you can pair them up by eye"
+          ],
+          [
+            "`Enter` with the bracket left open",
+            "Closed for you, the way Excel does — `=sum(C4:C6` becomes `=sum(C4:C6)`"
+          ],
+          [
+            "`F4`",
+            "Anchor the reference you just inserted — `B4` → `$B$4` → `B$4` → `$B4`"
+          ],
+          [
+            "`Ctrl` + backtick",
+            "Values ↔ formulas"
+          ],
+          [
+            "`Ctrl` + `Z` / `Y`",
+            "Undo / redo. Formulas come back as formulas"
+          ],
+          [
+            "`Ctrl` + `C` / `V` / `X`",
+            "Copy / paste / cut. Pastes straight into Excel, and out of it"
+          ],
+          [
+            "`Shift` + arrows",
+            "Extend the range"
+          ],
+          [
+            "`Delete`",
+            "Clear the range (undone in one step)"
+          ],
+          [
+            "Drag the bottom-right square",
+            "Fill — formulas shift their references, and two numbers continue as a series (1, 3 → 5, 7, 9)"
+          ],
+          [
+            "`C12` + `Enter` in the address box",
+            "Jump to that cell"
+          ]
+        ]
+      },
+      {
+        "h": "Why there is no sorting or filtering",
+        "md": "A data grid and a spreadsheet only look alike. In a grid **a row is a record**; in a spreadsheet **every cell stands on its own** and refers to others. `=A5` means \"the fifth line\", not \"that record\" — reorder the lines and the formula starts lying. Excel solves this by physically moving the data, which runs head-on into the grid view model. **So Excel mode turns sorting and filtering off** — to work the table, leave Excel mode and use the ordinary grid."
+      }
+    ]
+  },
+  {
+    "id": "sheet-engine",
+    "label": "The engine on its own",
+    "group": "Excel mode",
+    "title": "The engine on its own",
+    "lead": "The formula engine knows nothing about the DOM. It runs unchanged on a server (Node) or in a worker.",
+    "separate": true,
+    "sections": [
+      {
+        "h": "The engine on its own",
+        "md": "The formula engine knows nothing about the DOM. Use it as-is on a server (Node) or in a worker.",
+        "lang": "ts",
+        "code": "import { Sheet, parse, evaluate } from '@ggrid/enterprise-sheet';\n\nconst s = Sheet.fromJSON({ A1: '10', A2: '20', A3: '=SUM(A1:A2)*1.1' });\ns.value(0, 2);        // 33.0000…  (col 0, row 2 = A3)\ns.display(0, 2);      // '33'\ns.toText(0, 0, 0, 2); // '10\\n20\\n33'  — pastes straight into Excel\n\ns.set(0, 0, '100');   // change A1 and\ns.value(0, 2);        // 132 — A3 follows(only the watching cells recompute)"
+      }
+    ]
+  },
+  {
+    "id": "tool-panels",
+    "label": "Tool panels",
+    "group": "Pivot & tool panels",
+    "title": "Tool panels",
+    "lead": "Vertical tabs down the right. Columns and filters come as standard; plugins add more.",
+    "separate": false,
+    "sections": [
+      {
+        "h": "Tool panel (sideBar)",
+        "md": "`sideBar: true` puts vertical tabs on the right. The built-ins are **Columns** (show, pin, reorder) and **Filters** (see and clear what is applied). Plugins add tabs with `ctx.addToolPanel()` — that is how pivot arrives. `sideBar: { open: \"pivot\", panels: [\"columns\", \"pivot\"], width: 280 }`."
+      }
+    ]
+  },
+  {
+    "id": "pivot",
+    "label": "Pivot",
+    "group": "Pivot & tool panels",
+    "title": "Pivot",
+    "lead": "Send fields to rows, columns or values and the table rearranges itself, total column and total row included.",
+    "separate": true,
+    "sections": [
+      {
+        "h": "Pivot",
+        "md": "Press **Row · Col · Σ** next to a field in the panel. Values fold with sum, average, min, max or count; two or more values turn into a column group. A row-total column and a bottom total row are added for you. In code: `api.setPivot(spec)` and `api.setPivot(null)`.",
+        "code": "const grid = gworks.grid(el, {\n  columns: [\n    { field: 'name', header: 'Product', flex: 1 }, { field: 'cat', header: 'Category', width: 100 }, { field: 'status', header: 'Status', width: 90 },\n    { field: 'price', header: 'Price', type: 'number', width: 110 }, { field: 'qty', header: 'Qty', type: 'number', width: 90 },\n    { field: 'when', header: 'Received', type: 'date', width: 120 },\n  ],\n  rows: sample(5000), getRowId: r => r.id, totals: true,\n  sideBar: { open: 'pivot' },\n  plugins: [gworks.plugins.pivot(), gworks.plugins.excel(), gworks.plugins.csv()],\n});\ntoolbar(el, {\n  'Category × Status · sum of price': () => grid.api.setPivot({ rows: ['cat'], cols: ['status'], values: [{ columnId: 'price', agg: 'sum' }] }),\n  'Category × Status · sum of price + avg qty': () => grid.api.setPivot({ rows: ['cat'], cols: ['status'], values: [{ columnId: 'price', agg: 'sum' }, { columnId: 'qty', agg: 'avg' }] }),\n  'Clear pivot': () => grid.api.setPivot(null),\n  'To Excel': () => grid.api.exportExcel({ filename: 'pivot' }),\n});",
+        "preview": "en-pivot-0.webp",
+        "variants": {
+          "ts": "import { grid, plugins } from 'gworks';\n\nconst grid = createGrid(el, {\n  columns: [\n    { field: 'name', header: 'Product', flex: 1 }, { field: 'cat', header: 'Category', width: 100 }, { field: 'status', header: 'Status', width: 90 },\n    { field: 'price', header: 'Price', type: 'number', width: 110 }, { field: 'qty', header: 'Qty', type: 'number', width: 90 },\n    { field: 'when', header: 'Received', type: 'date', width: 120 },\n  ],\n  rows: sample(5000), getRowId: r => r.id, totals: true,\n  sideBar: { open: 'pivot' },\n  plugins: [plugins.pivot(), plugins.excel(), plugins.csv()],\n});",
+          "react": "import { GGrid } from '@ggrid/react';\nimport { plugins } from 'gworks';\n\nconst options = {\n  columns: [\n    { field: 'name', header: 'Product', flex: 1 }, { field: 'cat', header: 'Category', width: 100 }, { field: 'status', header: 'Status', width: 90 },\n    { field: 'price', header: 'Price', type: 'number', width: 110 }, { field: 'qty', header: 'Qty', type: 'number', width: 90 },\n    { field: 'when', header: 'Received', type: 'date', width: 120 },\n  ],\n  rows: sample(5000), getRowId: r => r.id, totals: true,\n  sideBar: { open: 'pivot' },\n  plugins: [plugins.pivot(), plugins.excel(), plugins.csv()],\n};\n\nexport default function Demo() {\n  return <GGrid {...options} height={460} />;\n}",
+          "vue": "import { GGrid } from '@ggrid/vue';\nimport { plugins } from 'gworks';\n\nconst options = {\n  columns: [\n    { field: 'name', header: 'Product', flex: 1 }, { field: 'cat', header: 'Category', width: 100 }, { field: 'status', header: 'Status', width: 90 },\n    { field: 'price', header: 'Price', type: 'number', width: 110 }, { field: 'qty', header: 'Qty', type: 'number', width: 90 },\n    { field: 'when', header: 'Received', type: 'date', width: 120 },\n  ],\n  rows: sample(5000), getRowId: r => r.id, totals: true,\n  sideBar: { open: 'pivot' },\n  plugins: [plugins.pivot(), plugins.excel(), plugins.csv()],\n};\n\n// <template>\n//   <GGrid :options=\"options\" :height=\"460\" />\n// </template>",
+          "svelte": "import { ggrid } from '@ggrid/svelte';\nimport { plugins } from 'gworks';\n\nconst options = {\n  columns: [\n    { field: 'name', header: 'Product', flex: 1 }, { field: 'cat', header: 'Category', width: 100 }, { field: 'status', header: 'Status', width: 90 },\n    { field: 'price', header: 'Price', type: 'number', width: 110 }, { field: 'qty', header: 'Qty', type: 'number', width: 90 },\n    { field: 'when', header: 'Received', type: 'date', width: 120 },\n  ],\n  rows: sample(5000), getRowId: r => r.id, totals: true,\n  sideBar: { open: 'pivot' },\n  plugins: [plugins.pivot(), plugins.excel(), plugins.csv()],\n};\n\n// <div style=\"height:460px\" use:ggrid={options}></div>"
+        }
+      },
+      {
+        "h": "The spec",
+        "lang": "ts",
+        "code": "api.setPivot({\n  rows: ['cat'],                                   // vertical axis (row header, pinned left)\n  cols: ['status'],                                // horizontal axis → becomes columns\n  values: [{ columnId: 'price', agg: 'sum' },      // 'sum' | 'avg' | 'min' | 'max' | 'count'\n           { columnId: 'qty', agg: 'avg' }],\n  rowTotals: true,                                 // row totals on the right (default true)\n});\napi.getPivot();     // current spec, or null\napi.isPivoted();"
+      },
+      {
+        "h": "As a pure function",
+        "md": "`pivot(rows, get, spec, headerOf)` runs without a DOM — fold the data on the server or in a worker and send it down ready-made."
+      }
+    ]
+  },
+  {
+    "id": "theming",
+    "label": "Themes",
+    "group": "Theming",
+    "title": "Themes",
+    "lead": "22 of them. Change one class. If none of them fit, [build your own](/theme-builder) and download the `.css`.",
+    "separate": false,
+    "sections": [
+      {
+        "h": "Gallery",
+        "md": "Press a card and the table below changes. `ggrid.createGrid(el, { theme: \"material\" })` or `grid.setTheme(\"dracula\")`.",
+        "code": "const THEMES = ['light','dark','apple','material','quartz','alpine','balham','excel','github','notion','midnight','dracula','nord','solarized-light','solarized-dark','contrast','paper','mint','rose','indigo','amber','borderless'];\nconst grid = ggrid.createGrid(el, {\n  columns: [{ field: 'name', flex: 1 }, { field: 'cat', width: 90 }, { field: 'price', type: 'number', width: 110, aggregate: 'sum' },\n            { field: 'status', width: 90, renderer: 'badge', rendererParams: { colors: { Done: 'green', Pending: 'orange', Cancel: 'gray' } } }],\n  rows: sample(300), getRowId: r => r.id, striped: true, totals: true, selectionMode: 'range',\n  plugins: [ggridStatusBar.statusBarPlugin()],\n});\nconst wrap = document.createElement('div'); wrap.className = 'theme-grid';\nTHEMES.forEach(t => {\n  const c = document.createElement('div'); c.className = 'theme-card' + (t === 'light' ? ' on' : '');\n  const b = document.createElement('b'); b.textContent = t; c.appendChild(b);\n  c.onclick = () => { grid.setTheme(t); wrap.querySelectorAll('.theme-card').forEach(x => x.classList.toggle('on', x === c)); };\n  wrap.appendChild(c);\n});\nel.parentNode.insertBefore(wrap, el);",
+        "height": 380
+      }
+    ]
+  },
+  {
+    "id": "theme-builder",
+    "label": "Theme builder",
+    "group": "Theming",
+    "title": "Theme builder",
+    "lead": "Pick a colour and **a real grid** next to it changes on the spot. When you are done, download the `.css` and add a `<link>`.",
+    "separate": false,
+    "sections": [
+      {
+        "h": "Build one",
+        "md": "Start from a base theme and paint over it. The `↺` on each row resets **just that value** back to the base. Your changes are kept in this browser, so they survive a reload.",
+        "builder": true
+      },
+      {
+        "h": "Using the file you downloaded",
+        "md": "The file is **just a bundle of variables**. Load it after the base stylesheet and pass its name as `theme`.",
+        "lang": "html",
+        "code": "<link rel=\"stylesheet\" href=\"https://grid.saeom.com/cdn/style.css\">\n<link rel=\"stylesheet\" href=\"/theme.css\">   <!-- the file you exported -->\n\n<script>\n  ggrid.createGrid('#grid', { columns, rows, theme: 'mine' });\n</script>"
+      },
+      {
+        "h": "With a bundler",
+        "lang": "ts",
+        "code": "import '@ggrid/grid/style.css';\nimport './theme.css';        // order matters — after the base stylesheet\n\nconst grid = ggrid.createGrid(el, { columns, rows, theme: 'mine' });\ngrid.setTheme('mine');                   // or switch it later"
+      },
+      {
+        "h": "Why the class is repeated",
+        "md": "The exported CSS writes `.gg-theme-mine.gg-theme-mine` — **the same class twice**. The base variables live on `.gg-root` (specificity 0,1,0); a single theme class ties with that and then **only source order decides**, so whether it works depends on where the file is loaded. Doubling it makes 0,2,0 and it wins wherever it loads. (This is exactly the spot behind an earlier report that \"there are lots of themes but none of them work\".)"
+      },
+      {
+        "h": "Writing one by hand",
+        "md": "You can skip the builder. Write only the variables you want to change; the rest keep their defaults — the full list is in [CSS variables](/theme-vars).",
+        "lang": "css",
+        "code": ".gg-theme-mine.gg-theme-mine {\n  --gg-bg: #0f172a;\n  --gg-fg: #e2e8f0;\n  --gg-header-bg: #1e293b;\n  --gg-border: #24344d;\n  --gg-accent: #38bdf8;\n  --gg-radius: 6px;\n}\n/* anything a variable cannot do, plain CSS can */\n.gg-theme-mine.gg-theme-mine .gg-header { text-transform: uppercase; letter-spacing: .04em; }"
+      },
+      {
+        "h": "Moving a theme around",
+        "md": "Use `Copy code` and `Load code` to pass a theme around. Pasting reads the variables and the name straight back — handy for picking up where a teammate left off."
+      }
+    ]
+  },
+  {
+    "id": "theme-vars",
+    "label": "CSS variables",
+    "group": "Theming",
+    "title": "CSS variables",
+    "lead": "Override the CSS variables and it is your theme. Popups and menus read the same ones.",
+    "separate": false,
+    "sections": [
+      {
+        "h": "Turning the vertical lines off",
+        "md": "Vertical lines between cells are **drawn by default.** On a screen that is read by row — a list, a dashboard — turn them off with `verticalLines: false` and the numbers come forward. From CSS alone: `--gg-cell-border: transparent`.\n\n[Excel mode](/sheet) and the `excel` theme raise the row separator to the same weight and draw a **full grid**. Counting cell addresses without one tells you nothing about where you are, so they bring the lines back even when `verticalLines: false` is set.",
+        "lang": "ts",
+        "code": "ggrid.createGrid(el, { columns, rows, verticalLines: false });"
+      },
+      {
+        "h": "Variables",
+        "lang": "css",
+        "code": ".gg-root, .gg-popup {          /* popups (menus, filters) read the same variables */\n  /* used if present, system font otherwise — the library fetches no fonts */\n  --gg-font: \"Wanted Sans Variable\", Pretendard, sans-serif;  --gg-font-size: 13px;\n  --gg-bg: #fff;            --gg-fg: #111827;      --gg-muted: #6b7280;\n  --gg-border: #e5e7eb;     --gg-border-strong: #d1d5db;\n  --gg-row-line: #f3f4f6;   /* horizontal line between rows */\n  --gg-cell-border: #e5e7eb;      /* vertical line between cells — verticalLines: false turns it off too */\n  --gg-header-bg: #fff;     --gg-header-fg: #6b7280;\n  --gg-surface: #f9fafb;    /* group, total and status rows — places that are not data */\n  --gg-row-hover: rgba(17,24,39,.035);  --gg-row-selected: rgba(79,70,229,.08);  --gg-range: rgba(79,70,229,.10);\n  --gg-accent: #4f46e5;     --gg-focus: #4f46e5;\n  --gg-pinned-shadow: rgba(17,24,39,.045);\n  --gg-radius: 8px;         --gg-cell-pad: 0 14px;\n  --gg-menu-bg: #fff;       --gg-menu-shadow: 0 10px 30px rgba(17,24,39,.10);\n}\n/* your own theme — the class name is the theme option */\n.gg-theme-brand { --gg-accent: #e11d48; --gg-header-bg: #fff1f2; }\nggrid.createGrid(el, { theme: 'brand', compact: true, striped: true });"
+      }
+    ]
+  },
+  {
+    "id": "plugins",
+    "label": "Plugin list",
+    "group": "Extending",
+    "title": "Plugin list",
+    "lead": "Every feature arrives as a plugin. The core only knows the pipeline and the events.",
+    "separate": false,
+    "sections": [
+      {
+        "h": "Built-in plugins (MIT)",
+        "table": [
+          [
+            "`@ggrid/plugin-csv`",
+            "CSV export — menu item plus `api.exportCsv()`"
+          ],
+          [
+            "`@ggrid/plugin-row-group`",
+            "Row grouping — group, expand, collapse, aggregate"
+          ],
+          [
+            "`@ggrid/plugin-status-bar`",
+            "Status bar — row count, selection, sum/avg/min/max of the range"
+          ],
+          [
+            "`@ggrid/plugin-pagination`",
+            "[Paging and infinite scroll](/pagination) — number blocks, page size, load more"
+          ],
+          [
+            "`@ggrid/plugin-tree`",
+            "Tree data — expand and collapse rows with children"
+          ],
+          [
+            "`@ggrid/plugin-server`",
+            "Server-side row model — sort and filter on the server, fetch as you scroll"
+          ],
+          [
+            "`@ggrid/plugin-summary`",
+            "Subtotals — a subtotal row wherever the column value changes, table stays flat"
+          ],
+          [
+            "`@ggrid/plugin-csv` (import)",
+            "[CSV import](/io) — delimiter, quotes, BOM, EUC-KR and types"
+          ],
+          [
+            "`@ggrid/plugin-filter-row`",
+            "[Filter row](/filter-row) — a box per column under the header, sharing state with the column menu"
+          ],
+          [
+            "`@ggrid/plugin-edit-state`",
+            "[Edit state](/edit-state) — marks on edited cells, with batch save and revert"
+          ],
+          [
+            "`@ggrid/plugin-print`",
+            "[Print & PDF](/print) — a table rebuilt for paper, header repeated on every page"
+          ]
+        ]
+      },
+      {
+        "h": "Additional plugins",
+        "table": [
+          [
+            "`@ggrid/enterprise-pivot`",
+            "Pivot — tool panel plus `api.setPivot(spec)`"
+          ],
+          [
+            "`@ggrid/enterprise-excel`",
+            "[Excel (.xlsx) read & write](/io) — no dependencies, multiple sheets and date formats included"
+          ],
+          [
+            "`@ggrid/enterprise-sheet`",
+            "[Excel mode](/sheet) — turns the grid into a spreadsheet. A1 addressing, formulas, 60-odd functions, fill handle"
+          ],
+          [
+            "`@ggrid/enterprise-rowdrag`",
+            "[Row drag](/row-drag) — mouse and finger, locked while sorted"
+          ],
+          [
+            "`@ggrid/enterprise-detail`",
+            "[Master/detail](/master-detail) — expand a row and the detail opens underneath, with no fake rows"
+          ],
+          [
+            "`@ggrid/enterprise-format`",
+            "[Conditional formatting](/conditional-format) — rules for colour, weight, data bars and colour scales"
+          ],
+          [
+            "`@ggrid/enterprise-chart`",
+            "[Charts](/chart) — a selected range as bars, lines or a pie, drawn as SVG with no dependencies"
+          ]
+        ]
+      },
+      {
+        "h": "All together",
+        "code": "const grid = ggrid.createGrid(el, {\n  columns: [\n    { field: 'name', flex: 1 }, { field: 'cat', header: 'Category', groupable: true }, { field: 'status', header: 'Status' },\n    { field: 'price', header: 'Price', type: 'number', aggregate: 'sum' }, { field: 'qty', header: 'Qty', type: 'number', aggregate: 'sum' },\n  ],\n  rows: sample(3000), getRowId: r => r.id, selectionMode: 'range', totals: true, sideBar: true,\n  plugins: [ggridCsv.csvPlugin({ filename: 'Product' }), ggridRowGroup.rowGroupPlugin(), ggridStatusBar.statusBarPlugin()],\n});\ntoolbar(el, {\n  'Group by category': () => grid.api.groupBy(['cat']), 'Category → status': () => grid.api.groupBy(['cat', 'status']), 'Ungroup': () => grid.api.groupBy([]),\n  'CSV': () => grid.api.exportCsv(),\n});",
+        "height": 400,
+        "combined": "const grid = gworks.grid(el, {\n  columns: [\n    { field: 'name', flex: 1 }, { field: 'cat', header: 'Category', groupable: true }, { field: 'status', header: 'Status' },\n    { field: 'price', header: 'Price', type: 'number', aggregate: 'sum' }, { field: 'qty', header: 'Qty', type: 'number', aggregate: 'sum' },\n  ],\n  rows: sample(3000), getRowId: r => r.id, selectionMode: 'range', totals: true, sideBar: true,\n  plugins: [gworks.plugins.csv({ filename: 'Product' }), gworks.plugins.rowGroup(), gworks.plugins.statusBar(), gworks.plugins.pivot(), gworks.plugins.excel()],\n});\ntoolbar(el, {\n  'Group by category': () => grid.api.groupBy(['cat']), 'Category → status': () => grid.api.groupBy(['cat', 'status']), 'Ungroup': () => grid.api.groupBy([]),\n  'CSV': () => grid.api.exportCsv(), 'Excel': () => grid.api.exportExcel(),\n});"
+      }
+    ]
+  },
+  {
+    "id": "custom-plugins",
+    "label": "Writing a plugin",
+    "group": "Extending",
+    "title": "Writing a plugin",
+    "lead": "A name and `setup(ctx)`. **Return a cleanup function** and removing the plugin leaves no trace.",
+    "separate": false,
+    "sections": [
+      {
+        "h": "Writing your own",
+        "md": "A name and `setup(ctx)`. Through `ctx` you listen to events, step into the row pipeline, and register renderers, editors, menu items, context-menu items and tool panels. **Return a cleanup function** and removing the plugin leaves no trace.",
+        "code": "const highlight = {\n  name: 'highlight-expensive',\n  setup(ctx) {\n    ctx.addRowTransform('filter', rows => rows.filter(r => r.data.qty > 0));       // 1. row pipeline\n    ctx.registerRenderer('hot', ({ el, formatted, value }) => {                      // 2. renderer\n      el.textContent = formatted; if (value > 8000) { el.style.background = '#fff3cd'; el.style.fontWeight = '600'; } });\n    ctx.addColumnMenuItem({ id: 'top', label: 'Top of this column', order: 50,               // 3. column menu\n      action: (col, api) => api.setFilter({ columnId: col.id, op: 'gt', value: 9000 }) });\n    ctx.addContextMenuItem({ id: 'hi', label: ({ row }) => row ? row.name + ' show' : '-', // 4. context menu\n      action: ({ row }) => log(el, 'show: ' + row.name) });\n    ctx.addToolPanel({ id: 'memo', title: 'Notes', icon: '✎', render: (panel) => {        // 5. tool panel\n      const ta = document.createElement('textarea');\n      ta.className = 'gg-filter-val'; ta.style.height = '120px'; ta.placeholder = 'notes here';\n      panel.appendChild(ta); } });\n    ctx.on('cellDblClick', ({ row }) => log(el, 'double-click: ' + row.name));              // 6. events (cleaned up for you)\n    return () => {};\n  },\n};\nconst grid = ggrid.createGrid(el, {\n  columns: [{ field: 'name', flex: 1 }, { field: 'price', type: 'number', renderer: 'hot' }, { field: 'qty', type: 'number' }],\n  rows: sample(500), getRowId: r => r.id, sideBar: { open: 'memo' }, plugins: [highlight],\n});\ntoolbar(el, { 'Remove plugin': () => grid.api.unuse('highlight-expensive'), 'Add it back': () => grid.api.use(highlight) });",
+        "height": 400
+      }
+    ]
+  },
+  {
+    "id": "a11y",
+    "label": "Accessibility",
+    "group": "Extending",
+    "title": "Accessibility",
+    "lead": "Screen readers read the table correctly. Virtual scrolling makes a grid especially easy to get wrong here.",
+    "separate": false,
+    "sections": [
+      {
+        "h": "Virtual scrolling lies",
+        "md": "A hundred thousand rows, and the DOM holds **about a dozen**. Left alone, a screen reader says \"3 of 15\". So the real count (`aria-rowcount`) and the real position (`aria-rowindex`) are stated separately — scroll to row five thousand and it reads \"4,996 of 100,001\"."
+      },
+      {
+        "h": "What is in place",
+        "table": [
+          [
+            "Roles",
+            "`grid` on the table, `columnheader` on headers, `gridcell` on cells, `rowgroup` on the groups"
+          ],
+          [
+            "Counts & positions",
+            "`aria-rowcount` · `aria-colcount` · `aria-rowindex` · `aria-colindex`"
+          ],
+          [
+            "The current cell",
+            "Pointed at with `aria-activedescendant` (no roving tabindex across cells)"
+          ],
+          [
+            "Sorting",
+            "`aria-sort` on the header, plus a spoken \"sorted by price, ascending\""
+          ],
+          [
+            "Filtering",
+            "The resulting row count is announced"
+          ],
+          [
+            "Expanding",
+            "`aria-expanded` on the master/detail button"
+          ],
+          [
+            "Button names",
+            "`aria-label` on icon-only buttons such as the ⋮ menu"
+          ],
+          [
+            "Contrast",
+            "Body text in the default theme is 16.8:1 (WCAG AA asks for 4.5:1)"
+          ]
+        ]
+      },
+      {
+        "h": "Keyboard",
+        "md": "`Tab` into the table, then arrows, `Home`/`End` and `PageUp`/`PageDown` to move, `Enter` or `F2` to edit, `Escape` to cancel. Details on the [keyboard](/keyboard) page."
+      },
+      {
+        "h": "Measured, not claimed",
+        "md": "`node scripts/a11y-check.mjs` checks thirteen things **in a real browser** and runs before every deploy — written so that \"supported\" is never a guess. Testing with actual screen readers (NVDA, VoiceOver) has not been done yet, and that is worth saying plainly."
+      }
+    ]
+  },
+  {
+    "id": "api",
+    "label": "API",
+    "group": "Extending",
+    "title": "API",
+    "lead": "`grid` is the view, `grid.api` is the engine (GridCore). Only the common calls are shortcut on `grid`.",
+    "separate": false,
+    "sections": [
+      {
+        "h": "Grid (view)",
+        "table": [
+          [
+            "`ggrid.createGrid(el, options)`",
+            "Create. `el` is an element or a selector"
+          ],
+          [
+            "`grid.setRows(rows)` / `setColumns(cols)`",
+            "Swap data or columns"
+          ],
+          [
+            "`grid.use(plugin)`",
+            "Attach a plugin"
+          ],
+          [
+            "`grid.setTheme(name)` / `setLoading(bool)`",
+            "Theme · loading state"
+          ],
+          [
+            "`grid.openToolPanel(id | false)`",
+            "Open or close a tool panel"
+          ],
+          [
+            "`grid.scrollToRow(i, align)` / `scrollToColumn(id)`",
+            "Scrolling"
+          ],
+          [
+            "`grid.autoSize(id)` / `autoSizeAll()`",
+            "Autosize (measured from visible rows)"
+          ],
+          [
+            "`grid.destroy()`",
+            "Tear down — events, plugins, DOM"
+          ]
+        ]
+      },
+      {
+        "h": "Options",
+        "table": [
+          [
+            "`columns` `rows` `getRowId`",
+            "Basics"
+          ],
+          [
+            "`rowHeight` `headerHeight` `overscan`",
+            "Sizing"
+          ],
+          [
+            "`selectionMode` `multiSort` `editable` `quickFilter`",
+            "Behaviour"
+          ],
+          [
+            "`totals` `pinnedTopRows` `pinnedBottomRows` `rowNumbers`",
+            "Totals, pinned rows, row numbers"
+          ],
+          [
+            "`sideBar` `serverSide` `plugins` `locale`",
+            "Panels, server, plugins, wording"
+          ],
+          [
+            "`theme` `compact` `striped` `verticalLines` `contextMenu` `flashOnChange` `clipboard` `reorderable` `rangeSelection` `editOnDblClick` `editOnKey` `loading`",
+            "View (renderer)"
+          ]
+        ]
+      },
+      {
+        "h": "GridCore (engine)",
+        "table": [
+          [
+            "`setRows` `updateRows` `addRows` `removeRows` `refresh`",
+            "Rows"
+          ],
+          [
+            "`view` `sourceRows` `rowCount` `rowIndexOf(id)` `totalsRow()` `distinctValues(colId)`",
+            "Reading"
+          ],
+          [
+            "`setSort` `toggleSort` `sortOf`",
+            "Sorting"
+          ],
+          [
+            "`setFilter` `setFilters` `clearFilters` `setQuickFilter` `filterOf`",
+            "Filtering"
+          ],
+          [
+            "`getValue` `format` `setValue` `undo` `redo`",
+            "Values"
+          ],
+          [
+            "`startEdit` `commitEdit` `cancelEdit` `isEditable`",
+            "Editing"
+          ],
+          [
+            "`selectRow` `selectRows` `selectRowRange` `selectAll` `selectedRows` `setRange` `clearSelection`",
+            "Selection"
+          ],
+          [
+            "`setFocus` `moveFocus` `rangeToText` `pasteText`",
+            "Focus and clipboard"
+          ],
+          [
+            "`resizeColumn` `pinColumn` `setColumnVisible` `moveColumn` `resetColumns` `getColumnState` `setColumnState`",
+            "Columns"
+          ],
+          [
+            "`use` `unuse` `hasPlugin` `renderer(name)` `editor(name)` `toolPanels`",
+            "Plugins"
+          ],
+          [
+            "`on(event, fn)` → unsubscribe",
+            "Events"
+          ]
+        ]
+      },
+      {
+        "h": "Events",
+        "table": [
+          [
+            "`ready` `destroy`",
+            ""
+          ],
+          [
+            "`rowsChanged` `viewChanged`",
+            "Source rows / view rows"
+          ],
+          [
+            "`sortChanged` `filterChanged` `columnsChanged` `columnResized` `columnMoved`",
+            ""
+          ],
+          [
+            "`selectionChanged` `focusChanged`",
+            ""
+          ],
+          [
+            "`cellClick` `cellDblClick` `rowClick` `cellContextMenu`",
+            "`{ cell, row, value, event }`"
+          ],
+          [
+            "`editStart` `editCommit` `editCancel`",
+            "`editCommit: { cell, row, oldValue, newValue }`"
+          ],
+          [
+            "`scroll` `serverRequest`",
+            ""
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "id": "examples",
+    "label": "Examples",
+    "group": "Recipes",
+    "title": "Workflow examples",
+    "lead": "Seven workflows, from a live order board to a monthly report.",
+    "separate": false,
+    "sections": [
+      {
+        "h": "Live order board",
+        "md": "A commerce back-office screen. Orders arrive and change state **in place**. Dozens of cells a second and it still does not drop a frame, and **rows do not jump around even while sorted by amount** (`resort: false`). A cell flashes green when it goes up, red when it goes down.",
+        "code": "const CH = ['Online', 'App', 'Phone', 'Partner'];\nconst ITEMS = [\n  ['Basic T-shirt', 'Black / L'], ['Running shoes 320', '270mm'], ['Insulated tumbler 500ml', 'Ivory'],\n  ['Wireless earbuds Air', 'White'], ['Camping lantern Lux', 'Warm'], ['Coffee beans 1kg blend', 'Whole bean'],\n  ['Monitor stand', 'Walnut'], ['Keyboard K2', 'Red switch'], ['Yoga mat 6mm', 'Mint'],\n  ['Backpack 25L', 'Khaki'], ['Kettle 1.7L', 'Stainless'], ['Humidifier 4L', 'White'],\n];\nconst FLOW = ['Paid', 'Packing', 'Shipping', 'Delivered'];\nconst money = new Intl.NumberFormat('ko-KR');\nconst pad = (n) => String(n).padStart(2, '0');\nlet seq = 24170;\nconst now = Date.now();\nconst make = (i, ageMin) => {\n  const it = ITEMS[i % ITEMS.length];\n  const qty = 1 + (i * 3) % 4;\n  const unit = 12900 + ((i * 7919) % 78) * 1000;\n  return { id: ++seq, no: 'ORD-' + seq, at: now - ageMin * 60000, ch: CH[i % CH.length],\n           item: it[0], opt: it[1], step: Math.min(3, Math.floor(ageMin / 9)),\n           qty, amount: qty * unit, amountChg: 0,\n           hist: Array.from({ length: 20 }, (_, k) => 2 + ((i * 5 + k * 3) % 9)) };\n};\nconst rows = Array.from({ length: 26 }, (_, i) => make(i, 46 - i * 1.7));\n\nconst span = (cls, text) => { const e = document.createElement('span'); e.className = cls; e.textContent = text; return e; };\nconst grid = ggrid.createGrid(el, {\n  rowHeight: 38, headerHeight: 40, selectionMode: 'range', totals: true,\n  columns: [\n    { field: 'no', header: 'Order', flex: 1, minWidth: 190, renderer: 'order' },\n    { field: 'ch', header: 'Channel', width: 88, align: 'center', renderer: 'ch' },\n    { field: 'item', header: 'Product', flex: 1.2, minWidth: 180, renderer: 'item' },\n    { field: 'hist', header: 'Recent', width: 110, sortable: false, renderer: 'sparkline',\n      rendererParams: { type: 'bar', width: 86, height: 18, color: '#6366f1' } },\n    { field: 'step', header: 'Status', width: 148, renderer: 'step', sortable: true },\n    { field: 'qty', header: 'Qty', width: 74, type: 'number', align: 'right', aggregate: 'sum' },\n    { field: 'amount', header: 'Money', width: 150, type: 'number', align: 'right', renderer: 'amt', aggregate: 'sum' },\n    { field: 'at', header: 'Age', width: 92, align: 'right', renderer: 'ago' },\n  ],\n  rows, getRowId: r => r.id,\n  renderers: {\n    order: ({ el, ctx }) => { const r = ctx.row, t = new Date(r.at);\n      const b = document.createElement('b'); b.className = 'ob-no'; b.textContent = r.no;\n      el.append(b, span('ob-time', pad(t.getHours()) + ':' + pad(t.getMinutes()))); },\n    ch: ({ el, ctx }) => el.append(span('ob-ch ob-ch-' + CH.indexOf(ctx.row.ch), ctx.row.ch)),\n    item: ({ el, ctx }) => el.append(span('ob-item', ctx.row.item), span('ob-opt', ctx.row.opt)),\n    step: ({ el, ctx }) => { const s = ctx.row.step;\n      const dots = document.createElement('span'); dots.className = 'ob-dots';\n      for (let k = 0; k < 4; k++) dots.appendChild(span('ob-dot' + (k <= s ? ' on' : ''), ''));\n      el.append(span('ob-step s' + s, FLOW[s]), dots); },\n    amt: ({ el, ctx }) => { const r = ctx.row, c = Number(r.amountChg) || 0;\n      if (c) el.append(span('ob-chg ' + (c > 0 ? 'up' : 'down'), (c > 0 ? '+' : '−') + money.format(Math.abs(c))));\n      el.append(span('ob-amt', money.format(r.amount))); },\n    ago: ({ el, ctx }) => { const m = Math.max(0, Math.round((Date.now() - ctx.row.at) / 60000));\n      el.append(span('ob-ago' + (m < 3 ? ' fresh' : ''), m < 1 ? 'just now' : m + 'm ago')); },\n  },\n});\ngrid.api.setSort([{ columnId: 'amount', dir: 'desc' }]);\n\n// ⚠️ update faster than the 520ms flash and the cell never goes dark — keep the periods in step\nlet tick = 0;\nconst timer = setInterval(() => {\n  const src = grid.api.sourceRows;\n  const upd = [];\n  for (let k = 0; k < 4; k++) {\n    const r = src[Math.floor(Math.random() * src.length)];\n    if (!r) continue;\n    const more = Math.random() < .45 && r.step < 3;\n    const add = more ? 0 : Math.round((Math.random() - .35) * 9000 / 100) * 100;\n    upd.push({ ...r, step: more ? r.step + 1 : r.step,\n               amount: Math.max(1000, r.amount + add), amountChg: add,\n               hist: [...r.hist.slice(1), Math.max(0, Math.min(12, r.hist[r.hist.length - 1] + (Math.random() < .5 ? -1 : 1)))] });\n  }\n  grid.api.updateRows(upd, { resort: false });\n  // a new order lands **where it belongs**, not on top — the sort is kept\n  if (++tick % 5 === 0) grid.api.setRows([make(tick, 0), ...grid.api.sourceRows].slice(0, 40));\n}, 560);\ngrid.api.on('destroy', () => clearInterval(timer));",
+        "height": 470
+      },
+      {
+        "h": "Business report",
+        "md": "Two-line columns (spend / budget), subtotals, a total row and the tool panel — the shape a real report screen asks for.",
+        "code": "const C = ['Acme Corp', 'Belmont Trading', 'Cedar Supply'], CH = ['Online', 'Offline', 'Partner'];\nconst rows = C.flatMap((c, ci) => CH.flatMap((ch, mi) => [0, 1, 2].map(k => ({\n  id: ci * 100 + mi * 10 + k, client: c, ch, item: 'Item ' + (k + 1),\n  spend: (ci + 1) * (mi + 2) * (k + 1) * 137000, budget: (ci + 2) * (mi + 1) * 900000,\n  cnt: (ci * 7 + mi * 3 + k) % 40, rate: ((ci * 13 + mi * 7 + k) % 900) / 100,\n}))));\nconst grid = gworks.grid(el, {\n  columns: [\n    { field: 'client', header: 'Client', width: 110 }, { field: 'ch', header: 'Channel', width: 96 },\n    { field: 'item', header: 'Item', flex: 1 },\n    { field: 'spend', header: 'Spend', type: 'number', width: 150, aggregate: 'sum', secondary: { field: 'budget', header: 'Budget', aggregate: 'sum' } },\n    { field: 'cnt', header: 'Leads', type: 'number', width: 120, aggregate: 'sum', secondary: { field: 'rate', header: 'Conv. rate', aggregate: 'avg', formatter: v => v == null ? '' : v.toFixed(2) + '%' } },\n  ],\n  rows, getRowId: r => r.id, totals: true, rowNumbers: true, sideBar: true,\n  plugins: [gworks.plugins.summary({ by: ['client'] }), gworks.plugins.pivot(), gworks.plugins.csv(), gworks.plugins.excel()],\n});\ntoolbar(el, {\n  'Subtotal by client': () => grid.api.setSummary(['client']), 'Client → channel': () => grid.api.setSummary(['client', 'ch']),\n  'Clear subtotals': () => grid.api.setSummary([]),\n  'Pivot (client × channel)': () => grid.api.setPivot({ rows: ['client'], cols: ['ch'], values: [{ columnId: 'spend', agg: 'sum' }] }),\n  'Clear pivot': () => grid.api.setPivot(null),\n});",
+        "preview": "en-examples-1.webp",
+        "variants": {
+          "ts": "import { grid, plugins } from 'gworks';\n\nconst C = ['Acme Corp', 'Belmont Trading', 'Cedar Supply'], CH = ['Online', 'Offline', 'Partner'];\nconst rows = C.flatMap((c, ci) => CH.flatMap((ch, mi) => [0, 1, 2].map(k => ({\n  id: ci * 100 + mi * 10 + k, client: c, ch, item: 'Item ' + (k + 1),\n  spend: (ci + 1) * (mi + 2) * (k + 1) * 137000, budget: (ci + 2) * (mi + 1) * 900000,\n  cnt: (ci * 7 + mi * 3 + k) % 40, rate: ((ci * 13 + mi * 7 + k) % 900) / 100,\n}))));\n\nconst grid = createGrid(el, {\n  columns: [\n    { field: 'client', header: 'Client', width: 110 }, { field: 'ch', header: 'Channel', width: 96 },\n    { field: 'item', header: 'Item', flex: 1 },\n    { field: 'spend', header: 'Spend', type: 'number', width: 150, aggregate: 'sum', secondary: { field: 'budget', header: 'Budget', aggregate: 'sum' } },\n    { field: 'cnt', header: 'Leads', type: 'number', width: 120, aggregate: 'sum', secondary: { field: 'rate', header: 'Conv. rate', aggregate: 'avg', formatter: v => v == null ? '' : v.toFixed(2) + '%' } },\n  ],\n  rows, getRowId: r => r.id, totals: true, rowNumbers: true, sideBar: true,\n  plugins: [plugins.summary({ by: ['client'] }), plugins.pivot(), plugins.csv(), plugins.excel()],\n});",
+          "react": "import { GGrid } from '@ggrid/react';\nimport { plugins } from 'gworks';\n\nconst C = ['Acme Corp', 'Belmont Trading', 'Cedar Supply'], CH = ['Online', 'Offline', 'Partner'];\nconst rows = C.flatMap((c, ci) => CH.flatMap((ch, mi) => [0, 1, 2].map(k => ({\n  id: ci * 100 + mi * 10 + k, client: c, ch, item: 'Item ' + (k + 1),\n  spend: (ci + 1) * (mi + 2) * (k + 1) * 137000, budget: (ci + 2) * (mi + 1) * 900000,\n  cnt: (ci * 7 + mi * 3 + k) % 40, rate: ((ci * 13 + mi * 7 + k) % 900) / 100,\n}))));\n\nconst options = {\n  columns: [\n    { field: 'client', header: 'Client', width: 110 }, { field: 'ch', header: 'Channel', width: 96 },\n    { field: 'item', header: 'Item', flex: 1 },\n    { field: 'spend', header: 'Spend', type: 'number', width: 150, aggregate: 'sum', secondary: { field: 'budget', header: 'Budget', aggregate: 'sum' } },\n    { field: 'cnt', header: 'Leads', type: 'number', width: 120, aggregate: 'sum', secondary: { field: 'rate', header: 'Conv. rate', aggregate: 'avg', formatter: v => v == null ? '' : v.toFixed(2) + '%' } },\n  ],\n  rows, getRowId: r => r.id, totals: true, rowNumbers: true, sideBar: true,\n  plugins: [plugins.summary({ by: ['client'] }), plugins.pivot(), plugins.csv(), plugins.excel()],\n};\n\nexport default function Demo() {\n  return <GGrid {...options} height={430} />;\n}",
+          "vue": "import { GGrid } from '@ggrid/vue';\nimport { plugins } from 'gworks';\n\nconst C = ['Acme Corp', 'Belmont Trading', 'Cedar Supply'], CH = ['Online', 'Offline', 'Partner'];\nconst rows = C.flatMap((c, ci) => CH.flatMap((ch, mi) => [0, 1, 2].map(k => ({\n  id: ci * 100 + mi * 10 + k, client: c, ch, item: 'Item ' + (k + 1),\n  spend: (ci + 1) * (mi + 2) * (k + 1) * 137000, budget: (ci + 2) * (mi + 1) * 900000,\n  cnt: (ci * 7 + mi * 3 + k) % 40, rate: ((ci * 13 + mi * 7 + k) % 900) / 100,\n}))));\n\nconst options = {\n  columns: [\n    { field: 'client', header: 'Client', width: 110 }, { field: 'ch', header: 'Channel', width: 96 },\n    { field: 'item', header: 'Item', flex: 1 },\n    { field: 'spend', header: 'Spend', type: 'number', width: 150, aggregate: 'sum', secondary: { field: 'budget', header: 'Budget', aggregate: 'sum' } },\n    { field: 'cnt', header: 'Leads', type: 'number', width: 120, aggregate: 'sum', secondary: { field: 'rate', header: 'Conv. rate', aggregate: 'avg', formatter: v => v == null ? '' : v.toFixed(2) + '%' } },\n  ],\n  rows, getRowId: r => r.id, totals: true, rowNumbers: true, sideBar: true,\n  plugins: [plugins.summary({ by: ['client'] }), plugins.pivot(), plugins.csv(), plugins.excel()],\n};\n\n// <template>\n//   <GGrid :options=\"options\" :height=\"430\" />\n// </template>",
+          "svelte": "import { ggrid } from '@ggrid/svelte';\nimport { plugins } from 'gworks';\n\nconst C = ['Acme Corp', 'Belmont Trading', 'Cedar Supply'], CH = ['Online', 'Offline', 'Partner'];\nconst rows = C.flatMap((c, ci) => CH.flatMap((ch, mi) => [0, 1, 2].map(k => ({\n  id: ci * 100 + mi * 10 + k, client: c, ch, item: 'Item ' + (k + 1),\n  spend: (ci + 1) * (mi + 2) * (k + 1) * 137000, budget: (ci + 2) * (mi + 1) * 900000,\n  cnt: (ci * 7 + mi * 3 + k) % 40, rate: ((ci * 13 + mi * 7 + k) % 900) / 100,\n}))));\n\nconst options = {\n  columns: [\n    { field: 'client', header: 'Client', width: 110 }, { field: 'ch', header: 'Channel', width: 96 },\n    { field: 'item', header: 'Item', flex: 1 },\n    { field: 'spend', header: 'Spend', type: 'number', width: 150, aggregate: 'sum', secondary: { field: 'budget', header: 'Budget', aggregate: 'sum' } },\n    { field: 'cnt', header: 'Leads', type: 'number', width: 120, aggregate: 'sum', secondary: { field: 'rate', header: 'Conv. rate', aggregate: 'avg', formatter: v => v == null ? '' : v.toFixed(2) + '%' } },\n  ],\n  rows, getRowId: r => r.id, totals: true, rowNumbers: true, sideBar: true,\n  plugins: [plugins.summary({ by: ['client'] }), plugins.pivot(), plugins.csv(), plugins.excel()],\n};\n\n// <div style=\"height:430px\" use:ggrid={options}></div>"
+        }
+      },
+      {
+        "h": "Product list — edit, filter, export",
+        "md": "The most common admin screen. Double-click to edit, set/condition filters in the ⋮ menu, CSV and Excel from the right-click menu.",
+        "code": "const grid = ggrid.createGrid(el, {\n  columns: [\n    { field: 'id', header: 'ID', type: 'number', width: 80, pinned: 'left' },\n    { field: 'name', header: 'Product', flex: 1, editable: true },\n    { field: 'cat', header: 'Category', width: 110, editable: true, editor: 'select', editorParams: { options: CATS } },\n    { field: 'price', header: 'Price', type: 'number', width: 120, editable: true, aggregate: 'sum' },\n    { field: 'qty', header: 'Qty', type: 'number', width: 90, editable: true, aggregate: 'sum' },\n    { field: 'ok', header: 'QC', type: 'boolean', width: 70, renderer: 'checkbox', editable: true, align: 'center' },\n    { field: 'status', header: 'Status', width: 90, renderer: 'badge', pinned: 'right',\n      rendererParams: { colors: { Done: 'green', Pending: 'orange', Cancel: 'gray' } }, sortOrder: ['Pending', 'Done', 'Cancel'] },\n  ],\n  rows: sample(20000), getRowId: r => r.id, selectionMode: 'range', totals: true, striped: true, sideBar: true,\n  plugins: [ggridCsv.csvPlugin({ filename: 'Product' }), ggridStatusBar.statusBarPlugin()],\n});",
+        "height": 400,
+        "combined": "const grid = gworks.grid(el, {\n  columns: [\n    { field: 'id', header: 'ID', type: 'number', width: 80, pinned: 'left' },\n    { field: 'name', header: 'Product', flex: 1, editable: true },\n    { field: 'cat', header: 'Category', width: 110, editable: true, editor: 'select', editorParams: { options: CATS } },\n    { field: 'price', header: 'Price', type: 'number', width: 120, editable: true, aggregate: 'sum' },\n    { field: 'qty', header: 'Qty', type: 'number', width: 90, editable: true, aggregate: 'sum' },\n    { field: 'ok', header: 'QC', type: 'boolean', width: 70, renderer: 'checkbox', editable: true, align: 'center' },\n    { field: 'status', header: 'Status', width: 90, renderer: 'badge', pinned: 'right',\n      rendererParams: { colors: { Done: 'green', Pending: 'orange', Cancel: 'gray' } }, sortOrder: ['Pending', 'Done', 'Cancel'] },\n  ],\n  rows: sample(20000), getRowId: r => r.id, selectionMode: 'range', totals: true, striped: true, sideBar: true,\n  plugins: [gworks.plugins.csv({ filename: 'Product' }), gworks.plugins.excel(), gworks.plugins.statusBar()],\n});"
+      },
+      {
+        "h": "A quote — Excel inside the grid",
+        "md": "The same grid with one plugin added — [Excel mode](/sheet). Click any cell and type something like `=B5*C5`. Get as far as `=SUM(` and **drag across cells** to drop the addresses in; open a formula cell and **every range it reads is colour-coded**. Copy and paste go straight to and from Excel.",
+        "code": "const grid = gworks.grid(el, {\n  columns: [], rows: [], rowHeight: 28, headerHeight: 30,\n  plugins: [gworks.plugins.sheet({\n    rows: 40, cols: 8, colWidth: 104,\n    data: {\n      A1: 'Quote',                 D1: 'Date', E1: '=TEXT(TODAY(),\"yyyy-mm-dd\")',\n      A3: 'Item',  B3: 'Spec',      C3: 'Price',   D3: 'Qty', E3: 'Money',\n      A4: 'Setup', B4: 'Default',      C4: '450000', D4: '1',   E4: '=C4*D4',\n      A5: 'Monthly', B5: '10 users',   C5: '89000',  D5: '12',  E5: '=C5*D5',\n      A6: 'Extra seats', B6: 'per seat/mo',  C6: '7900',   D6: '36',  E6: '=C6*D6',\n      A7: 'Training',   B7: '2 hours',     C7: '300000', D7: '2',   E7: '=C7*D7',\n      A9: '',      D9: 'Subtotal',      E9: '=SUM(E4:E7)',\n      A10: '',     D10: 'Discount 5%',  E10: '=-ROUND(E9*0.05,0)',\n      A11: '',     D11: 'VAT',   E11: '=ROUND((E9+E10)*0.1,0)',\n      A12: '',     D12: 'Total',     E12: '=E9+E10+E11',\n      A14: 'Biggest line', B14: '=INDEX(A4:A7,MATCH(MAX(E4:E7),E4:E7,0))',\n      A15: 'Monthly share', B15: '=TEXT(E5/E9,\"0.0%\")',\n    },\n  })],\n});\ntoolbar(el, {\n  'Show formulas': () => grid.api.sheetShowFormulas(true),\n  'Show values': () => grid.api.sheetShowFormulas(false),\n  'Read the total': () => log(el, 'Total = ' + grid.api.sheetGet('E12')),\n});",
+        "preview": "en-examples-3.webp",
+        "variants": {
+          "ts": "import { grid, plugins } from 'gworks';\n\nconst grid = createGrid(el, {\n  columns: [], rows: [], rowHeight: 28, headerHeight: 30,\n  plugins: [plugins.sheet({\n    rows: 40, cols: 8, colWidth: 104,\n    data: {\n      A1: 'Quote',                 D1: 'Date', E1: '=TEXT(TODAY(),\"yyyy-mm-dd\")',\n      A3: 'Item',  B3: 'Spec',      C3: 'Price',   D3: 'Qty', E3: 'Money',\n      A4: 'Setup', B4: 'Default',      C4: '450000', D4: '1',   E4: '=C4*D4',\n      A5: 'Monthly', B5: '10 users',   C5: '89000',  D5: '12',  E5: '=C5*D5',\n      A6: 'Extra seats', B6: 'per seat/mo',  C6: '7900',   D6: '36',  E6: '=C6*D6',\n      A7: 'Training',   B7: '2 hours',     C7: '300000', D7: '2',   E7: '=C7*D7',\n      A9: '',      D9: 'Subtotal',      E9: '=SUM(E4:E7)',\n      A10: '',     D10: 'Discount 5%',  E10: '=-ROUND(E9*0.05,0)',\n      A11: '',     D11: 'VAT',   E11: '=ROUND((E9+E10)*0.1,0)',\n      A12: '',     D12: 'Total',     E12: '=E9+E10+E11',\n      A14: 'Biggest line', B14: '=INDEX(A4:A7,MATCH(MAX(E4:E7),E4:E7,0))',\n      A15: 'Monthly share', B15: '=TEXT(E5/E9,\"0.0%\")',\n    },\n  })],\n});",
+          "react": "import { GGrid } from '@ggrid/react';\nimport { plugins } from 'gworks';\n\nconst options = {\n  columns: [], rows: [], rowHeight: 28, headerHeight: 30,\n  plugins: [plugins.sheet({\n    rows: 40, cols: 8, colWidth: 104,\n    data: {\n      A1: 'Quote',                 D1: 'Date', E1: '=TEXT(TODAY(),\"yyyy-mm-dd\")',\n      A3: 'Item',  B3: 'Spec',      C3: 'Price',   D3: 'Qty', E3: 'Money',\n      A4: 'Setup', B4: 'Default',      C4: '450000', D4: '1',   E4: '=C4*D4',\n      A5: 'Monthly', B5: '10 users',   C5: '89000',  D5: '12',  E5: '=C5*D5',\n      A6: 'Extra seats', B6: 'per seat/mo',  C6: '7900',   D6: '36',  E6: '=C6*D6',\n      A7: 'Training',   B7: '2 hours',     C7: '300000', D7: '2',   E7: '=C7*D7',\n      A9: '',      D9: 'Subtotal',      E9: '=SUM(E4:E7)',\n      A10: '',     D10: 'Discount 5%',  E10: '=-ROUND(E9*0.05,0)',\n      A11: '',     D11: 'VAT',   E11: '=ROUND((E9+E10)*0.1,0)',\n      A12: '',     D12: 'Total',     E12: '=E9+E10+E11',\n      A14: 'Biggest line', B14: '=INDEX(A4:A7,MATCH(MAX(E4:E7),E4:E7,0))',\n      A15: 'Monthly share', B15: '=TEXT(E5/E9,\"0.0%\")',\n    },\n  })],\n};\n\nexport default function Demo() {\n  return <GGrid {...options} height={460} />;\n}",
+          "vue": "import { GGrid } from '@ggrid/vue';\nimport { plugins } from 'gworks';\n\nconst options = {\n  columns: [], rows: [], rowHeight: 28, headerHeight: 30,\n  plugins: [plugins.sheet({\n    rows: 40, cols: 8, colWidth: 104,\n    data: {\n      A1: 'Quote',                 D1: 'Date', E1: '=TEXT(TODAY(),\"yyyy-mm-dd\")',\n      A3: 'Item',  B3: 'Spec',      C3: 'Price',   D3: 'Qty', E3: 'Money',\n      A4: 'Setup', B4: 'Default',      C4: '450000', D4: '1',   E4: '=C4*D4',\n      A5: 'Monthly', B5: '10 users',   C5: '89000',  D5: '12',  E5: '=C5*D5',\n      A6: 'Extra seats', B6: 'per seat/mo',  C6: '7900',   D6: '36',  E6: '=C6*D6',\n      A7: 'Training',   B7: '2 hours',     C7: '300000', D7: '2',   E7: '=C7*D7',\n      A9: '',      D9: 'Subtotal',      E9: '=SUM(E4:E7)',\n      A10: '',     D10: 'Discount 5%',  E10: '=-ROUND(E9*0.05,0)',\n      A11: '',     D11: 'VAT',   E11: '=ROUND((E9+E10)*0.1,0)',\n      A12: '',     D12: 'Total',     E12: '=E9+E10+E11',\n      A14: 'Biggest line', B14: '=INDEX(A4:A7,MATCH(MAX(E4:E7),E4:E7,0))',\n      A15: 'Monthly share', B15: '=TEXT(E5/E9,\"0.0%\")',\n    },\n  })],\n};\n\n// <template>\n//   <GGrid :options=\"options\" :height=\"460\" />\n// </template>",
+          "svelte": "import { ggrid } from '@ggrid/svelte';\nimport { plugins } from 'gworks';\n\nconst options = {\n  columns: [], rows: [], rowHeight: 28, headerHeight: 30,\n  plugins: [plugins.sheet({\n    rows: 40, cols: 8, colWidth: 104,\n    data: {\n      A1: 'Quote',                 D1: 'Date', E1: '=TEXT(TODAY(),\"yyyy-mm-dd\")',\n      A3: 'Item',  B3: 'Spec',      C3: 'Price',   D3: 'Qty', E3: 'Money',\n      A4: 'Setup', B4: 'Default',      C4: '450000', D4: '1',   E4: '=C4*D4',\n      A5: 'Monthly', B5: '10 users',   C5: '89000',  D5: '12',  E5: '=C5*D5',\n      A6: 'Extra seats', B6: 'per seat/mo',  C6: '7900',   D6: '36',  E6: '=C6*D6',\n      A7: 'Training',   B7: '2 hours',     C7: '300000', D7: '2',   E7: '=C7*D7',\n      A9: '',      D9: 'Subtotal',      E9: '=SUM(E4:E7)',\n      A10: '',     D10: 'Discount 5%',  E10: '=-ROUND(E9*0.05,0)',\n      A11: '',     D11: 'VAT',   E11: '=ROUND((E9+E10)*0.1,0)',\n      A12: '',     D12: 'Total',     E12: '=E9+E10+E11',\n      A14: 'Biggest line', B14: '=INDEX(A4:A7,MATCH(MAX(E4:E7),E4:E7,0))',\n      A15: 'Monthly share', B15: '=TEXT(E5/E9,\"0.0%\")',\n    },\n  })],\n};\n\n// <div style=\"height:460px\" use:ggrid={options}></div>"
+        }
+      },
+      {
+        "h": "Orders — filter, edit, save in one go",
+        "md": "The set a business screen actually asks for. Type straight into the **filter row** under the header; double-click a cell to edit it and a corner mark stays behind. When you are done, the bar below saves or reverts **everything at once**. Price and quantity carry [conditional formatting](/conditional-format).",
+        "code": "const grid = ggrid.createGrid(el, {\n  columns: [\n    { field: 'id', header: 'Order no.', type: 'number', width: 100, pinned: 'left' },\n    { field: 'name', header: 'Product', flex: 1, editable: true },\n    { field: 'cat', header: 'Category', width: 100, editable: true, editor: 'select', editorParams: { options: CATS } },\n    { field: 'price', header: 'Price', type: 'number', width: 120, editable: true, aggregate: 'sum' },\n    { field: 'qty', header: 'Qty', type: 'number', width: 110, editable: true, aggregate: 'sum' },\n    { field: 'status', header: 'Status', width: 90, renderer: 'badge', pinned: 'right',\n      rendererParams: { colors: { Done: 'green', Pending: 'orange', Cancel: 'gray' } } },\n  ],\n  rows: sample(3000), getRowId: r => r.id, totals: true, striped: true, selectionMode: 'range',\n  plugins: [\n    ggridFilterRow.filterRowPlugin({ debounce: 200, skip: ['id'] }),\n    ggridEditState.editStatePlugin({ warnOnLeave: false, save: async (changes) => {\n      log(el, changes.length + 'changes saved');\n      await new Promise(r => setTimeout(r, 400));\n    } }),\n    ggridStatusBar.statusBarPlugin(), ggridPrint.printPlugin(), ggridCsv.csvPlugin({ filename: 'Order' }),\n  ],\n});\ntoolbar(el, {\n  'Print / PDF': () => grid.api.print({ title: 'Orders' }),\n  'Revert edits': () => grid.api.revertChanges(),\n});",
+        "height": 460,
+        "combined": "const grid = gworks.grid(el, {\n  columns: [\n    { field: 'id', header: 'Order no.', type: 'number', width: 100, pinned: 'left' },\n    { field: 'name', header: 'Product', flex: 1, editable: true },\n    { field: 'cat', header: 'Category', width: 100, editable: true, editor: 'select', editorParams: { options: CATS } },\n    { field: 'price', header: 'Price', type: 'number', width: 120, editable: true, aggregate: 'sum' },\n    { field: 'qty', header: 'Qty', type: 'number', width: 110, editable: true, aggregate: 'sum' },\n    { field: 'status', header: 'Status', width: 90, renderer: 'badge', pinned: 'right',\n      rendererParams: { colors: { Done: 'green', Pending: 'orange', Cancel: 'gray' } } },\n  ],\n  rows: sample(3000), getRowId: r => r.id, totals: true, striped: true, selectionMode: 'range',\n  plugins: [\n    gworks.plugins.filterRow({ debounce: 200, skip: ['id'] }),\n    gworks.plugins.editState({ warnOnLeave: false, save: async (changes) => {\n      log(el, changes.length + 'changes saved');\n      await new Promise(r => setTimeout(r, 400));\n    } }),\n    gworks.plugins.format({ rules: [\n      { columnId: 'price', when: { op: 'top', value: 20 }, style: { color: '#b91c1c', bold: true } },\n      { columnId: 'qty', paint: 'bar', color: '#2563eb' },\n    ] }),\n    gworks.plugins.statusBar(), gworks.plugins.print(), gworks.plugins.csv({ filename: 'Order' }),\n  ],\n});\ntoolbar(el, {\n  'Print / PDF': () => grid.api.print({ title: 'Orders' }),\n  'Revert edits': () => grid.api.revertChanges(),\n});"
+      },
+      {
+        "h": "Client results — expand for the detail",
+        "md": "Press the `›` on the left. That row alone grows and **another grid** is drawn inside it — no fake row is inserted, so sorting and copying never mistake the detail for data. Collapse it and the inner grid is thrown away.",
+        "code": "const C = ['Acme Corp', 'Belmont Trading', 'Cedar Supply', 'Delta Works', 'Maba Tech'];\nconst rows = C.map((client, i) => ({\n  id: i + 1, client, spend: (i + 1) * 1370000, cnt: 40 + i * 23, rate: 2.4 + i * 0.7,\n  months: [1, 2, 3, 4].map(m => ({ id: i * 10 + m, m: m + 'm', spend: (i + 1) * m * 342000, cnt: 10 + i * 5 + m })),\n}));\nconst grid = gworks.grid(el, {\n  columns: [\n    { field: 'client', header: 'Client', flex: 1 },\n    { field: 'spend', header: 'Spend', type: 'number', width: 150, aggregate: 'sum' },\n    { field: 'cnt', header: 'Leads', type: 'number', width: 120, aggregate: 'sum' },\n    { field: 'rate', header: 'Conv. rate', type: 'number', width: 120, formatter: v => v.toFixed(1) + '%' },\n  ],\n  rows, getRowId: r => r.id, totals: true, rowHeight: 40,\n  plugins: [\n    gworks.plugins.format({ rules: [{ columnId: 'spend', paint: 'bar', color: 'var(--gg-accent)' }] }),\n    gworks.plugins.detail({ height: 230, render: (box, row) => {\n      const inner = document.createElement('div');\n      inner.style.height = '200px';\n      box.appendChild(inner);\n      const g = gworks.grid(inner, {\n        columns: [\n          { field: 'm', header: 'm', width: 90 },\n          { field: 'spend', header: 'Spend', type: 'number', flex: 1, aggregate: 'sum' },\n          { field: 'cnt', header: 'Leads', type: 'number', width: 100, aggregate: 'sum' },\n        ],\n        rows: row.months, getRowId: r => r.id, rowHeight: 30, headerHeight: 30, totals: true,\n      });\n      return () => g.destroy();          // thrown away when it collapses\n    } }),\n  ],\n});",
+        "preview": "en-examples-5.webp",
+        "variants": {
+          "ts": "import { grid, plugins } from 'gworks';\n\nconst C = ['Acme Corp', 'Belmont Trading', 'Cedar Supply', 'Delta Works', 'Maba Tech'];\nconst rows = C.map((client, i) => ({\n  id: i + 1, client, spend: (i + 1) * 1370000, cnt: 40 + i * 23, rate: 2.4 + i * 0.7,\n  months: [1, 2, 3, 4].map(m => ({ id: i * 10 + m, m: m + 'm', spend: (i + 1) * m * 342000, cnt: 10 + i * 5 + m })),\n}));\n\nconst grid = createGrid(el, {\n  columns: [\n    { field: 'client', header: 'Client', flex: 1 },\n    { field: 'spend', header: 'Spend', type: 'number', width: 150, aggregate: 'sum' },\n    { field: 'cnt', header: 'Leads', type: 'number', width: 120, aggregate: 'sum' },\n    { field: 'rate', header: 'Conv. rate', type: 'number', width: 120, formatter: v => v.toFixed(1) + '%' },\n  ],\n  rows, getRowId: r => r.id, totals: true, rowHeight: 40,\n  plugins: [\n    plugins.format({ rules: [{ columnId: 'spend', paint: 'bar', color: 'var(--gg-accent)' }] }),\n    plugins.detail({ height: 230, render: (box, row) => {\n      const inner = document.createElement('div');\n      inner.style.height = '200px';\n      box.appendChild(inner);\n      const g = grid(inner, {\n        columns: [\n          { field: 'm', header: 'm', width: 90 },\n          { field: 'spend', header: 'Spend', type: 'number', flex: 1, aggregate: 'sum' },\n          { field: 'cnt', header: 'Leads', type: 'number', width: 100, aggregate: 'sum' },\n        ],\n        rows: row.months, getRowId: r => r.id, rowHeight: 30, headerHeight: 30, totals: true,\n      });\n      return () => g.destroy();          // thrown away when it collapses\n    } }),\n  ],\n});",
+          "react": "import { GGrid } from '@ggrid/react';\nimport { grid, plugins } from 'gworks';\n\nconst C = ['Acme Corp', 'Belmont Trading', 'Cedar Supply', 'Delta Works', 'Maba Tech'];\nconst rows = C.map((client, i) => ({\n  id: i + 1, client, spend: (i + 1) * 1370000, cnt: 40 + i * 23, rate: 2.4 + i * 0.7,\n  months: [1, 2, 3, 4].map(m => ({ id: i * 10 + m, m: m + 'm', spend: (i + 1) * m * 342000, cnt: 10 + i * 5 + m })),\n}));\n\nconst options = {\n  columns: [\n    { field: 'client', header: 'Client', flex: 1 },\n    { field: 'spend', header: 'Spend', type: 'number', width: 150, aggregate: 'sum' },\n    { field: 'cnt', header: 'Leads', type: 'number', width: 120, aggregate: 'sum' },\n    { field: 'rate', header: 'Conv. rate', type: 'number', width: 120, formatter: v => v.toFixed(1) + '%' },\n  ],\n  rows, getRowId: r => r.id, totals: true, rowHeight: 40,\n  plugins: [\n    plugins.format({ rules: [{ columnId: 'spend', paint: 'bar', color: 'var(--gg-accent)' }] }),\n    plugins.detail({ height: 230, render: (box, row) => {\n      const inner = document.createElement('div');\n      inner.style.height = '200px';\n      box.appendChild(inner);\n      const g = grid(inner, {\n        columns: [\n          { field: 'm', header: 'm', width: 90 },\n          { field: 'spend', header: 'Spend', type: 'number', flex: 1, aggregate: 'sum' },\n          { field: 'cnt', header: 'Leads', type: 'number', width: 100, aggregate: 'sum' },\n        ],\n        rows: row.months, getRowId: r => r.id, rowHeight: 30, headerHeight: 30, totals: true,\n      });\n      return () => g.destroy();          // thrown away when it collapses\n    } }),\n  ],\n};\n\nexport default function Demo() {\n  return <GGrid {...options} height={460} />;\n}",
+          "vue": "import { GGrid } from '@ggrid/vue';\nimport { grid, plugins } from 'gworks';\n\nconst C = ['Acme Corp', 'Belmont Trading', 'Cedar Supply', 'Delta Works', 'Maba Tech'];\nconst rows = C.map((client, i) => ({\n  id: i + 1, client, spend: (i + 1) * 1370000, cnt: 40 + i * 23, rate: 2.4 + i * 0.7,\n  months: [1, 2, 3, 4].map(m => ({ id: i * 10 + m, m: m + 'm', spend: (i + 1) * m * 342000, cnt: 10 + i * 5 + m })),\n}));\n\nconst options = {\n  columns: [\n    { field: 'client', header: 'Client', flex: 1 },\n    { field: 'spend', header: 'Spend', type: 'number', width: 150, aggregate: 'sum' },\n    { field: 'cnt', header: 'Leads', type: 'number', width: 120, aggregate: 'sum' },\n    { field: 'rate', header: 'Conv. rate', type: 'number', width: 120, formatter: v => v.toFixed(1) + '%' },\n  ],\n  rows, getRowId: r => r.id, totals: true, rowHeight: 40,\n  plugins: [\n    plugins.format({ rules: [{ columnId: 'spend', paint: 'bar', color: 'var(--gg-accent)' }] }),\n    plugins.detail({ height: 230, render: (box, row) => {\n      const inner = document.createElement('div');\n      inner.style.height = '200px';\n      box.appendChild(inner);\n      const g = grid(inner, {\n        columns: [\n          { field: 'm', header: 'm', width: 90 },\n          { field: 'spend', header: 'Spend', type: 'number', flex: 1, aggregate: 'sum' },\n          { field: 'cnt', header: 'Leads', type: 'number', width: 100, aggregate: 'sum' },\n        ],\n        rows: row.months, getRowId: r => r.id, rowHeight: 30, headerHeight: 30, totals: true,\n      });\n      return () => g.destroy();          // thrown away when it collapses\n    } }),\n  ],\n};\n\n// <template>\n//   <GGrid :options=\"options\" :height=\"460\" />\n// </template>",
+          "svelte": "import { ggrid } from '@ggrid/svelte';\nimport { grid, plugins } from 'gworks';\n\nconst C = ['Acme Corp', 'Belmont Trading', 'Cedar Supply', 'Delta Works', 'Maba Tech'];\nconst rows = C.map((client, i) => ({\n  id: i + 1, client, spend: (i + 1) * 1370000, cnt: 40 + i * 23, rate: 2.4 + i * 0.7,\n  months: [1, 2, 3, 4].map(m => ({ id: i * 10 + m, m: m + 'm', spend: (i + 1) * m * 342000, cnt: 10 + i * 5 + m })),\n}));\n\nconst options = {\n  columns: [\n    { field: 'client', header: 'Client', flex: 1 },\n    { field: 'spend', header: 'Spend', type: 'number', width: 150, aggregate: 'sum' },\n    { field: 'cnt', header: 'Leads', type: 'number', width: 120, aggregate: 'sum' },\n    { field: 'rate', header: 'Conv. rate', type: 'number', width: 120, formatter: v => v.toFixed(1) + '%' },\n  ],\n  rows, getRowId: r => r.id, totals: true, rowHeight: 40,\n  plugins: [\n    plugins.format({ rules: [{ columnId: 'spend', paint: 'bar', color: 'var(--gg-accent)' }] }),\n    plugins.detail({ height: 230, render: (box, row) => {\n      const inner = document.createElement('div');\n      inner.style.height = '200px';\n      box.appendChild(inner);\n      const g = grid(inner, {\n        columns: [\n          { field: 'm', header: 'm', width: 90 },\n          { field: 'spend', header: 'Spend', type: 'number', flex: 1, aggregate: 'sum' },\n          { field: 'cnt', header: 'Leads', type: 'number', width: 100, aggregate: 'sum' },\n        ],\n        rows: row.months, getRowId: r => r.id, rowHeight: 30, headerHeight: 30, totals: true,\n      });\n      return () => g.destroy();          // thrown away when it collapses\n    } }),\n  ],\n};\n\n// <div style=\"height:460px\" use:ggrid={options}></div>"
+        }
+      },
+      {
+        "h": "Monthly totals — merge repeats, chart the selection",
+        "md": "The client column **merges into one cell** where the value repeats down the page (`spanRows`). **Drag a range** in the table and right-click → chart, and only what you selected is drawn. The buttons below filter first, because **a chart always follows what is on screen**. It is plain SVG with no dependencies, and it saves as PNG.",
+        "code": "const C = ['Acme Corp', 'Belmont Trading', 'Cedar Supply', 'Delta Works'];\nconst rows = C.flatMap((client, i) => [1, 2, 3, 4, 5, 6].map(m => ({\n  id: i * 10 + m, client, month: m + 'm',\n  spend: (i + 1) * (m + 2) * 210000, cnt: 20 + i * 11 + m * 3,\n})));\nconst grid = gworks.grid(el, {\n  columns: [\n    { field: 'client', header: 'Client', width: 130, spanRows: true },\n    { field: 'month', header: 'm', width: 90 },\n    { field: 'spend', header: 'Spend', type: 'number', flex: 1, aggregate: 'sum' },\n    { field: 'cnt', header: 'Leads', type: 'number', width: 120, aggregate: 'sum' },\n  ],\n  rows, getRowId: r => r.id, totals: true, selectionMode: 'range',\n  plugins: [\n    gworks.plugins.chart(),\n    gworks.plugins.format({ rules: [{ columnId: 'cnt', paint: 'scale', color: 'var(--gg-accent)' }] }),\n  ],\n});\n// a chart draws **what is on screen** — filter and the chart follows\ntoolbar(el, {\n  'One client, month by month': () => {\n    grid.api.setFilter({ columnId: 'client', op: 'equals', value: 'Acme Corp' });\n    // one axis — spend (millions) beside counts (tens) flattens the counts\n    grid.api.showChart({ type: 'line', selectedOnly: false, labelColumn: 'month', valueColumns: ['spend'] });\n  },\n  'One month, client by client': () => {\n    grid.api.setFilter({ columnId: 'month', op: 'equals', value: '6m' });\n    grid.api.showChart({ type: 'bar', selectedOnly: false, labelColumn: 'client', valueColumns: ['spend'] });\n  },\n  'Clear filters': () => grid.api.clearFilters(),\n});",
+        "preview": "en-examples-6.webp",
+        "variants": {
+          "ts": "import { grid, plugins } from 'gworks';\n\nconst C = ['Acme Corp', 'Belmont Trading', 'Cedar Supply', 'Delta Works'];\nconst rows = C.flatMap((client, i) => [1, 2, 3, 4, 5, 6].map(m => ({\n  id: i * 10 + m, client, month: m + 'm',\n  spend: (i + 1) * (m + 2) * 210000, cnt: 20 + i * 11 + m * 3,\n})));\n\nconst grid = createGrid(el, {\n  columns: [\n    { field: 'client', header: 'Client', width: 130, spanRows: true },\n    { field: 'month', header: 'm', width: 90 },\n    { field: 'spend', header: 'Spend', type: 'number', flex: 1, aggregate: 'sum' },\n    { field: 'cnt', header: 'Leads', type: 'number', width: 120, aggregate: 'sum' },\n  ],\n  rows, getRowId: r => r.id, totals: true, selectionMode: 'range',\n  plugins: [\n    plugins.chart(),\n    plugins.format({ rules: [{ columnId: 'cnt', paint: 'scale', color: 'var(--gg-accent)' }] }),\n  ],\n});\n\n// a chart draws **what is on screen** — filter and the chart follows",
+          "react": "import { GGrid } from '@ggrid/react';\nimport { plugins } from 'gworks';\n\nconst C = ['Acme Corp', 'Belmont Trading', 'Cedar Supply', 'Delta Works'];\nconst rows = C.flatMap((client, i) => [1, 2, 3, 4, 5, 6].map(m => ({\n  id: i * 10 + m, client, month: m + 'm',\n  spend: (i + 1) * (m + 2) * 210000, cnt: 20 + i * 11 + m * 3,\n})));\n\nconst options = {\n  columns: [\n    { field: 'client', header: 'Client', width: 130, spanRows: true },\n    { field: 'month', header: 'm', width: 90 },\n    { field: 'spend', header: 'Spend', type: 'number', flex: 1, aggregate: 'sum' },\n    { field: 'cnt', header: 'Leads', type: 'number', width: 120, aggregate: 'sum' },\n  ],\n  rows, getRowId: r => r.id, totals: true, selectionMode: 'range',\n  plugins: [\n    plugins.chart(),\n    plugins.format({ rules: [{ columnId: 'cnt', paint: 'scale', color: 'var(--gg-accent)' }] }),\n  ],\n};\n\nexport default function Demo() {\n  return <GGrid {...options} height={460} />;\n}\n\n// a chart draws **what is on screen** — filter and the chart follows",
+          "vue": "import { GGrid } from '@ggrid/vue';\nimport { plugins } from 'gworks';\n\nconst C = ['Acme Corp', 'Belmont Trading', 'Cedar Supply', 'Delta Works'];\nconst rows = C.flatMap((client, i) => [1, 2, 3, 4, 5, 6].map(m => ({\n  id: i * 10 + m, client, month: m + 'm',\n  spend: (i + 1) * (m + 2) * 210000, cnt: 20 + i * 11 + m * 3,\n})));\n\nconst options = {\n  columns: [\n    { field: 'client', header: 'Client', width: 130, spanRows: true },\n    { field: 'month', header: 'm', width: 90 },\n    { field: 'spend', header: 'Spend', type: 'number', flex: 1, aggregate: 'sum' },\n    { field: 'cnt', header: 'Leads', type: 'number', width: 120, aggregate: 'sum' },\n  ],\n  rows, getRowId: r => r.id, totals: true, selectionMode: 'range',\n  plugins: [\n    plugins.chart(),\n    plugins.format({ rules: [{ columnId: 'cnt', paint: 'scale', color: 'var(--gg-accent)' }] }),\n  ],\n};\n\n// <template>\n//   <GGrid :options=\"options\" :height=\"460\" />\n// </template>\n\n// a chart draws **what is on screen** — filter and the chart follows",
+          "svelte": "import { ggrid } from '@ggrid/svelte';\nimport { plugins } from 'gworks';\n\nconst C = ['Acme Corp', 'Belmont Trading', 'Cedar Supply', 'Delta Works'];\nconst rows = C.flatMap((client, i) => [1, 2, 3, 4, 5, 6].map(m => ({\n  id: i * 10 + m, client, month: m + 'm',\n  spend: (i + 1) * (m + 2) * 210000, cnt: 20 + i * 11 + m * 3,\n})));\n\nconst options = {\n  columns: [\n    { field: 'client', header: 'Client', width: 130, spanRows: true },\n    { field: 'month', header: 'm', width: 90 },\n    { field: 'spend', header: 'Spend', type: 'number', flex: 1, aggregate: 'sum' },\n    { field: 'cnt', header: 'Leads', type: 'number', width: 120, aggregate: 'sum' },\n  ],\n  rows, getRowId: r => r.id, totals: true, selectionMode: 'range',\n  plugins: [\n    plugins.chart(),\n    plugins.format({ rules: [{ columnId: 'cnt', paint: 'scale', color: 'var(--gg-accent)' }] }),\n  ],\n};\n\n// <div style=\"height:460px\" use:ggrid={options}></div>\n\n// a chart draws **what is on screen** — filter and the chart follows"
+        }
+      }
+    ]
+  },
+  {
+    "id": "advanced",
+    "title": "Grid recipes",
+    "label": "Advanced guide",
+    "group": "Recipes",
+    "lead": "Twelve examples of comparison, aggregation and collaboration with a shared dataset.",
+    "separate": true,
+    "sections": [
+      {
+        "h": "Shared data",
+        "code": "const S = gworks.studio;\nconst rows = [\n  {id:'01',client:'A',status:'Open',amount:120},\n  {id:'02',client:'B',status:'Paid',amount:70}\n];"
+      },
+      {
+        "anchor": "compare",
+        "h": "Compare and review",
+        "md": "Join by key and inspect cell changes.",
+        "code": "S.compare([{id:'01', amount:90}], [{id:'01', amount:120}], ['id'], 'amount')",
+        "result": {
+          "changes": [
+            {
+              "key": "[\"01\"]",
+              "before": {
+                "id": "01",
+                "amount": 90
+              },
+              "after": {
+                "id": "01",
+                "amount": 120
+              },
+              "fields": [
+                "amount"
+              ],
+              "delta": 30
+            }
+          ],
+          "duplicates": [],
+          "ignored": 0,
+          "net": 30
+        }
+      },
+      {
+        "anchor": "mapper",
+        "h": "Column mapping",
+        "md": "Detect missing and new headers.",
+        "code": "S.restoreMapping(['Order','Customer'],{id:'Order',amount:'Total'})",
+        "result": {
+          "mapping": {
+            "id": "Order"
+          },
+          "missing": [
+            "amount"
+          ],
+          "added": [
+            "Customer"
+          ]
+        }
+      },
+      {
+        "anchor": "filters",
+        "h": "Compound conditions",
+        "md": "Save and reuse nested conditions.",
+        "code": "rows.filter(r => S.matches(r, {op:'and',items:[{field:'amount',op:'gte',value:100}]}))",
+        "result": [
+          {
+            "id": "01",
+            "client": "A",
+            "status": "Open",
+            "amount": 120
+          }
+        ]
+      },
+      {
+        "anchor": "report",
+        "h": "Group and drill down",
+        "md": "Inspect totals and the records behind each group.",
+        "code": "new S.ReportView(rows,{kind:'sum',field:'amount'}).drill(['client','status'])",
+        "result": [
+          {
+            "key": "[\"A\",\"Open\"]",
+            "rows": [
+              {
+                "id": "01",
+                "client": "A",
+                "status": "Open",
+                "amount": 120
+              }
+            ],
+            "filters": [],
+            "metric": {
+              "kind": "sum",
+              "field": "amount"
+            },
+            "value": 120
+          },
+          {
+            "key": "[\"B\",\"Paid\"]",
+            "rows": [
+              {
+                "id": "02",
+                "client": "B",
+                "status": "Paid",
+                "amount": 70
+              }
+            ],
+            "filters": [],
+            "metric": {
+              "kind": "sum",
+              "field": "amount"
+            },
+            "value": 70
+          }
+        ]
+      },
+      {
+        "anchor": "sheet",
+        "h": "Cross-sheet formulas",
+        "md": "Trace a formula across sheets.",
+        "code": "new S.Workbook().add('Orders').add('Report').set('Orders','A1',120).set('Report','B1','=SUM(Orders!A1:A1)').trace('Report','B1')",
+        "result": {
+          "value": 120,
+          "references": [
+            "Orders!A1"
+          ],
+          "formula": "=SUM(Orders!A1:A1)"
+        }
+      },
+      {
+        "anchor": "paste",
+        "h": "Range editing",
+        "md": "Preview pasted, skipped and clipped cells.",
+        "code": "S.paste([[120, 'Paid'],[90, '']], {ids:['01','02'],fields:['amount','status']}, false, true)",
+        "result": {
+          "patches": [
+            {
+              "id": "01",
+              "field": "amount",
+              "value": 120
+            },
+            {
+              "id": "01",
+              "field": "status",
+              "value": "Paid"
+            },
+            {
+              "id": "02",
+              "field": "amount",
+              "value": 90
+            }
+          ],
+          "clipped": 0,
+          "skipped": 1
+        }
+      },
+      {
+        "anchor": "editors",
+        "h": "Business editors",
+        "md": "Double-click to edit. Press Enter to save. Task choices follow the assignee.",
+        "code": "S.normalize('(₩12,000)','money')",
+        "result": {
+          "raw": "(₩12,000)",
+          "value": -12000,
+          "confirm": false
+        },
+        "preview": "en-advanced-0.webp"
+      },
+      {
+        "anchor": "merge",
+        "h": "Concurrent edits",
+        "md": "Merge independent changes and flag competing edits.",
+        "code": "S.merge({amount:90,status:'Open'},{amount:120,status:'Paid'},{amount:95,status:'Open'})",
+        "result": {
+          "merged": {
+            "amount": 95,
+            "status": "Paid"
+          },
+          "conflicts": [
+            "amount"
+          ]
+        }
+      },
+      {
+        "anchor": "schedule",
+        "h": "Resource calendars",
+        "md": "Intervals use minutes since midnight. Skip breaks and holidays.",
+        "code": "S.schedule([{id:'A',resource:'Sam',hours:1.5,start:Date.UTC(2026,11,1,11,30)}],[],9,18,{Sam:{intervals:[[540,720],[780,1080]]}})",
+        "result": {
+          "tasks": [
+            {
+              "id": "A",
+              "resource": "Sam",
+              "hours": 1.5,
+              "start": 1796124600000,
+              "end": 1796133600000,
+              "path": [
+                "A"
+              ]
+            }
+          ],
+          "critical": [
+            "A"
+          ],
+          "deadline": 1796133600000,
+          "overload": [],
+          "overloadMinutes": 0,
+          "moved": []
+        }
+      },
+      {
+        "anchor": "query",
+        "h": "Korean query planning",
+        "md": "Review the proposed filters before applying them.",
+        "code": "S.planQuery('금액 100 이상 500 미만',rows.map(r=>({'금액':r.amount})),['금액'])",
+        "result": {
+          "ask": [],
+          "filter": {
+            "op": "and",
+            "items": [
+              {
+                "field": "금액",
+                "op": "gte",
+                "value": 100
+              },
+              {
+                "field": "금액",
+                "op": "lt",
+                "value": 500
+              }
+            ]
+          },
+          "count": 1,
+          "period": null,
+          "kind": "sum",
+          "groups": [],
+          "field": "금액",
+          "metric": 120
+        }
+      },
+      {
+        "anchor": "code",
+        "h": "Frameworks and diagnostics",
+        "md": "Preview the selected runtime and export its component.",
+        "code": "S.codeSample('react',['id','amount'],rows,true)",
+        "result": {
+          "packages": [
+            "@ggrid/grid",
+            "@ggrid/react",
+            "react"
+          ],
+          "css": "import '@ggrid/grid/style.css';\n",
+          "code": "import { GGrid } from '@ggrid/react';\nimport '@ggrid/grid/style.css';\nconst options = {\n  \"columns\": [\n    {\n      \"field\": \"id\"\n    },\n    {\n      \"field\": \"amount\"\n    }\n  ],\n  \"rows\": [\n    {\n      \"id\": \"샘플 1\",\n      \"amount\": 200\n    },\n    {\n      \"id\": \"샘플 2\",\n      \"amount\": 400\n    }\n  ]\n};\nexport default function Table() { return <GGrid {...options} height={420} />; }",
+          "options": {
+            "columns": [
+              {
+                "field": "id"
+              },
+              {
+                "field": "amount"
+              }
+            ],
+            "rows": [
+              {
+                "id": "샘플 1",
+                "amount": 200
+              },
+              {
+                "id": "샘플 2",
+                "amount": 400
+              }
+            ]
+          }
+        }
+      },
+      {
+        "anchor": "migration",
+        "h": "API history and migration",
+        "md": "Review removed fields and save a copy of the migrated settings.",
+        "code": "S.migrate({version:1,columns:['id','old']},['id','amount'])",
+        "result": {
+          "before": {
+            "version": 1,
+            "columns": [
+              "id",
+              "old"
+            ]
+          },
+          "view": {
+            "version": 2,
+            "columns": [
+              {
+                "field": "id"
+              },
+              {
+                "field": "amount"
+              }
+            ]
+          },
+          "removed": [
+            "old"
+          ]
+        }
+      },
+      {
+        "anchor": "team",
+        "h": "Read blocks and stream changes",
+        "md": "Use an authenticated backend and authorized columns. Apply the same permissions to approvals and exports.",
+        "code": "const client = new gworks.studio.TeamClient();\nconst grid = gworks.grid(host, {\n  columns, rows: [], serverSide: true,\n  plugins: [gworks.plugins.server({\n    mode: 'block', pageSize: 200,\n    async getRows({start, limit, quickFilter, signal}) {\n      const page = await client.block(start, limit, quickFilter, signal);\n      return {rows:page.rows.map(r => ({...r.values,id:r.id})),total:page.total};\n    }\n  })]\n});\nconst stop = client.subscribe(() => grid.api.serverReload());\n// stop(); grid.destroy();"
+      },
+      {
+        "anchor": "history",
+        "h": "API snapshots",
+        "md": "Compare type declarations across builds. Check saved view schema versions independently of package versions."
+      }
+    ]
+  }
+]

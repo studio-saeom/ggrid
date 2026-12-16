@@ -1,0 +1,1089 @@
+[
+  {
+    "id": "work-start",
+    "label": "Getting started",
+    "group": "Start",
+    "title": "Getting started",
+    "lead": "The rest of a business screen — calendar, workflow, chat, boards, imports, reports. One door to call them all.",
+    "separate": true,
+    "sections": [
+      {
+        "h": "Two lines and you are done",
+        "md": "**Exactly** as with the grid and the editor: one line of CSS, one script tag, then call `gworks.something`.",
+        "lang": "html",
+        "code": "<link rel=\"stylesheet\" href=\"./gworks.css\">\n<script src=\"./gworks.umd.js\"></script>\n<div id=\"cal\" style=\"height:560px\"></div>\n<script>\n  gworks.calendar('#cal', { events: [] });\n</script>"
+      },
+      {
+        "h": "Try it",
+        "md": "This is **the calendar itself**. Press an empty cell to add, and drag an event to move it.",
+        "code": "const T = new Date(); T.setHours(0, 0, 0, 0);\nconst t = T.getTime(), H = 3600000, D = 86400000;\nconst cal = gworks.calendar(el, {\n  events: [\n    { id: 'a', title: 'Weekly standup', start: t + 10 * H, end: t + 11 * H, color: '#4f46e5' },\n    { id: 'b', title: 'Regional trip', start: t + 2 * D, end: t + 5 * D, allDay: true, color: '#d97706' },\n  ],\n  onChange: (all, ch) => log(el, ch.type + ' · ' + ch.event.title),\n});\ntoolbar(el, { 'Today': () => cal.goto(), 'Add event': () => cal.add() });",
+        "preview": "en-work-start-0.webp",
+        "variants": {
+          "ts": "import { calendar } from 'gworks';\n\nconst T = new Date(); T.setHours(0, 0, 0, 0);\nconst t = T.getTime(), H = 3600000, D = 86400000;\n\nconst cal = calendar(el, {\n  events: [\n    { id: 'a', title: 'Weekly standup', start: t + 10 * H, end: t + 11 * H, color: '#4f46e5' },\n    { id: 'b', title: 'Regional trip', start: t + 2 * D, end: t + 5 * D, allDay: true, color: '#d97706' },\n  ],\n});\n\ntoolbar(el, { 'Today': () => cal.goto(), 'Add event': () => cal.add() });",
+          "react": "import { useEffect, useRef } from 'react';\nimport { calendar } from 'gworks';\n\nconst T = new Date(); T.setHours(0, 0, 0, 0);\nconst t = T.getTime(), H = 3600000, D = 86400000;\n\nconst options = {\n  events: [\n    { id: 'a', title: 'Weekly standup', start: t + 10 * H, end: t + 11 * H, color: '#4f46e5' },\n    { id: 'b', title: 'Regional trip', start: t + 2 * D, end: t + 5 * D, allDay: true, color: '#d97706' },\n  ],\n};\n\nexport default function Demo() {\n  const box = useRef(null);\n  useEffect(() => {\n    const cal = calendar(box.current, options);\n    return () => cal.destroy?.();\n  }, []);\n  return <div ref={box} style={{ height: 520 }} />;\n}\n\ntoolbar(el, { 'Today': () => cal.goto(), 'Add event': () => cal.add() });",
+          "vue": "import { onMounted, onBeforeUnmount, ref } from 'vue';\nimport { calendar } from 'gworks';\n\nconst T = new Date(); T.setHours(0, 0, 0, 0);\nconst t = T.getTime(), H = 3600000, D = 86400000;\n\nconst box = ref(null);\nlet cal;\nconst options = {\n  events: [\n    { id: 'a', title: 'Weekly standup', start: t + 10 * H, end: t + 11 * H, color: '#4f46e5' },\n    { id: 'b', title: 'Regional trip', start: t + 2 * D, end: t + 5 * D, allDay: true, color: '#d97706' },\n  ],\n};\n\nonMounted(() => { cal = calendar(box.value, options); });\nonBeforeUnmount(() => cal?.destroy?.());\n\n// <template>\n//   <div ref=\"box\" :style=\"{ height: '520px' }\" />\n// </template>\n\ntoolbar(el, { 'Today': () => cal.goto(), 'Add event': () => cal.add() });",
+          "svelte": "import { onMount } from 'svelte';\nimport { calendar } from 'gworks';\n\nconst T = new Date(); T.setHours(0, 0, 0, 0);\nconst t = T.getTime(), H = 3600000, D = 86400000;\n\nlet box;\nconst options = {\n  events: [\n    { id: 'a', title: 'Weekly standup', start: t + 10 * H, end: t + 11 * H, color: '#4f46e5' },\n    { id: 'b', title: 'Regional trip', start: t + 2 * D, end: t + 5 * D, allDay: true, color: '#d97706' },\n  ],\n};\n\nonMount(() => {\n  const cal = calendar(box, options);\n  return () => cal.destroy?.();\n});\n\n// <div bind:this={box} style=\"height:520px\"></div>\n\ntoolbar(el, { 'Today': () => cal.goto(), 'Add event': () => cal.add() });"
+        }
+      },
+      {
+        "h": "What you can call",
+        "md": "All of it comes from the same place — `gworks` is the only name to remember.",
+        "lang": "ts",
+        "code": "gworks.calendar(el, { events });        // calendar\ngworks.flow(el, { value, run });        // workflow\ngworks.chat(el, { ask });               // chat\ngworks.kanban(el, { columns, cards });  // Kanban\ngworks.gantt(el, { rows, tasks });      // gantt\ngworks.importer(el, { fields, onSubmit });  // Excel / CSV import\ngworks.report(el, { data });            // drag-built report\ngworks.headless({ columns, rows });     // the maths, no screen\n\ngworks.ui.toast('Saved');          // behaviour of the UI parts\ngworks.locale('en');                    // UI text in English"
+      },
+      {
+        "h": "With npm",
+        "md": "One package holds all of it. You can install the pieces, but there is no reason to memorise several names.",
+        "lang": "bash",
+        "code": "npm i gworks"
+      },
+      {
+        "lang": "ts",
+        "code": "import { calendar, flow, chat, kanban } from 'gworks';\nimport 'gworks/style.css';\n\nconst cal = calendar('#cal', { events, onChange: (all) => save(all) });"
+      },
+      {
+        "h": "The container decides the height",
+        "md": "The calendar, the flow editor and the boards **fill their parent.** With no height on the parent they come out flat — the same rule as the grid."
+      },
+      {
+        "h": "Language",
+        "md": "One line — `gworks.locale('en')` — turns the grid, editor, calendar, flow editor, chat and parts English **all at once**.\n\n🔴 Do not leave it to the browser language. The app knows what language the screen is in; the browser does not. Open an English page in a Korean browser and that one part stays Korean (we lived it)."
+      }
+    ]
+  },
+  {
+    "id": "work-dictionary",
+    "label": "Visual dictionary",
+    "group": "Start",
+    "title": "Work dictionary",
+    "lead": "Names for the calendar, the flow canvas, the boards and the chat — the hardest things to describe out loud.",
+    "separate": true,
+    "sections": [
+      {
+        "h": "Why a name matters",
+        "md": "Once **\"the bit you grab at the end of the bar\"** is a resize grip, a bug report fits in one line.\n\nEvery card carries **the part, its English name, its Korean name, our symbol and one line**."
+      },
+      {
+        "h": "The dictionary",
+        "md": "Sorted into calendar, workflow, board & gantt, chat, and import & report.",
+        "terms": [
+          {
+            "id": "cal-month",
+            "cat": "Calendar",
+            "ko": "달 보기",
+            "en": "Month view",
+            "sym": "view: 'month'",
+            "doc": "calendar",
+            "description": "One cell a day, one line a week. Drag across for days, down for weeks."
+          },
+          {
+            "id": "cal-week",
+            "cat": "Calendar",
+            "ko": "주 보기",
+            "en": "Week view",
+            "sym": "view: 'week'",
+            "doc": "calendar",
+            "description": "Time runs downward. Drag empty space and an event of that length is born."
+          },
+          {
+            "id": "cal-event",
+            "cat": "Calendar",
+            "ko": "일정 막대",
+            "en": "Event bar",
+            "sym": "events[]",
+            "doc": "calendar",
+            "description": "One event spanning days drawn as a single bar. Drag it and the whole thing moves."
+          },
+          {
+            "id": "cal-grip",
+            "cat": "Calendar",
+            "ko": "길이 손잡이",
+            "en": "Resize grip",
+            "sym": ".ggc-ev-grip",
+            "doc": "calendar",
+            "description": "The grab strip at the foot of a bar: drag it and only the length changes."
+          },
+          {
+            "id": "cal-allday",
+            "cat": "Calendar",
+            "ko": "하루 종일 줄",
+            "en": "All-day row",
+            "sym": "allDay: true",
+            "doc": "calendar",
+            "description": "The lane above the hour grid, where events with no clock time lie down."
+          },
+          {
+            "id": "cal-repeat",
+            "cat": "Calendar",
+            "ko": "되풀이",
+            "en": "Recurrence",
+            "sym": "repeat: { every }",
+            "doc": "calendar",
+            "description": "Many days from one rule. Never stored one by one — six years of daily is a million rows."
+          },
+          {
+            "id": "cal-exception",
+            "cat": "Calendar",
+            "ko": "갈래",
+            "en": "Exception (this one only)",
+            "sym": "repeat.skipDay[]",
+            "doc": "calendar",
+            "description": "One day of a series moved or removed. The rule stays; that single day steps out of it."
+          },
+          {
+            "id": "cal-category",
+            "cat": "Calendar",
+            "ko": "갈래 색",
+            "en": "Category colour",
+            "sym": "categories[]",
+            "doc": "calendar",
+            "description": "Colour tells the kind apart. 🔴 Some cannot read colour, so the name always rides along."
+          },
+          {
+            "id": "cal-more",
+            "cat": "Calendar",
+            "ko": "더 보기",
+            "en": "Overflow link",
+            "sym": "+N",
+            "doc": "calendar",
+            "description": "How many events the cell could not fit. Press it and that day opens on its own."
+          },
+          {
+            "id": "cal-now",
+            "cat": "Calendar",
+            "ko": "지금 시각 선",
+            "en": "Now line",
+            "sym": ".ggc-now",
+            "doc": "calendar",
+            "description": "The hairline across today, saying where in the day you are standing."
+          },
+          {
+            "id": "todo-link",
+            "cat": "Calendar",
+            "ko": "투두 ↔ 달력",
+            "en": "Todo ↔ calendar",
+            "sym": "gworks.todoCalendar()",
+            "doc": "todo-calendar",
+            "description": "Drag a task onto a day and it becomes an event; clear the date and it goes back to the list."
+          },
+          {
+            "id": "flow-node",
+            "cat": "Workflow",
+            "ko": "노드",
+            "en": "Node",
+            "sym": "gworks.flow()",
+            "doc": "workflow",
+            "description": "One box that does one job in a flow: in on the left, out on the right."
+          },
+          {
+            "id": "flow-port",
+            "cat": "Workflow",
+            "ko": "포트",
+            "en": "Port",
+            "sym": "inputs · outputs",
+            "doc": "workflow",
+            "description": "The dot on a node's flank. Wires attach here and nowhere else."
+          },
+          {
+            "id": "flow-wire",
+            "cat": "Workflow",
+            "ko": "연결선",
+            "en": "Wire (edge)",
+            "sym": "edges[]",
+            "doc": "workflow",
+            "description": "The curve joining two nodes. One that would close a loop is refused before you drop it."
+          },
+          {
+            "id": "flow-loop",
+            "cat": "Workflow",
+            "ko": "고리 막기",
+            "en": "Cycle guard",
+            "sym": "reaches()",
+            "doc": "workflow",
+            "description": "A wire that would come back on itself is refused — and told why, never just refused."
+          },
+          {
+            "id": "flow-minimap",
+            "cat": "Workflow",
+            "ko": "미니맵",
+            "en": "Minimap",
+            "sym": "minimap: true",
+            "doc": "workflow",
+            "description": "The whole canvas shrunk into a corner, with a rectangle showing where you are."
+          },
+          {
+            "id": "flow-run",
+            "cat": "Workflow",
+            "ko": "돈 표시",
+            "en": "Run badge",
+            "sym": "run()",
+            "doc": "workflow",
+            "description": "Per-node result: waiting, running, done, failed — so you see where it stopped."
+          },
+          {
+            "id": "flow-drawer",
+            "cat": "Workflow",
+            "ko": "노드 서랍",
+            "en": "Node drawer",
+            "sym": "nodeTypes",
+            "doc": "workflow",
+            "description": "The side rack of node types you can drop on the canvas, sorted by kind."
+          },
+          {
+            "id": "kan-column",
+            "cat": "Board & gantt",
+            "ko": "칸반 열",
+            "en": "Kanban column",
+            "sym": "gworks.kanban()",
+            "doc": "kanban",
+            "description": "One status per lane. Moving a card sideways is how the status changes."
+          },
+          {
+            "id": "kan-slot",
+            "cat": "Board & gantt",
+            "ko": "놓일 자리",
+            "en": "Drop placeholder",
+            "sym": ".ggk-slot",
+            "doc": "kanban",
+            "description": "The gap that opens where the dragged card will land, so you never drop to find out."
+          },
+          {
+            "id": "kan-wip",
+            "cat": "Board & gantt",
+            "ko": "열 한도",
+            "en": "WIP limit",
+            "sym": "limit",
+            "doc": "kanban",
+            "description": "How many cards a lane may hold. Over it the header turns red; it warns, it does not block."
+          },
+          {
+            "id": "gantt-bar",
+            "cat": "Board & gantt",
+            "ko": "간트 막대",
+            "en": "Gantt bar",
+            "sym": "gworks.gantt()",
+            "doc": "gantt",
+            "description": "Tasks down, time across. One bar is one task, from start to finish."
+          },
+          {
+            "id": "gantt-dep",
+            "cat": "Board & gantt",
+            "ko": "의존 화살표",
+            "en": "Dependency arrow",
+            "sym": "deps[]",
+            "doc": "gantt",
+            "description": "The line between two bars: the second cannot start until the first is done."
+          },
+          {
+            "id": "gantt-scale",
+            "cat": "Board & gantt",
+            "ko": "눈금 단위",
+            "en": "Time scale",
+            "sym": "scale: 'week'",
+            "doc": "gantt",
+            "description": "How many days one column spans. Changing it changes the ruler, not the bars."
+          },
+          {
+            "id": "chat-bubble",
+            "cat": "Chat",
+            "ko": "말풍선",
+            "en": "Chat bubble",
+            "sym": "gworks.chat()",
+            "doc": "chat",
+            "description": "Sent on one side, received on the other. 🔴 Pin the text colour on the text itself."
+          },
+          {
+            "id": "chat-think",
+            "cat": "Chat",
+            "ko": "생각 중",
+            "en": "Thinking dots",
+            "sym": ".gwc-think",
+            "doc": "chat",
+            "description": "Three dots before the first character arrives. Without them, people assume it broke."
+          },
+          {
+            "id": "chat-stream",
+            "cat": "Chat",
+            "ko": "흐르는 답",
+            "en": "Streaming answer",
+            "sym": "ask()",
+            "doc": "chat",
+            "description": "The answer stacks up character by character, so reading starts before it ends."
+          },
+          {
+            "id": "chat-source",
+            "cat": "Chat",
+            "ko": "근거 칩",
+            "en": "Source chip",
+            "sym": "sources[]",
+            "doc": "chat",
+            "description": "The sources under an answer. One that cannot say where it came from cannot be used."
+          },
+          {
+            "id": "chat-followup",
+            "cat": "Chat",
+            "ko": "이어 묻기",
+            "en": "Follow-up",
+            "sym": "suggest[]",
+            "doc": "chat",
+            "description": "Suggested next questions under an answer, for the people who do not know what to ask."
+          },
+          {
+            "id": "imp-drop",
+            "cat": "Import & report",
+            "ko": "끌어 놓는 칸",
+            "en": "Drop zone",
+            "sym": "gworks.importer()",
+            "doc": "importer",
+            "description": "Where a file lands when you drag it. It must also open a file picker on click."
+          },
+          {
+            "id": "imp-map",
+            "cat": "Import & report",
+            "ko": "열 짝짓기",
+            "en": "Column mapping",
+            "sym": "fields[]",
+            "doc": "importer",
+            "description": "Tying their headers to your fields. Skip it and values land in the wrong column."
+          },
+          {
+            "id": "imp-error",
+            "cat": "Import & report",
+            "ko": "틀린 줄",
+            "en": "Error row",
+            "sym": "validate",
+            "doc": "importer",
+            "description": "Rows caught before the upload, each told by line number and reason, before you open the file."
+          },
+          {
+            "id": "rep-fields",
+            "cat": "Import & report",
+            "ko": "필드 목록",
+            "en": "Field list",
+            "sym": "gworks.report()",
+            "doc": "report",
+            "description": "The columns you can drag. From here they go into rows, columns or values."
+          },
+          {
+            "id": "rep-axis",
+            "cat": "Import & report",
+            "ko": "놓는 자리",
+            "en": "Drop axis",
+            "sym": "rows · cols · values",
+            "doc": "report",
+            "description": "Three wells: rows, columns, values. Where a field lands is what the table becomes."
+          },
+          {
+            "id": "headless",
+            "cat": "Import & report",
+            "ko": "헤드리스",
+            "en": "Headless",
+            "sym": "gworks.headless()",
+            "doc": "headless",
+            "description": "Calculation with no markup of its own — the same code that sums on the server."
+          }
+        ]
+      },
+      {
+        "h": "Pairs people mix up",
+        "table": [
+          [
+            "Recurrence vs. exception",
+            "A recurrence is **one rule**; an exception is **one day** stepping out of it"
+          ],
+          [
+            "Event bar vs. all-day row",
+            "A bar is an event **with a clock time**; the all-day row is where the timeless ones lie"
+          ],
+          [
+            "Moving vs. resizing",
+            "Drag the body and **the whole thing** moves; drag the foot and **only the length** changes"
+          ],
+          [
+            "Node vs. port",
+            "A node is **one job**; a port is its **stud** — wires attach nowhere else"
+          ],
+          [
+            "Placeholder vs. dragged card",
+            "The gap that opens is the **placeholder**; the tilted floating one is the card in your hand"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "id": "importer",
+    "label": "Importer widget",
+    "group": "Import & report",
+    "title": "Importer widget",
+    "lead": "Drop a file and it reads it, matches the columns, and lets bad rows be fixed on the spot before sending. Three lines to wire up.",
+    "separate": true,
+    "sections": [
+      {
+        "h": "Try it",
+        "md": "**Drop** a csv or xlsx on the area below. Column names need not match; close ones are picked for you. Problem cells show in red and **can be fixed right there.**",
+        "code": "const imp = gworks.importer(el, {\n  fields: [\n    { key: 'name',  label: 'Name',  required: true, aliases: ['Name', 'staff name'] },\n    { key: 'email', label: 'Email',  type: 'email', required: true, aliases: ['e-mail', 'Email', 'mail address'] },\n    { key: 'phone', label: 'Phone', type: 'phone', aliases: ['mobile', 'PhoneNo.'] },\n    { key: 'team',  label: 'Team',  type: 'select', options: ['Sales', 'Dev', 'Design', 'Ops'] },\n    { key: 'joined', label: 'Joined', type: 'date' },\n    { key: 'pay',   label: 'Salary',  type: 'integer', transform: v => String(v ?? '').replace(/,/g, '') },\n  ],\n  unique: ['email'],\n  onSubmit: async (rows) => { await new Promise(r => setTimeout(r, 120)); log(el, rows.length + ' rows sent'); },\n});\n// a test file, with bad rows mixed in on purpose\ntoolbar(el, {\n  'Make a sample file': () => {\n    const csv = ['Name,Email,mobile,Team,Joined,Salary',\n      'Seojun Kim,seojun@example.com,010-0000-0001,Dev,2023-03-02,52,000,000'.replace(/,000,000/, '000000'),\n      'Haeun Lee,haeun@example.com,01000000002,Design,2022-11-15,48000000',\n      'D. Park,not-an-email,010-0000-0003,Admin,2021-07-01,61000000',\n      'Sia Choi,haeun@example.com,010-0000-0004,Sales,yesterday,57000000'].join('\\n');\n    const a = document.createElement('a');\n    a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv' }));\n    a.download = 'staff-list.csv'; a.click();\n  },\n});",
+        "preview": "en-importer-0.webp",
+        "variants": {
+          "ts": "import { importer } from 'gworks';\n\nconst imp = importer(el, {\n  fields: [\n    { key: 'name',  label: 'Name',  required: true, aliases: ['Name', 'staff name'] },\n    { key: 'email', label: 'Email',  type: 'email', required: true, aliases: ['e-mail', 'Email', 'mail address'] },\n    { key: 'phone', label: 'Phone', type: 'phone', aliases: ['mobile', 'PhoneNo.'] },\n    { key: 'team',  label: 'Team',  type: 'select', options: ['Sales', 'Dev', 'Design', 'Ops'] },\n    { key: 'joined', label: 'Joined', type: 'date' },\n    { key: 'pay',   label: 'Salary',  type: 'integer', transform: v => String(v ?? '').replace(/,/g, '') },\n  ],\n  unique: ['email'],\n  onSubmit: async (rows) => { await new Promise(r => setTimeout(r, 120));  },\n});\n\n// a test file, with bad rows mixed in on purpose",
+          "react": "import { useEffect, useRef } from 'react';\nimport { importer } from 'gworks';\n\nconst options = {\n  fields: [\n    { key: 'name',  label: 'Name',  required: true, aliases: ['Name', 'staff name'] },\n    { key: 'email', label: 'Email',  type: 'email', required: true, aliases: ['e-mail', 'Email', 'mail address'] },\n    { key: 'phone', label: 'Phone', type: 'phone', aliases: ['mobile', 'PhoneNo.'] },\n    { key: 'team',  label: 'Team',  type: 'select', options: ['Sales', 'Dev', 'Design', 'Ops'] },\n    { key: 'joined', label: 'Joined', type: 'date' },\n    { key: 'pay',   label: 'Salary',  type: 'integer', transform: v => String(v ?? '').replace(/,/g, '') },\n  ],\n  unique: ['email'],\n  onSubmit: async (rows) => { await new Promise(r => setTimeout(r, 120));  },\n};\n\nexport default function Demo() {\n  const box = useRef(null);\n  useEffect(() => {\n    const imp = importer(box.current, options);\n    return () => imp.destroy?.();\n  }, []);\n  return <div ref={box} style={{ height: 560 }} />;\n}\n\n// a test file, with bad rows mixed in on purpose",
+          "vue": "import { onMounted, onBeforeUnmount, ref } from 'vue';\nimport { importer } from 'gworks';\n\nconst box = ref(null);\nlet imp;\nconst options = {\n  fields: [\n    { key: 'name',  label: 'Name',  required: true, aliases: ['Name', 'staff name'] },\n    { key: 'email', label: 'Email',  type: 'email', required: true, aliases: ['e-mail', 'Email', 'mail address'] },\n    { key: 'phone', label: 'Phone', type: 'phone', aliases: ['mobile', 'PhoneNo.'] },\n    { key: 'team',  label: 'Team',  type: 'select', options: ['Sales', 'Dev', 'Design', 'Ops'] },\n    { key: 'joined', label: 'Joined', type: 'date' },\n    { key: 'pay',   label: 'Salary',  type: 'integer', transform: v => String(v ?? '').replace(/,/g, '') },\n  ],\n  unique: ['email'],\n  onSubmit: async (rows) => { await new Promise(r => setTimeout(r, 120));  },\n};\n\nonMounted(() => { imp = importer(box.value, options); });\nonBeforeUnmount(() => imp?.destroy?.());\n\n// <template>\n//   <div ref=\"box\" :style=\"{ height: '560px' }\" />\n// </template>\n\n// a test file, with bad rows mixed in on purpose",
+          "svelte": "import { onMount } from 'svelte';\nimport { importer } from 'gworks';\n\nlet box;\nconst options = {\n  fields: [\n    { key: 'name',  label: 'Name',  required: true, aliases: ['Name', 'staff name'] },\n    { key: 'email', label: 'Email',  type: 'email', required: true, aliases: ['e-mail', 'Email', 'mail address'] },\n    { key: 'phone', label: 'Phone', type: 'phone', aliases: ['mobile', 'PhoneNo.'] },\n    { key: 'team',  label: 'Team',  type: 'select', options: ['Sales', 'Dev', 'Design', 'Ops'] },\n    { key: 'joined', label: 'Joined', type: 'date' },\n    { key: 'pay',   label: 'Salary',  type: 'integer', transform: v => String(v ?? '').replace(/,/g, '') },\n  ],\n  unique: ['email'],\n  onSubmit: async (rows) => { await new Promise(r => setTimeout(r, 120));  },\n};\n\nonMount(() => {\n  const imp = importer(box, options);\n  return () => imp.destroy?.();\n});\n\n// <div bind:this={box} style=\"height:560px\"></div>\n\n// a test file, with bad rows mixed in on purpose"
+        }
+      },
+      {
+        "h": "Why read it in the browser",
+        "md": "Push a few hundred megabytes of Excel at a server and it **times out or runs out of memory** — and whoever uploaded it finds out five minutes later.\n\nRead in the browser, the file never crosses the network. Only rows that have been read **and checked** are sent, in batches, so the server sees clean rows only.\n\n🔴 Reading happens on **a separate worker**. Read on the main thread and even the cancel button stops responding, which people read as \"it died\"."
+      },
+      {
+        "h": "The columns are matched for you",
+        "md": "This is where imports fail, almost every time. The file says `이메일` or `E-Mail` or `메일주소`, and the receiving side knows only `email`.\n\nNames are flattened (case, spaces and punctuation removed) and compared, and **only the certain ones** are pre-selected. Anything doubtful is left blank — a wrong match is worse than no match, because nobody notices it.",
+        "table": [
+          [
+            "Identical",
+            "`email` = `E-Mail` = `이메일`"
+          ],
+          [
+            "Alias",
+            "`aliases: ['mail address']`"
+          ],
+          [
+            "One starts with the other",
+            "`phone` ← `phone_number`"
+          ],
+          [
+            "Everything else",
+            "Left blank — a person picks"
+          ]
+        ]
+      },
+      {
+        "h": "What gets checked",
+        "table": [
+          [
+            "`required`",
+            "Blanks"
+          ],
+          [
+            "`number` `integer`",
+            "`1,234` counts as a number — that is how people write them"
+          ],
+          [
+            "`email` `phone`",
+            "Shape. Phone numbers with or without dashes"
+          ],
+          [
+            "`date`",
+            "Whether it reads as a date"
+          ],
+          [
+            "`select`",
+            "Whether it is one of `options`"
+          ],
+          [
+            "`unique`",
+            "Whether an earlier row has the same value (staff no, email)"
+          ],
+          [
+            "`validate`",
+            "Anything else you need. Return **why** it failed"
+          ],
+          [
+            "`transform`",
+            "Tidies the value **before** the check (spaces, dashes)"
+          ]
+        ]
+      },
+      {
+        "h": "Fixing happens in place",
+        "md": "Problem cells are painted red and say why on hover. Edit one and it is **checked again immediately** — stay red after a fix and nobody can tell the fix landed.\n\nFilter with `Only problems` and work down the list. If some cannot be fixed, `allowPartial` sends **just the good rows**."
+      },
+      {
+        "h": "Sending",
+        "md": "`onSubmit` is called **more than once** — once per `chunkSize`, 500 rows by default. Lower it if the server cannot take big batches. Throw and it stops there and says why, rather than reporting success with half the rows in.",
+        "lang": "ts",
+        "code": "onSubmit: async (rows, { done, total }) => {\n  await fetch('/api/members', { method: 'POST', body: JSON.stringify(rows) });\n},\nchunkSize: 500,      // rows per batch\nmaxBytes: 200 * 1024 * 1024,\nallowPartial: true,  // let the good rows go without the bad ones"
+      },
+      {
+        "h": "Wiring it up",
+        "lang": "html",
+        "code": "<script src=\"./gworks.umd.js\"></script>\n<script src=\"./importer.umd.js\"></script>\n<div id=\"up\" style=\"height:560px\"></div>\n<script>\n  gworks.importer('#up', { fields, onSubmit });\n</script>"
+      }
+    ]
+  },
+  {
+    "id": "report",
+    "label": "Report builder",
+    "group": "Import & report",
+    "title": "Report builder",
+    "lead": "Drag a field and the cross-tab and the chart redraw on the spot. The axes belong to whoever is reading the report.",
+    "separate": true,
+    "sections": [
+      {
+        "h": "Try it",
+        "md": "Drag the fields on the left onto **Rows, Columns, Values and Filters**. A value field lets you pick how it folds (sum, average, min, max, count), and the chart below follows.",
+        "code": "const Region = ['Seoul', 'Gyeonggi', 'Busan', 'Daegu'];\nconst Channel = ['Online', 'App', 'Phone', 'Partner'];\nconst Category = ['Clothing', 'Food', 'Appliances', 'Living'];\nconst Quarter = ['Q1', 'Q2', 'Q3', 'Q4'];\nconst data = [];\nlet n = 0;\nfor (const r of Region) for (const c of Channel) for (const k of Category) for (const q of Quarter) {\n  n++;\n  data.push({ Region: r, Channel: c, Category: k, Quarter: q,\n              Sales: (n * 733) % 90 * 100000 + 1200000,\n              Leads: (n * 37) % 140 + 12,\n              Returns: (n * 11) % 9 });\n}\nconst report = gworks.report(el, {\n  data,\n  spec: { rows: ['Region'], cols: ['Quarter'], values: [{ key: 'Sales', agg: 'sum' }], chart: 'bar' },\n});\ntoolbar(el, {\n  'Show the arrangement': () => log(el, JSON.stringify(report.getSpec())),\n  'By category instead': () => report.setSpec({ rows: ['Category'], cols: ['Channel'], values: [{ key: 'Leads', agg: 'sum' }] }),\n});",
+        "preview": "en-report-0.webp",
+        "variants": {
+          "ts": "import { report } from 'gworks';\n\nconst Region = ['Seoul', 'Gyeonggi', 'Busan', 'Daegu'];\nconst Channel = ['Online', 'App', 'Phone', 'Partner'];\nconst Category = ['Clothing', 'Food', 'Appliances', 'Living'];\nconst Quarter = ['Q1', 'Q2', 'Q3', 'Q4'];\nconst data = [];\nlet n = 0;\nfor (const r of Region) for (const c of Channel) for (const k of Category) for (const q of Quarter) {\n  n++;\n  data.push({ Region: r, Channel: c, Category: k, Quarter: q,\n              Sales: (n * 733) % 90 * 100000 + 1200000,\n              Leads: (n * 37) % 140 + 12,\n              Returns: (n * 11) % 9 });\n}\n\nconst report = report(el, {\n  data,\n  spec: { rows: ['Region'], cols: ['Quarter'], values: [{ key: 'Sales', agg: 'sum' }], chart: 'bar' },\n});",
+          "react": "import { useEffect, useRef } from 'react';\nimport { report } from 'gworks';\n\nconst Region = ['Seoul', 'Gyeonggi', 'Busan', 'Daegu'];\nconst Channel = ['Online', 'App', 'Phone', 'Partner'];\nconst Category = ['Clothing', 'Food', 'Appliances', 'Living'];\nconst Quarter = ['Q1', 'Q2', 'Q3', 'Q4'];\nconst data = [];\nlet n = 0;\nfor (const r of Region) for (const c of Channel) for (const k of Category) for (const q of Quarter) {\n  n++;\n  data.push({ Region: r, Channel: c, Category: k, Quarter: q,\n              Sales: (n * 733) % 90 * 100000 + 1200000,\n              Leads: (n * 37) % 140 + 12,\n              Returns: (n * 11) % 9 });\n}\n\nconst options = {\n  data,\n  spec: { rows: ['Region'], cols: ['Quarter'], values: [{ key: 'Sales', agg: 'sum' }], chart: 'bar' },\n};\n\nexport default function Demo() {\n  const box = useRef(null);\n  useEffect(() => {\n    const report = report(box.current, options);\n    return () => report.destroy?.();\n  }, []);\n  return <div ref={box} style={{ height: 540 }} />;\n}",
+          "vue": "import { onMounted, onBeforeUnmount, ref } from 'vue';\nimport { report } from 'gworks';\n\nconst Region = ['Seoul', 'Gyeonggi', 'Busan', 'Daegu'];\nconst Channel = ['Online', 'App', 'Phone', 'Partner'];\nconst Category = ['Clothing', 'Food', 'Appliances', 'Living'];\nconst Quarter = ['Q1', 'Q2', 'Q3', 'Q4'];\nconst data = [];\nlet n = 0;\nfor (const r of Region) for (const c of Channel) for (const k of Category) for (const q of Quarter) {\n  n++;\n  data.push({ Region: r, Channel: c, Category: k, Quarter: q,\n              Sales: (n * 733) % 90 * 100000 + 1200000,\n              Leads: (n * 37) % 140 + 12,\n              Returns: (n * 11) % 9 });\n}\n\nconst box = ref(null);\nlet report;\nconst options = {\n  data,\n  spec: { rows: ['Region'], cols: ['Quarter'], values: [{ key: 'Sales', agg: 'sum' }], chart: 'bar' },\n};\n\nonMounted(() => { report = report(box.value, options); });\nonBeforeUnmount(() => report?.destroy?.());\n\n// <template>\n//   <div ref=\"box\" :style=\"{ height: '540px' }\" />\n// </template>",
+          "svelte": "import { onMount } from 'svelte';\nimport { report } from 'gworks';\n\nconst Region = ['Seoul', 'Gyeonggi', 'Busan', 'Daegu'];\nconst Channel = ['Online', 'App', 'Phone', 'Partner'];\nconst Category = ['Clothing', 'Food', 'Appliances', 'Living'];\nconst Quarter = ['Q1', 'Q2', 'Q3', 'Q4'];\nconst data = [];\nlet n = 0;\nfor (const r of Region) for (const c of Channel) for (const k of Category) for (const q of Quarter) {\n  n++;\n  data.push({ Region: r, Channel: c, Category: k, Quarter: q,\n              Sales: (n * 733) % 90 * 100000 + 1200000,\n              Leads: (n * 37) % 140 + 12,\n              Returns: (n * 11) % 9 });\n}\n\nlet box;\nconst options = {\n  data,\n  spec: { rows: ['Region'], cols: ['Quarter'], values: [{ key: 'Sales', agg: 'sum' }], chart: 'bar' },\n};\n\nonMount(() => {\n  const report = report(box, options);\n  return () => report.destroy?.();\n});\n\n// <div bind:this={box} style=\"height:540px\"></div>"
+        }
+      },
+      {
+        "h": "Why hand over the axes",
+        "md": "On every dashboard, what goes on the rows and what goes on the columns is **something the reader wants to change as they go.** The moment that means filing a request and waiting for a release, the screen stops being used.\n\nHere it is a drag. Pull the arrangement out with `getSpec()`, store it, and open it again with `setSpec()` — everyone keeps their own view."
+      },
+      {
+        "h": "What it is built on",
+        "table": [
+          [
+            "Folding (pivot)",
+            "**The pure function from** `@ggrid/enterprise-pivot`, unchanged. Write it again here and the same maths exists twice"
+          ],
+          [
+            "Tables",
+            "`@ggrid/grid` — sorting, filtering, range selection and totals come along"
+          ],
+          [
+            "Charts",
+            "`@ggrid/enterprise-chart` — read from **the table on screen**"
+          ]
+        ]
+      },
+      {
+        "h": "The chart reads the table, not the source",
+        "md": "🔴 Fold the source again for the chart and the filters and totals drift away from the table. When the number and the picture disagree, neither is trusted. So the chart reads **the table that is already drawn**."
+      },
+      {
+        "h": "API",
+        "lang": "ts",
+        "code": "const report = gworks.report(el, {\n  data,                       // source rows\n  fields,                     // built from the first row when omitted (numeric columns go to Values)\n  spec,                       // the initial arrangement\n  onChange: (s) => save(s),   // on every change — store it and it opens the same way next time\n});\nreport.getSpec();             // the arrangement now\nreport.setSpec({ rows: ['Category'] });\nreport.setData(reloadedRows);\nreport.getTable();            // the table on screen (for export)"
+      },
+      {
+        "h": "Wiring it up",
+        "lang": "html",
+        "code": "<script src=\"./gworks.umd.js\"></script>\n<script src=\"./ent-pivot.umd.js\"></script>\n<script src=\"./ent-chart.umd.js\"></script>\n<script src=\"./report.umd.js\"></script>\n<div id=\"rp\" style=\"height:540px\"></div>\n<script>\n  gworks.report('#rp', { data });\n</script>"
+      }
+    ]
+  },
+  {
+    "id": "workflow",
+    "label": "Workflow",
+    "group": "Work flow",
+    "title": "Workflow",
+    "lead": "Drop nodes, wire them up, run it. Where it stopped is said in colour.",
+    "separate": true,
+    "sections": [
+      {
+        "h": "Try it",
+        "md": "**Drag a node** out of the drawer on the left, then grab the circle on its right edge and **draw a wire** to the next node. Double-press a node to open its settings. Press `▶ run` above and it walks the graph, **marking each node** as it goes.\n\n⌘wheel zooms, dragging empty space pans. `Delete` removes and `⌘D` duplicates.",
+        "code": "const flow = gworks.flow(el, {\n  value: {\n    nodes: [\n      { id: 'n1', kind: 'form', x: 40, y: 120, params: { source: 'Order form' } },\n      { id: 'n2', kind: 'if', x: 280, y: 120, params: { left: '{{ lead.amount }}', op: '>', right: '300000' } },\n      { id: 'n3', kind: 'slack', x: 540, y: 56, params: { channel: '#sales', text: 'A big one just came in' } },\n      { id: 'n4', kind: 'sheet', x: 540, y: 190, params: { tab: 'Leads', op: 'Append row' } },\n      { id: 'n5', kind: 'mail', x: 790, y: 120, params: { to: '{{ lead.email }}', subject: 'We received it' } },\n    ],\n    edges: [\n      { id: 'e1', from: 'n1', to: 'n2' },\n      { id: 'e2', from: 'n2', fromPort: 0, to: 'n3' },\n      { id: 'e3', from: 'n2', fromPort: 1, to: 'n4' },\n      { id: 'e4', from: 'n3', to: 'n5' },\n      { id: 'e5', from: 'n4', to: 'n5' },\n    ],\n  },\n  onChange: (f) => log(el, 'nodes ' + f.nodes.length + ' · wires ' + f.edges.length + ''),\n  onRunEnd: (r) => log(el, r.ok ? 'finished' : 'stopped part way'),\n});\ntoolbar(el, {\n  'Run': () => flow.run(), 'Fit': () => flow.fit(),\n  'Drop an HTTP node': () => flow.add('http', { x: 300, y: 330 }),\n});",
+        "preview": "en-workflow-0.webp",
+        "variants": {
+          "ts": "import { flow } from 'gworks';\n\nconst flow = flow(el, {\n  value: {\n    nodes: [\n      { id: 'n1', kind: 'form', x: 40, y: 120, params: { source: 'Order form' } },\n      { id: 'n2', kind: 'if', x: 280, y: 120, params: { left: '{{ lead.amount }}', op: '>', right: '300000' } },\n      { id: 'n3', kind: 'slack', x: 540, y: 56, params: { channel: '#sales', text: 'A big one just came in' } },\n      { id: 'n4', kind: 'sheet', x: 540, y: 190, params: { tab: 'Leads', op: 'Append row' } },\n      { id: 'n5', kind: 'mail', x: 790, y: 120, params: { to: '{{ lead.email }}', subject: 'We received it' } },\n    ],\n    edges: [\n      { id: 'e1', from: 'n1', to: 'n2' },\n      { id: 'e2', from: 'n2', fromPort: 0, to: 'n3' },\n      { id: 'e3', from: 'n2', fromPort: 1, to: 'n4' },\n      { id: 'e4', from: 'n3', to: 'n5' },\n      { id: 'e5', from: 'n4', to: 'n5' },\n    ],\n  },\n});",
+          "react": "import { useEffect, useRef } from 'react';\nimport { flow } from 'gworks';\n\nconst options = {\n  value: {\n    nodes: [\n      { id: 'n1', kind: 'form', x: 40, y: 120, params: { source: 'Order form' } },\n      { id: 'n2', kind: 'if', x: 280, y: 120, params: { left: '{{ lead.amount }}', op: '>', right: '300000' } },\n      { id: 'n3', kind: 'slack', x: 540, y: 56, params: { channel: '#sales', text: 'A big one just came in' } },\n      { id: 'n4', kind: 'sheet', x: 540, y: 190, params: { tab: 'Leads', op: 'Append row' } },\n      { id: 'n5', kind: 'mail', x: 790, y: 120, params: { to: '{{ lead.email }}', subject: 'We received it' } },\n    ],\n    edges: [\n      { id: 'e1', from: 'n1', to: 'n2' },\n      { id: 'e2', from: 'n2', fromPort: 0, to: 'n3' },\n      { id: 'e3', from: 'n2', fromPort: 1, to: 'n4' },\n      { id: 'e4', from: 'n3', to: 'n5' },\n      { id: 'e5', from: 'n4', to: 'n5' },\n    ],\n  },\n};\n\nexport default function Demo() {\n  const box = useRef(null);\n  useEffect(() => {\n    const flow = flow(box.current, options);\n    return () => flow.destroy?.();\n  }, []);\n  return <div ref={box} style={{ height: 560 }} />;\n}",
+          "vue": "import { onMounted, onBeforeUnmount, ref } from 'vue';\nimport { flow } from 'gworks';\n\nconst box = ref(null);\nlet flow;\nconst options = {\n  value: {\n    nodes: [\n      { id: 'n1', kind: 'form', x: 40, y: 120, params: { source: 'Order form' } },\n      { id: 'n2', kind: 'if', x: 280, y: 120, params: { left: '{{ lead.amount }}', op: '>', right: '300000' } },\n      { id: 'n3', kind: 'slack', x: 540, y: 56, params: { channel: '#sales', text: 'A big one just came in' } },\n      { id: 'n4', kind: 'sheet', x: 540, y: 190, params: { tab: 'Leads', op: 'Append row' } },\n      { id: 'n5', kind: 'mail', x: 790, y: 120, params: { to: '{{ lead.email }}', subject: 'We received it' } },\n    ],\n    edges: [\n      { id: 'e1', from: 'n1', to: 'n2' },\n      { id: 'e2', from: 'n2', fromPort: 0, to: 'n3' },\n      { id: 'e3', from: 'n2', fromPort: 1, to: 'n4' },\n      { id: 'e4', from: 'n3', to: 'n5' },\n      { id: 'e5', from: 'n4', to: 'n5' },\n    ],\n  },\n};\n\nonMounted(() => { flow = flow(box.value, options); });\nonBeforeUnmount(() => flow?.destroy?.());\n\n// <template>\n//   <div ref=\"box\" :style=\"{ height: '560px' }\" />\n// </template>",
+          "svelte": "import { onMount } from 'svelte';\nimport { flow } from 'gworks';\n\nlet box;\nconst options = {\n  value: {\n    nodes: [\n      { id: 'n1', kind: 'form', x: 40, y: 120, params: { source: 'Order form' } },\n      { id: 'n2', kind: 'if', x: 280, y: 120, params: { left: '{{ lead.amount }}', op: '>', right: '300000' } },\n      { id: 'n3', kind: 'slack', x: 540, y: 56, params: { channel: '#sales', text: 'A big one just came in' } },\n      { id: 'n4', kind: 'sheet', x: 540, y: 190, params: { tab: 'Leads', op: 'Append row' } },\n      { id: 'n5', kind: 'mail', x: 790, y: 120, params: { to: '{{ lead.email }}', subject: 'We received it' } },\n    ],\n    edges: [\n      { id: 'e1', from: 'n1', to: 'n2' },\n      { id: 'e2', from: 'n2', fromPort: 0, to: 'n3' },\n      { id: 'e3', from: 'n2', fromPort: 1, to: 'n4' },\n      { id: 'e4', from: 'n3', to: 'n5' },\n      { id: 'e5', from: 'n4', to: 'n5' },\n    ],\n  },\n};\n\nonMount(() => {\n  const flow = flow(box, options);\n  return () => flow.destroy?.();\n});\n\n// <div bind:this={box} style=\"height:560px\"></div>"
+        }
+      },
+      {
+        "h": "What you can drop",
+        "md": "Five groups, forty-five kinds. Without a **trigger** nothing runs.",
+        "table": [
+          [
+            "Triggers",
+            "Run by hand · Schedule · Webhook · New form · Incoming mail · Chat · On change"
+          ],
+          [
+            "Flow",
+            "If · Switch · Merge · Loop · Wait · Stop · Error handler · Sub-flow · Compare lists · Limit"
+          ],
+          [
+            "Data",
+            "HTTP request · Set · Filter · Sort · Aggregate · Code · Database · Spreadsheet · File · Date maths · Extract from HTML · Dedupe · Split out · Crypto · RSS · File storage"
+          ],
+          [
+            "Sending",
+            "Mail · SMS · Slack · Outgoing webhook · Webhook response · In-app notice · Create event"
+          ],
+          [
+            "AI",
+            "Call an LLM · Classify · Extract fields · Tool-using agent · Search documents"
+          ]
+        ]
+      },
+      {
+        "h": "Cycles are blocked before they are made",
+        "md": "🔴 If a wire would **make a cycle it simply does not land.** The bar above says why.\n\nFinding out at run time that it never finishes is far too late. Drawing the same wire twice is blocked too — it looks like one wire, so **why it runs twice** is never found.\n\nIf a flow loaded from elsewhere has a cycle, it is caught and reported before the run."
+      },
+      {
+        "h": "The order things run in",
+        "md": "A topological order, except each node waits until **every incoming wire is ready.** That keeps a merge node from running on one side only.\n\nIf everything before a node failed or was skipped, the node **is skipped rather than run.** Carrying on after a failure hides which failure caused what.",
+        "table": [
+          [
+            "`wait`",
+            "Not its turn yet"
+          ],
+          [
+            "`busy`",
+            "Running (the circle spins)"
+          ],
+          [
+            "`done`",
+            "Finished (✓)"
+          ],
+          [
+            "`fail`",
+            "Failed (!) — the bar says why"
+          ],
+          [
+            "`skip`",
+            "Turned off, or skipped because what came before failed"
+          ]
+        ]
+      },
+      {
+        "h": "Calling the real thing is your job",
+        "md": "Without a `run` it **only pretends.** Getting the screen right first is the right order — the same screen then runs on an internal network and in tests.\n\n`run` takes one node and returns a result. Throw, and that node stands as failed while the rest is skipped.",
+        "lang": "ts",
+        "code": "const flow = gworks.flow(el, {\n  run: async (node, incoming) => {\n    if (node.kind === 'http') {\n      const r = await fetch(node.params.url, { method: node.params.method });\n      if (!r.ok) throw new Error(r.status + ' response');\n      return r.json();\n    }\n    if (node.kind === 'mail') return sendMail(node.params, incoming);\n    return incoming;\n  },\n  onChange: (f) => save(f),          // { nodes, edges } — store it as it is\n});"
+      },
+      {
+        "h": "The graph is tested with no screen",
+        "md": "What breaks a node editor is not the drawing, it is the **graph**. A cycle appears, a deleted node leaves a wire behind, the run order flips — none of it is visible.\n\nSo the calculation sits apart from the screen with **23 tests**. One caught a real bug: `reaches(n, n)` looks at the start node first, so **every node was reported as a cycle.**",
+        "lang": "ts",
+        "code": "import { canConnect, order, check, removeNode } from '@gworks/flow';\n\ncanConnect(flow, 'c', 'a');   // 'that would make a cycle'\norder(flow);                   // the order that waits for every incoming wire\nremoveNode(flow, 'b');         // the wires attached to it go too"
+      }
+    ]
+  },
+  {
+    "id": "chat",
+    "label": "Chat",
+    "group": "Work flow",
+    "title": "Chat",
+    "lead": "Ask and the answer streams in, carrying the sources it came from, and offers what to ask next.",
+    "separate": true,
+    "sections": [
+      {
+        "h": "Try it",
+        "md": "Press one of the examples below, or ask your own. The answer **streams in one piece at a time**. Turn off a `sources` chip and that source really does stop being passed.",
+        "code": "const answers = {\n  'Sales this month': '**March came to 124,000,000 KRW**, up 8.2% on last month.\\n\\n- Online 78,000,000 (63%)\\n- In store 46,000,000 (37%)\\n\\nThe best seller was `6-month pass`.',\n  'Stock': '**Four items** are below 20 units.\\n\\n1. Replacement filter — 12\\n2. Portable stand — 15\\n3. Carry case — 18\\n4. Charging adapter — 19\\n\\n> Filters usually take two weeks from order to arrival.',\n};\nconst chat = gworks.chat(el, {\n  title: 'Work assistant', subtitle: 'Answers from your tables and documents',\n  greeting: 'What can I help with?',\n  sources: [\n    { id: 's1', label: 'Sales table', hint: 'Jan–Mar 2026' },\n    { id: 's2', label: 'Stock table', hint: 'as of 07:00 yesterday' },\n    { id: 's3', label: 'Staff handbook', hint: '14-page PDF' },\n  ],\n  starters: [\n    { label: 'Sales this month', about: 'against last month', icon: '📈' },\n    { label: 'Stock', about: 'below 20 units', icon: '📦' },\n    { label: 'What is the leave policy?', about: 'from the handbook', icon: '📄' },\n  ],\n  ask: async function* (question, ctx) {\n    const hit = Object.keys(answers).find((k) => question.includes(k));\n    const text = hit ? answers[hit] : '**' + ctx.sources.map((s) => s.label).join(', ') + '** has nothing on that.';\n    for (const piece of text.match(/.{1,4}/gs)) {\n      await new Promise((r) => setTimeout(r, 16));\n      yield piece;\n    }\n    // stream an object instead of text and the sources and follow-ups come with it\n    yield { sources: ctx.sources.slice(0, 2), next: ['Compare with last month', 'Split by store'] };\n  },\n});\ntoolbar(el, {\n  'Push a notice': () => chat.say('Three new leads came in.', [{ label: 'Leads table' }]),\n  'New chat': () => chat.clear(),\n});",
+        "preview": "en-chat-0.webp",
+        "variants": {
+          "ts": "import { chat } from 'gworks';\n\nconst answers = {\n  'Sales this month': '**March came to 124,000,000 KRW**, up 8.2% on last month.\\n\\n- Online 78,000,000 (63%)\\n- In store 46,000,000 (37%)\\n\\nThe best seller was `6-month pass`.',\n  'Stock': '**Four items** are below 20 units.\\n\\n1. Replacement filter — 12\\n2. Portable stand — 15\\n3. Carry case — 18\\n4. Charging adapter — 19\\n\\n> Filters usually take two weeks from order to arrival.',\n};\n\nconst chat = chat(el, {\n  title: 'Work assistant', subtitle: 'Answers from your tables and documents',\n  greeting: 'What can I help with?',\n  sources: [\n    { id: 's1', label: 'Sales table', hint: 'Jan–Mar 2026' },\n    { id: 's2', label: 'Stock table', hint: 'as of 07:00 yesterday' },\n    { id: 's3', label: 'Staff handbook', hint: '14-page PDF' },\n  ],\n  starters: [\n    { label: 'Sales this month', about: 'against last month', icon: '📈' },\n    { label: 'Stock', about: 'below 20 units', icon: '📦' },\n    { label: 'What is the leave policy?', about: 'from the handbook', icon: '📄' },\n  ],\n  ask: async function* (question, ctx) {\n    const hit = Object.keys(answers).find((k) => question.includes(k));\n    const text = hit ? answers[hit] : '**' + ctx.sources.map((s) => s.label).join(', ') + '** has nothing on that.';\n    for (const piece of text.match(/.{1,4}/gs)) {\n      await new Promise((r) => setTimeout(r, 16));\n      yield piece;\n    }\n    // stream an object instead of text and the sources and follow-ups come with it\n    yield { sources: ctx.sources.slice(0, 2), next: ['Compare with last month', 'Split by store'] };\n  },\n});",
+          "react": "import { useEffect, useRef } from 'react';\nimport { chat } from 'gworks';\n\nconst answers = {\n  'Sales this month': '**March came to 124,000,000 KRW**, up 8.2% on last month.\\n\\n- Online 78,000,000 (63%)\\n- In store 46,000,000 (37%)\\n\\nThe best seller was `6-month pass`.',\n  'Stock': '**Four items** are below 20 units.\\n\\n1. Replacement filter — 12\\n2. Portable stand — 15\\n3. Carry case — 18\\n4. Charging adapter — 19\\n\\n> Filters usually take two weeks from order to arrival.',\n};\n\nconst options = {\n  title: 'Work assistant', subtitle: 'Answers from your tables and documents',\n  greeting: 'What can I help with?',\n  sources: [\n    { id: 's1', label: 'Sales table', hint: 'Jan–Mar 2026' },\n    { id: 's2', label: 'Stock table', hint: 'as of 07:00 yesterday' },\n    { id: 's3', label: 'Staff handbook', hint: '14-page PDF' },\n  ],\n  starters: [\n    { label: 'Sales this month', about: 'against last month', icon: '📈' },\n    { label: 'Stock', about: 'below 20 units', icon: '📦' },\n    { label: 'What is the leave policy?', about: 'from the handbook', icon: '📄' },\n  ],\n  ask: async function* (question, ctx) {\n    const hit = Object.keys(answers).find((k) => question.includes(k));\n    const text = hit ? answers[hit] : '**' + ctx.sources.map((s) => s.label).join(', ') + '** has nothing on that.';\n    for (const piece of text.match(/.{1,4}/gs)) {\n      await new Promise((r) => setTimeout(r, 16));\n      yield piece;\n    }\n    // stream an object instead of text and the sources and follow-ups come with it\n    yield { sources: ctx.sources.slice(0, 2), next: ['Compare with last month', 'Split by store'] };\n  },\n};\n\nexport default function Demo() {\n  const box = useRef(null);\n  useEffect(() => {\n    const chat = chat(box.current, options);\n    return () => chat.destroy?.();\n  }, []);\n  return <div ref={box} style={{ height: 560 }} />;\n}",
+          "vue": "import { onMounted, onBeforeUnmount, ref } from 'vue';\nimport { chat } from 'gworks';\n\nconst answers = {\n  'Sales this month': '**March came to 124,000,000 KRW**, up 8.2% on last month.\\n\\n- Online 78,000,000 (63%)\\n- In store 46,000,000 (37%)\\n\\nThe best seller was `6-month pass`.',\n  'Stock': '**Four items** are below 20 units.\\n\\n1. Replacement filter — 12\\n2. Portable stand — 15\\n3. Carry case — 18\\n4. Charging adapter — 19\\n\\n> Filters usually take two weeks from order to arrival.',\n};\n\nconst box = ref(null);\nlet chat;\nconst options = {\n  title: 'Work assistant', subtitle: 'Answers from your tables and documents',\n  greeting: 'What can I help with?',\n  sources: [\n    { id: 's1', label: 'Sales table', hint: 'Jan–Mar 2026' },\n    { id: 's2', label: 'Stock table', hint: 'as of 07:00 yesterday' },\n    { id: 's3', label: 'Staff handbook', hint: '14-page PDF' },\n  ],\n  starters: [\n    { label: 'Sales this month', about: 'against last month', icon: '📈' },\n    { label: 'Stock', about: 'below 20 units', icon: '📦' },\n    { label: 'What is the leave policy?', about: 'from the handbook', icon: '📄' },\n  ],\n  ask: async function* (question, ctx) {\n    const hit = Object.keys(answers).find((k) => question.includes(k));\n    const text = hit ? answers[hit] : '**' + ctx.sources.map((s) => s.label).join(', ') + '** has nothing on that.';\n    for (const piece of text.match(/.{1,4}/gs)) {\n      await new Promise((r) => setTimeout(r, 16));\n      yield piece;\n    }\n    // stream an object instead of text and the sources and follow-ups come with it\n    yield { sources: ctx.sources.slice(0, 2), next: ['Compare with last month', 'Split by store'] };\n  },\n};\n\nonMounted(() => { chat = chat(box.value, options); });\nonBeforeUnmount(() => chat?.destroy?.());\n\n// <template>\n//   <div ref=\"box\" :style=\"{ height: '560px' }\" />\n// </template>",
+          "svelte": "import { onMount } from 'svelte';\nimport { chat } from 'gworks';\n\nconst answers = {\n  'Sales this month': '**March came to 124,000,000 KRW**, up 8.2% on last month.\\n\\n- Online 78,000,000 (63%)\\n- In store 46,000,000 (37%)\\n\\nThe best seller was `6-month pass`.',\n  'Stock': '**Four items** are below 20 units.\\n\\n1. Replacement filter — 12\\n2. Portable stand — 15\\n3. Carry case — 18\\n4. Charging adapter — 19\\n\\n> Filters usually take two weeks from order to arrival.',\n};\n\nlet box;\nconst options = {\n  title: 'Work assistant', subtitle: 'Answers from your tables and documents',\n  greeting: 'What can I help with?',\n  sources: [\n    { id: 's1', label: 'Sales table', hint: 'Jan–Mar 2026' },\n    { id: 's2', label: 'Stock table', hint: 'as of 07:00 yesterday' },\n    { id: 's3', label: 'Staff handbook', hint: '14-page PDF' },\n  ],\n  starters: [\n    { label: 'Sales this month', about: 'against last month', icon: '📈' },\n    { label: 'Stock', about: 'below 20 units', icon: '📦' },\n    { label: 'What is the leave policy?', about: 'from the handbook', icon: '📄' },\n  ],\n  ask: async function* (question, ctx) {\n    const hit = Object.keys(answers).find((k) => question.includes(k));\n    const text = hit ? answers[hit] : '**' + ctx.sources.map((s) => s.label).join(', ') + '** has nothing on that.';\n    for (const piece of text.match(/.{1,4}/gs)) {\n      await new Promise((r) => setTimeout(r, 16));\n      yield piece;\n    }\n    // stream an object instead of text and the sources and follow-ups come with it\n    yield { sources: ctx.sources.slice(0, 2), next: ['Compare with last month', 'Split by store'] };\n  },\n};\n\nonMount(() => {\n  const chat = chat(box, options);\n  return () => chat.destroy?.();\n});\n\n// <div bind:this={box} style=\"height:560px\"></div>"
+        }
+      },
+      {
+        "h": "Four skins",
+        "md": "Same markup, **one different class**. Switch with the buttons above.\n\n`plain` runs the answer as prose and reads well when it is long, `bubble` is the short back-and-forth of a support window, `compact` puts the name first like a work channel, and `dark` is for night shifts. The brand colour changes with `accent` alone.",
+        "code": "let chat;\nconst skins = ['plain', 'bubble', 'compact', 'dark'];\nconst show = (skin) => {\n  chat?.destroy();\n  chat = gworks.chat(el, {\n    skin,\n    title: 'Work assistant', names: { me: 'Me', bot: 'Assistant' },\n    value: [\n      { id: 'm1', role: 'me', text: 'How many orders this week?', at: Date.now() - 90000 },\n      { id: 'm2', role: 'bot', at: Date.now() - 80000,\n        text: 'There were **128 orders** this week, 12 more than last week.',\n        sources: [{ label: 'Orders table' }], next: ['Split by store'] },\n    ],\n  });\n};\nshow('plain');\ntoolbar(el, Object.fromEntries(skins.map((s) => [s, () => show(s)])));",
+        "preview": "en-chat-1.webp",
+        "variants": {
+          "ts": "import { chat } from 'gworks';\n\nlet chat;\nconst skins = ['plain', 'bubble', 'compact', 'dark'];\nconst show = (skin) => {\n  chat?.destroy();\n  chat =\n\nconst grid = chat(el, {\n    skin,\n    title: 'Work assistant', names: { me: 'Me', bot: 'Assistant' },\n    value: [\n      { id: 'm1', role: 'me', text: 'How many orders this week?', at: Date.now() - 90000 },\n      { id: 'm2', role: 'bot', at: Date.now() - 80000,\n        text: 'There were **128 orders** this week, 12 more than last week.',\n        sources: [{ label: 'Orders table' }], next: ['Split by store'] },\n    ],\n  });\n\n};\nshow('plain');\ntoolbar(el, Object.fromEntries(skins.map((s) => [s, () => show(s)])));",
+          "react": "import { useEffect, useRef } from 'react';\nimport { chat } from 'gworks';\n\nlet chat;\nconst skins = ['plain', 'bubble', 'compact', 'dark'];\nconst show = (skin) => {\n  chat?.destroy();\n  chat =\n\nconst options = {\n    skin,\n    title: 'Work assistant', names: { me: 'Me', bot: 'Assistant' },\n    value: [\n      { id: 'm1', role: 'me', text: 'How many orders this week?', at: Date.now() - 90000 },\n      { id: 'm2', role: 'bot', at: Date.now() - 80000,\n        text: 'There were **128 orders** this week, 12 more than last week.',\n        sources: [{ label: 'Orders table' }], next: ['Split by store'] },\n    ],\n  };\n\nexport default function Demo() {\n  const box = useRef(null);\n  useEffect(() => {\n    const grid = chat(box.current, options);\n    return () => grid.destroy?.();\n  }, []);\n  return <div ref={box} style={{ height: 520 }} />;\n}\n\n};\nshow('plain');\ntoolbar(el, Object.fromEntries(skins.map((s) => [s, () => show(s)])));",
+          "vue": "import { onMounted, onBeforeUnmount, ref } from 'vue';\nimport { chat } from 'gworks';\n\nlet chat;\nconst skins = ['plain', 'bubble', 'compact', 'dark'];\nconst show = (skin) => {\n  chat?.destroy();\n  chat =\n\nconst box = ref(null);\nlet grid;\nconst options = {\n    skin,\n    title: 'Work assistant', names: { me: 'Me', bot: 'Assistant' },\n    value: [\n      { id: 'm1', role: 'me', text: 'How many orders this week?', at: Date.now() - 90000 },\n      { id: 'm2', role: 'bot', at: Date.now() - 80000,\n        text: 'There were **128 orders** this week, 12 more than last week.',\n        sources: [{ label: 'Orders table' }], next: ['Split by store'] },\n    ],\n  };\n\nonMounted(() => { grid = chat(box.value, options); });\nonBeforeUnmount(() => grid?.destroy?.());\n\n// <template>\n//   <div ref=\"box\" :style=\"{ height: '520px' }\" />\n// </template>\n\n};\nshow('plain');\ntoolbar(el, Object.fromEntries(skins.map((s) => [s, () => show(s)])));",
+          "svelte": "import { onMount } from 'svelte';\nimport { chat } from 'gworks';\n\nlet chat;\nconst skins = ['plain', 'bubble', 'compact', 'dark'];\nconst show = (skin) => {\n  chat?.destroy();\n  chat =\n\nlet box;\nconst options = {\n    skin,\n    title: 'Work assistant', names: { me: 'Me', bot: 'Assistant' },\n    value: [\n      { id: 'm1', role: 'me', text: 'How many orders this week?', at: Date.now() - 90000 },\n      { id: 'm2', role: 'bot', at: Date.now() - 80000,\n        text: 'There were **128 orders** this week, 12 more than last week.',\n        sources: [{ label: 'Orders table' }], next: ['Split by store'] },\n    ],\n  };\n\nonMount(() => {\n  const grid = chat(box, options);\n  return () => grid.destroy?.();\n});\n\n// <div bind:this={box} style=\"height:520px\"></div>\n\n};\nshow('plain');\ntoolbar(el, Object.fromEntries(skins.map((s) => [s, () => show(s)])));"
+        }
+      },
+      {
+        "h": "Incoming text is text somebody else wrote",
+        "md": "🔴 Put the text a model returns through `innerHTML` once and it is over. Here it is **split into pieces and drawn as nodes.**\n\nLinks open `http` and `https` only. An address starting with `javascript:` stays **plain text** instead of a link — shown to the reader rather than quietly dropped.\n\n⚠️ Mid-stream the closing backticks have not arrived. A half-finished code block is drawn **still open** — otherwise the screen is broken for as long as the answer takes."
+      },
+      {
+        "h": "What the answer came from",
+        "md": "The **sources** sit under the answer — table names, periods, page numbers. In business use the sources matter more than the answer, because when it is wrong you need to know where to fix it.\n\nTurn a source off with the chips below and it **really does leave** `ctx.sources` in `ask`. Greying it out on screen while still passing it is lying to the user."
+      },
+      {
+        "h": "Sources and follow-ups arrive with the answer",
+        "md": "`ask` can stream **objects**, not just text. Yield `{ text, sources, next }` and the answer gains source chips and follow-up buttons.\n\nSources are **added, not replaced** — they usually arrive one at a time mid-stream.",
+        "lang": "ts",
+        "code": "ask: async function* (question, ctx) {\n  for await (const piece of askTheModel(question)) yield piece;        // text\n  yield { sources: [{ label: 'Sales table', hint: 'Jan–Mar' }],     // sources\n          next: ['Compare with last month', 'Split by store'] };   // follow-ups\n}"
+      },
+      {
+        "h": "Wiring it up",
+        "lang": "ts",
+        "code": "const chat = gworks.chat(el, {\n  title: 'Work assistant',\n  sources: [{ id: 's1', label: 'Sales table', hint: 'Jan–Mar 2026' }],\n  ask: async function* (question, ctx) {\n    const r = await fetch('/api/ask', {\n      method: 'POST',\n      body: JSON.stringify({ q: question, sources: ctx.sources.map((s) => s.id) }),\n      signal: ctx.signal,          // the stop button arrives here\n    });\n    const reader = r.body.getReader();\n    const dec = new TextDecoder();\n    for (;;) {\n      const { value, done } = await reader.read();\n      if (done) break;\n      yield dec.decode(value, { stream: true });\n    }\n  },\n  onChange: (List) => save(List),\n});\nchat.ask('Sales this month');\nchat.say('A new lead came in.');"
+      },
+      {
+        "h": "While you wait",
+        "table": [
+          [
+            "Thinking",
+            "Three dots. Without them people assume **it is broken**"
+          ],
+          [
+            "Stop",
+            "The send button becomes stop. An `AbortSignal` reaches `ask`"
+          ],
+          [
+            "Following the bottom",
+            "Only when already near the bottom. Someone reading further up is never yanked down"
+          ],
+          [
+            "Failure",
+            "A red bar and a `retry` button. The question stays; only the answer is fetched again"
+          ],
+          [
+            "Korean composition",
+            "`Enter` does not send mid-composition — sending would cut the syllable in half"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "id": "calendar",
+    "label": "Calendar",
+    "group": "Schedule & board",
+    "title": "Calendar",
+    "lead": "Month, week and year, drag to move, continuous bars, recurrence and categories. On a phone it becomes dots and a day list.",
+    "separate": true,
+    "sections": [
+      {
+        "h": "Try it",
+        "md": "Press an empty cell to **add** an event, and **drag an event to another day**. **Anything longer than a day runs as one continuous bar.** The dialog sets `recurrence` and `category`, and the buttons above filter by category.\n\nThe dialog closes with `Esc` and saves with `⌘Enter`.",
+        "code": "const Today = new Date(); Today.setHours(0, 0, 0, 0);\nconst T = Today.getTime();\nconst H = 3600000, D = 86400000;\nconst cal = gworks.calendar(el, {\n  view: 'month',\n  categories: [\n    { id: 'meet', label: 'Meeting', color: '#4f46e5' },\n    { id: 'trip', label: 'Travel', color: '#d97706' },\n    { id: 'off', label: 'Leave', color: '#16a34a' },\n    { id: 'due', label: 'Due', color: '#db2777' },\n  ],\n  events: [\n    { id: 'e1', title: 'Weekly standup', start: T + 10 * H, end: T + 11 * H, category: 'meet', color: '#4f46e5',\n      repeat: { every: 'week', byWeekday: [1] } },\n    { id: 'e2', title: 'Design review', start: T + 14 * H, end: T + 15.5 * H, category: 'meet', color: '#4f46e5' },\n    { id: 'e3', title: 'Regional trip', start: T + 2 * D, end: T + 5 * D, allDay: true, category: 'trip', color: '#d97706' },\n    { id: 'e4', title: 'Summer leave', start: T + 9 * D, end: T + 14 * D, allDay: true, category: 'off', color: '#16a34a' },\n    { id: 'e5', title: 'Monthly report', start: T + 5 * D + 9 * H, end: T + 5 * D + 10 * H, category: 'due', color: '#db2777',\n      repeat: { every: 'month' } },\n    { id: 'e6', title: 'Maintenance', start: T - 2 * D + 16 * H, end: T - 2 * D + 17 * H, category: 'meet', color: '#4f46e5' },\n  ],\n  onChange: (all, ch) => log(el, ch.type + ' · ' + ch.event.title + ' · total ' + all.length + ''),\n});\ntoolbar(el, {\n  'm': () => cal.setView('month'), 'W': () => cal.setView('week'), 'Y': () => cal.setView('year'),\n  'Today': () => cal.goto(), 'Add event': () => cal.add(),\n});",
+        "preview": "en-calendar-0.webp",
+        "variants": {
+          "ts": "import { calendar } from 'gworks';\n\nconst Today = new Date(); Today.setHours(0, 0, 0, 0);\nconst T = Today.getTime();\nconst H = 3600000, D = 86400000;\n\nconst cal = calendar(el, {\n  view: 'month',\n  categories: [\n    { id: 'meet', label: 'Meeting', color: '#4f46e5' },\n    { id: 'trip', label: 'Travel', color: '#d97706' },\n    { id: 'off', label: 'Leave', color: '#16a34a' },\n    { id: 'due', label: 'Due', color: '#db2777' },\n  ],\n  events: [\n    { id: 'e1', title: 'Weekly standup', start: T + 10 * H, end: T + 11 * H, category: 'meet', color: '#4f46e5',\n      repeat: { every: 'week', byWeekday: [1] } },\n    { id: 'e2', title: 'Design review', start: T + 14 * H, end: T + 15.5 * H, category: 'meet', color: '#4f46e5' },\n    { id: 'e3', title: 'Regional trip', start: T + 2 * D, end: T + 5 * D, allDay: true, category: 'trip', color: '#d97706' },\n    { id: 'e4', title: 'Summer leave', start: T + 9 * D, end: T + 14 * D, allDay: true, category: 'off', color: '#16a34a' },\n    { id: 'e5', title: 'Monthly report', start: T + 5 * D + 9 * H, end: T + 5 * D + 10 * H, category: 'due', color: '#db2777',\n      repeat: { every: 'month' } },\n    { id: 'e6', title: 'Maintenance', start: T - 2 * D + 16 * H, end: T - 2 * D + 17 * H, category: 'meet', color: '#4f46e5' },\n  ],\n});",
+          "react": "import { useEffect, useRef } from 'react';\nimport { calendar } from 'gworks';\n\nconst Today = new Date(); Today.setHours(0, 0, 0, 0);\nconst T = Today.getTime();\nconst H = 3600000, D = 86400000;\n\nconst options = {\n  view: 'month',\n  categories: [\n    { id: 'meet', label: 'Meeting', color: '#4f46e5' },\n    { id: 'trip', label: 'Travel', color: '#d97706' },\n    { id: 'off', label: 'Leave', color: '#16a34a' },\n    { id: 'due', label: 'Due', color: '#db2777' },\n  ],\n  events: [\n    { id: 'e1', title: 'Weekly standup', start: T + 10 * H, end: T + 11 * H, category: 'meet', color: '#4f46e5',\n      repeat: { every: 'week', byWeekday: [1] } },\n    { id: 'e2', title: 'Design review', start: T + 14 * H, end: T + 15.5 * H, category: 'meet', color: '#4f46e5' },\n    { id: 'e3', title: 'Regional trip', start: T + 2 * D, end: T + 5 * D, allDay: true, category: 'trip', color: '#d97706' },\n    { id: 'e4', title: 'Summer leave', start: T + 9 * D, end: T + 14 * D, allDay: true, category: 'off', color: '#16a34a' },\n    { id: 'e5', title: 'Monthly report', start: T + 5 * D + 9 * H, end: T + 5 * D + 10 * H, category: 'due', color: '#db2777',\n      repeat: { every: 'month' } },\n    { id: 'e6', title: 'Maintenance', start: T - 2 * D + 16 * H, end: T - 2 * D + 17 * H, category: 'meet', color: '#4f46e5' },\n  ],\n};\n\nexport default function Demo() {\n  const box = useRef(null);\n  useEffect(() => {\n    const cal = calendar(box.current, options);\n    return () => cal.destroy?.();\n  }, []);\n  return <div ref={box} style={{ height: 620 }} />;\n}",
+          "vue": "import { onMounted, onBeforeUnmount, ref } from 'vue';\nimport { calendar } from 'gworks';\n\nconst Today = new Date(); Today.setHours(0, 0, 0, 0);\nconst T = Today.getTime();\nconst H = 3600000, D = 86400000;\n\nconst box = ref(null);\nlet cal;\nconst options = {\n  view: 'month',\n  categories: [\n    { id: 'meet', label: 'Meeting', color: '#4f46e5' },\n    { id: 'trip', label: 'Travel', color: '#d97706' },\n    { id: 'off', label: 'Leave', color: '#16a34a' },\n    { id: 'due', label: 'Due', color: '#db2777' },\n  ],\n  events: [\n    { id: 'e1', title: 'Weekly standup', start: T + 10 * H, end: T + 11 * H, category: 'meet', color: '#4f46e5',\n      repeat: { every: 'week', byWeekday: [1] } },\n    { id: 'e2', title: 'Design review', start: T + 14 * H, end: T + 15.5 * H, category: 'meet', color: '#4f46e5' },\n    { id: 'e3', title: 'Regional trip', start: T + 2 * D, end: T + 5 * D, allDay: true, category: 'trip', color: '#d97706' },\n    { id: 'e4', title: 'Summer leave', start: T + 9 * D, end: T + 14 * D, allDay: true, category: 'off', color: '#16a34a' },\n    { id: 'e5', title: 'Monthly report', start: T + 5 * D + 9 * H, end: T + 5 * D + 10 * H, category: 'due', color: '#db2777',\n      repeat: { every: 'month' } },\n    { id: 'e6', title: 'Maintenance', start: T - 2 * D + 16 * H, end: T - 2 * D + 17 * H, category: 'meet', color: '#4f46e5' },\n  ],\n};\n\nonMounted(() => { cal = calendar(box.value, options); });\nonBeforeUnmount(() => cal?.destroy?.());\n\n// <template>\n//   <div ref=\"box\" :style=\"{ height: '620px' }\" />\n// </template>",
+          "svelte": "import { onMount } from 'svelte';\nimport { calendar } from 'gworks';\n\nconst Today = new Date(); Today.setHours(0, 0, 0, 0);\nconst T = Today.getTime();\nconst H = 3600000, D = 86400000;\n\nlet box;\nconst options = {\n  view: 'month',\n  categories: [\n    { id: 'meet', label: 'Meeting', color: '#4f46e5' },\n    { id: 'trip', label: 'Travel', color: '#d97706' },\n    { id: 'off', label: 'Leave', color: '#16a34a' },\n    { id: 'due', label: 'Due', color: '#db2777' },\n  ],\n  events: [\n    { id: 'e1', title: 'Weekly standup', start: T + 10 * H, end: T + 11 * H, category: 'meet', color: '#4f46e5',\n      repeat: { every: 'week', byWeekday: [1] } },\n    { id: 'e2', title: 'Design review', start: T + 14 * H, end: T + 15.5 * H, category: 'meet', color: '#4f46e5' },\n    { id: 'e3', title: 'Regional trip', start: T + 2 * D, end: T + 5 * D, allDay: true, category: 'trip', color: '#d97706' },\n    { id: 'e4', title: 'Summer leave', start: T + 9 * D, end: T + 14 * D, allDay: true, category: 'off', color: '#16a34a' },\n    { id: 'e5', title: 'Monthly report', start: T + 5 * D + 9 * H, end: T + 5 * D + 10 * H, category: 'due', color: '#db2777',\n      repeat: { every: 'month' } },\n    { id: 'e6', title: 'Maintenance', start: T - 2 * D + 16 * H, end: T - 2 * D + 17 * H, category: 'meet', color: '#4f46e5' },\n  ],\n};\n\nonMount(() => {\n  const cal = calendar(box, options);\n  return () => cal.destroy?.();\n});\n\n// <div bind:this={box} style=\"height:620px\"></div>"
+        }
+      },
+      {
+        "h": "Multi-day events are one bar",
+        "md": "🔴 Draw a two-day event separately in each cell and it **reads as two events.** So a week is one row and the bars lie on top of it — they have to cross cells.\n\nWhere it runs past the week the corner is squared off to say **it keeps going**. Overlapping bars drop to the next lane, and when the lanes run out the cell says `+n more` so **you know something is hidden** — disappearing silently reads as deleted."
+      },
+      {
+        "h": "Drag to move",
+        "md": "In the month view **one cell is a day and one row is a week** — drag right for the next day, down for the next week. In the week view the vertical axis is time, so it **snaps to 30 minutes**, and grabbing the **bottom edge** changes the length (in 15-minute steps).\n\n🔴 Letting go after a drag **must not open the dialog.** A press and a drag start as the same gesture, so once it has moved a few pixels the press that follows is swallowed.\n\n🔴 Dragging one occurrence of a recurrence moves **only that day**. Touching the rule would shift a whole year.\n\n⚠️ The resize handle sits **inside** the bar — without stopping the gesture, moving and resizing both fire and the start time shifts too (measured)."
+      },
+      {
+        "h": "Recurrence",
+        "md": "Daily, weekly, every two weeks, monthly, yearly. Weekly can pick **several weekdays**, and it ends on `never · a date · a count`.\n\nWhat gets stored is **one rule**. The screen expands it only as far as it shows.\n\n🔴 Editing one occurrence always asks **this one or the whole series**. Change the series silently and one slip rewrites a year. Choosing `this event` drops that day from the rule (`exdates`) and leaves one standalone event.",
+        "lang": "ts",
+        "code": "{ id: 'e1', title: 'Weekly standup',\n  start: monday10, end: monday11,\n  repeat: { every: 'week', byWeekday: [1, 3], until: yearEnd } }\n\n// daily · fortnightly · month end · yearly\n{ every: 'day' }\n{ every: 'week', interval: 2 }\n{ every: 'month' }                 // Jan 31 → Feb 28 (no drift)\n{ every: 'year', count: 5 }"
+      },
+      {
+        "h": "Categories",
+        "md": "Pass `categories` and a filter appears above with a picker in the dialog. **Pick a category and the colour follows** — let people pick colours one by one and within a week the board is a rainbow.\n\nA category switched off in the filter only leaves the screen; **nothing is deleted.**",
+        "lang": "ts",
+        "code": "categories: [\n  { id: 'meet', label: 'Meeting', color: '#4f46e5' },\n  { id: 'off',  label: 'Leave', color: '#16a34a' },\n]"
+      },
+      {
+        "h": "Three views",
+        "table": [
+          [
+            "Month",
+            "The whole picture. Chips per day, `+n more` when they overflow"
+          ],
+          [
+            "Week",
+            "Getting times right. Overlapping events split into columns; all-day sits on its own row"
+          ],
+          [
+            "Year",
+            "When you were busy. Busier days are darker; click one to open that month"
+          ]
+        ]
+      },
+      {
+        "h": "A touch screen gets a different drawing",
+        "md": "🔴 Draw chips in a narrow month view and **not one character is legible.** So chips become **dots**, and the selected day opens as a list underneath. Every calendar app does this for a reason.\n\nThe year view folds from four columns to two, and the week view scrolls sideways."
+      },
+      {
+        "h": "Adding an event",
+        "md": "Clicking an empty cell opens the dialog at that time. In the week view the height you click is the time, and it **snaps to 30 minutes.**\n\nThere are three ways out — the buttons, clicking outside, and `Esc`. With only one, somebody on a touch screen always ends up trapped.\n\n⚠️ An end before the start is **not silently flipped.** It is kept as typed but given a minimum length (30 minutes, or a day when all-day) — fix it quietly and they only find out after saving."
+      },
+      {
+        "h": "Date arithmetic is invisible",
+        "md": "Calendar bugs rarely show up on screen. So the date maths is split out as pure functions with **25 tests**.",
+        "table": [
+          [
+            "`31 Jan + 1 month`",
+            "Added naively it lands on **3 March** (February has no 31st) → 28 February"
+          ],
+          [
+            "Rows in a month",
+            "Always six weeks leaves an empty row in a five-week month and the view jumps month to month"
+          ],
+          [
+            "Multi-day events",
+            "Check only single days and they **vanish in the middle**"
+          ],
+          [
+            "`toISOString`",
+            "It is UTC, so before 9am it writes **the previous day** → not used"
+          ],
+          [
+            "A day as 86400000ms",
+            "Shifts by an hour where daylight saving exists → the date field is incremented instead"
+          ],
+          [
+            "A recurrence with no end",
+            "Without a cap it **runs forever**. Drawing one screen locks the tab"
+          ],
+          [
+            "Daily since six years ago",
+            "Counting from the start hits the cap and **this month shows nothing** → skip ahead to just before the visible window"
+          ]
+        ]
+      },
+      {
+        "h": "API",
+        "lang": "ts",
+        "code": "const cal = gworks.calendar(el, {\n  events, view: 'month', weekStart: 0,   // 0 = Sunday\n  categories: [{ id: 'meet', label: 'Meeting', color: '#4f46e5' }],\n  dayStart: 7, dayEnd: 22,               // hours shown in the week view\n  editor: true,                          // the built-in dialog (off = onSelect only)\n  onChange: (all, { type, event }) => save(all),\n  onEventClick: (e) => openDetails(e),\n});\ncal.setEvents(reloadedEvents);\ncal.getEvents();\ncal.setView('week');\ncal.goto(new Date(2026, 11, 25));\ncal.add({ start, end });"
+      }
+    ]
+  },
+  {
+    "id": "gantt",
+    "label": "Gantt and timeline",
+    "group": "Schedule & board",
+    "title": "Gantt and timeline",
+    "lead": "Rows down, time across. Nothing outside the viewport exists in the DOM, so ten thousand tasks still scroll.",
+    "separate": true,
+    "sections": [
+      {
+        "h": "Try it",
+        "md": "**Drag a bar** to move it, or grab an end to stretch it. It snaps to whole days. Switch the scale (day, week, month, quarter) with the buttons above and **the spot you were looking at stays put**.",
+        "code": "const DAY = 86400000;\nconst Today = new Date(); Today.setHours(0, 0, 0, 0);\nconst T = Today.getTime();\nconst Team = [\n  ['Product', 'A. Park'], ['Design', 'J. Lee'], ['Frontend', 'H. Kim'],\n  ['Backend', 'Minwoo Jung'], ['QA', 'Soyoung Han'], ['Release', 'Sejin Oh'],\n];\nconst rows = Team.map((t, i) => ({ id: 'r' + i, label: t[0], sub: t[1] }));\nconst work = [\n  ['Requirements', 0, 5], ['Wireframes', 3, 9], ['Visual design', 6, 13],\n  ['Components', 10, 22], ['API design', 8, 16], ['Server work', 14, 28],\n  ['Integration test', 26, 34], ['Regression test', 30, 37], ['Staging', 35, 39], ['Production release', 38, 41],\n];\nconst tasks = work.map((t, i) => ({\n  id: 't' + i, rowId: 'r' + (i % 6), label: t[0],\n  start: T + (t[1] - 6) * DAY, end: T + (t[2] - 6) * DAY,\n  progress: Math.min(1, Math.max(0, (0 - (t[1] - 6)) / (t[2] - t[1]))),\n  deps: i > 0 ? ['t' + (i - 1)] : [],\n}));\nconst gantt = gworks.gantt(el, {\n  rows, tasks, scale: 'day',\n  onChange: (t) => log(el, t.label + ' → ' + new Date(t.start).toLocaleDateString()),\n});\ntoolbar(el, {\n  'tasks': () => gantt.setScale('day'), 'W': () => gantt.setScale('week'),\n  'm': () => gantt.setScale('month'), 'Quarter': () => gantt.setScale('quarter'),\n  'Today': () => gantt.scrollTo(),\n});",
+        "preview": "en-gantt-0.webp",
+        "variants": {
+          "ts": "import { gantt } from 'gworks';\n\nconst DAY = 86400000;\nconst Today = new Date(); Today.setHours(0, 0, 0, 0);\nconst T = Today.getTime();\nconst Team = [\n  ['Product', 'A. Park'], ['Design', 'J. Lee'], ['Frontend', 'H. Kim'],\n  ['Backend', 'Minwoo Jung'], ['QA', 'Soyoung Han'], ['Release', 'Sejin Oh'],\n];\nconst rows = Team.map((t, i) => ({ id: 'r' + i, label: t[0], sub: t[1] }));\nconst work = [\n  ['Requirements', 0, 5], ['Wireframes', 3, 9], ['Visual design', 6, 13],\n  ['Components', 10, 22], ['API design', 8, 16], ['Server work', 14, 28],\n  ['Integration test', 26, 34], ['Regression test', 30, 37], ['Staging', 35, 39], ['Production release', 38, 41],\n];\nconst tasks = work.map((t, i) => ({\n  id: 't' + i, rowId: 'r' + (i % 6), label: t[0],\n  start: T + (t[1] - 6) * DAY, end: T + (t[2] - 6) * DAY,\n  progress: Math.min(1, Math.max(0, (0 - (t[1] - 6)) / (t[2] - t[1]))),\n  deps: i > 0 ? ['t' + (i - 1)] : [],\n}));\n\nconst gantt = gantt(el, {\n  rows, tasks, scale: 'day',\n});",
+          "react": "import { useEffect, useRef } from 'react';\nimport { gantt } from 'gworks';\n\nconst DAY = 86400000;\nconst Today = new Date(); Today.setHours(0, 0, 0, 0);\nconst T = Today.getTime();\nconst Team = [\n  ['Product', 'A. Park'], ['Design', 'J. Lee'], ['Frontend', 'H. Kim'],\n  ['Backend', 'Minwoo Jung'], ['QA', 'Soyoung Han'], ['Release', 'Sejin Oh'],\n];\nconst rows = Team.map((t, i) => ({ id: 'r' + i, label: t[0], sub: t[1] }));\nconst work = [\n  ['Requirements', 0, 5], ['Wireframes', 3, 9], ['Visual design', 6, 13],\n  ['Components', 10, 22], ['API design', 8, 16], ['Server work', 14, 28],\n  ['Integration test', 26, 34], ['Regression test', 30, 37], ['Staging', 35, 39], ['Production release', 38, 41],\n];\nconst tasks = work.map((t, i) => ({\n  id: 't' + i, rowId: 'r' + (i % 6), label: t[0],\n  start: T + (t[1] - 6) * DAY, end: T + (t[2] - 6) * DAY,\n  progress: Math.min(1, Math.max(0, (0 - (t[1] - 6)) / (t[2] - t[1]))),\n  deps: i > 0 ? ['t' + (i - 1)] : [],\n}));\n\nconst options = {\n  rows, tasks, scale: 'day',\n};\n\nexport default function Demo() {\n  const box = useRef(null);\n  useEffect(() => {\n    const gantt = gantt(box.current, options);\n    return () => gantt.destroy?.();\n  }, []);\n  return <div ref={box} style={{ height: 470 }} />;\n}",
+          "vue": "import { onMounted, onBeforeUnmount, ref } from 'vue';\nimport { gantt } from 'gworks';\n\nconst DAY = 86400000;\nconst Today = new Date(); Today.setHours(0, 0, 0, 0);\nconst T = Today.getTime();\nconst Team = [\n  ['Product', 'A. Park'], ['Design', 'J. Lee'], ['Frontend', 'H. Kim'],\n  ['Backend', 'Minwoo Jung'], ['QA', 'Soyoung Han'], ['Release', 'Sejin Oh'],\n];\nconst rows = Team.map((t, i) => ({ id: 'r' + i, label: t[0], sub: t[1] }));\nconst work = [\n  ['Requirements', 0, 5], ['Wireframes', 3, 9], ['Visual design', 6, 13],\n  ['Components', 10, 22], ['API design', 8, 16], ['Server work', 14, 28],\n  ['Integration test', 26, 34], ['Regression test', 30, 37], ['Staging', 35, 39], ['Production release', 38, 41],\n];\nconst tasks = work.map((t, i) => ({\n  id: 't' + i, rowId: 'r' + (i % 6), label: t[0],\n  start: T + (t[1] - 6) * DAY, end: T + (t[2] - 6) * DAY,\n  progress: Math.min(1, Math.max(0, (0 - (t[1] - 6)) / (t[2] - t[1]))),\n  deps: i > 0 ? ['t' + (i - 1)] : [],\n}));\n\nconst box = ref(null);\nlet gantt;\nconst options = {\n  rows, tasks, scale: 'day',\n};\n\nonMounted(() => { gantt = gantt(box.value, options); });\nonBeforeUnmount(() => gantt?.destroy?.());\n\n// <template>\n//   <div ref=\"box\" :style=\"{ height: '470px' }\" />\n// </template>",
+          "svelte": "import { onMount } from 'svelte';\nimport { gantt } from 'gworks';\n\nconst DAY = 86400000;\nconst Today = new Date(); Today.setHours(0, 0, 0, 0);\nconst T = Today.getTime();\nconst Team = [\n  ['Product', 'A. Park'], ['Design', 'J. Lee'], ['Frontend', 'H. Kim'],\n  ['Backend', 'Minwoo Jung'], ['QA', 'Soyoung Han'], ['Release', 'Sejin Oh'],\n];\nconst rows = Team.map((t, i) => ({ id: 'r' + i, label: t[0], sub: t[1] }));\nconst work = [\n  ['Requirements', 0, 5], ['Wireframes', 3, 9], ['Visual design', 6, 13],\n  ['Components', 10, 22], ['API design', 8, 16], ['Server work', 14, 28],\n  ['Integration test', 26, 34], ['Regression test', 30, 37], ['Staging', 35, 39], ['Production release', 38, 41],\n];\nconst tasks = work.map((t, i) => ({\n  id: 't' + i, rowId: 'r' + (i % 6), label: t[0],\n  start: T + (t[1] - 6) * DAY, end: T + (t[2] - 6) * DAY,\n  progress: Math.min(1, Math.max(0, (0 - (t[1] - 6)) / (t[2] - t[1]))),\n  deps: i > 0 ? ['t' + (i - 1)] : [],\n}));\n\nlet box;\nconst options = {\n  rows, tasks, scale: 'day',\n};\n\nonMount(() => {\n  const gantt = gantt(box, options);\n  return () => gantt.destroy?.();\n});\n\n// <div bind:this={box} style=\"height:470px\"></div>"
+        }
+      },
+      {
+        "h": "Ten thousand tasks",
+        "md": "Six hundred rows carrying ten thousand tasks. **Only the bars on screen are built**, so scrolling is unaffected — try it below.",
+        "code": "const DAY = 86400000;\nconst T = Date.now() - 30 * DAY;\nconst rows = Array.from({ length: 600 }, (_, i) => ({ id: 'r' + i, label: 'Machine ' + (i + 1), sub: 'Line ' + (i % 12 + 1) }));\nconst tasks = Array.from({ length: 10000 }, (_, i) => {\n  const s = T + ((i * 37) % 220) * DAY;\n  return { id: 't' + i, rowId: 'r' + (i % 600), label: 'Job ' + i, start: s, end: s + (1 + (i % 9)) * DAY };\n});\nconst gantt = gworks.gantt(el, { rows, tasks, scale: 'week', rowHeight: 30 });\nlog(el, 'rows ' + rows.length + ' · tasks ' + tasks.length + ' · bars drawn now ' + el.querySelectorAll('.ggt-bar').length + '');",
+        "preview": "en-gantt-1.webp",
+        "variants": {
+          "ts": "import { gantt } from 'gworks';\n\nconst DAY = 86400000;\nconst T = Date.now() - 30 * DAY;\nconst rows = Array.from({ length: 600 }, (_, i) => ({ id: 'r' + i, label: 'Machine ' + (i + 1), sub: 'Line ' + (i % 12 + 1) }));\nconst tasks = Array.from({ length: 10000 }, (_, i) => {\n  const s = T + ((i * 37) % 220) * DAY;\n  return { id: 't' + i, rowId: 'r' + (i % 600), label: 'Job ' + i, start: s, end: s + (1 + (i % 9)) * DAY };\n});\n\nconst gantt = gantt(el, { rows, tasks, scale: 'week', rowHeight: 30 });",
+          "react": "import { useEffect, useRef } from 'react';\nimport { gantt } from 'gworks';\n\nconst DAY = 86400000;\nconst T = Date.now() - 30 * DAY;\nconst rows = Array.from({ length: 600 }, (_, i) => ({ id: 'r' + i, label: 'Machine ' + (i + 1), sub: 'Line ' + (i % 12 + 1) }));\nconst tasks = Array.from({ length: 10000 }, (_, i) => {\n  const s = T + ((i * 37) % 220) * DAY;\n  return { id: 't' + i, rowId: 'r' + (i % 600), label: 'Job ' + i, start: s, end: s + (1 + (i % 9)) * DAY };\n});\n\nconst options = { rows, tasks, scale: 'week', rowHeight: 30 };\n\nexport default function Demo() {\n  const box = useRef(null);\n  useEffect(() => {\n    const gantt = gantt(box.current, options);\n    return () => gantt.destroy?.();\n  }, []);\n  return <div ref={box} style={{ height: 430 }} />;\n}",
+          "vue": "import { onMounted, onBeforeUnmount, ref } from 'vue';\nimport { gantt } from 'gworks';\n\nconst DAY = 86400000;\nconst T = Date.now() - 30 * DAY;\nconst rows = Array.from({ length: 600 }, (_, i) => ({ id: 'r' + i, label: 'Machine ' + (i + 1), sub: 'Line ' + (i % 12 + 1) }));\nconst tasks = Array.from({ length: 10000 }, (_, i) => {\n  const s = T + ((i * 37) % 220) * DAY;\n  return { id: 't' + i, rowId: 'r' + (i % 600), label: 'Job ' + i, start: s, end: s + (1 + (i % 9)) * DAY };\n});\n\nconst box = ref(null);\nlet gantt;\nconst options = { rows, tasks, scale: 'week', rowHeight: 30 };\n\nonMounted(() => { gantt = gantt(box.value, options); });\nonBeforeUnmount(() => gantt?.destroy?.());\n\n// <template>\n//   <div ref=\"box\" :style=\"{ height: '430px' }\" />\n// </template>",
+          "svelte": "import { onMount } from 'svelte';\nimport { gantt } from 'gworks';\n\nconst DAY = 86400000;\nconst T = Date.now() - 30 * DAY;\nconst rows = Array.from({ length: 600 }, (_, i) => ({ id: 'r' + i, label: 'Machine ' + (i + 1), sub: 'Line ' + (i % 12 + 1) }));\nconst tasks = Array.from({ length: 10000 }, (_, i) => {\n  const s = T + ((i * 37) % 220) * DAY;\n  return { id: 't' + i, rowId: 'r' + (i % 600), label: 'Job ' + i, start: s, end: s + (1 + (i % 9)) * DAY };\n});\n\nlet box;\nconst options = { rows, tasks, scale: 'week', rowHeight: 30 };\n\nonMount(() => {\n  const gantt = gantt(box, options);\n  return () => gantt.destroy?.();\n});\n\n// <div bind:this={box} style=\"height:430px\"></div>"
+        }
+      },
+      {
+        "h": "Why it stays light",
+        "md": "Open-source Gantt charts break in the same place every time: every bar is built and then hidden with CSS. Past a thousand tasks the scroll stutters; at ten thousand the browser stops.\n\nHere both axes are cut — only the rows in view, and only **the bars that overlap the visible time window**. Nodes go into a pool and are reused: build and throw away hundreds on every scroll and the garbage collector eats the frame."
+      },
+      {
+        "h": "What's in it",
+        "table": [
+          [
+            "Scales",
+            "Day, week, month, quarter — switching keeps your place"
+          ],
+          [
+            "Dragging",
+            "Move and stretch; snaps to whole days (or weeks, months)"
+          ],
+          [
+            "Dependencies",
+            "Link with `deps` and an arrow is drawn (only when both ends are visible)"
+          ],
+          [
+            "Progress",
+            "`progress: 0–1` — shown as the filled part of the bar"
+          ],
+          [
+            "Today line and weekends",
+            "Weekends are shaded on the day scale"
+          ],
+          [
+            "`locked`",
+            "Pins that one bar"
+          ]
+        ]
+      },
+      {
+        "h": "It has to be refusable",
+        "md": "Return `false` from `onChange` and **the bar goes back where it was.** Without that, a screen with holidays or resource clashes — anywhere \"not there\" is a real answer — cannot be built at all.",
+        "lang": "ts",
+        "code": "gworks.gantt(el, {\n  rows, tasks,\n  onChange: (t, before) => {\n    if (isHoliday(t.start)) return false;   // put it back\n    save(t);\n  },\n});"
+      },
+      {
+        "h": "Wiring it up",
+        "lang": "html",
+        "code": "<script src=\"./timeline.umd.js\"></script>\n<div id=\"g\" style=\"height:460px\"></div>\n<script>\n  gworks.gantt('#g', { rows, tasks, scale: 'day' });\n</script>"
+      }
+    ]
+  },
+  {
+    "id": "kanban",
+    "label": "Kanban board",
+    "group": "Schedule & board",
+    "title": "Kanban board",
+    "lead": "Cards stack up in columns and move by dragging. Hundreds in one column and still only the visible cards are built.",
+    "separate": true,
+    "sections": [
+      {
+        "h": "Try it",
+        "md": "**Drag a card** to another column. A line shows where it will land before you let go. The In-progress column has a WIP limit — go over it and the count turns red.",
+        "code": "const owners = ['A. Park', 'J. Lee', 'H. Kim', 'Minwoo Jung', 'Soyoung Han'];\nconst tasks = ['Payment error', 'Signup redesign', 'Notification copy', 'Search speed', 'Settlement report',\n  'Mobile layout', 'Coupon rules', 'Shipping status', 'Member tiers', 'Log collection',\n  'Image optimisation', 'Terms update', 'Cart bug', 'Review sorting', 'Stock alerts'];\nconst columns = [\n  { id: 'todo', label: 'To do', color: '#9ca3af' },\n  { id: 'doing', label: 'In progress', color: '#4f46e5', limit: 4 },\n  { id: 'review', label: 'Review', color: '#d97706' },\n  { id: 'done', label: 'Done', color: '#16a34a' },\n];\nconst cards = tasks.map((t, i) => ({\n  id: 'c' + i, columnId: columns[i % 4].id, title: t,\n  sub: owners[i % 5] + ' · ' + (i % 5 + 1) + 'd left',\n  badge: owners[i % 5].slice(0, 1),\n  tags: [['bug', 'improve', 'docs'][i % 3]],\n}));\nconst board = gworks.kanban(el, {\n  columns, cards,\n  onMove: (c, to) => log(el, c.title + ' → ' + columns.find(x => x.id === to.columnId).label),\n});",
+        "preview": "en-kanban-0.webp",
+        "variants": {
+          "ts": "import { kanban } from 'gworks';\n\nconst owners = ['A. Park', 'J. Lee', 'H. Kim', 'Minwoo Jung', 'Soyoung Han'];\nconst tasks = ['Payment error', 'Signup redesign', 'Notification copy', 'Search speed', 'Settlement report',\n  'Mobile layout', 'Coupon rules', 'Shipping status', 'Member tiers', 'Log collection',\n  'Image optimisation', 'Terms update', 'Cart bug', 'Review sorting', 'Stock alerts'];\nconst columns = [\n  { id: 'todo', label: 'To do', color: '#9ca3af' },\n  { id: 'doing', label: 'In progress', color: '#4f46e5', limit: 4 },\n  { id: 'review', label: 'Review', color: '#d97706' },\n  { id: 'done', label: 'Done', color: '#16a34a' },\n];\nconst cards = tasks.map((t, i) => ({\n  id: 'c' + i, columnId: columns[i % 4].id, title: t,\n  sub: owners[i % 5] + ' · ' + (i % 5 + 1) + 'd left',\n  badge: owners[i % 5].slice(0, 1),\n  tags: [['bug', 'improve', 'docs'][i % 3]],\n}));\n\nconst board = kanban(el, {\n  columns, cards,\n});",
+          "react": "import { useEffect, useRef } from 'react';\nimport { kanban } from 'gworks';\n\nconst owners = ['A. Park', 'J. Lee', 'H. Kim', 'Minwoo Jung', 'Soyoung Han'];\nconst tasks = ['Payment error', 'Signup redesign', 'Notification copy', 'Search speed', 'Settlement report',\n  'Mobile layout', 'Coupon rules', 'Shipping status', 'Member tiers', 'Log collection',\n  'Image optimisation', 'Terms update', 'Cart bug', 'Review sorting', 'Stock alerts'];\nconst columns = [\n  { id: 'todo', label: 'To do', color: '#9ca3af' },\n  { id: 'doing', label: 'In progress', color: '#4f46e5', limit: 4 },\n  { id: 'review', label: 'Review', color: '#d97706' },\n  { id: 'done', label: 'Done', color: '#16a34a' },\n];\nconst cards = tasks.map((t, i) => ({\n  id: 'c' + i, columnId: columns[i % 4].id, title: t,\n  sub: owners[i % 5] + ' · ' + (i % 5 + 1) + 'd left',\n  badge: owners[i % 5].slice(0, 1),\n  tags: [['bug', 'improve', 'docs'][i % 3]],\n}));\n\nconst options = {\n  columns, cards,\n};\n\nexport default function Demo() {\n  const box = useRef(null);\n  useEffect(() => {\n    const board = kanban(box.current, options);\n    return () => board.destroy?.();\n  }, []);\n  return <div ref={box} style={{ height: 470 }} />;\n}",
+          "vue": "import { onMounted, onBeforeUnmount, ref } from 'vue';\nimport { kanban } from 'gworks';\n\nconst owners = ['A. Park', 'J. Lee', 'H. Kim', 'Minwoo Jung', 'Soyoung Han'];\nconst tasks = ['Payment error', 'Signup redesign', 'Notification copy', 'Search speed', 'Settlement report',\n  'Mobile layout', 'Coupon rules', 'Shipping status', 'Member tiers', 'Log collection',\n  'Image optimisation', 'Terms update', 'Cart bug', 'Review sorting', 'Stock alerts'];\nconst columns = [\n  { id: 'todo', label: 'To do', color: '#9ca3af' },\n  { id: 'doing', label: 'In progress', color: '#4f46e5', limit: 4 },\n  { id: 'review', label: 'Review', color: '#d97706' },\n  { id: 'done', label: 'Done', color: '#16a34a' },\n];\nconst cards = tasks.map((t, i) => ({\n  id: 'c' + i, columnId: columns[i % 4].id, title: t,\n  sub: owners[i % 5] + ' · ' + (i % 5 + 1) + 'd left',\n  badge: owners[i % 5].slice(0, 1),\n  tags: [['bug', 'improve', 'docs'][i % 3]],\n}));\n\nconst box = ref(null);\nlet board;\nconst options = {\n  columns, cards,\n};\n\nonMounted(() => { board = kanban(box.value, options); });\nonBeforeUnmount(() => board?.destroy?.());\n\n// <template>\n//   <div ref=\"box\" :style=\"{ height: '470px' }\" />\n// </template>",
+          "svelte": "import { onMount } from 'svelte';\nimport { kanban } from 'gworks';\n\nconst owners = ['A. Park', 'J. Lee', 'H. Kim', 'Minwoo Jung', 'Soyoung Han'];\nconst tasks = ['Payment error', 'Signup redesign', 'Notification copy', 'Search speed', 'Settlement report',\n  'Mobile layout', 'Coupon rules', 'Shipping status', 'Member tiers', 'Log collection',\n  'Image optimisation', 'Terms update', 'Cart bug', 'Review sorting', 'Stock alerts'];\nconst columns = [\n  { id: 'todo', label: 'To do', color: '#9ca3af' },\n  { id: 'doing', label: 'In progress', color: '#4f46e5', limit: 4 },\n  { id: 'review', label: 'Review', color: '#d97706' },\n  { id: 'done', label: 'Done', color: '#16a34a' },\n];\nconst cards = tasks.map((t, i) => ({\n  id: 'c' + i, columnId: columns[i % 4].id, title: t,\n  sub: owners[i % 5] + ' · ' + (i % 5 + 1) + 'd left',\n  badge: owners[i % 5].slice(0, 1),\n  tags: [['bug', 'improve', 'docs'][i % 3]],\n}));\n\nlet box;\nconst options = {\n  columns, cards,\n};\n\nonMount(() => {\n  const board = kanban(box, options);\n  return () => board.destroy?.();\n});\n\n// <div bind:this={box} style=\"height:470px\"></div>"
+        }
+      },
+      {
+        "h": "A limit can refuse the move",
+        "md": "Return `false` from `onMove` and **the card goes back.** Undo the screen but not the value and the next save disagrees with what is shown, so both are undone.",
+        "lang": "ts",
+        "code": "onMove: (card, to, from) => {\n  const now = cards.filter(c => c.columnId === to.columnId).length;\n  if (to.columnId === 'doing' && now > 4) return false;   // put it back\n  save(card.id, to.columnId, to.index);\n}"
+      },
+      {
+        "h": "However long the column gets",
+        "md": "Each column builds **only the cards in view**. Five hundred in one column and the DOM still holds what fits on screen — the same approach as the Gantt.\n\n🔴 The drop spot is shown **as a line, first**. Having to let go to find out is the kind of thing people try a few times and then stop."
+      }
+    ]
+  },
+  {
+    "id": "todo-calendar",
+    "label": "Todo and calendar, linked",
+    "group": "Schedule & board",
+    "title": "Todo and calendar, linked",
+    "lead": "The same work seen on a board and on a calendar. Move it on one and the other follows.",
+    "separate": true,
+    "sections": [
+      {
+        "h": "Try it",
+        "md": "**Drag** a card on the left into another column and the colour changes on the calendar. **Click an event and change its date** and the card's due date follows.\n\nBoth read one list — only the screens are two.",
+        "code": "const Today = new Date(); Today.setHours(0, 0, 0, 0);\nconst T = Today.getTime();\nconst H = 3600000, D = 86400000;\nconst columns = [\n  { id: 'todo', label: 'To do', color: '#9ca3af' },\n  { id: 'doing', label: 'In progress', color: '#4f46e5', limit: 4 },\n  { id: 'done', label: 'Done', color: '#16a34a' },\n];\nconst Colour = { todo: '#9ca3af', doing: '#4f46e5', done: '#16a34a' };\n// 🔴 one list owns the truth; the board and the calendar each draw it their own way\nlet tasks = [\n  { id: 't1', title: 'Payment error', who: 'A. Park', col: 'doing', due: T + 10 * H, hours: 2 },\n  { id: 't2', title: 'Signup redesign', who: 'J. Lee', col: 'todo', due: T + D + 14 * H, hours: 3 },\n  { id: 't3', title: 'Settlement report', who: 'H. Kim', col: 'doing', due: T + 2 * D + 9 * H, hours: 4 },\n  { id: 't4', title: 'Terms update', who: 'Minwoo Jung', col: 'done', due: T - D + 15 * H, hours: 1 },\n  { id: 't5', title: 'Stock alerts', who: 'Soyoung Han', col: 'todo', due: T + 3 * D + 11 * H, hours: 2 },\n  { id: 't6', title: 'Review sorting', who: 'A. Park', col: 'todo', due: T + 4 * D + 16 * H, hours: 2 },\n];\n\nconst wrap = document.createElement('div');\nwrap.style.cssText = 'display:grid;grid-template-columns:minmax(0,380px) minmax(0,1fr);gap:12px;height:100%';\nconst left = document.createElement('div');\nconst right = document.createElement('div');\nwrap.append(left, right);\nel.replaceChildren(wrap);\n\nconst schedule = () => tasks.map(t => ({\n  id: t.id, title: t.title + ' · ' + t.who,\n  start: t.due, end: t.due + t.hours * H,\n  color: Colour[t.col], meta: { col: t.col },\n}));\nconst Cards = () => tasks.map(t => ({\n  id: t.id, columnId: t.col, title: t.title,\n  // ⚠️ without the brackets '8' + 1 becomes 81/12 (string concatenation wins)\n  sub: t.who + ' · ' + (new Date(t.due).getMonth() + 1) + '/' + new Date(t.due).getDate(),\n  badge: t.who.slice(0, 1),\n}));\n\nconst board = gworks.kanban(left, {\n  columns: columns, cards: Cards(), columnWidth: 176,\n  onMove: (c, to) => {\n    const t = tasks.find(x => x.id === c.id);\n    t.col = to.columnId;\n    cal.setEvents(schedule());                      // the calendar follows\n    log(el, t.title + ' → ' + columns.find(x => x.id === to.columnId).label);\n  },\n});\nconst cal = gworks.calendar(right, {\n  view: 'week', events: schedule(),\n  onChange: (all, ch) => {\n    const t = tasks.find(x => x.id === ch.event.id);\n    if (!t) return;\n    if (ch.type === 'remove') { tasks = tasks.filter(x => x.id !== ch.event.id); }\n    else { t.due = ch.event.start; t.hours = Math.max(1, Math.round((ch.event.end - ch.event.start) / H)); }\n    board.setCards(Cards());                     // the board follows\n    log(el, ch.type + ' · ' + ch.event.title);\n  },\n});",
+        "preview": "en-todo-calendar-0.webp"
+      },
+      {
+        "h": "One side owns the data",
+        "md": "Give each screen its own list and they **will** drift apart. Here one array owns the truth and the board and the calendar each draw it their own way.\n\n- Move a card on the board → its column changes → `setEvents` on the calendar\n- Change a date on the calendar → the due date changes → `setCards` on the board\n\n🔴 Update one screen without updating the value and **the next save disagrees.** The screen must be a drawing of the value."
+      },
+      {
+        "h": "What links them",
+        "table": [
+          [
+            "A shared `id`",
+            "The card and the event use the same key — that is all it takes"
+          ],
+          [
+            "`meta`",
+            "The card's state rides along on the event (`meta.col`), for colouring or looking back"
+          ],
+          [
+            "Colour",
+            "The column colour is the event colour, so the calendar alone shows what is in progress"
+          ],
+          [
+            "`onMove` · `onChange`",
+            "Whichever side changed updates the value and **tells the other to redraw**"
+          ]
+        ]
+      },
+      {
+        "h": "Reaching the server",
+        "md": "Call the same save function from both callbacks. Two screens, one save.",
+        "lang": "ts",
+        "code": "const save = (t) => fetch('/api/tasks/' + t.id, { method: 'PATCH', body: JSON.stringify(t) });\n\nboard.setCards(...);  cal.setEvents(...);   // screens\nsave(changed);                                 // value"
+      }
+    ]
+  },
+  {
+    "id": "headless",
+    "label": "Headless",
+    "group": "Roll your own",
+    "title": "Headless",
+    "lead": "Draw the screen yourself and borrow only the maths. Sorting, filtering, editing, undo and shortcuts — no markup.",
+    "separate": false,
+    "sections": [
+      {
+        "h": "Try it",
+        "md": "The table below is **not our renderer.** It is a hand-written `<table>` fed by `@ggrid/headless`. Click a header to sort, a cell to edit, `⌘Z` to undo. Arrow keys move the cursor.",
+        "code": "const data = [\n  { id: 1, Client: 'Acme Corp', owners: 'A. Park', Money: 12400000, Status: 'Review' },\n  { id: 2, Client: 'Belmont Trading', owners: 'J. Lee', Money: 3400000, Status: 'Done' },\n  { id: 3, Client: 'Cedar Supply', owners: 'H. Kim', Money: 8900000, Status: 'In progress' },\n  { id: 4, Client: 'Maba Tech', owners: 'Minwoo Jung', Money: 21500000, Status: 'In progress' },\n  { id: 5, Client: 'Saa Trading', owners: 'Soyoung Han', Money: 760000, Status: 'Review' },\n];\nconst g = ggheadless.createHeadless({\n  columns: [\n    { field: 'Client', editable: true },\n    { field: 'owners', editable: true },\n    { field: 'Money', type: 'number', editable: true },\n    { field: 'Status' },\n  ],\n  rows: data, getRowId: r => r.id,\n});\n\n// ── everything below is YOUR markup ──\nconst box = document.createElement('div'); box.className = 'hl';\nconst bar = document.createElement('div'); bar.className = 'hl-bar';\nconst find = document.createElement('input'); find.className = 'hl-find'; find.placeholder = 'Find';\nfind.oninput = () => g.setQuickFilter(find.value);\nconst undo = document.createElement('button'); undo.textContent = 'Undo';\nundo.onclick = () => g.undo();\nconst redo = document.createElement('button'); redo.textContent = 'Redo';\nredo.onclick = () => g.redo();\nconst count = document.createElement('span'); count.className = 'hl-count';\nbar.append(find, undo, redo, count);\nconst table = document.createElement('table'); table.className = 'hl-table';\nconst thead = document.createElement('thead');\nconst tbody = document.createElement('tbody');\ntable.append(thead, tbody);\nbox.append(bar, table);\nel.replaceChildren(box);\nbox.tabIndex = 0;\nbox.onkeydown = (e) => { if (g.handleKey(e)) e.preventDefault(); };\n\nfunction paint() {\n  const s = g.snapshot();\n  count.textContent = s.total === s.shown ? s.total + '' : s.shown + ' / ' + s.total + '';\n  undo.disabled = !s.canUndo; redo.disabled = !s.canRedo;\n  const tr = document.createElement('tr');\n  for (const c of s.columns) {\n    const th = document.createElement('th');\n    th.textContent = c.header;\n    const dir = s.sort.find(x => x.columnId === c.id);\n    if (dir) th.append(' ', dir.dir === 'asc' ? '↑' : '↓');\n    th.onclick = () => g.toggleSort(c.id);\n    if (c.type === 'number') th.className = 'right';\n    tr.appendChild(th);\n  }\n  thead.replaceChildren(tr);\n  tbody.replaceChildren();\n  for (const row of s.rows) {\n    const line = document.createElement('tr');\n    for (const cell of row.cells) {\n      const td = document.createElement('td');\n      const col = s.columns.find(c => c.id === cell.columnId);\n      if (col.type === 'number') td.className = 'right';\n      const on = s.focus && s.focus.rowIndex === row.index && s.focus.columnId === cell.columnId;\n      if (on) td.classList.add('on');\n      if (s.editing && s.editing.rowIndex === row.index && s.editing.columnId === cell.columnId) {\n        const input = document.createElement('input');\n        input.value = s.editing.value == null ? '' : s.editing.value;\n        input.oninput = () => g.setEditValue(col.type === 'number' ? Number(input.value) : input.value);\n        input.onblur = () => g.commitEdit();\n        td.appendChild(input);\n        setTimeout(() => { input.focus(); input.select(); }, 0);\n      } else {\n        td.textContent = cell.text;\n        td.onclick = () => { g.focus(row.index, cell.columnId); box.focus(); };\n        td.ondblclick = () => g.beginEdit(row.index, cell.columnId);\n      }\n      line.appendChild(td);\n    }\n    tbody.appendChild(line);\n  }\n}\ng.subscribe(paint);\npaint();",
+        "height": 420
+      },
+      {
+        "h": "What you get and what you do not",
+        "table": [
+          [
+            "You get",
+            "Sorting, filtering, quick find, cell editing, **undo and redo**, shortcuts, tab-separated paste"
+          ],
+          [
+            "You do not",
+            "DOM, CSS, virtual scrolling, scrollbars, popups"
+          ],
+          [
+            "So",
+            "Tailwind, a design system, whatever — **your markup stays yours**"
+          ]
+        ]
+      },
+      {
+        "h": "One line in React",
+        "md": "State arrives as **one object**, so it drops straight into `useSyncExternalStore`. Split it into many subscriptions and the caller spends their time tracking what changed.\n\n⚠️ Nothing changed means **the same object** comes back. Build a new one every time and React redraws forever.",
+        "lang": "tsx",
+        "code": "const g = useMemo(() => createHeadless({ columns, rows }), []);\nconst s = useSyncExternalStore(g.subscribe, g.snapshot);\n\nreturn <table onKeyDown={(e) => g.handleKey(e) && e.preventDefault()}>\n  <thead><tr>{s.columns.map(c =>\n    <th key={c.id} onClick={() => g.toggleSort(c.id)}>{c.header}</th>)}</tr></thead>\n  <tbody>{s.rows.map(r =>\n    <tr key={r.id}>{r.cells.map(c => <td key={c.columnId}>{c.text}</td>)}</tr>)}</tbody>\n</table>;"
+      },
+      {
+        "h": "One change, one notification",
+        "md": "One edit makes the core emit several events (`filterChanged`, then `invalidate`, …). Pass each one along and the caller **draws a single change two or three times.** They are gathered into one tick and sent once."
+      },
+      {
+        "h": "Shortcuts",
+        "table": [
+          [
+            "`↑ ↓ ← →` `Tab`",
+            "Move the cursor — it stops at the edges"
+          ],
+          [
+            "`Enter` `F2`",
+            "Start editing"
+          ],
+          [
+            "`Enter` while editing",
+            "Commit and move down"
+          ],
+          [
+            "`Esc`",
+            "Abandon the edit"
+          ],
+          [
+            "`⌘Z` `⌘⇧Z` `⌘Y`",
+            "Undo and redo"
+          ],
+          [
+            "`Delete`",
+            "Clear — **only where the cell is editable**"
+          ]
+        ]
+      },
+      {
+        "h": "Delete only works on editable cells",
+        "md": "🔴 A `Delete` that works anywhere quietly destroys data. On a read-only cell it **reports that it did nothing** — so the caller leaves the browser default alone."
+      },
+      {
+        "h": "Paste lands as values",
+        "md": "Tab-separated text is written from the cursor onward. 🔴 A numeric column gets **a number** — let `1,234` in as text and sorting collapses to 1, 10, 2.",
+        "lang": "ts",
+        "code": "g.pasteText(await navigator.clipboard.readText());   // the number of cells changedis returned\nnavigator.clipboard.writeText(g.copyText());"
+      },
+      {
+        "h": "Wiring it up",
+        "lang": "ts",
+        "code": "import { createHeadless } from '@ggrid/headless';\n// no styles, no DOM — only the maths"
+      }
+    ]
+  }
+]

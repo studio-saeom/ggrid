@@ -1,0 +1,1662 @@
+[
+  {
+    "id": "ed-getting-started",
+    "label": "5분 만에 붙이기",
+    "group": "시작",
+    "title": "5분 만에 붙이기",
+    "lead": "스크립트 한 줄, 호출 한 번. 나머지는 옵션이다.",
+    "separate": true,
+    "sections": [
+      {
+        "h": "해 보기",
+        "md": "아래 글상자를 그냥 쳐 보라. 위 도구줄이 지금 커서 자리의 서식을 그대로 비춘다.",
+        "code": "const ed = gworks.editor(el, {\n  plugins: [gworks.editorPlugins.blocks(), gworks.editorPlugins.draw({ height: 240 }), gworks.editorPlugins.ai()],\n  placeholder: '여기에 쓰세요',\n  value: '<h2>3분기 보고서</h2><p>이 글상자는 <b>진짜로 도는</b> 에디터입니다. 굵게·기울임·목록·표·링크가 다 붙어 있습니다.</p><ul><li>도구줄은 커서 자리를 따라갑니다</li><li>붙여넣기는 서식을 정리합니다</li></ul>',\n});\nlog(el, '글자 수 ' + ed.stats().chars);",
+        "preview": "ko-ed-getting-started-0.webp",
+        "variants": {
+          "ts": "import { editor, editorPlugins } from 'gworks';\n\nconst ed = editor(el, {\n  plugins: [editorPlugins.blocks(), editorPlugins.draw({ height: 240 }), editorPlugins.ai()],\n  placeholder: '여기에 쓰세요',\n  value: '<h2>3분기 보고서</h2><p>이 글상자는 <b>진짜로 도는</b> 에디터입니다. 굵게·기울임·목록·표·링크가 다 붙어 있습니다.</p><ul><li>도구줄은 커서 자리를 따라갑니다</li><li>붙여넣기는 서식을 정리합니다</li></ul>',\n});",
+          "react": "import { useEffect, useRef } from 'react';\nimport { editor, editorPlugins } from 'gworks';\n\nconst options = {\n  plugins: [editorPlugins.blocks(), editorPlugins.draw({ height: 240 }), editorPlugins.ai()],\n  placeholder: '여기에 쓰세요',\n  value: '<h2>3분기 보고서</h2><p>이 글상자는 <b>진짜로 도는</b> 에디터입니다. 굵게·기울임·목록·표·링크가 다 붙어 있습니다.</p><ul><li>도구줄은 커서 자리를 따라갑니다</li><li>붙여넣기는 서식을 정리합니다</li></ul>',\n};\n\nexport default function Demo() {\n  const box = useRef(null);\n  useEffect(() => {\n    const ed = editor(box.current, options);\n    return () => ed.destroy?.();\n  }, []);\n  return <div ref={box} style={{ height: 340 }} />;\n}",
+          "vue": "import { onMounted, onBeforeUnmount, ref } from 'vue';\nimport { editor, editorPlugins } from 'gworks';\n\nconst box = ref(null);\nlet ed;\nconst options = {\n  plugins: [editorPlugins.blocks(), editorPlugins.draw({ height: 240 }), editorPlugins.ai()],\n  placeholder: '여기에 쓰세요',\n  value: '<h2>3분기 보고서</h2><p>이 글상자는 <b>진짜로 도는</b> 에디터입니다. 굵게·기울임·목록·표·링크가 다 붙어 있습니다.</p><ul><li>도구줄은 커서 자리를 따라갑니다</li><li>붙여넣기는 서식을 정리합니다</li></ul>',\n};\n\nonMounted(() => { ed = editor(box.value, options); });\nonBeforeUnmount(() => ed?.destroy?.());\n\n// <template>\n//   <div ref=\"box\" :style=\"{ height: '340px' }\" />\n// </template>",
+          "svelte": "import { onMount } from 'svelte';\nimport { editor, editorPlugins } from 'gworks';\n\nlet box;\nconst options = {\n  plugins: [editorPlugins.blocks(), editorPlugins.draw({ height: 240 }), editorPlugins.ai()],\n  placeholder: '여기에 쓰세요',\n  value: '<h2>3분기 보고서</h2><p>이 글상자는 <b>진짜로 도는</b> 에디터입니다. 굵게·기울임·목록·표·링크가 다 붙어 있습니다.</p><ul><li>도구줄은 커서 자리를 따라갑니다</li><li>붙여넣기는 서식을 정리합니다</li></ul>',\n};\n\nonMount(() => {\n  const ed = editor(box, options);\n  return () => ed.destroy?.();\n});\n\n// <div bind:this={box} style=\"height:340px\"></div>"
+        }
+      },
+      {
+        "h": "넣는 법",
+        "lang": "html",
+        "code": "<link rel=\"stylesheet\" href=\"./gworks.css\">\n<script src=\"./gworks.umd.js\"></script>\n<div id=\"ed\" style=\"height:400px\"></div>\n<script>\n  const ed = gworks.editor('#ed', { value: '<p>안녕하세요</p>' });\n  ed.on('change', () => save(ed.getHTML()));\n</script>"
+      },
+      {
+        "h": "꾸러미로",
+        "lang": "ts",
+        "code": "import { editor } from 'gworks';\nimport 'gworks/style.css';\n\nconst ed = editor(el, { value, mode: 'doc' });\ned.getHTML();      // 저장할 때\ned.getMarkdown();\ned.destroy();"
+      },
+      {
+        "h": "높이",
+        "md": "아무것도 안 주면 **담는 칸을 채운다** — 지금까지처럼 `<div style=\"height:400px\">` 안에 넣으면 된다.\n\n오른쪽 아래 모서리를 **끌면 높이가 바뀐다.** 두 번 누르면 글 길이에 맞춘다. 손가락 화면에서는 손잡이를 안 띄운다 — 잡을 수가 없다.\n\n`autoGrow` 면 글이 길어지는 만큼 따라 늘어나고, `maxHeight` 에 닿으면 그때부터 안쪽에서 구른다.",
+        "code": "const ed = gworks.editor(el, {\n  plugins: [gworks.editorPlugins.blocks(), gworks.editorPlugins.draw({ height: 240 }), gworks.editorPlugins.ai()],\n  autoGrow: true,          // 글 길이를 따라 늘어난다\n  minHeight: 160,\n  maxHeight: 320,          // 여기 닿으면 안쪽에서 구른다\n  value: '<p>줄을 계속 늘려 보세요 — 글상자가 따라 커집니다.</p>',\n});",
+        "preview": "ko-ed-getting-started-1.webp",
+        "variants": {
+          "ts": "import { editor, editorPlugins } from 'gworks';\n\nconst ed = editor(el, {\n  plugins: [editorPlugins.blocks(), editorPlugins.draw({ height: 240 }), editorPlugins.ai()],\n  autoGrow: true,          // 글 길이를 따라 늘어난다\n  minHeight: 160,\n  maxHeight: 320,          // 여기 닿으면 안쪽에서 구른다\n  value: '<p>줄을 계속 늘려 보세요 — 글상자가 따라 커집니다.</p>',\n});",
+          "react": "import { useEffect, useRef } from 'react';\nimport { editor, editorPlugins } from 'gworks';\n\nconst options = {\n  plugins: [editorPlugins.blocks(), editorPlugins.draw({ height: 240 }), editorPlugins.ai()],\n  autoGrow: true,          // 글 길이를 따라 늘어난다\n  minHeight: 160,\n  maxHeight: 320,          // 여기 닿으면 안쪽에서 구른다\n  value: '<p>줄을 계속 늘려 보세요 — 글상자가 따라 커집니다.</p>',\n};\n\nexport default function Demo() {\n  const box = useRef(null);\n  useEffect(() => {\n    const ed = editor(box.current, options);\n    return () => ed.destroy?.();\n  }, []);\n  return <div ref={box} style={{ height: 420 }} />;\n}",
+          "vue": "import { onMounted, onBeforeUnmount, ref } from 'vue';\nimport { editor, editorPlugins } from 'gworks';\n\nconst box = ref(null);\nlet ed;\nconst options = {\n  plugins: [editorPlugins.blocks(), editorPlugins.draw({ height: 240 }), editorPlugins.ai()],\n  autoGrow: true,          // 글 길이를 따라 늘어난다\n  minHeight: 160,\n  maxHeight: 320,          // 여기 닿으면 안쪽에서 구른다\n  value: '<p>줄을 계속 늘려 보세요 — 글상자가 따라 커집니다.</p>',\n};\n\nonMounted(() => { ed = editor(box.value, options); });\nonBeforeUnmount(() => ed?.destroy?.());\n\n// <template>\n//   <div ref=\"box\" :style=\"{ height: '420px' }\" />\n// </template>",
+          "svelte": "import { onMount } from 'svelte';\nimport { editor, editorPlugins } from 'gworks';\n\nlet box;\nconst options = {\n  plugins: [editorPlugins.blocks(), editorPlugins.draw({ height: 240 }), editorPlugins.ai()],\n  autoGrow: true,          // 글 길이를 따라 늘어난다\n  minHeight: 160,\n  maxHeight: 320,          // 여기 닿으면 안쪽에서 구른다\n  value: '<p>줄을 계속 늘려 보세요 — 글상자가 따라 커집니다.</p>',\n};\n\nonMount(() => {\n  const ed = editor(box, options);\n  return () => ed.destroy?.();\n});\n\n// <div bind:this={box} style=\"height:420px\"></div>"
+        }
+      },
+      {
+        "h": "높이 옵션",
+        "table": [
+          [
+            "`height`",
+            "숫자면 픽셀. 안 주면 담는 칸을 채운다"
+          ],
+          [
+            "`autoGrow`",
+            "글 길이를 따라 늘어난다"
+          ],
+          [
+            "`minHeight` `maxHeight`",
+            "늘어나는 범위"
+          ],
+          [
+            "`resizable: false`",
+            "모서리 손잡이를 없앤다"
+          ],
+          [
+            "`on('resize')`",
+            "끌어서 바꾼 높이를 받는다 — 저장해 두면 다음에 그대로"
+          ]
+        ]
+      },
+      {
+        "h": "무엇이 기본으로 붙어 있나",
+        "table": [
+          [
+            "글자",
+            "굵게 · 기울임 · 밑줄 · 취소선 · 위/아래 첨자 · 코드 · 글자색 · 형광펜 · 크기 · 글꼴"
+          ],
+          [
+            "문단",
+            "제목 1~4 · 목록(글머리·번호·할 일) · 인용 · 코드 블록 · 구분선 · 정렬 · 들여쓰기 · 줄 간격"
+          ],
+          [
+            "넣기",
+            "표 · 사진 · 링크 · 특수문자 · 오늘 날짜"
+          ],
+          [
+            "주고받기",
+            "붙여넣기 정리 · HTML · 마크다운 · 인쇄"
+          ],
+          [
+            "그 밖",
+            "되돌리기 200단계 · 찾기·바꾸기 · 원본 보기 · 글자 수 · 전체 화면"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "id": "ed-modes",
+    "label": "두 모드",
+    "group": "시작",
+    "title": "두 모드",
+    "lead": "인쇄해서 결재하는 문서와 발행하는 글은 원하는 것이 다르다. 코어는 하나로 두고 도구줄과 규칙만 가른다.",
+    "separate": true,
+    "sections": [
+      {
+        "h": "업무 문서 모드",
+        "md": "`mode: 'doc'`(기본). 표가 먼저다. 도구줄에 표·정렬·줄 간격·들여쓰기가 앞에 오고, 종이 폭(A4)에 맞춘 글판을 쓴다.",
+        "code": "const ed = gworks.editor(el, {\n  plugins: [gworks.editorPlugins.blocks(), gworks.editorPlugins.draw({ height: 240 }), gworks.editorPlugins.ai()],\n  mode: 'doc',\n  value: '<h3>구매 요청서</h3><table><tr><th>품목</th><th>수량</th><th>단가</th></tr><tr><td>모니터</td><td>2</td><td>390,000</td></tr><tr><td>키보드</td><td>2</td><td>89,000</td></tr></table><p>위와 같이 요청합니다.</p>',\n});",
+        "preview": "ko-ed-modes-0.webp",
+        "variants": {
+          "ts": "import { editor, editorPlugins } from 'gworks';\n\nconst ed = editor(el, {\n  plugins: [editorPlugins.blocks(), editorPlugins.draw({ height: 240 }), editorPlugins.ai()],\n  mode: 'doc',\n  value: '<h3>구매 요청서</h3><table><tr><th>품목</th><th>수량</th><th>단가</th></tr><tr><td>모니터</td><td>2</td><td>390,000</td></tr><tr><td>키보드</td><td>2</td><td>89,000</td></tr></table><p>위와 같이 요청합니다.</p>',\n});",
+          "react": "import { useEffect, useRef } from 'react';\nimport { editor, editorPlugins } from 'gworks';\n\nconst options = {\n  plugins: [editorPlugins.blocks(), editorPlugins.draw({ height: 240 }), editorPlugins.ai()],\n  mode: 'doc',\n  value: '<h3>구매 요청서</h3><table><tr><th>품목</th><th>수량</th><th>단가</th></tr><tr><td>모니터</td><td>2</td><td>390,000</td></tr><tr><td>키보드</td><td>2</td><td>89,000</td></tr></table><p>위와 같이 요청합니다.</p>',\n};\n\nexport default function Demo() {\n  const box = useRef(null);\n  useEffect(() => {\n    const ed = editor(box.current, options);\n    return () => ed.destroy?.();\n  }, []);\n  return <div ref={box} style={{ height: 380 }} />;\n}",
+          "vue": "import { onMounted, onBeforeUnmount, ref } from 'vue';\nimport { editor, editorPlugins } from 'gworks';\n\nconst box = ref(null);\nlet ed;\nconst options = {\n  plugins: [editorPlugins.blocks(), editorPlugins.draw({ height: 240 }), editorPlugins.ai()],\n  mode: 'doc',\n  value: '<h3>구매 요청서</h3><table><tr><th>품목</th><th>수량</th><th>단가</th></tr><tr><td>모니터</td><td>2</td><td>390,000</td></tr><tr><td>키보드</td><td>2</td><td>89,000</td></tr></table><p>위와 같이 요청합니다.</p>',\n};\n\nonMounted(() => { ed = editor(box.value, options); });\nonBeforeUnmount(() => ed?.destroy?.());\n\n// <template>\n//   <div ref=\"box\" :style=\"{ height: '380px' }\" />\n// </template>",
+          "svelte": "import { onMount } from 'svelte';\nimport { editor, editorPlugins } from 'gworks';\n\nlet box;\nconst options = {\n  plugins: [editorPlugins.blocks(), editorPlugins.draw({ height: 240 }), editorPlugins.ai()],\n  mode: 'doc',\n  value: '<h3>구매 요청서</h3><table><tr><th>품목</th><th>수량</th><th>단가</th></tr><tr><td>모니터</td><td>2</td><td>390,000</td></tr><tr><td>키보드</td><td>2</td><td>89,000</td></tr></table><p>위와 같이 요청합니다.</p>',\n};\n\nonMount(() => {\n  const ed = editor(box, options);\n  return () => ed.destroy?.();\n});\n\n// <div bind:this={box} style=\"height:380px\"></div>"
+        }
+      },
+      {
+        "h": "웹 글쓰기 모드",
+        "md": "`mode: 'web'`. 사진·인용·구분선이 앞에 오고, 표는 뒤로 물러난다. 글판은 화면 폭을 그대로 쓴다.",
+        "code": "const ed = gworks.editor(el, {\n  plugins: [gworks.editorPlugins.blocks(), gworks.editorPlugins.draw({ height: 240 }), gworks.editorPlugins.ai()],\n  mode: 'web',\n  value: '<h2>가을에 읽기 좋은 것</h2><blockquote>표는 뒤로, 사진과 인용이 앞으로.</blockquote><p>같은 코어입니다. 도구줄과 글판 폭만 다릅니다.</p>',\n});",
+        "preview": "ko-ed-modes-1.webp",
+        "variants": {
+          "ts": "import { editor, editorPlugins } from 'gworks';\n\nconst ed = editor(el, {\n  plugins: [editorPlugins.blocks(), editorPlugins.draw({ height: 240 }), editorPlugins.ai()],\n  mode: 'web',\n  value: '<h2>가을에 읽기 좋은 것</h2><blockquote>표는 뒤로, 사진과 인용이 앞으로.</blockquote><p>같은 코어입니다. 도구줄과 글판 폭만 다릅니다.</p>',\n});",
+          "react": "import { useEffect, useRef } from 'react';\nimport { editor, editorPlugins } from 'gworks';\n\nconst options = {\n  plugins: [editorPlugins.blocks(), editorPlugins.draw({ height: 240 }), editorPlugins.ai()],\n  mode: 'web',\n  value: '<h2>가을에 읽기 좋은 것</h2><blockquote>표는 뒤로, 사진과 인용이 앞으로.</blockquote><p>같은 코어입니다. 도구줄과 글판 폭만 다릅니다.</p>',\n};\n\nexport default function Demo() {\n  const box = useRef(null);\n  useEffect(() => {\n    const ed = editor(box.current, options);\n    return () => ed.destroy?.();\n  }, []);\n  return <div ref={box} style={{ height: 340 }} />;\n}",
+          "vue": "import { onMounted, onBeforeUnmount, ref } from 'vue';\nimport { editor, editorPlugins } from 'gworks';\n\nconst box = ref(null);\nlet ed;\nconst options = {\n  plugins: [editorPlugins.blocks(), editorPlugins.draw({ height: 240 }), editorPlugins.ai()],\n  mode: 'web',\n  value: '<h2>가을에 읽기 좋은 것</h2><blockquote>표는 뒤로, 사진과 인용이 앞으로.</blockquote><p>같은 코어입니다. 도구줄과 글판 폭만 다릅니다.</p>',\n};\n\nonMounted(() => { ed = editor(box.value, options); });\nonBeforeUnmount(() => ed?.destroy?.());\n\n// <template>\n//   <div ref=\"box\" :style=\"{ height: '340px' }\" />\n// </template>",
+          "svelte": "import { onMount } from 'svelte';\nimport { editor, editorPlugins } from 'gworks';\n\nlet box;\nconst options = {\n  plugins: [editorPlugins.blocks(), editorPlugins.draw({ height: 240 }), editorPlugins.ai()],\n  mode: 'web',\n  value: '<h2>가을에 읽기 좋은 것</h2><blockquote>표는 뒤로, 사진과 인용이 앞으로.</blockquote><p>같은 코어입니다. 도구줄과 글판 폭만 다릅니다.</p>',\n};\n\nonMount(() => {\n  const ed = editor(box, options);\n  return () => ed.destroy?.();\n});\n\n// <div bind:this={box} style=\"height:340px\"></div>"
+        }
+      },
+      {
+        "h": "왜 제품을 둘로 안 나눴나",
+        "md": "나누면 **버그도 두 벌**이 된다. 붙여넣기 정리·되돌리기·한글 조합처럼 어려운 자리는 두 모드가 똑같이 필요하고, 거기가 정확히 틀리기 쉬운 자리다. 그래서 코어는 하나고 모드는 도구줄과 규칙만 바꾼다 — [그리드가 플러그인으로 가른 것](/plugins)과 같은 방식이다."
+      },
+      {
+        "h": "직접 고르기",
+        "lang": "ts",
+        "code": "editor(el, {\n  mode: 'doc',                       // 'doc' | 'web'\n  toolbar: ['bold', 'italic', '|', 'h2', 'ul', '|', 'table', 'link'],   // 직접 짜도 된다\n  width: 820,                        // 글판 폭(px). doc 모드 기본은 A4 폭\n});"
+      }
+    ]
+  },
+  {
+    "id": "ed-dictionary",
+    "label": "낱말 사전",
+    "group": "시작",
+    "title": "에디터 낱말 사전",
+    "lead": "글판은 보이는 것이 거의 없는 도구다. 그래서 이름이 더 필요하다.",
+    "separate": true,
+    "sections": [
+      {
+        "h": "왜 이름이 필요한가",
+        "md": "**\"왼쪽에 점 여섯 개 나오는 거\"** 를 블록 손잡이라고 부를 수 있어야 부탁이 된다.\n\n칸마다 **그 부품 · 우리말 이름 · 영어 이름 · 우리 기호 · 한 줄 설명**이 같이 있다."
+      },
+      {
+        "h": "사전",
+        "md": "갈래는 블록 · 글자 · 조작부 · 넣고 빼기다.",
+        "terms": [
+          {
+            "id": "ed-block",
+            "cat": "블록",
+            "ko": "블록",
+            "en": "Block",
+            "sym": "ed.blocks",
+            "doc": "ed-blocks",
+            "description": "글판의 최소 덩이. 문단 · 제목 · 목록 · 표가 전부 블록이고, 통째로 옮겨진다."
+          },
+          {
+            "id": "ed-handle",
+            "cat": "블록",
+            "ko": "블록 손잡이",
+            "en": "Block handle",
+            "sym": "⠿",
+            "doc": "ed-blocks",
+            "description": "문단 왼쪽에 마우스를 대면 나오는 점 여섯. 잡아 끌면 문단째 옮겨진다."
+          },
+          {
+            "id": "ed-slash",
+            "cat": "블록",
+            "ko": "빗금 차림표",
+            "en": "Slash menu",
+            "sym": "/",
+            "doc": "ed-blocks-ui",
+            "description": "빈 줄에서 빗금을 치면 뜨는 블록 목록. 도구줄을 안 봐도 손이 자판에 남는다."
+          },
+          {
+            "id": "ed-heading",
+            "cat": "블록",
+            "ko": "제목 단계",
+            "en": "Heading level",
+            "sym": "h1 · h2 · h3",
+            "doc": "ed-blocks",
+            "description": "글의 뼈대를 세우는 층. 크기로 고르는 것이 아니라 **차례로** 고른다 — 목차가 여기서 나온다."
+          },
+          {
+            "id": "ed-list",
+            "cat": "블록",
+            "ko": "목록 · 할 일",
+            "en": "List & checklist",
+            "sym": "ul · ol · task",
+            "doc": "ed-blocks",
+            "description": "점 · 번호 · 네모. 할 일 목록은 눌러서 켤 수 있고 그 상태가 글 안에 남는다."
+          },
+          {
+            "id": "ed-quote",
+            "cat": "블록",
+            "ko": "인용",
+            "en": "Blockquote",
+            "sym": "blockquote",
+            "doc": "ed-blocks",
+            "description": "남의 말을 옮긴 덩이. 왼쪽 선 하나로 내 글과 갈라 놓는다."
+          },
+          {
+            "id": "ed-code",
+            "cat": "블록",
+            "ko": "코드 블록",
+            "en": "Code block",
+            "sym": "```",
+            "doc": "ed-blocks",
+            "description": "글자를 **있는 그대로** 두는 덩이. 따옴표도 대시도 멋대로 안 바뀐다."
+          },
+          {
+            "id": "ed-table",
+            "cat": "블록",
+            "ko": "표 블록",
+            "en": "Table block",
+            "sym": "ed.cmd(\"table\")",
+            "doc": "ed-table",
+            "description": "글 안에 넣는 표. 머리글 줄과 칸 선이 함께 붙고 선을 끌어 폭을 바꾼다."
+          },
+          {
+            "id": "ed-divider",
+            "cat": "블록",
+            "ko": "구분선",
+            "en": "Divider",
+            "sym": "---",
+            "doc": "ed-blocks",
+            "description": "장면이 바뀌는 자리에 긋는 가로선. 제목으로 나눌 수 있으면 선은 안 긋는 편이 낫다."
+          },
+          {
+            "id": "ed-media",
+            "cat": "블록",
+            "ko": "그림 · 캡션",
+            "en": "Image & caption",
+            "sym": "upload",
+            "doc": "ed-media",
+            "description": "그림 블록과 그 밑의 설명 줄. 캡션은 그림의 일부라 같이 옮겨진다."
+          },
+          {
+            "id": "ed-draw",
+            "cat": "블록",
+            "ko": "그리기 판",
+            "en": "Drawing canvas",
+            "sym": "ed.cmd('draw')",
+            "doc": "ed-draw",
+            "description": "글 사이에 끼우는 손그림 칸. 글자로는 못 그리는 것이 있다."
+          },
+          {
+            "id": "ed-mark",
+            "cat": "글자",
+            "ko": "글자 꾸밈",
+            "en": "Mark",
+            "sym": "bold · code · mark",
+            "doc": "ed-marks",
+            "description": "글 위에 겹쳐 붙는 성질 — 굵게 · 코드 · 형광펜. 블록이 아니라 글자에 붙는다."
+          },
+          {
+            "id": "ed-bubble",
+            "cat": "글자",
+            "ko": "뜨는 도구줄",
+            "en": "Bubble toolbar",
+            "sym": "ed.cmd()",
+            "doc": "ed-marks",
+            "description": "글을 끌어 고르면 그 위에 떠오르는 작은 줄. 고른 글 위에서만 산다."
+          },
+          {
+            "id": "ed-link",
+            "cat": "글자",
+            "ko": "링크 칩",
+            "en": "Link chip",
+            "sym": "safeHref",
+            "doc": "ed-marks",
+            "description": "주소가 붙은 글. 🔴 `javascript:` 같은 주소는 붙이는 자리에서 걸러 낸다."
+          },
+          {
+            "id": "ed-caret",
+            "cat": "글자",
+            "ko": "글자 깜빡이",
+            "en": "Caret",
+            "sym": "caret-color",
+            "doc": "ed-api",
+            "description": "다음 글자가 들어갈 자리를 알리는 깜빡이는 선. 마우스 커서와는 다른 것이다."
+          },
+          {
+            "id": "ed-placeholder",
+            "cat": "글자",
+            "ko": "빈 줄 안내",
+            "en": "Placeholder line",
+            "sym": "placeholder",
+            "doc": "ed-getting-started",
+            "description": "커서가 놓인 빈 줄에만 흐리게 뜨는 안내. 다음 줄로 가면 사라진다."
+          },
+          {
+            "id": "ed-korean",
+            "cat": "글자",
+            "ko": "자모 조합 중",
+            "en": "IME composition",
+            "sym": "compositionstart",
+            "doc": "ed-korean",
+            "description": "한글은 자모가 **붙는 중**인 글자가 있다. 조합 중에 값을 가로채면 글자가 깨진다."
+          },
+          {
+            "id": "ed-toolbar",
+            "cat": "조작부",
+            "ko": "고정 도구줄",
+            "en": "Fixed toolbar",
+            "sym": "toolbar: true",
+            "doc": "ed-toolbar",
+            "description": "글판 위에 늘 붙어 있는 줄. 처음 쓰는 사람에게는 이것이 목차다."
+          },
+          {
+            "id": "ed-outline",
+            "cat": "조작부",
+            "ko": "개요",
+            "en": "Outline",
+            "sym": "ed.outline()",
+            "doc": "ed-api",
+            "description": "제목만 뽑아 세운 목차. 긴 글에서 지금 어디인지 알려 주는 유일한 표시다."
+          },
+          {
+            "id": "ed-count",
+            "cat": "조작부",
+            "ko": "글자 수",
+            "en": "Word count",
+            "sym": "ed.stats()",
+            "doc": "ed-api",
+            "description": "아래 구석의 셈. 한국어는 낱말이 아니라 **글자**로 세는 편이 쓸모 있다."
+          },
+          {
+            "id": "ed-saved",
+            "cat": "조작부",
+            "ko": "저장 표시",
+            "en": "Save state",
+            "sym": "onChange",
+            "doc": "ed-io",
+            "description": "고친 것이 남아 있는지 알리는 한 마디. 🔴 실패했으면 표시가 **지워지면 안 된다.**"
+          },
+          {
+            "id": "ed-readonly",
+            "cat": "조작부",
+            "ko": "읽기 전용",
+            "en": "Read-only mode",
+            "sym": "readOnly: true",
+            "doc": "ed-modes",
+            "description": "고칠 수 없는 상태. 도구줄과 손잡이가 **사라져야** 한다 — 눌러 봐야 안 되는 단추는 고장으로 읽힌다."
+          },
+          {
+            "id": "ed-ai",
+            "cat": "조작부",
+            "ko": "AI 이어 쓰기",
+            "en": "AI continuation",
+            "sym": "ed.ai",
+            "doc": "ed-ai",
+            "description": "고른 글을 다듬거나 이어 쓴다. 답은 **넣기 전에** 보여 주고 받아들일지 묻는다."
+          },
+          {
+            "id": "ed-paste",
+            "cat": "넣고 빼기",
+            "ko": "붙여넣기 정리",
+            "en": "Paste cleanup",
+            "sym": "paste",
+            "doc": "ed-paste",
+            "description": "남의 화면에서 온 글에는 남의 CSS 가 딸려 온다. 표와 색만 남기고 나머지는 벗긴다."
+          },
+          {
+            "id": "ed-markdown",
+            "cat": "넣고 빼기",
+            "ko": "마크다운 단축",
+            "en": "Markdown shortcut",
+            "sym": "# · - · >",
+            "doc": "ed-markdown",
+            "description": "`# ` 을 치면 제목이 된다. 글자를 지우는 것이 아니라 **블록이 바뀌는** 것이다."
+          },
+          {
+            "id": "ed-upload",
+            "cat": "넣고 빼기",
+            "ko": "올리는 중 표시",
+            "en": "Upload progress",
+            "sym": "upload()",
+            "doc": "ed-files",
+            "description": "그림이 올라가는 동안 자리부터 잡아 둔다. 다 올라가면 그 자리에서 바뀐다."
+          },
+          {
+            "id": "ed-export",
+            "cat": "넣고 빼기",
+            "ko": "내보내기",
+            "en": "Export",
+            "sym": "ed.getHTML()",
+            "doc": "ed-io",
+            "description": "HTML · 마크다운 · JSON 세 모양. 저장은 JSON 으로 하고 보여 줄 때 HTML 로 바꾼다."
+          },
+          {
+            "id": "ed-print",
+            "cat": "넣고 빼기",
+            "ko": "인쇄 모양",
+            "en": "Print view",
+            "sym": "@media print",
+            "doc": "ed-print",
+            "description": "종이로 나갈 때의 모양. 도구줄 · 손잡이 · 배경색은 전부 빠진다."
+          }
+        ]
+      },
+      {
+        "h": "헷갈리는 짝",
+        "table": [
+          [
+            "블록 · 글자 꾸밈",
+            "블록은 **덩이**(문단 · 표), 꾸밈은 **글자에 겹쳐 붙는 성질**(굵게 · 형광펜)"
+          ],
+          [
+            "고정 도구줄 · 뜨는 도구줄",
+            "고정은 늘 위에, 뜨는 것은 **고른 글 위에서만** 산다"
+          ],
+          [
+            "빗금 차림표 · 마크다운 단축",
+            "빗금은 **목록에서 고르고**, 마크다운은 **쳐서 바꾼다**"
+          ],
+          [
+            "캐럿 · 마우스 커서",
+            "캐럿은 **글자가 들어갈 자리**, 커서는 마우스가 가리키는 그림"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "id": "ed-marks",
+    "label": "굵게 · 색 · 크기",
+    "group": "글자 · 문단",
+    "title": "굵게 · 색 · 크기",
+    "lead": "글자에 붙는 것들. 커서만 두고 눌러도 되고, 골라 두고 눌러도 된다.",
+    "separate": true,
+    "sections": [
+      {
+        "h": "해 보기",
+        "md": "글자를 끌어 고르고 도구줄을 눌러 보라. **아무것도 안 고른 채로** 눌러도 된다 — 그다음 치는 글자부터 붙는다.",
+        "code": "const ed = gworks.editor(el, {\n  plugins: [gworks.editorPlugins.blocks(), gworks.editorPlugins.draw({ height: 240 }), gworks.editorPlugins.ai()],\n  value: '<p>여기를 끌어서 골라 보세요. <b>굵게</b>, <i>기울임</i>, <u>밑줄</u>, <s>취소선</s>, <code>코드</code>, 그리고 <span style=\"color:#dc2626\">색</span>과 <mark>형광펜</mark>.</p>',\n});\ntoolbar(el, {\n  '굵게': () => ed.cmd('bold'),\n  '빨강': () => ed.cmd('color', '#dc2626'),\n  '형광펜': () => ed.cmd('highlight', '#fef08a'),\n  '서식 지우기': () => ed.cmd('clearFormat'),\n});",
+        "preview": "ko-ed-marks-0.webp",
+        "variants": {
+          "ts": "import { editor, editorPlugins } from 'gworks';\n\nconst ed = editor(el, {\n  plugins: [editorPlugins.blocks(), editorPlugins.draw({ height: 240 }), editorPlugins.ai()],\n  value: '<p>여기를 끌어서 골라 보세요. <b>굵게</b>, <i>기울임</i>, <u>밑줄</u>, <s>취소선</s>, <code>코드</code>, 그리고 <span style=\"color:#dc2626\">색</span>과 <mark>형광펜</mark>.</p>',\n});",
+          "react": "import { useEffect, useRef } from 'react';\nimport { editor, editorPlugins } from 'gworks';\n\nconst options = {\n  plugins: [editorPlugins.blocks(), editorPlugins.draw({ height: 240 }), editorPlugins.ai()],\n  value: '<p>여기를 끌어서 골라 보세요. <b>굵게</b>, <i>기울임</i>, <u>밑줄</u>, <s>취소선</s>, <code>코드</code>, 그리고 <span style=\"color:#dc2626\">색</span>과 <mark>형광펜</mark>.</p>',\n};\n\nexport default function Demo() {\n  const box = useRef(null);\n  useEffect(() => {\n    const ed = editor(box.current, options);\n    return () => ed.destroy?.();\n  }, []);\n  return <div ref={box} style={{ height: 320 }} />;\n}",
+          "vue": "import { onMounted, onBeforeUnmount, ref } from 'vue';\nimport { editor, editorPlugins } from 'gworks';\n\nconst box = ref(null);\nlet ed;\nconst options = {\n  plugins: [editorPlugins.blocks(), editorPlugins.draw({ height: 240 }), editorPlugins.ai()],\n  value: '<p>여기를 끌어서 골라 보세요. <b>굵게</b>, <i>기울임</i>, <u>밑줄</u>, <s>취소선</s>, <code>코드</code>, 그리고 <span style=\"color:#dc2626\">색</span>과 <mark>형광펜</mark>.</p>',\n};\n\nonMounted(() => { ed = editor(box.value, options); });\nonBeforeUnmount(() => ed?.destroy?.());\n\n// <template>\n//   <div ref=\"box\" :style=\"{ height: '320px' }\" />\n// </template>",
+          "svelte": "import { onMount } from 'svelte';\nimport { editor, editorPlugins } from 'gworks';\n\nlet box;\nconst options = {\n  plugins: [editorPlugins.blocks(), editorPlugins.draw({ height: 240 }), editorPlugins.ai()],\n  value: '<p>여기를 끌어서 골라 보세요. <b>굵게</b>, <i>기울임</i>, <u>밑줄</u>, <s>취소선</s>, <code>코드</code>, 그리고 <span style=\"color:#dc2626\">색</span>과 <mark>형광펜</mark>.</p>',\n};\n\nonMount(() => {\n  const ed = editor(box, options);\n  return () => ed.destroy?.();\n});\n\n// <div bind:this={box} style=\"height:320px\"></div>"
+        }
+      },
+      {
+        "h": "붙는 것들",
+        "table": [
+          [
+            "`bold` `italic` `underline` `strike`",
+            "굵게 · 기울임 · 밑줄 · 취소선"
+          ],
+          [
+            "`code`",
+            "한 줄 코드(글자 안에)"
+          ],
+          [
+            "`sup` `sub`",
+            "위 첨자 · 아래 첨자"
+          ],
+          [
+            "`color` `highlight`",
+            "글자색 · 형광펜 — 색을 값으로 준다"
+          ],
+          [
+            "`fontSize` `fontFamily`",
+            "크기(px) · 글꼴"
+          ],
+          [
+            "`clearFormat`",
+            "고른 곳의 서식을 전부 뗀다"
+          ]
+        ]
+      },
+      {
+        "h": "자판",
+        "md": "`⌘/Ctrl+B` 굵게 · `I` 기울임 · `U` 밑줄 · `⇧⌘X` 취소선 · `⌘K` 링크 · `⇧⌘\\\\` 서식 지우기. 전체 목록은 [API](/ed-api)에."
+      }
+    ]
+  },
+  {
+    "id": "ed-blocks",
+    "label": "제목 · 목록 · 인용",
+    "group": "글자 · 문단",
+    "title": "제목 · 목록 · 인용",
+    "lead": "문단 단위로 바뀌는 것들. 커서가 놓인 문단이 통째로 바뀐다.",
+    "separate": true,
+    "sections": [
+      {
+        "h": "해 보기",
+        "code": "const ed = gworks.editor(el, {\n  plugins: [gworks.editorPlugins.blocks(), gworks.editorPlugins.draw({ height: 240 }), gworks.editorPlugins.ai()],\n  value: '<h2>제목 2</h2><p>문단입니다.</p><ul><li>글머리</li><li>목록</li></ul><ol><li>번호</li><li>목록</li></ol><blockquote>인용</blockquote><pre><code>코드 블록</code></pre>',\n});\ntoolbar(el, {\n  '제목 2': () => ed.cmd('heading', 2),\n  '문단': () => ed.cmd('paragraph'),\n  '할 일 목록': () => ed.cmd('taskList'),\n  '가운데': () => ed.cmd('align', 'center'),\n  '줄 간격 1.8': () => ed.cmd('lineHeight', 1.8),\n});",
+        "preview": "ko-ed-blocks-0.webp",
+        "variants": {
+          "ts": "import { editor, editorPlugins } from 'gworks';\n\nconst ed = editor(el, {\n  plugins: [editorPlugins.blocks(), editorPlugins.draw({ height: 240 }), editorPlugins.ai()],\n  value: '<h2>제목 2</h2><p>문단입니다.</p><ul><li>글머리</li><li>목록</li></ul><ol><li>번호</li><li>목록</li></ol><blockquote>인용</blockquote><pre><code>코드 블록</code></pre>',\n});",
+          "react": "import { useEffect, useRef } from 'react';\nimport { editor, editorPlugins } from 'gworks';\n\nconst options = {\n  plugins: [editorPlugins.blocks(), editorPlugins.draw({ height: 240 }), editorPlugins.ai()],\n  value: '<h2>제목 2</h2><p>문단입니다.</p><ul><li>글머리</li><li>목록</li></ul><ol><li>번호</li><li>목록</li></ol><blockquote>인용</blockquote><pre><code>코드 블록</code></pre>',\n};\n\nexport default function Demo() {\n  const box = useRef(null);\n  useEffect(() => {\n    const ed = editor(box.current, options);\n    return () => ed.destroy?.();\n  }, []);\n  return <div ref={box} style={{ height: 380 }} />;\n}",
+          "vue": "import { onMounted, onBeforeUnmount, ref } from 'vue';\nimport { editor, editorPlugins } from 'gworks';\n\nconst box = ref(null);\nlet ed;\nconst options = {\n  plugins: [editorPlugins.blocks(), editorPlugins.draw({ height: 240 }), editorPlugins.ai()],\n  value: '<h2>제목 2</h2><p>문단입니다.</p><ul><li>글머리</li><li>목록</li></ul><ol><li>번호</li><li>목록</li></ol><blockquote>인용</blockquote><pre><code>코드 블록</code></pre>',\n};\n\nonMounted(() => { ed = editor(box.value, options); });\nonBeforeUnmount(() => ed?.destroy?.());\n\n// <template>\n//   <div ref=\"box\" :style=\"{ height: '380px' }\" />\n// </template>",
+          "svelte": "import { onMount } from 'svelte';\nimport { editor, editorPlugins } from 'gworks';\n\nlet box;\nconst options = {\n  plugins: [editorPlugins.blocks(), editorPlugins.draw({ height: 240 }), editorPlugins.ai()],\n  value: '<h2>제목 2</h2><p>문단입니다.</p><ul><li>글머리</li><li>목록</li></ul><ol><li>번호</li><li>목록</li></ol><blockquote>인용</blockquote><pre><code>코드 블록</code></pre>',\n};\n\nonMount(() => {\n  const ed = editor(box, options);\n  return () => ed.destroy?.();\n});\n\n// <div bind:this={box} style=\"height:380px\"></div>"
+        }
+      },
+      {
+        "h": "문단 종류",
+        "table": [
+          [
+            "`paragraph`",
+            "보통 문단"
+          ],
+          [
+            "`heading` 1~4",
+            "제목"
+          ],
+          [
+            "`ul` `ol` `taskList`",
+            "글머리 · 번호 · 할 일(체크상자)"
+          ],
+          [
+            "`blockquote`",
+            "인용"
+          ],
+          [
+            "`codeBlock`",
+            "코드 블록"
+          ],
+          [
+            "`hr`",
+            "구분선"
+          ],
+          [
+            "`align`",
+            "`'left'` `'center'` `'right'` `'justify'`"
+          ],
+          [
+            "`indent` `outdent`",
+            "들여쓰기 — 목록 안에서는 단계가 바뀐다"
+          ],
+          [
+            "`lineHeight`",
+            "줄 간격(1.4 · 1.6 · 1.8 · 2.0)"
+          ]
+        ]
+      },
+      {
+        "h": "목록 안에서 Tab",
+        "md": "목록 안에서 `Tab` 은 **단계를 내리고** `⇧Tab` 은 올린다. 목록 밖에서는 들여쓰기다. 빈 목록 항목에서 `Enter` 를 치면 목록에서 빠져나온다 — 이게 없으면 목록을 끝낼 방법이 없다."
+      }
+    ]
+  },
+  {
+    "id": "ed-markdown",
+    "label": "마크다운처럼 치기",
+    "group": "글자 · 문단",
+    "title": "마크다운처럼 치기",
+    "lead": "`## ` 를 치면 제목이 되고 `- ` 를 치면 목록이 된다. 손이 멈추지 않게.",
+    "separate": true,
+    "sections": [
+      {
+        "h": "해 보기",
+        "md": "아래에서 새 줄에 `## ` 나 `- ` 나 `> ` 를 쳐 보라. 스페이스를 누르는 순간 바뀐다.",
+        "code": "const ed = gworks.editor(el, {\n  plugins: [gworks.editorPlugins.blocks(), gworks.editorPlugins.draw({ height: 240 }), gworks.editorPlugins.ai()],\n  value: '<p>여기서 새 줄을 만들고 다음을 쳐 보세요:</p><p># 제목 · - 목록 · 1. 번호 · &gt; 인용 · --- 구분선</p>',\n});",
+        "preview": "ko-ed-markdown-0.webp",
+        "variants": {
+          "ts": "import { editor, editorPlugins } from 'gworks';\n\nconst ed = editor(el, {\n  plugins: [editorPlugins.blocks(), editorPlugins.draw({ height: 240 }), editorPlugins.ai()],\n  value: '<p>여기서 새 줄을 만들고 다음을 쳐 보세요:</p><p># 제목 · - 목록 · 1. 번호 · &gt; 인용 · --- 구분선</p>',\n});",
+          "react": "import { useEffect, useRef } from 'react';\nimport { editor, editorPlugins } from 'gworks';\n\nconst options = {\n  plugins: [editorPlugins.blocks(), editorPlugins.draw({ height: 240 }), editorPlugins.ai()],\n  value: '<p>여기서 새 줄을 만들고 다음을 쳐 보세요:</p><p># 제목 · - 목록 · 1. 번호 · &gt; 인용 · --- 구분선</p>',\n};\n\nexport default function Demo() {\n  const box = useRef(null);\n  useEffect(() => {\n    const ed = editor(box.current, options);\n    return () => ed.destroy?.();\n  }, []);\n  return <div ref={box} style={{ height: 320 }} />;\n}",
+          "vue": "import { onMounted, onBeforeUnmount, ref } from 'vue';\nimport { editor, editorPlugins } from 'gworks';\n\nconst box = ref(null);\nlet ed;\nconst options = {\n  plugins: [editorPlugins.blocks(), editorPlugins.draw({ height: 240 }), editorPlugins.ai()],\n  value: '<p>여기서 새 줄을 만들고 다음을 쳐 보세요:</p><p># 제목 · - 목록 · 1. 번호 · &gt; 인용 · --- 구분선</p>',\n};\n\nonMounted(() => { ed = editor(box.value, options); });\nonBeforeUnmount(() => ed?.destroy?.());\n\n// <template>\n//   <div ref=\"box\" :style=\"{ height: '320px' }\" />\n// </template>",
+          "svelte": "import { onMount } from 'svelte';\nimport { editor, editorPlugins } from 'gworks';\n\nlet box;\nconst options = {\n  plugins: [editorPlugins.blocks(), editorPlugins.draw({ height: 240 }), editorPlugins.ai()],\n  value: '<p>여기서 새 줄을 만들고 다음을 쳐 보세요:</p><p># 제목 · - 목록 · 1. 번호 · &gt; 인용 · --- 구분선</p>',\n};\n\nonMount(() => {\n  const ed = editor(box, options);\n  return () => ed.destroy?.();\n});\n\n// <div bind:this={box} style=\"height:320px\"></div>"
+        }
+      },
+      {
+        "h": "규칙",
+        "table": [
+          [
+            "`# ` ~ `#### `",
+            "제목 1~4"
+          ],
+          [
+            "`- ` `* ` `+ `",
+            "글머리 목록"
+          ],
+          [
+            "`1. `",
+            "번호 목록"
+          ],
+          [
+            "`[] ` `[x] `",
+            "할 일"
+          ],
+          [
+            "`> `",
+            "인용"
+          ],
+          [
+            "``` ",
+            "코드 블록"
+          ],
+          [
+            "`---`",
+            "구분선"
+          ],
+          [
+            "`**굵게**` `*기울임*` `~~취소~~` `` `코드` ``",
+            "글자 서식 — 닫는 기호를 치는 순간 바뀐다"
+          ]
+        ]
+      },
+      {
+        "h": "되돌리기 한 번이면 글자로 돌아온다",
+        "md": "`## ` 가 제목으로 바뀐 **직후** `⌘Z` 를 누르면 서식이 풀리고 `## ` 글자가 그대로 남는다. 진짜로 `#` 를 쓰고 싶었던 사람을 위한 자리다 — 이게 없으면 그 사람은 영영 `#` 를 못 쓴다."
+      },
+      {
+        "h": "끄기",
+        "lang": "ts",
+        "code": "editor(el, { markdownShortcuts: false });"
+      }
+    ]
+  },
+  {
+    "id": "ed-toolbar",
+    "label": "도구줄 짜기",
+    "group": "도구줄",
+    "title": "도구줄 짜기",
+    "lead": "종류별로 묶여 있다. 통째로 끄거나, 꼭 필요한 것만 남기거나, 몇 개만 더하고 뺀다.",
+    "separate": true,
+    "sections": [
+      {
+        "h": "묶음",
+        "md": "스무 개를 한 줄로 늘어놓으면 찾는 데만 시간이 간다. **되돌리기 · 문단 · 글자 · 문단 모양 · 넣기 · 도구** 순으로 묶고, 묶음 사이에만 선을 둔다.",
+        "table": [
+          [
+            "되돌리기",
+            "`undo` `redo`"
+          ],
+          [
+            "문단",
+            "`blockType` `fontSize`"
+          ],
+          [
+            "글자",
+            "`bold` `italic` `underline` `strike` `code` `color` `highlight` `clearFormat`"
+          ],
+          [
+            "문단 모양",
+            "`ul` `ol` `taskList` `blockquote` `align` `lineHeight` `indent` `outdent`"
+          ],
+          [
+            "넣기",
+            "`table` `image` `file` `link` `hr` `codeBlock`"
+          ],
+          [
+            "도구",
+            "`find` `source` `print` `fullscreen`"
+          ]
+        ]
+      },
+      {
+        "h": "초심플 — 아예 안 보이게",
+        "md": "`toolbar: false` 면 도구줄이 없다. 단축키와 `/` 판은 그대로 되니 **글만 쓰는 자리**에 맞는다.",
+        "code": "const ed = gworks.editor(el, {\n  plugins: [gworks.editorPlugins.blocks(), gworks.editorPlugins.draw({ height: 240 }), gworks.editorPlugins.ai()],\n  toolbar: false,\n});",
+        "preview": "ko-ed-toolbar-0.webp",
+        "variants": {
+          "ts": "import { editor, editorPlugins } from 'gworks';\n\nconst ed = editor(el, {\n  plugins: [editorPlugins.blocks(), editorPlugins.draw({ height: 240 }), editorPlugins.ai()],\n  toolbar: false,\n});",
+          "react": "import { useEffect, useRef } from 'react';\nimport { editor, editorPlugins } from 'gworks';\n\nconst options = {\n  plugins: [editorPlugins.blocks(), editorPlugins.draw({ height: 240 }), editorPlugins.ai()],\n  toolbar: false,\n};\n\nexport default function Demo() {\n  const box = useRef(null);\n  useEffect(() => {\n    const ed = editor(box.current, options);\n    return () => ed.destroy?.();\n  }, []);\n  return <div ref={box} style={{ height: 340 }} />;\n}",
+          "vue": "import { onMounted, onBeforeUnmount, ref } from 'vue';\nimport { editor, editorPlugins } from 'gworks';\n\nconst box = ref(null);\nlet ed;\nconst options = {\n  plugins: [editorPlugins.blocks(), editorPlugins.draw({ height: 240 }), editorPlugins.ai()],\n  toolbar: false,\n};\n\nonMounted(() => { ed = editor(box.value, options); });\nonBeforeUnmount(() => ed?.destroy?.());\n\n// <template>\n//   <div ref=\"box\" :style=\"{ height: '340px' }\" />\n// </template>",
+          "svelte": "import { onMount } from 'svelte';\nimport { editor, editorPlugins } from 'gworks';\n\nlet box;\nconst options = {\n  plugins: [editorPlugins.blocks(), editorPlugins.draw({ height: 240 }), editorPlugins.ai()],\n  toolbar: false,\n};\n\nonMount(() => {\n  const ed = editor(box, options);\n  return () => ed.destroy?.();\n});\n\n// <div bind:this={box} style=\"height:340px\"></div>"
+        }
+      },
+      {
+        "h": "꼭 필요한 것만",
+        "md": "`toolbar: 'minimal'` — 되돌리기·굵게·기울임·밑줄·목록·링크.",
+        "code": "const ed = gworks.editor(el, {\n  plugins: [gworks.editorPlugins.blocks(), gworks.editorPlugins.draw({ height: 240 }), gworks.editorPlugins.ai()],\n  toolbar: 'minimal',\n});",
+        "preview": "ko-ed-toolbar-1.webp",
+        "variants": {
+          "ts": "import { editor, editorPlugins } from 'gworks';\n\nconst ed = editor(el, {\n  plugins: [editorPlugins.blocks(), editorPlugins.draw({ height: 240 }), editorPlugins.ai()],\n  toolbar: 'minimal',\n});",
+          "react": "import { useEffect, useRef } from 'react';\nimport { editor, editorPlugins } from 'gworks';\n\nconst options = {\n  plugins: [editorPlugins.blocks(), editorPlugins.draw({ height: 240 }), editorPlugins.ai()],\n  toolbar: 'minimal',\n};\n\nexport default function Demo() {\n  const box = useRef(null);\n  useEffect(() => {\n    const ed = editor(box.current, options);\n    return () => ed.destroy?.();\n  }, []);\n  return <div ref={box} style={{ height: 340 }} />;\n}",
+          "vue": "import { onMounted, onBeforeUnmount, ref } from 'vue';\nimport { editor, editorPlugins } from 'gworks';\n\nconst box = ref(null);\nlet ed;\nconst options = {\n  plugins: [editorPlugins.blocks(), editorPlugins.draw({ height: 240 }), editorPlugins.ai()],\n  toolbar: 'minimal',\n};\n\nonMounted(() => { ed = editor(box.value, options); });\nonBeforeUnmount(() => ed?.destroy?.());\n\n// <template>\n//   <div ref=\"box\" :style=\"{ height: '340px' }\" />\n// </template>",
+          "svelte": "import { onMount } from 'svelte';\nimport { editor, editorPlugins } from 'gworks';\n\nlet box;\nconst options = {\n  plugins: [editorPlugins.blocks(), editorPlugins.draw({ height: 240 }), editorPlugins.ai()],\n  toolbar: 'minimal',\n};\n\nonMount(() => {\n  const ed = editor(box, options);\n  return () => ed.destroy?.();\n});\n\n// <div bind:this={box} style=\"height:340px\"></div>"
+        }
+      },
+      {
+        "h": "적은 것만, 적은 순서로",
+        "md": "배열을 주면 **그것만** 그 순서로 나온다. `|` 는 구분선이다.",
+        "code": "const ed = gworks.editor(el, {\n  plugins: [gworks.editorPlugins.blocks(), gworks.editorPlugins.draw({ height: 240 }), gworks.editorPlugins.ai()],\n  toolbar: ['undo', 'redo', '|', 'bold', 'italic', '|', 'table', 'image', 'link'],\n});",
+        "preview": "ko-ed-toolbar-2.webp",
+        "variants": {
+          "ts": "import { editor, editorPlugins } from 'gworks';\n\nconst ed = editor(el, {\n  plugins: [editorPlugins.blocks(), editorPlugins.draw({ height: 240 }), editorPlugins.ai()],\n  toolbar: ['undo', 'redo', '|', 'bold', 'italic', '|', 'table', 'image', 'link'],\n});",
+          "react": "import { useEffect, useRef } from 'react';\nimport { editor, editorPlugins } from 'gworks';\n\nconst options = {\n  plugins: [editorPlugins.blocks(), editorPlugins.draw({ height: 240 }), editorPlugins.ai()],\n  toolbar: ['undo', 'redo', '|', 'bold', 'italic', '|', 'table', 'image', 'link'],\n};\n\nexport default function Demo() {\n  const box = useRef(null);\n  useEffect(() => {\n    const ed = editor(box.current, options);\n    return () => ed.destroy?.();\n  }, []);\n  return <div ref={box} style={{ height: 340 }} />;\n}",
+          "vue": "import { onMounted, onBeforeUnmount, ref } from 'vue';\nimport { editor, editorPlugins } from 'gworks';\n\nconst box = ref(null);\nlet ed;\nconst options = {\n  plugins: [editorPlugins.blocks(), editorPlugins.draw({ height: 240 }), editorPlugins.ai()],\n  toolbar: ['undo', 'redo', '|', 'bold', 'italic', '|', 'table', 'image', 'link'],\n};\n\nonMounted(() => { ed = editor(box.value, options); });\nonBeforeUnmount(() => ed?.destroy?.());\n\n// <template>\n//   <div ref=\"box\" :style=\"{ height: '340px' }\" />\n// </template>",
+          "svelte": "import { onMount } from 'svelte';\nimport { editor, editorPlugins } from 'gworks';\n\nlet box;\nconst options = {\n  plugins: [editorPlugins.blocks(), editorPlugins.draw({ height: 240 }), editorPlugins.ai()],\n  toolbar: ['undo', 'redo', '|', 'bold', 'italic', '|', 'table', 'image', 'link'],\n};\n\nonMount(() => {\n  const ed = editor(box, options);\n  return () => ed.destroy?.();\n});\n\n// <div bind:this={box} style=\"height:340px\"></div>"
+        }
+      },
+      {
+        "h": "몇 개만 더하고 빼기",
+        "md": "기본은 그대로 두고 **더하거나 뺀다.** 더한 것은 그 도구가 속한 묶음 끝에 붙어 순서가 안 흐트러진다.",
+        "code": "const ed = gworks.editor(el, {\n  plugins: [gworks.editorPlugins.blocks(), gworks.editorPlugins.draw({ height: 240 }), gworks.editorPlugins.ai()],\n  toolbarInclude: ['code', 'file'],          // 기본에 없던 것을 더한다\n  toolbarExclude: ['print', 'source', 'fullscreen'],   // 안 쓰는 것을 뺀다\n});",
+        "preview": "ko-ed-toolbar-3.webp",
+        "variants": {
+          "ts": "import { editor, editorPlugins } from 'gworks';\n\nconst ed = editor(el, {\n  plugins: [editorPlugins.blocks(), editorPlugins.draw({ height: 240 }), editorPlugins.ai()],\n  toolbarInclude: ['code', 'file'],          // 기본에 없던 것을 더한다\n  toolbarExclude: ['print', 'source', 'fullscreen'],   // 안 쓰는 것을 뺀다\n});",
+          "react": "import { useEffect, useRef } from 'react';\nimport { editor, editorPlugins } from 'gworks';\n\nconst options = {\n  plugins: [editorPlugins.blocks(), editorPlugins.draw({ height: 240 }), editorPlugins.ai()],\n  toolbarInclude: ['code', 'file'],          // 기본에 없던 것을 더한다\n  toolbarExclude: ['print', 'source', 'fullscreen'],   // 안 쓰는 것을 뺀다\n};\n\nexport default function Demo() {\n  const box = useRef(null);\n  useEffect(() => {\n    const ed = editor(box.current, options);\n    return () => ed.destroy?.();\n  }, []);\n  return <div ref={box} style={{ height: 340 }} />;\n}",
+          "vue": "import { onMounted, onBeforeUnmount, ref } from 'vue';\nimport { editor, editorPlugins } from 'gworks';\n\nconst box = ref(null);\nlet ed;\nconst options = {\n  plugins: [editorPlugins.blocks(), editorPlugins.draw({ height: 240 }), editorPlugins.ai()],\n  toolbarInclude: ['code', 'file'],          // 기본에 없던 것을 더한다\n  toolbarExclude: ['print', 'source', 'fullscreen'],   // 안 쓰는 것을 뺀다\n};\n\nonMounted(() => { ed = editor(box.value, options); });\nonBeforeUnmount(() => ed?.destroy?.());\n\n// <template>\n//   <div ref=\"box\" :style=\"{ height: '340px' }\" />\n// </template>",
+          "svelte": "import { onMount } from 'svelte';\nimport { editor, editorPlugins } from 'gworks';\n\nlet box;\nconst options = {\n  plugins: [editorPlugins.blocks(), editorPlugins.draw({ height: 240 }), editorPlugins.ai()],\n  toolbarInclude: ['code', 'file'],          // 기본에 없던 것을 더한다\n  toolbarExclude: ['print', 'source', 'fullscreen'],   // 안 쓰는 것을 뺀다\n};\n\nonMount(() => {\n  const ed = editor(box, options);\n  return () => ed.destroy?.();\n});\n\n// <div bind:this={box} style=\"height:340px\"></div>"
+        }
+      },
+      {
+        "h": "빼고 나면 선도 같이 치운다",
+        "md": "가운데 것들을 빼면 구분선만 나란히 남거나 줄 끝에 선이 붙는다. 그런 선은 지운다 — 손으로 목록을 짤 때마다 신경 쓰게 하면 안 된다."
+      },
+      {
+        "h": "내 단추 넣기",
+        "md": "플러그인이 `addToolbarItem` 으로 넣은 것도 같은 목록에서 자리를 잡는다. 자세한 것은 [플러그인](/ed-plugins).\n\n⚠️ 목록을 **직접 준 경우**(`'minimal'` 이나 배열)에는 플러그인 단추가 뒤에 따라붙지 않는다 — “적은 것만 그 순서로” 라고 적어 놓고 뒤에 몰래 더 붙이면 그 약속이 깨진다. 넣고 싶으면 목록에 이름을 적으면 된다.",
+        "lang": "ts",
+        "code": "ctx.addToolbarItem({ id: 'save', icon: 'save', label: '저장', run: (ed) => save(ed.getHTML()) });"
+      }
+    ]
+  },
+  {
+    "id": "ed-table",
+    "label": "표",
+    "group": "넣기",
+    "title": "표",
+    "lead": "한국 업무 문서는 사실상 표다. 병합·분할·머리 행·폭 조절까지 넣었다.",
+    "separate": true,
+    "sections": [
+      {
+        "h": "칸 크기 바꾸기",
+        "md": "칸 **사이 선**에 마우스를 대면 커서가 바뀐다. 세로 선을 끌면 열 폭이, 가로 선을 끌면 줄 높이가 바뀐다. 끄는 동안 놓일 자리를 선으로 보여 준다.\n\n세로 선을 **두 번 누르면** 그 열을 글자 길이에 맞춘다.\n\n🔴 폭을 늘릴 때는 **옆 열에서 그만큼 가져온다.** 표 전체 폭을 건드리면 열 하나 넓힐 때마다 표가 자라서 결국 글 밖으로 나간다.\n\n폭은 `%` 로 적는다 — 픽셀로 적으면 화면이 좁아질 때 표가 삐져나간다. 끄고 싶으면 `tableResize: false`."
+      },
+      {
+        "h": "해 보기",
+        "md": "표 안을 누르면 표 도구줄이 뜬다. 칸을 끌어 여러 개를 고른 뒤 **병합**을 눌러 보라.",
+        "code": "const ed = gworks.editor(el, {\n  plugins: [gworks.editorPlugins.blocks(), gworks.editorPlugins.draw({ height: 240 }), gworks.editorPlugins.ai()],\n  value: '<table><tr><th>구분</th><th>1분기</th><th>2분기</th></tr><tr><td>매출</td><td>4,200</td><td>5,100</td></tr><tr><td>비용</td><td>3,100</td><td>2,900</td></tr></table><p>표 안을 눌러 보세요.</p>',\n});\ntoolbar(el, {\n  '표 넣기(3×3)': () => ed.cmd('insertTable', { rows: 3, cols: 3, header: true }),\n  '행 추가': () => ed.cmd('addRowAfter'),\n  '열 추가': () => ed.cmd('addColAfter'),\n  '병합': () => ed.cmd('mergeCells'),\n  '분할': () => ed.cmd('splitCell'),\n});",
+        "preview": "ko-ed-table-0.webp",
+        "variants": {
+          "ts": "import { editor, editorPlugins } from 'gworks';\n\nconst ed = editor(el, {\n  plugins: [editorPlugins.blocks(), editorPlugins.draw({ height: 240 }), editorPlugins.ai()],\n  value: '<table><tr><th>구분</th><th>1분기</th><th>2분기</th></tr><tr><td>매출</td><td>4,200</td><td>5,100</td></tr><tr><td>비용</td><td>3,100</td><td>2,900</td></tr></table><p>표 안을 눌러 보세요.</p>',\n});",
+          "react": "import { useEffect, useRef } from 'react';\nimport { editor, editorPlugins } from 'gworks';\n\nconst options = {\n  plugins: [editorPlugins.blocks(), editorPlugins.draw({ height: 240 }), editorPlugins.ai()],\n  value: '<table><tr><th>구분</th><th>1분기</th><th>2분기</th></tr><tr><td>매출</td><td>4,200</td><td>5,100</td></tr><tr><td>비용</td><td>3,100</td><td>2,900</td></tr></table><p>표 안을 눌러 보세요.</p>',\n};\n\nexport default function Demo() {\n  const box = useRef(null);\n  useEffect(() => {\n    const ed = editor(box.current, options);\n    return () => ed.destroy?.();\n  }, []);\n  return <div ref={box} style={{ height: 420 }} />;\n}",
+          "vue": "import { onMounted, onBeforeUnmount, ref } from 'vue';\nimport { editor, editorPlugins } from 'gworks';\n\nconst box = ref(null);\nlet ed;\nconst options = {\n  plugins: [editorPlugins.blocks(), editorPlugins.draw({ height: 240 }), editorPlugins.ai()],\n  value: '<table><tr><th>구분</th><th>1분기</th><th>2분기</th></tr><tr><td>매출</td><td>4,200</td><td>5,100</td></tr><tr><td>비용</td><td>3,100</td><td>2,900</td></tr></table><p>표 안을 눌러 보세요.</p>',\n};\n\nonMounted(() => { ed = editor(box.value, options); });\nonBeforeUnmount(() => ed?.destroy?.());\n\n// <template>\n//   <div ref=\"box\" :style=\"{ height: '420px' }\" />\n// </template>",
+          "svelte": "import { onMount } from 'svelte';\nimport { editor, editorPlugins } from 'gworks';\n\nlet box;\nconst options = {\n  plugins: [editorPlugins.blocks(), editorPlugins.draw({ height: 240 }), editorPlugins.ai()],\n  value: '<table><tr><th>구분</th><th>1분기</th><th>2분기</th></tr><tr><td>매출</td><td>4,200</td><td>5,100</td></tr><tr><td>비용</td><td>3,100</td><td>2,900</td></tr></table><p>표 안을 눌러 보세요.</p>',\n};\n\nonMount(() => {\n  const ed = editor(box, options);\n  return () => ed.destroy?.();\n});\n\n// <div bind:this={box} style=\"height:420px\"></div>"
+        }
+      },
+      {
+        "h": "표에서 되는 것",
+        "table": [
+          [
+            "`insertTable`",
+            "`{ rows, cols, header }`"
+          ],
+          [
+            "`addRowBefore` `addRowAfter` `deleteRow`",
+            "행"
+          ],
+          [
+            "`addColBefore` `addColAfter` `deleteCol`",
+            "열"
+          ],
+          [
+            "`mergeCells` `splitCell`",
+            "병합 · 분할"
+          ],
+          [
+            "`toggleHeaderRow`",
+            "머리 행 켜고 끄기"
+          ],
+          [
+            "`deleteTable`",
+            "표 지우기"
+          ]
+        ]
+      },
+      {
+        "h": "자판",
+        "md": "표 안에서 `Tab` 은 **다음 칸**, `⇧Tab` 은 앞 칸. 마지막 칸에서 `Tab` 을 누르면 **행이 하나 생긴다** — 엑셀에서 온 손버릇이다. 열 경계를 끌면 폭이 바뀐다."
+      },
+      {
+        "h": "칸을 지우는 것과 표를 지우는 것",
+        "md": "칸 안에서 `Backspace` 로 글자를 다 지워도 **칸은 남는다.** 표를 없애려면 표 도구줄의 지우기를 눌러야 한다 — 글자를 지우다가 표가 통째로 사라지는 것만큼 놀라운 일이 없다."
+      }
+    ]
+  },
+  {
+    "id": "ed-media",
+    "label": "사진 · 링크",
+    "group": "넣기",
+    "title": "사진 · 링크",
+    "lead": "끌어다 놓거나 붙여 넣으면 들어간다. 어디에 올릴지는 쓰는 쪽이 정한다.",
+    "separate": true,
+    "sections": [
+      {
+        "h": "해 보기",
+        "md": "아래에 사진 파일을 **끌어다 놓아** 보라. 붙여넣기(`⌘V`)로도 들어간다.",
+        "code": "const ed = gworks.editor(el, {\n  plugins: [gworks.editorPlugins.blocks(), gworks.editorPlugins.draw({ height: 240 }), gworks.editorPlugins.ai()],\n  value: '<p>여기에 사진을 끌어다 놓아 보세요.</p>',\n  // 올릴 곳이 없으면 data URL 로 그 자리에 넣는다(기본). 서버가 있으면 여기서 주소를 돌려주면 된다.\n  upload: async (file) => {\n    log(el, file.name + ' (' + Math.round(file.size / 1024) + 'KB)');\n    return await gworks.toDataUrl(file);\n  },\n});\ntoolbar(el, {\n  '링크 걸기': () => ed.cmd('link', 'https://example.com'),\n  '링크 떼기': () => ed.cmd('unlink'),\n});",
+        "preview": "ko-ed-media-0.webp",
+        "variants": {
+          "ts": "import { editor, editorPlugins, toDataUrl } from 'gworks';\n\nconst ed = editor(el, {\n  plugins: [editorPlugins.blocks(), editorPlugins.draw({ height: 240 }), editorPlugins.ai()],\n  value: '<p>여기에 사진을 끌어다 놓아 보세요.</p>',\n  // 올릴 곳이 없으면 data URL 로 그 자리에 넣는다(기본). 서버가 있으면 여기서 주소를 돌려주면 된다.\n  upload: async (file) => {\n    \n    return await toDataUrl(file);\n  },\n});",
+          "react": "import { useEffect, useRef } from 'react';\nimport { editor, editorPlugins, toDataUrl } from 'gworks';\n\nconst options = {\n  plugins: [editorPlugins.blocks(), editorPlugins.draw({ height: 240 }), editorPlugins.ai()],\n  value: '<p>여기에 사진을 끌어다 놓아 보세요.</p>',\n  // 올릴 곳이 없으면 data URL 로 그 자리에 넣는다(기본). 서버가 있으면 여기서 주소를 돌려주면 된다.\n  upload: async (file) => {\n    \n    return await toDataUrl(file);\n  },\n};\n\nexport default function Demo() {\n  const box = useRef(null);\n  useEffect(() => {\n    const ed = editor(box.current, options);\n    return () => ed.destroy?.();\n  }, []);\n  return <div ref={box} style={{ height: 360 }} />;\n}",
+          "vue": "import { onMounted, onBeforeUnmount, ref } from 'vue';\nimport { editor, editorPlugins, toDataUrl } from 'gworks';\n\nconst box = ref(null);\nlet ed;\nconst options = {\n  plugins: [editorPlugins.blocks(), editorPlugins.draw({ height: 240 }), editorPlugins.ai()],\n  value: '<p>여기에 사진을 끌어다 놓아 보세요.</p>',\n  // 올릴 곳이 없으면 data URL 로 그 자리에 넣는다(기본). 서버가 있으면 여기서 주소를 돌려주면 된다.\n  upload: async (file) => {\n    \n    return await toDataUrl(file);\n  },\n};\n\nonMounted(() => { ed = editor(box.value, options); });\nonBeforeUnmount(() => ed?.destroy?.());\n\n// <template>\n//   <div ref=\"box\" :style=\"{ height: '360px' }\" />\n// </template>",
+          "svelte": "import { onMount } from 'svelte';\nimport { editor, editorPlugins, toDataUrl } from 'gworks';\n\nlet box;\nconst options = {\n  plugins: [editorPlugins.blocks(), editorPlugins.draw({ height: 240 }), editorPlugins.ai()],\n  value: '<p>여기에 사진을 끌어다 놓아 보세요.</p>',\n  // 올릴 곳이 없으면 data URL 로 그 자리에 넣는다(기본). 서버가 있으면 여기서 주소를 돌려주면 된다.\n  upload: async (file) => {\n    \n    return await toDataUrl(file);\n  },\n};\n\nonMount(() => {\n  const ed = editor(box, options);\n  return () => ed.destroy?.();\n});\n\n// <div bind:this={box} style=\"height:360px\"></div>"
+        }
+      },
+      {
+        "h": "사진",
+        "table": [
+          [
+            "넣는 법",
+            "끌어다 놓기 · 붙여넣기 · 도구줄"
+          ],
+          [
+            "`upload`",
+            "`(file) => Promise<string>` — 올리고 **주소를 돌려주면** 그 자리에 들어간다. 없으면 data URL"
+          ],
+          [
+            "정렬 · 크기",
+            "사진을 누르면 뜨는 작은 줄에서 왼쪽·가운데·오른쪽, 폭 25/50/75/100%"
+          ],
+          [
+            "대체 글",
+            "사진을 누르고 `alt` 를 적는다 — [접근성](/a11y)에서 이게 없으면 사진은 없는 것과 같다"
+          ]
+        ]
+      },
+      {
+        "h": "링크",
+        "md": "`⌘K` 로 걸고, 링크 위에 커서를 두면 작은 줄이 떠서 고치거나 뗄 수 있다. 글자를 안 고르고 `⌘K` 를 누르면 주소가 글자로도 들어간다."
+      },
+      {
+        "h": "올리기 실패",
+        "md": "`upload` 가 던지면 그 사진은 **안 들어간다.** 반쯤 올라간 사진을 글에 남기면 저장한 뒤에 깨진다."
+      }
+    ]
+  },
+  {
+    "id": "ed-files",
+    "label": "파일 첨부",
+    "group": "넣기",
+    "title": "파일 첨부",
+    "lead": "글판 아래 첨부 칸. 끌어다 놓거나 눌러서 고른다.",
+    "separate": true,
+    "sections": [
+      {
+        "h": "해 보기",
+        "md": "아래 점선 칸에 파일을 **끌어다 놓아** 보라. `+` 로 골라도 된다.",
+        "code": "const ed = gworks.editor(el, {\n  plugins: [gworks.editorPlugins.blocks(), gworks.editorPlugins.draw({ height: 240 }), gworks.editorPlugins.ai(), gworks.editorPlugins.files({\n    maxSize: 10 * 1024 * 1024,        // 10MB 넘으면 안 받고 왜 안 받았는지 알린다\n    upload: async (file) => await gworks.toDataUrl(file),\n    onChange: (files) => log(el, files.length + '개'),\n  })],\n});",
+        "preview": "ko-ed-files-0.webp",
+        "variants": {
+          "ts": "import { editor, editorPlugins, toDataUrl } from 'gworks';\n\nconst ed = editor(el, {\n  plugins: [editorPlugins.blocks(), editorPlugins.draw({ height: 240 }), editorPlugins.ai(), editorPlugins.files({\n    maxSize: 10 * 1024 * 1024,        // 10MB 넘으면 안 받고 왜 안 받았는지 알린다\n    upload: async (file) => await toDataUrl(file),\n  })],\n});",
+          "react": "import { useEffect, useRef } from 'react';\nimport { editor, editorPlugins, toDataUrl } from 'gworks';\n\nconst options = {\n  plugins: [editorPlugins.blocks(), editorPlugins.draw({ height: 240 }), editorPlugins.ai(), editorPlugins.files({\n    maxSize: 10 * 1024 * 1024,        // 10MB 넘으면 안 받고 왜 안 받았는지 알린다\n    upload: async (file) => await toDataUrl(file),\n  })],\n};\n\nexport default function Demo() {\n  const box = useRef(null);\n  useEffect(() => {\n    const ed = editor(box.current, options);\n    return () => ed.destroy?.();\n  }, []);\n  return <div ref={box} style={{ height: 520 }} />;\n}",
+          "vue": "import { onMounted, onBeforeUnmount, ref } from 'vue';\nimport { editor, editorPlugins, toDataUrl } from 'gworks';\n\nconst box = ref(null);\nlet ed;\nconst options = {\n  plugins: [editorPlugins.blocks(), editorPlugins.draw({ height: 240 }), editorPlugins.ai(), editorPlugins.files({\n    maxSize: 10 * 1024 * 1024,        // 10MB 넘으면 안 받고 왜 안 받았는지 알린다\n    upload: async (file) => await toDataUrl(file),\n  })],\n};\n\nonMounted(() => { ed = editor(box.value, options); });\nonBeforeUnmount(() => ed?.destroy?.());\n\n// <template>\n//   <div ref=\"box\" :style=\"{ height: '520px' }\" />\n// </template>",
+          "svelte": "import { onMount } from 'svelte';\nimport { editor, editorPlugins, toDataUrl } from 'gworks';\n\nlet box;\nconst options = {\n  plugins: [editorPlugins.blocks(), editorPlugins.draw({ height: 240 }), editorPlugins.ai(), editorPlugins.files({\n    maxSize: 10 * 1024 * 1024,        // 10MB 넘으면 안 받고 왜 안 받았는지 알린다\n    upload: async (file) => await toDataUrl(file),\n  })],\n};\n\nonMount(() => {\n  const ed = editor(box, options);\n  return () => ed.destroy?.();\n});\n\n// <div bind:this={box} style=\"height:520px\"></div>"
+        }
+      },
+      {
+        "h": "글 안의 사진과 자리가 다르다",
+        "md": "결재 문서에 붙는 견적서·계약서처럼 **글과 나란히 가는 파일**이 있다. 그것을 본문 한가운데 카드로 끼우면 인쇄할 때 걸리적거린다. 그래서 아래에 따로 둔다.\n\n글 안에 넣는 사진은 [사진 · 링크](/ed-media)에."
+      },
+      {
+        "h": "목록은 글에 저장되지 않는다",
+        "md": "`files()` 로 꺼내 쓰는 쪽이 저장한다. 파일을 어디에 두는지는 앱마다 다르고, 에디터가 정할 일이 아니다 — [저장](/ed-io)과 같은 이유다.",
+        "lang": "ts",
+        "code": "ed.files();                       // [{ name, size, type, url }]\ned.setFiles(불러온목록);\ned.cmd('addFiles');               // 고르는 창 열기"
+      },
+      {
+        "h": "못 받은 파일은 그렇게 말한다",
+        "md": "크기를 넘기면 **조용히 버리지 않는다.** 칸이 빨갛게 바뀌며 파일 이름과 크기를 보여 준다 — 왜 안 붙었는지 모르는 것만큼 답답한 일이 없다."
+      },
+      {
+        "h": "끌어다 놓기",
+        "md": "⚠️ 브라우저는 `dragover` 를 막지 않으면 떨군 파일을 **새 탭에서 열어 버린다**. 칸 위에 있는 동안만 표시가 켜지고, 벗어나면 꺼진다."
+      }
+    ]
+  },
+  {
+    "id": "ed-blocks-ui",
+    "label": "블록 다루기",
+    "group": "넣기",
+    "title": "블록 다루기",
+    "lead": "`/` 를 치면 고르는 판이 뜨고, 문단 왼쪽 손잡이로 끌어 옮긴다. 노션에서 온 손버릇이다.",
+    "separate": true,
+    "sections": [
+      {
+        "h": "해 보기",
+        "md": "빈 줄에서 **`/`** 를 쳐 보라 — 묶음(추천 · 기본 블록 · 미디어 · 고급)으로 나뉜 판이 뜬다. 아무 문단에나 마우스를 올리면 왼쪽에 손잡이가 뜨는데, `⠿` 를 **끌면 옮기고 누르면 메뉴**가 열린다.",
+        "code": "const ed = gworks.editor(el, {\n  plugins: [gworks.editorPlugins.blocks(), gworks.editorPlugins.draw({ height: 240 }), gworks.editorPlugins.ai()],\n  value: '<h2>회의록</h2><p>빈 줄에서 / 를 쳐 보세요.</p><p>이 문단을 끌어 옮기거나, 손잡이를 눌러 메뉴를 열어 보세요.</p><blockquote data-callout=\"💡\">강조 상자.</blockquote><div data-toc></div>',\n});",
+        "preview": "ko-ed-blocks-ui-0.webp",
+        "variants": {
+          "ts": "import { editor, editorPlugins } from 'gworks';\n\nconst ed = editor(el, {\n  plugins: [editorPlugins.blocks(), editorPlugins.draw({ height: 240 }), editorPlugins.ai()],\n  value: '<h2>회의록</h2><p>빈 줄에서 / 를 쳐 보세요.</p><p>이 문단을 끌어 옮기거나, 손잡이를 눌러 메뉴를 열어 보세요.</p><blockquote data-callout=\"💡\">강조 상자.</blockquote><div data-toc></div>',\n});",
+          "react": "import { useEffect, useRef } from 'react';\nimport { editor, editorPlugins } from 'gworks';\n\nconst options = {\n  plugins: [editorPlugins.blocks(), editorPlugins.draw({ height: 240 }), editorPlugins.ai()],\n  value: '<h2>회의록</h2><p>빈 줄에서 / 를 쳐 보세요.</p><p>이 문단을 끌어 옮기거나, 손잡이를 눌러 메뉴를 열어 보세요.</p><blockquote data-callout=\"💡\">강조 상자.</blockquote><div data-toc></div>',\n};\n\nexport default function Demo() {\n  const box = useRef(null);\n  useEffect(() => {\n    const ed = editor(box.current, options);\n    return () => ed.destroy?.();\n  }, []);\n  return <div ref={box} style={{ height: 520 }} />;\n}",
+          "vue": "import { onMounted, onBeforeUnmount, ref } from 'vue';\nimport { editor, editorPlugins } from 'gworks';\n\nconst box = ref(null);\nlet ed;\nconst options = {\n  plugins: [editorPlugins.blocks(), editorPlugins.draw({ height: 240 }), editorPlugins.ai()],\n  value: '<h2>회의록</h2><p>빈 줄에서 / 를 쳐 보세요.</p><p>이 문단을 끌어 옮기거나, 손잡이를 눌러 메뉴를 열어 보세요.</p><blockquote data-callout=\"💡\">강조 상자.</blockquote><div data-toc></div>',\n};\n\nonMounted(() => { ed = editor(box.value, options); });\nonBeforeUnmount(() => ed?.destroy?.());\n\n// <template>\n//   <div ref=\"box\" :style=\"{ height: '520px' }\" />\n// </template>",
+          "svelte": "import { onMount } from 'svelte';\nimport { editor, editorPlugins } from 'gworks';\n\nlet box;\nconst options = {\n  plugins: [editorPlugins.blocks(), editorPlugins.draw({ height: 240 }), editorPlugins.ai()],\n  value: '<h2>회의록</h2><p>빈 줄에서 / 를 쳐 보세요.</p><p>이 문단을 끌어 옮기거나, 손잡이를 눌러 메뉴를 열어 보세요.</p><blockquote data-callout=\"💡\">강조 상자.</blockquote><div data-toc></div>',\n};\n\nonMount(() => {\n  const ed = editor(box, options);\n  return () => ed.destroy?.();\n});\n\n// <div bind:this={box} style=\"height:520px\"></div>"
+        }
+      },
+      {
+        "h": "`/` 판에 있는 것 — 묶음별",
+        "table": [
+          [
+            "추천",
+            "AI 로 정리 · 표 · 그리기 · **목차**"
+          ],
+          [
+            "기본 블록",
+            "본문 · 제목 1~4 · 목록 3종 · **접기** · 인용 · **강조 상자** · 구분선 · 코드"
+          ],
+          [
+            "미디어",
+            "사진 · **파일 첨부** · **임베드**(유튜브·비메오) · **북마크**"
+          ],
+          [
+            "고급",
+            "**2단 · 3단** · 이모지 · 오늘 날짜"
+          ]
+        ]
+      },
+      {
+        "h": "손잡이를 누르면",
+        "md": "복제 · 위로 · 아래로 · 삭제, 그리고 **블록 색** 9가지. 노션과 같은 자리에 같은 것이 있게 뒀다 — 눈에 익은 자리에 익은 것이 없으면 사람이 헤맨다."
+      },
+      {
+        "h": "목차는 저절로 다시 센다",
+        "md": "`div[data-toc]` 하나가 목차다. 제목을 더하거나 고치면 **글이 바뀔 때마다** 다시 센다. 눌러서 그 자리로 간다. 제목이 하나도 없으면 그렇게 적는다 — 빈 상자만 남으면 고장으로 보인다."
+      },
+      {
+        "h": "임베드는 iframe 을 저장하지 않는다",
+        "md": "유튜브 주소를 넣으면 `figure[data-embed=\"youtube:아이디\"]` 만 남고, `<iframe>` 은 **화면에서만** 끼운다.\n\n저장된 글에 iframe 이 들어 있으면 그 글을 보여 주는 **모든 화면이 남의 코드를 싣는다.** 아는 곳(유튜브·비메오)이 아니면 아예 안 끼우고 링크 카드로 둔다."
+      },
+      {
+        "h": "`/` 판에 있는 것",
+        "table": [
+          [
+            "문단",
+            "본문 · 제목 1~3"
+          ],
+          [
+            "목록",
+            "글머리 · 번호 · 할 일"
+          ],
+          [
+            "넣기",
+            "표 · 사진 · 구분선 · 코드 블록"
+          ],
+          [
+            "블록",
+            "인용 · **강조 상자** · **접기**"
+          ],
+          [
+            "그림",
+            "**손글씨 판** — [그리기](/ed-draw)"
+          ]
+        ]
+      },
+      {
+        "h": "치던 글자는 지운다",
+        "md": "`/표` 라고 치고 골랐을 때 `/표` 가 글에 남으면 안 된다. 판이 닫힐 때 `/` 부터 지우고 넣는다. 띄어쓰기를 치면 판은 그냥 닫힌다 — 진짜로 `/` 를 쓰려던 사람을 막지 않으려고."
+      },
+      {
+        "h": "끌어 옮기기",
+        "md": "손잡이를 잡고 끌면 놓일 자리가 **선으로** 보인다. 문단 위쪽 절반이면 그 앞, 아래쪽이면 그 뒤.\n\n⚠️ 끌고 있는 동안에는 손잡이가 포인터를 잡고 있어서, 그대로 물어보면 브라우저가 **손잡이 자신**을 돌려준다. 잠깐 통과시켜 밑에 있는 문단을 찾는다."
+      },
+      {
+        "h": "강조 상자와 접기",
+        "md": "만드는 태그는 **표준 것**이다 — 강조 상자는 `<blockquote data-callout=\"💡\">`, 접기는 `<details><summary>`. 플러그인을 빼도, 저장한 HTML 을 다른 데서 열어도 **글은 그대로 보인다.** 우리만 아는 태그를 만들면 그 글은 우리 에디터 밖에서 못 읽는다.",
+        "lang": "ts",
+        "code": "ed.cmd('callout', '⚠️');   // 이모지를 바꿔 준다\ned.cmd('toggle', '자세히');"
+      },
+      {
+        "h": "상자에서 빠져나오기",
+        "md": "강조 상자나 접기 **안에서** `Enter` 를 치면 그 안에 줄이 하나 늘어난다. **빈 줄에서 한 번 더** 치면 상자 밖으로 나가 보통 문단이 된다 — 목록을 끝낼 때와 같은 손버릇이다.\n\n⚠️ 브라우저에 맡기면 상자가 통째로 쪼개져 **똑같은 상자가 하나 더** 생긴다. 게다가 그 상자가 글의 마지막이면 밖으로 나갈 방법이 아예 없다."
+      },
+      {
+        "h": "한글로 골라도 된다",
+        "md": "`/제목` 처럼 한글로 치고 `Enter` 로 고를 수 있다. 초성(`/ㅍ` → 표)도 된다.\n\n⚠️ 한글은 **마지막 글자가 아직 조합 중**인 채로 `Enter` 가 온다. 조합이 끝날 때만 거르면 친 글자가 판에 반영되지 않아 엉뚱한 것이 골라진다 — 조합 중에도 거르고, 고르는 일만 조합이 끝난 뒤로 미룬다."
+      },
+      {
+        "h": "손가락 화면",
+        "md": "손잡이는 안 띄운다 — 마우스가 없으면 올려놓을 수가 없고, 화면도 좁다. `/` 판은 그대로 된다."
+      }
+    ]
+  },
+  {
+    "id": "ed-draw",
+    "label": "손글씨 · 그림",
+    "group": "넣기",
+    "title": "손글씨 · 그림",
+    "lead": "문서 한가운데에 그리는 판. 펜·형광펜·지우개, 그리고 펜을 쓰면 필압까지.",
+    "separate": true,
+    "sections": [
+      {
+        "h": "해 보기",
+        "md": "아래 판에 그려 보라. 마우스·손가락·태블릿 펜 다 된다. `완료` 를 누르면 그림으로 굳고, 다시 누르면 **이어서 고칠 수 있다.**",
+        "code": "const ed = gworks.editor(el, {\n  value: '<p>아래 그림을 눌러 이어 그려 보세요.</p>',\n  plugins: [gworks.editorPlugins.blocks(), gworks.editorPlugins.draw({ height: 280 }), gworks.editorPlugins.ai()],\n});\ntoolbar(el, { '그리기 판 넣기': () => ed.cmd('insertDrawing') });",
+        "preview": "ko-ed-draw-0.webp",
+        "variants": {
+          "ts": "import { editor, editorPlugins } from 'gworks';\n\nconst ed = editor(el, {\n  value: '<p>아래 그림을 눌러 이어 그려 보세요.</p>',\n  plugins: [editorPlugins.blocks(), editorPlugins.draw({ height: 280 }), editorPlugins.ai()],\n});\n\ntoolbar(el, { '그리기 판 넣기': () => ed.cmd('insertDrawing') });",
+          "react": "import { useEffect, useRef } from 'react';\nimport { editor, editorPlugins } from 'gworks';\n\nconst options = {\n  value: '<p>아래 그림을 눌러 이어 그려 보세요.</p>',\n  plugins: [editorPlugins.blocks(), editorPlugins.draw({ height: 280 }), editorPlugins.ai()],\n};\n\nexport default function Demo() {\n  const box = useRef(null);\n  useEffect(() => {\n    const ed = editor(box.current, options);\n    return () => ed.destroy?.();\n  }, []);\n  return <div ref={box} style={{ height: 520 }} />;\n}\n\ntoolbar(el, { '그리기 판 넣기': () => ed.cmd('insertDrawing') });",
+          "vue": "import { onMounted, onBeforeUnmount, ref } from 'vue';\nimport { editor, editorPlugins } from 'gworks';\n\nconst box = ref(null);\nlet ed;\nconst options = {\n  value: '<p>아래 그림을 눌러 이어 그려 보세요.</p>',\n  plugins: [editorPlugins.blocks(), editorPlugins.draw({ height: 280 }), editorPlugins.ai()],\n};\n\nonMounted(() => { ed = editor(box.value, options); });\nonBeforeUnmount(() => ed?.destroy?.());\n\n// <template>\n//   <div ref=\"box\" :style=\"{ height: '520px' }\" />\n// </template>\n\ntoolbar(el, { '그리기 판 넣기': () => ed.cmd('insertDrawing') });",
+          "svelte": "import { onMount } from 'svelte';\nimport { editor, editorPlugins } from 'gworks';\n\nlet box;\nconst options = {\n  value: '<p>아래 그림을 눌러 이어 그려 보세요.</p>',\n  plugins: [editorPlugins.blocks(), editorPlugins.draw({ height: 280 }), editorPlugins.ai()],\n};\n\nonMount(() => {\n  const ed = editor(box, options);\n  return () => ed.destroy?.();\n});\n\n// <div bind:this={box} style=\"height:520px\"></div>\n\ntoolbar(el, { '그리기 판 넣기': () => ed.cmd('insertDrawing') });"
+        }
+      },
+      {
+        "h": "획으로 저장한다",
+        "md": "그림 파일로만 남기면 다시 열었을 때 **고칠 수가 없고 지우개도 못 쓴다.** 그래서 획(stroke)을 그대로 담는다.\n\n`<figure data-draw=\"[획들]\">` 안에 **보이는 그림**(SVG)을 같이 넣어 둔다 — 이 플러그인이 없는 곳에서 열어도 그림은 보이고, 있는 곳에서는 이어 그릴 수 있다. 확대해도 안 뭉갠다."
+      },
+      {
+        "h": "지우개는 획 단위",
+        "md": "픽셀로 지우면 되돌릴 수도, 다시 고칠 수도 없다. 지우개는 **닿은 획을 통째로** 지운다 — 굿노트가 그렇게 한다."
+      },
+      {
+        "h": "필압",
+        "md": "태블릿 펜은 `pressure` 를 보내므로 굵기에 곱한다. 마우스는 그 값을 **0.5 로 고정해서** 보내는데, 그대로 쓰면 펜과 구별이 안 되어 늘 반만 굵다 — 그래서 마우스는 1 로 본다."
+      },
+      {
+        "h": "옵션",
+        "lang": "ts",
+        "code": "drawPlugin({\n  height: 320,        // 판 높이\n  color: '#111827',   // 처음 색\n});"
+      }
+    ]
+  },
+  {
+    "id": "ed-builder",
+    "label": "템플릿 빌더",
+    "group": "템플릿",
+    "title": "템플릿 빌더",
+    "lead": "엘리멘터처럼 위젯을 끌어다 놓아 화면을 만든다. 구역 → 열 → 위젯 세 겹.",
+    "separate": true,
+    "sections": [
+      {
+        "h": "해 보기",
+        "md": "왼쪽 서랍에서 위젯을 **끌어다** 열에 떨궈 보라. 눌러서 넣어도 된다. 놓인 위젯은 다시 끌어 옮길 수 있고, 골라서 `Delete` 로 지운다.\n\n위에서 **열 나누기**(1단·2단·3단·2:1…)를 먼저 고르고 시작한다.",
+        "code": "const ed = gworks.editor(el, {\n  mode: 'web',\n  plugins: [gworks.editorPlugins.blocks(), gworks.editorPlugins.draw({ height: 240 }), gworks.editorPlugins.ai(), gworks.editorPlugins.builder()],\n});",
+        "preview": "ko-ed-builder-0.webp",
+        "variants": {
+          "ts": "import { editor, editorPlugins } from 'gworks';\n\nconst ed = editor(el, {\n  mode: 'web',\n  plugins: [editorPlugins.blocks(), editorPlugins.draw({ height: 240 }), editorPlugins.ai(), editorPlugins.builder()],\n});",
+          "react": "import { useEffect, useRef } from 'react';\nimport { editor, editorPlugins } from 'gworks';\n\nconst options = {\n  mode: 'web',\n  plugins: [editorPlugins.blocks(), editorPlugins.draw({ height: 240 }), editorPlugins.ai(), editorPlugins.builder()],\n};\n\nexport default function Demo() {\n  const box = useRef(null);\n  useEffect(() => {\n    const ed = editor(box.current, options);\n    return () => ed.destroy?.();\n  }, []);\n  return <div ref={box} style={{ height: 640 }} />;\n}",
+          "vue": "import { onMounted, onBeforeUnmount, ref } from 'vue';\nimport { editor, editorPlugins } from 'gworks';\n\nconst box = ref(null);\nlet ed;\nconst options = {\n  mode: 'web',\n  plugins: [editorPlugins.blocks(), editorPlugins.draw({ height: 240 }), editorPlugins.ai(), editorPlugins.builder()],\n};\n\nonMounted(() => { ed = editor(box.value, options); });\nonBeforeUnmount(() => ed?.destroy?.());\n\n// <template>\n//   <div ref=\"box\" :style=\"{ height: '640px' }\" />\n// </template>",
+          "svelte": "import { onMount } from 'svelte';\nimport { editor, editorPlugins } from 'gworks';\n\nlet box;\nconst options = {\n  mode: 'web',\n  plugins: [editorPlugins.blocks(), editorPlugins.draw({ height: 240 }), editorPlugins.ai(), editorPlugins.builder()],\n};\n\nonMount(() => {\n  const ed = editor(box, options);\n  return () => ed.destroy?.();\n});\n\n// <div bind:this={box} style=\"height:640px\"></div>"
+        }
+      },
+      {
+        "h": "만드는 것은 평범한 HTML 이다",
+        "md": "`section > div > 위젯` 이고, 위젯도 `h2` · `p` · `a` · `img` · `table` 같은 보통 태그다. 우리만 아는 태그를 쓰면 **만든 결과를 우리 화면에서만** 볼 수 있다 — 템플릿은 남의 사이트에 붙이려고 만드는 것이다.\n\n`getHTML()` 로 꺼내 그대로 붙이면 된다. 스타일은 클래스(`bw-…`) 몇 개뿐이라 갈아입히기도 쉽다."
+      },
+      {
+        "h": "위젯",
+        "table": [
+          [
+            "글",
+            "제목 · 문단 · 버튼 · 목록 · 인용"
+          ],
+          [
+            "미디어",
+            "사진 · 영상 자리"
+          ],
+          [
+            "배치",
+            "구분선 · 여백 · 카드"
+          ],
+          [
+            "자료",
+            "표 · 입력 폼"
+          ]
+        ]
+      },
+      {
+        "h": "놓일 자리를 먼저 보여 준다",
+        "md": "끄는 동안 **선으로** 어디에 들어갈지 보여 준다. 떨궈 봐야 아는 방식은 몇 번 하다 그만두게 된다. 위젯 위쪽 절반이면 그 앞, 아래쪽이면 그 뒤다."
+      },
+      {
+        "h": "클래스는 아는 것만 통과한다",
+        "md": "⚠️ 빌더가 클래스를 쓰므로 스키마에 `class` 를 열었는데, **통째로 열면 남의 사이트 클래스가 그대로 들어온다**(붙여넣기로). 그래서 `bw-` 로 시작하는 것만 남기고 나머지는 버린다 — [붙여넣기 정리](/ed-paste)와 같은 방식이다."
+      },
+      {
+        "h": "API",
+        "lang": "ts",
+        "code": "ed.cmd('builder');                    // 서랍 열고 닫기\ned.cmd('addSection', [2, 1]);         // 2:1 두 열짜리 구역\ned.getHTML();                         // 만든 것을 그대로"
+      }
+    ]
+  },
+  {
+    "id": "ed-ai",
+    "label": "문서 정리",
+    "group": "AI",
+    "title": "문서 정리",
+    "lead": "오른쪽 판에서 시킨다. 맞춤법·요약·표로 정리·말투 바꾸기. Claude · GPT · Gemini · 로컬 모델.",
+    "separate": true,
+    "sections": [
+      {
+        "h": "해 보기",
+        "md": "도구줄 맨 오른쪽 `✦` 를 누르면 판이 열린다. **키를 넣어야** 실제로 돈다 — [키와 안전](/ed-ai-keys)을 먼저 읽어 보라.",
+        "code": "const ed = gworks.editor(el, {\n  plugins: [gworks.editorPlugins.blocks(), gworks.editorPlugins.draw({ height: 240 }), gworks.editorPlugins.ai()],\n  value: '<h2>주간보고</h2><p>이번주에 한일. 광고 소재 3개 만들었고 반응 별로였음. 다음주엔 랜딩 고칠 예정이고 예산은 200만원임.</p>',\n});",
+        "preview": "ko-ed-ai-0.webp",
+        "variants": {
+          "ts": "import { editor, editorPlugins } from 'gworks';\n\nconst ed = editor(el, {\n  plugins: [editorPlugins.blocks(), editorPlugins.draw({ height: 240 }), editorPlugins.ai()],\n  value: '<h2>주간보고</h2><p>이번주에 한일. 광고 소재 3개 만들었고 반응 별로였음. 다음주엔 랜딩 고칠 예정이고 예산은 200만원임.</p>',\n});",
+          "react": "import { useEffect, useRef } from 'react';\nimport { editor, editorPlugins } from 'gworks';\n\nconst options = {\n  plugins: [editorPlugins.blocks(), editorPlugins.draw({ height: 240 }), editorPlugins.ai()],\n  value: '<h2>주간보고</h2><p>이번주에 한일. 광고 소재 3개 만들었고 반응 별로였음. 다음주엔 랜딩 고칠 예정이고 예산은 200만원임.</p>',\n};\n\nexport default function Demo() {\n  const box = useRef(null);\n  useEffect(() => {\n    const ed = editor(box.current, options);\n    return () => ed.destroy?.();\n  }, []);\n  return <div ref={box} style={{ height: 520 }} />;\n}",
+          "vue": "import { onMounted, onBeforeUnmount, ref } from 'vue';\nimport { editor, editorPlugins } from 'gworks';\n\nconst box = ref(null);\nlet ed;\nconst options = {\n  plugins: [editorPlugins.blocks(), editorPlugins.draw({ height: 240 }), editorPlugins.ai()],\n  value: '<h2>주간보고</h2><p>이번주에 한일. 광고 소재 3개 만들었고 반응 별로였음. 다음주엔 랜딩 고칠 예정이고 예산은 200만원임.</p>',\n};\n\nonMounted(() => { ed = editor(box.value, options); });\nonBeforeUnmount(() => ed?.destroy?.());\n\n// <template>\n//   <div ref=\"box\" :style=\"{ height: '520px' }\" />\n// </template>",
+          "svelte": "import { onMount } from 'svelte';\nimport { editor, editorPlugins } from 'gworks';\n\nlet box;\nconst options = {\n  plugins: [editorPlugins.blocks(), editorPlugins.draw({ height: 240 }), editorPlugins.ai()],\n  value: '<h2>주간보고</h2><p>이번주에 한일. 광고 소재 3개 만들었고 반응 별로였음. 다음주엔 랜딩 고칠 예정이고 예산은 200만원임.</p>',\n};\n\nonMount(() => {\n  const ed = editor(box, options);\n  return () => ed.destroy?.();\n});\n\n// <div bind:this={box} style=\"height:520px\"></div>"
+        }
+      },
+      {
+        "h": "자주 쓰는 것",
+        "table": [
+          [
+            "맞춤법·문장 다듬기",
+            "뜻과 사실은 그대로 두고 문장만 고친다"
+          ],
+          [
+            "요약",
+            "핵심만. 항목이 여럿이면 목록으로"
+          ],
+          [
+            "표로 정리",
+            "되풀이되는 항목을 찾아 표로. 표로 못 만들면 그렇게 말한다"
+          ],
+          [
+            "제목 붙이기",
+            "문장은 그대로 두고 제목 단계만 더한다"
+          ],
+          [
+            "보고서 말투",
+            "합니다체로"
+          ],
+          [
+            "영어로",
+            "뼈대를 유지한 채 번역"
+          ]
+        ]
+      },
+      {
+        "h": "고른 곳만 · 문서 전체",
+        "md": "글자를 골라 두면 **고른 곳**이 기본이 되고, 안 골랐으면 문서 전체다. 긴 문서에서 한 문단만 다듬을 때가 훨씬 많다."
+      },
+      {
+        "h": "바로 덮어쓰지 않는다",
+        "md": "결과를 보여 주고 `바꾸기` 를 눌러야 들어간다. `아래에 넣기` 로 원본을 두고 나란히 볼 수도 있다.\n\n남의 글을 묻지 않고 갈아 치우는 것만큼 무서운 기능이 없다. 되돌리기(`⌘Z`)로도 한 번에 돌아온다."
+      },
+      {
+        "h": "모델이 준 것도 남이 준 HTML 이다",
+        "md": "모델은 `<script>` 가 든 HTML 도 태연히 내놓는다. 들어올 때 [스키마](/ed-paste)를 그대로 통과시킨다 — 붙여넣기와 같은 문으로 들여보낸다. 말머리로 붙이는 ```` ```html ```` 울타리도 벗긴다."
+      },
+      {
+        "h": "직접 부르기",
+        "md": "판을 그대로 쓰되 **보내는 것만** 내 함수로 바꿀 수 있다. 사내 게이트웨이나 다른 제공자를 붙일 때.",
+        "lang": "ts",
+        "code": "aiPlugin({\n  send: async (prompt, html, settings) => {\n    const r = await fetch('/api/ai', { method: 'POST', body: JSON.stringify({ prompt, html }) });\n    return (await r.json()).text;      // HTML 을 돌려주면 된다\n  },\n});"
+      }
+    ]
+  },
+  {
+    "id": "ed-ai-keys",
+    "label": "키와 안전",
+    "group": "AI",
+    "title": "키와 안전",
+    "lead": "브라우저에 둔 키는 그 화면에서 도는 스크립트가 읽을 수 있다. 그 사실을 화면에도 적어 뒀다.",
+    "separate": true,
+    "sections": [
+      {
+        "h": "어디에 저장되나",
+        "md": "직접 입력한 키는 현재 편집기 메모리에서만 사용합니다. 제공자와 모델 등의 설정은 이 브라우저에 저장합니다. 요청할 때 선택한 텍스트와 지시문이 제공자 또는 지정한 프록시로 전송됩니다."
+      },
+      {
+        "h": "여러 사람이 쓰는 서비스라면 프록시",
+        "md": "키를 **서버에 두고** 그 주소만 적는다. 브라우저에는 키가 없다.",
+        "lang": "ts",
+        "code": "aiPlugin({ defaults: { proxy: 'https://example.com/ai' } });\n\n// 서버가 받는 모양\n// POST /ai  { provider, model, prompt, text }\n// 응답      { text: '<h2>…</h2>' }"
+      },
+      {
+        "h": "제공자마다 다른 것",
+        "table": [
+          [
+            "Claude",
+            "`x-api-key` · 브라우저에서 바로 부르려면 `anthropic-dangerous-direct-browser-access` 헤더가 필요하다(그쪽이 요구한다)"
+          ],
+          [
+            "OpenAI",
+            "`Authorization: Bearer` · CORS 는 열려 있다"
+          ],
+          [
+            "Gemini",
+            "요청 헤더로 API 키를 보냅니다."
+          ],
+          [
+            "로컬 모델",
+            "OpenAI 호환 주소(Ollama `https://model.example.com/v1`, LM Studio). 키가 필요 없다"
+          ]
+        ]
+      },
+      {
+        "h": "로컬 모델이 CORS 로 막힐 때",
+        "md": "Ollama 는 기본으로 다른 주소에서 오는 요청을 막는다. 열어 주면 된다 — 여는 것이 곧 **그 기기의 모델을 아무 웹페이지나 쓸 수 있게** 하는 것이니 주소를 좁혀 준다.",
+        "lang": "bash",
+        "code": "OLLAMA_ORIGINS=https://example.com ollama serve"
+      },
+      {
+        "h": "무엇을 보내나",
+        "md": "지시 한 줄과 **고른 글(또는 문서 전체)** 이다. 그 글이 밖으로 나간다는 뜻이니, 사내 문서라면 로컬 모델이나 사내 게이트웨이를 쓰는 편이 맞다. 그래서 로컬을 처음부터 넣었다."
+      }
+    ]
+  },
+  {
+    "id": "ed-paste",
+    "label": "붙여넣기 정리",
+    "group": "주고받기",
+    "title": "붙여넣기 정리",
+    "lead": "스프레드시트에서 붙여 넣으면 표는 표로. 워드에서 붙여 넣으면 쓰레기 서식은 빼고.",
+    "separate": true,
+    "sections": [
+      {
+        "h": "해 보기",
+        "md": "엑셀이나 구글 시트에서 칸 몇 개를 복사해 아래에 붙여 보라. **칠한 색·선·합친 칸까지 그대로** 표로 들어간다. 워드나 웹페이지에서 붙여도 글꼴 같은 것은 따라오지 않는다.",
+        "code": "const ed = gworks.editor(el, {\n  plugins: [gworks.editorPlugins.blocks(), gworks.editorPlugins.draw({ height: 240 }), gworks.editorPlugins.ai()],\n  value: '<p>여기에 붙여 넣어 보세요 — 엑셀에서든 워드에서든 웹페이지에서든.</p>',\n  paste: {\n    keepStyles: false,      // 글 본문의 글꼴·크기는 버린다(기본)\n    keepTableStyles: true,  // 표 칸의 칠·선·정렬은 그대로(기본)\n    tableFromTsv: true,     // 탭으로 나뉜 글자는 표로(기본)\n    linkifyUrls: true,      // 주소를 붙이면 링크로(기본)\n  },\n});",
+        "preview": "ko-ed-paste-0.webp",
+        "variants": {
+          "ts": "import { editor, editorPlugins } from 'gworks';\n\nconst ed = editor(el, {\n  plugins: [editorPlugins.blocks(), editorPlugins.draw({ height: 240 }), editorPlugins.ai()],\n  value: '<p>여기에 붙여 넣어 보세요 — 엑셀에서든 워드에서든 웹페이지에서든.</p>',\n  paste: {\n    keepStyles: false,      // 글 본문의 글꼴·크기는 버린다(기본)\n    keepTableStyles: true,  // 표 칸의 칠·선·정렬은 그대로(기본)\n    tableFromTsv: true,     // 탭으로 나뉜 글자는 표로(기본)\n    linkifyUrls: true,      // 주소를 붙이면 링크로(기본)\n  },\n});",
+          "react": "import { useEffect, useRef } from 'react';\nimport { editor, editorPlugins } from 'gworks';\n\nconst options = {\n  plugins: [editorPlugins.blocks(), editorPlugins.draw({ height: 240 }), editorPlugins.ai()],\n  value: '<p>여기에 붙여 넣어 보세요 — 엑셀에서든 워드에서든 웹페이지에서든.</p>',\n  paste: {\n    keepStyles: false,      // 글 본문의 글꼴·크기는 버린다(기본)\n    keepTableStyles: true,  // 표 칸의 칠·선·정렬은 그대로(기본)\n    tableFromTsv: true,     // 탭으로 나뉜 글자는 표로(기본)\n    linkifyUrls: true,      // 주소를 붙이면 링크로(기본)\n  },\n};\n\nexport default function Demo() {\n  const box = useRef(null);\n  useEffect(() => {\n    const ed = editor(box.current, options);\n    return () => ed.destroy?.();\n  }, []);\n  return <div ref={box} style={{ height: 400 }} />;\n}",
+          "vue": "import { onMounted, onBeforeUnmount, ref } from 'vue';\nimport { editor, editorPlugins } from 'gworks';\n\nconst box = ref(null);\nlet ed;\nconst options = {\n  plugins: [editorPlugins.blocks(), editorPlugins.draw({ height: 240 }), editorPlugins.ai()],\n  value: '<p>여기에 붙여 넣어 보세요 — 엑셀에서든 워드에서든 웹페이지에서든.</p>',\n  paste: {\n    keepStyles: false,      // 글 본문의 글꼴·크기는 버린다(기본)\n    keepTableStyles: true,  // 표 칸의 칠·선·정렬은 그대로(기본)\n    tableFromTsv: true,     // 탭으로 나뉜 글자는 표로(기본)\n    linkifyUrls: true,      // 주소를 붙이면 링크로(기본)\n  },\n};\n\nonMounted(() => { ed = editor(box.value, options); });\nonBeforeUnmount(() => ed?.destroy?.());\n\n// <template>\n//   <div ref=\"box\" :style=\"{ height: '400px' }\" />\n// </template>",
+          "svelte": "import { onMount } from 'svelte';\nimport { editor, editorPlugins } from 'gworks';\n\nlet box;\nconst options = {\n  plugins: [editorPlugins.blocks(), editorPlugins.draw({ height: 240 }), editorPlugins.ai()],\n  value: '<p>여기에 붙여 넣어 보세요 — 엑셀에서든 워드에서든 웹페이지에서든.</p>',\n  paste: {\n    keepStyles: false,      // 글 본문의 글꼴·크기는 버린다(기본)\n    keepTableStyles: true,  // 표 칸의 칠·선·정렬은 그대로(기본)\n    tableFromTsv: true,     // 탭으로 나뉜 글자는 표로(기본)\n    linkifyUrls: true,      // 주소를 붙이면 링크로(기본)\n  },\n};\n\nonMount(() => {\n  const ed = editor(box, options);\n  return () => ed.destroy?.();\n});\n\n// <div bind:this={box} style=\"height:400px\"></div>"
+        }
+      },
+      {
+        "h": "무엇을 버리고 무엇을 남기나",
+        "table": [
+          [
+            "남긴다",
+            "굵게 · 기울임 · 밑줄 · 취소선 · 링크 · 제목 · 목록 · 인용 · 표 · 사진"
+          ],
+          [
+            "표는 더 남긴다",
+            "칸 칠 · 글자색 · 굵기 · 테두리 · 정렬 · 합친 칸(`colspan`)"
+          ],
+          [
+            "버린다",
+            "글꼴 이름 · 글자 크기 · `class` · `id` · `<font>` · 워드가 남기는 `mso-` 뭉치"
+          ],
+          [
+            "`keepStyles: true`",
+            "본문 색과 크기까지 남긴다 — 사내 양식을 그대로 옮길 때만"
+          ],
+          [
+            "`keepTableStyles: false`",
+            "표도 글자만 남는 맨 표로"
+          ],
+          [
+            "`⇧⌘V`",
+            "**글자만** 붙여넣기. 서식을 아예 안 가져온다"
+          ]
+        ]
+      },
+      {
+        "h": "왜 이게 어려운가",
+        "md": "워드가 만드는 HTML 은 한 문단에 `<span>` 이 열 개씩 붙어 있고, 그 안에 글꼴·크기·줄 간격이 전부 인라인으로 박혀 있다. 그대로 두면 **한 번 붙여 넣은 순간부터 그 글은 남의 글꼴**로 남는다. 반대로 다 버리면 굵게·목록까지 사라져 다시 손봐야 한다.\\n\\n그래서 태그와 속성을 **흰 목록**으로 지나가게 한다 — 아는 것만 통과시키고 나머지는 조용히 버린다. 검은 목록(막을 것 적기)으로 하면 새 워드가 나올 때마다 뚫린다."
+      },
+      {
+        "h": "엑셀에서 온 것",
+        "md": "표를 복사하면 클립보드에 **세 벌**이 한꺼번에 들어온다. 서식이 다 붙은 HTML, 탭으로 나뉜 글자, 그리고 **표를 찍은 사진 한 장**이다.\n\n사진을 먼저 집으면 표를 붙여 넣을 때마다 고칠 수도 없는 그림이 들어간다. 그래서 표가 같이 왔으면 **표를 택한다.** 사진은 진짜 사진만 왔을 때 쓴다.\n\n숫자는 보이는 그대로 둔다 — `1,234` 를 `1234` 로 고치면 그건 이미 남의 글을 고친 것이다."
+      },
+      {
+        "h": "색이 칸에 안 적혀 있다",
+        "md": "엑셀은 칸에 색을 직접 쓰지 않는다. `<style>` 안에 `.xl65 { background: #FFFF00 }` 로 두고 칸에는 `class=xl65` 만 붙인다. 게다가 그 규칙 뭉치를 **주석으로 감싸** 보낸다.\n\n우리는 `<style>` 도 `class` 도 받지 않으니, 받기 전에 그 규칙을 칸으로 옮겨 놓는다. 안 옮기면 표는 오는데 색만 사라진다.\n\n옛 표가 쓰는 `bgcolor` · `align` 속성도 같이 읽는다 — 한글(HWP)과 옛 엑셀이 아직 이걸 낸다."
+      },
+      {
+        "h": "글 폭에 맞춘다",
+        "md": "엑셀은 칸 폭을 **시트에서 재던 픽셀 그대로** 실어 보낸다. 그 값이 인라인으로 박혀 있으면 우리 `width: 100%` 를 이겨서 표가 글 밖으로 삐져나간다.\n\n그렇다고 폭을 다 버리면 좁아야 할 칸과 넓어야 할 칸이 똑같아진다. 그래서 **비율만 남긴다** — 첫 줄의 폭을 합으로 나눠 `%` 로 바꾸고 나머지는 지운다. `140 : 180 : 920` 은 `11.3% : 14.5% : 74.2%` 가 된다.\n\n`paste: { fitTables: false }` 면 엑셀이 준 폭을 그대로 쓴다."
+      },
+      {
+        "h": "엑셀이 숨겨 놓는 것들",
+        "md": "붙인 표가 원래와 달라 보이는 이유는 대개 **엑셀이 값을 칸에 안 적기** 때문이다.\n\n- 폭은 `<col width=920>` 에 따로 있다. 이걸 안 걷어내면 표가 시트 폭 그대로 버텨 글 밖으로 나간다.\n- 모든 칸에 `border: none` 을 먼저 깔고 **테두리를 그은 칸에만** 다시 덮는다. 그 \"없음\"을 그대로 받으면 우리 줄까지 지워져 줄 없는 글 덩이가 된다. 엑셀 화면의 격자는 애초에 내보내지도 않는다.\n- 칸별 규칙(`.xl65`)과 일반 규칙(`td`)이 같이 오는데, **나중에 적힌 것이 이긴다.** 순서를 뒤집으면 `td { vertical-align: bottom }` 이 이겨 합친 칸의 글자가 바닥에 붙는다.\n\n줄 높이도 시트에 가깝게 촘촘히 그린다 — 본문 여백 그대로 그리면 줄이 두 배로 벌어진다."
+      },
+      {
+        "h": "표에서도 글꼴은 안 받는다",
+        "md": "칸의 칠은 **내용에 가깝다.** 노란 칸은 꾸민 것이 아니라 \"여기 확인\" 이라는 뜻으로 칠한 것이다. 그래서 칠·선·정렬·굵기는 그대로 들인다.\n\n반면 글꼴과 크기는 받지 않는다. 받으면 붙여 넣은 표만 남의 글꼴로 남아 문서가 따로 논다.\n\n⚠️ `background: url(...)` 처럼 값 안에 숨은 주소는 버린다 — 한 줄이면 남의 서버를 부른다."
+      }
+    ]
+  },
+  {
+    "id": "ed-io",
+    "label": "HTML · 마크다운",
+    "group": "주고받기",
+    "title": "HTML · 마크다운",
+    "lead": "담았다가 그대로 돌려준다. 저장하고 다시 열었을 때 달라지면 그 에디터는 못 쓴다.",
+    "separate": true,
+    "sections": [
+      {
+        "h": "해 보기",
+        "code": "const ed = gworks.editor(el, {\n  plugins: [gworks.editorPlugins.blocks(), gworks.editorPlugins.draw({ height: 240 }), gworks.editorPlugins.ai()],\n  value: '<h3>제목</h3><p><b>굵게</b>와 <a href=\"https://example.com\">링크</a>가 있는 글.</p><ul><li>하나</li><li>둘</li></ul>',\n});\ntoolbar(el, {\n  'HTML 보기': () => log(el, ed.getHTML()),\n  '마크다운 보기': () => log(el, ed.getMarkdown()),\n  '글자만 보기': () => log(el, ed.getText()),\n  '다시 넣기': () => ed.setHTML(ed.getHTML()),\n});",
+        "preview": "ko-ed-io-0.webp",
+        "variants": {
+          "ts": "import { editor, editorPlugins } from 'gworks';\n\nconst ed = editor(el, {\n  plugins: [editorPlugins.blocks(), editorPlugins.draw({ height: 240 }), editorPlugins.ai()],\n  value: '<h3>제목</h3><p><b>굵게</b>와 <a href=\"https://example.com\">링크</a>가 있는 글.</p><ul><li>하나</li><li>둘</li></ul>',\n});",
+          "react": "import { useEffect, useRef } from 'react';\nimport { editor, editorPlugins } from 'gworks';\n\nconst options = {\n  plugins: [editorPlugins.blocks(), editorPlugins.draw({ height: 240 }), editorPlugins.ai()],\n  value: '<h3>제목</h3><p><b>굵게</b>와 <a href=\"https://example.com\">링크</a>가 있는 글.</p><ul><li>하나</li><li>둘</li></ul>',\n};\n\nexport default function Demo() {\n  const box = useRef(null);\n  useEffect(() => {\n    const ed = editor(box.current, options);\n    return () => ed.destroy?.();\n  }, []);\n  return <div ref={box} style={{ height: 380 }} />;\n}",
+          "vue": "import { onMounted, onBeforeUnmount, ref } from 'vue';\nimport { editor, editorPlugins } from 'gworks';\n\nconst box = ref(null);\nlet ed;\nconst options = {\n  plugins: [editorPlugins.blocks(), editorPlugins.draw({ height: 240 }), editorPlugins.ai()],\n  value: '<h3>제목</h3><p><b>굵게</b>와 <a href=\"https://example.com\">링크</a>가 있는 글.</p><ul><li>하나</li><li>둘</li></ul>',\n};\n\nonMounted(() => { ed = editor(box.value, options); });\nonBeforeUnmount(() => ed?.destroy?.());\n\n// <template>\n//   <div ref=\"box\" :style=\"{ height: '380px' }\" />\n// </template>",
+          "svelte": "import { onMount } from 'svelte';\nimport { editor, editorPlugins } from 'gworks';\n\nlet box;\nconst options = {\n  plugins: [editorPlugins.blocks(), editorPlugins.draw({ height: 240 }), editorPlugins.ai()],\n  value: '<h3>제목</h3><p><b>굵게</b>와 <a href=\"https://example.com\">링크</a>가 있는 글.</p><ul><li>하나</li><li>둘</li></ul>',\n};\n\nonMount(() => {\n  const ed = editor(box, options);\n  return () => ed.destroy?.();\n});\n\n// <div bind:this={box} style=\"height:380px\"></div>"
+        }
+      },
+      {
+        "h": "오갈 수 있는 것",
+        "table": [
+          [
+            "`getHTML()` `setHTML(html)`",
+            "저장·불러오기의 기본. **넣은 것을 그대로 돌려준다**"
+          ],
+          [
+            "`getMarkdown()` `setMarkdown(md)`",
+            "표·사진·링크까지 오간다. 마크다운에 없는 것(글자색 등)은 HTML 로 남는다"
+          ],
+          [
+            "`getText()`",
+            "글자만 — 검색 색인에"
+          ],
+          [
+            "`getJSON()` `setJSON(doc)`",
+            "문서 모델 그대로 — 서버에서 다루거나 diff 를 뜰 때"
+          ]
+        ]
+      },
+      {
+        "h": "돌려주는 HTML 은 다시 넣어도 같다",
+        "md": "`setHTML(ed.getHTML())` 를 백 번 해도 글이 안 바뀐다. 당연해 보이지만 **에디터가 틀리는 첫 번째 자리**다 — 저장할 때마다 `<p>` 가 하나씩 늘어나는 에디터를 다들 한 번씩 만난다."
+      },
+      {
+        "h": "저장은 그리드와 같은 자리",
+        "md": "에디터는 **저장하지 않는다.** `change` 를 듣고 `getHTML()` 을 가져가는 것은 쓰는 쪽 일이다 — 실패를 에디터가 알 수 없기 때문이고, [편집 상태](/edit-state)에서 그리드가 저장을 안 하는 것과 같은 이유다.",
+        "lang": "ts",
+        "code": "let timer;\ned.on('change', () => {\n  clearTimeout(timer);\n  timer = setTimeout(() => save(ed.getHTML()), 800);   // 타이핑마다 부르지 않는다\n});"
+      }
+    ]
+  },
+  {
+    "id": "ed-print",
+    "label": "인쇄 · PDF",
+    "group": "주고받기",
+    "title": "인쇄 · PDF",
+    "lead": "화면이 아니라 종이에 맞춘 문서를 새로 만들어 뽑는다.",
+    "separate": true,
+    "sections": [
+      {
+        "h": "해 보기",
+        "code": "const ed = gworks.editor(el, {\n  plugins: [gworks.editorPlugins.blocks(), gworks.editorPlugins.draw({ height: 240 }), gworks.editorPlugins.ai()],\n  mode: 'doc',\n  value: '<h2>결재 요청</h2><p>아래와 같이 요청합니다.</p><table><tr><th>항목</th><th>금액</th></tr><tr><td>모니터 2대</td><td>780,000</td></tr></table>',\n});\ntoolbar(el, { '인쇄 · PDF': () => ed.print({ title: '결재 요청' }) });",
+        "preview": "ko-ed-print-0.webp",
+        "variants": {
+          "ts": "import { editor, editorPlugins } from 'gworks';\n\nconst ed = editor(el, {\n  plugins: [editorPlugins.blocks(), editorPlugins.draw({ height: 240 }), editorPlugins.ai()],\n  mode: 'doc',\n  value: '<h2>결재 요청</h2><p>아래와 같이 요청합니다.</p><table><tr><th>항목</th><th>금액</th></tr><tr><td>모니터 2대</td><td>780,000</td></tr></table>',\n});\n\ntoolbar(el, { '인쇄 · PDF': () => ed.print({ title: '결재 요청' }) });",
+          "react": "import { useEffect, useRef } from 'react';\nimport { editor, editorPlugins } from 'gworks';\n\nconst options = {\n  plugins: [editorPlugins.blocks(), editorPlugins.draw({ height: 240 }), editorPlugins.ai()],\n  mode: 'doc',\n  value: '<h2>결재 요청</h2><p>아래와 같이 요청합니다.</p><table><tr><th>항목</th><th>금액</th></tr><tr><td>모니터 2대</td><td>780,000</td></tr></table>',\n};\n\nexport default function Demo() {\n  const box = useRef(null);\n  useEffect(() => {\n    const ed = editor(box.current, options);\n    return () => ed.destroy?.();\n  }, []);\n  return <div ref={box} style={{ height: 340 }} />;\n}\n\ntoolbar(el, { '인쇄 · PDF': () => ed.print({ title: '결재 요청' }) });",
+          "vue": "import { onMounted, onBeforeUnmount, ref } from 'vue';\nimport { editor, editorPlugins } from 'gworks';\n\nconst box = ref(null);\nlet ed;\nconst options = {\n  plugins: [editorPlugins.blocks(), editorPlugins.draw({ height: 240 }), editorPlugins.ai()],\n  mode: 'doc',\n  value: '<h2>결재 요청</h2><p>아래와 같이 요청합니다.</p><table><tr><th>항목</th><th>금액</th></tr><tr><td>모니터 2대</td><td>780,000</td></tr></table>',\n};\n\nonMounted(() => { ed = editor(box.value, options); });\nonBeforeUnmount(() => ed?.destroy?.());\n\n// <template>\n//   <div ref=\"box\" :style=\"{ height: '340px' }\" />\n// </template>\n\ntoolbar(el, { '인쇄 · PDF': () => ed.print({ title: '결재 요청' }) });",
+          "svelte": "import { onMount } from 'svelte';\nimport { editor, editorPlugins } from 'gworks';\n\nlet box;\nconst options = {\n  plugins: [editorPlugins.blocks(), editorPlugins.draw({ height: 240 }), editorPlugins.ai()],\n  mode: 'doc',\n  value: '<h2>결재 요청</h2><p>아래와 같이 요청합니다.</p><table><tr><th>항목</th><th>금액</th></tr><tr><td>모니터 2대</td><td>780,000</td></tr></table>',\n};\n\nonMount(() => {\n  const ed = editor(box, options);\n  return () => ed.destroy?.();\n});\n\n// <div bind:this={box} style=\"height:340px\"></div>\n\ntoolbar(el, { '인쇄 · PDF': () => ed.print({ title: '결재 요청' }) });"
+        }
+      },
+      {
+        "h": "왜 화면을 그대로 안 쓰나",
+        "md": "글판에는 도구줄·커서·고른 자리 표시가 같이 있고, 화면 폭에 맞춰 줄이 접혀 있다. 그대로 인쇄하면 그것들이 종이에 나온다. 그래서 종이용 문서를 새로 만든다 — 표가 페이지 경계에서 반으로 잘리지 않고, 머리 행이 다음 장에서 되풀이된다. [그리드의 인쇄](/print)와 같은 방식이다."
+      },
+      {
+        "h": "옵션",
+        "lang": "ts",
+        "code": "ed.print({\n  title: '결재 요청',\n  margin: '20mm 15mm',     // @page 여백\n  landscape: false,\n  header: '주식회사 예시',   // 쪽마다 위\n  footer: '{page} / {pages}',\n});"
+      }
+    ]
+  },
+  {
+    "id": "ed-keys",
+    "label": "단축키",
+    "group": "만들기",
+    "title": "단축키",
+    "lead": "한글(HWP) · 워드 · 노션의 손버릇을 한 에디터에서. 겹치는 자리는 **모드가 정한다**.",
+    "separate": true,
+    "sections": [
+      {
+        "h": "해 보기",
+        "md": "아래는 **업무 문서 모드**(워드+한글 벌)다. `⌘E` 로 가운데 정렬, `⌘⇧R` 로 오른쪽, `⌘⇧L` 로 왼쪽. **`⌘/`** 를 누르면 지금 켜져 있는 단축키가 전부 나온다.",
+        "code": "const ed = gworks.editor(el, {\n  plugins: [gworks.editorPlugins.blocks(), gworks.editorPlugins.draw({ height: 240 }), gworks.editorPlugins.ai()],\n  mode: 'doc',          // 워드 + 한글 벌\n});",
+        "preview": "ko-ed-keys-0.webp",
+        "variants": {
+          "ts": "import { editor, editorPlugins } from 'gworks';\n\nconst ed = editor(el, {\n  plugins: [editorPlugins.blocks(), editorPlugins.draw({ height: 240 }), editorPlugins.ai()],\n  mode: 'doc',          // 워드 + 한글 벌\n});",
+          "react": "import { useEffect, useRef } from 'react';\nimport { editor, editorPlugins } from 'gworks';\n\nconst options = {\n  plugins: [editorPlugins.blocks(), editorPlugins.draw({ height: 240 }), editorPlugins.ai()],\n  mode: 'doc',          // 워드 + 한글 벌\n};\n\nexport default function Demo() {\n  const box = useRef(null);\n  useEffect(() => {\n    const ed = editor(box.current, options);\n    return () => ed.destroy?.();\n  }, []);\n  return <div ref={box} style={{ height: 520 }} />;\n}",
+          "vue": "import { onMounted, onBeforeUnmount, ref } from 'vue';\nimport { editor, editorPlugins } from 'gworks';\n\nconst box = ref(null);\nlet ed;\nconst options = {\n  plugins: [editorPlugins.blocks(), editorPlugins.draw({ height: 240 }), editorPlugins.ai()],\n  mode: 'doc',          // 워드 + 한글 벌\n};\n\nonMounted(() => { ed = editor(box.value, options); });\nonBeforeUnmount(() => ed?.destroy?.());\n\n// <template>\n//   <div ref=\"box\" :style=\"{ height: '520px' }\" />\n// </template>",
+          "svelte": "import { onMount } from 'svelte';\nimport { editor, editorPlugins } from 'gworks';\n\nlet box;\nconst options = {\n  plugins: [editorPlugins.blocks(), editorPlugins.draw({ height: 240 }), editorPlugins.ai()],\n  mode: 'doc',          // 워드 + 한글 벌\n};\n\nonMount(() => {\n  const ed = editor(box, options);\n  return () => ed.destroy?.();\n});\n\n// <div bind:this={box} style=\"height:520px\"></div>"
+        }
+      },
+      {
+        "h": "겹치는 자리는 모드가 정한다",
+        "md": "`⌘E` 는 워드에서 **가운데 정렬**이고 노션에서는 **한 줄 코드**다. 같은 키에 다른 뜻이 붙어 있으니 하나를 골라야 한다 — 여러 벌을 켜 두되 **앞에 적은 벌이 이긴다**.\n\n`doc` 은 결재 문서를 쓰는 손이라 워드·한글을, `web` 은 글을 쓰는 손이라 노션을 앞에 둔다.",
+        "lang": "ts",
+        "code": "editor(el, { mode: 'doc' });   // ['base', 'word', 'hwp']\neditor(el, { mode: 'web' });   // ['base', 'notion']\n\n// 직접 정하기 — 앞에 적은 벌이 겹치는 자리를 가져간다\neditor(el, { keymap: ['base', 'notion', 'word'] });\neditor(el, { keymap: 'all' });   // 넷 다(겹치면 base → word → hwp → notion 순)"
+      },
+      {
+        "h": "어디서나",
+        "table": [
+          [
+            "`⌘B` `⌘I` `⌘U`",
+            "굵게 · 기울임 · 밑줄"
+          ],
+          [
+            "`⇧⌘X`",
+            "취소선"
+          ],
+          [
+            "`⌘K`",
+            "링크"
+          ],
+          [
+            "`⌘F`",
+            "찾기 · 바꾸기"
+          ],
+          [
+            "`⇧⌘\\`",
+            "서식 지우기"
+          ],
+          [
+            "`⌘Z` `⇧⌘Z`",
+            "되돌리기 · 다시 하기"
+          ],
+          [
+            "`⌘P`",
+            "인쇄 · PDF"
+          ],
+          [
+            "`⌘/`",
+            "**단축키 전부 보기**"
+          ]
+        ]
+      },
+      {
+        "h": "워드에서 온 것",
+        "table": [
+          [
+            "`⌘⌥1` ~ `⌘⌥3`",
+            "제목 1~3"
+          ],
+          [
+            "`⇧⌘N`",
+            "본문"
+          ],
+          [
+            "`⌘L` `⌘E` `⌘R` `⌘J`",
+            "왼쪽 · 가운데 · 오른쪽 · 양쪽 정렬"
+          ],
+          [
+            "`⌘1` `⌘5` `⌘2`",
+            "줄 간격 1.4 · 1.6 · 2.0"
+          ],
+          [
+            "`⇧⌘L`",
+            "글머리 목록"
+          ],
+          [
+            "`⌘M` `⇧⌘M`",
+            "들여쓰기 · 내어쓰기"
+          ],
+          [
+            "`⇧⌘C` `⇧⌘V`",
+            "**서식 복사 · 붙여넣기**"
+          ],
+          [
+            "`⇧⌘.` `⇧⌘,`",
+            "글자 크게 · 작게"
+          ]
+        ]
+      },
+      {
+        "h": "한글(HWP)에서 온 것",
+        "table": [
+          [
+            "`⇧⌘L` `⇧⌘C` `⇧⌘R` `⇧⌘M`",
+            "왼쪽 · 가운데 · 오른쪽 · 양쪽 정렬"
+          ],
+          [
+            "`⌥⇧E` `⌥⇧R`",
+            "글자 크게 · 작게"
+          ],
+          [
+            "`⌥⇧A` `⌥⇧Z`",
+            "줄 간격 넓게 · 좁게"
+          ],
+          [
+            "`⌘H`",
+            "바꾸기"
+          ],
+          [
+            "`⌥P`",
+            "인쇄"
+          ]
+        ]
+      },
+      {
+        "h": "노션에서 온 것",
+        "table": [
+          [
+            "`⌘⌥0` ~ `⌘⌥9`",
+            "본문 · 제목1~3 · 할 일 · 글머리 · 번호 · 접기 · 코드 · 강조 상자"
+          ],
+          [
+            "`⌘E`",
+            "한 줄 코드"
+          ],
+          [
+            "`⇧⌘H`",
+            "형광펜"
+          ],
+          [
+            "`⇧⌘M`",
+            "인용"
+          ],
+          [
+            "`/`",
+            "블록 넣기 판 — [블록 다루기](/ed-blocks-ui)"
+          ]
+        ]
+      },
+      {
+        "h": "한글 자판에서도 먹는다",
+        "md": "`event.key` 는 한글 자판에서 `ㅂ` 로 온다 — `key === 'b'` 로 보면 **`⌘ㅂ` 가 안 먹는다.** 자판과 무관한 `event.code` 를 본다."
+      },
+      {
+        "h": "지금 켜진 것 그대로",
+        "md": "`⌘/` 가 보여 주는 목록은 **실제로 도는 표**를 그대로 읽은 것이다. 문서에 적어 두고 코드가 다르면 없느니만 못하다.",
+        "lang": "ts",
+        "code": "ed.shortcuts();   // [{ combo: 'mod+b', label: '굵게', set: 'base' }, …]"
+      }
+    ]
+  },
+  {
+    "id": "ed-korean",
+    "label": "한글",
+    "group": "만들기",
+    "title": "한글",
+    "lead": "조합 중인 글자를 건드리면 안 된다. 한글 에디터가 가장 많이 틀리는 자리다.",
+    "separate": true,
+    "sections": [
+      {
+        "h": "조합(IME)",
+        "md": "한글은 `ㅎ` → `하` → `한` 으로 **조합되는 동안** 브라우저가 `compositionstart`·`compositionend` 를 보낸다. 그 사이에 DOM 을 손대거나 되돌리기 기록을 남기면 글자가 깨지거나(`한글` 이 `ㅎ나글` 이 된다) 되돌리기가 자모 하나씩 풀린다.\\n\\n그래서 **조합 중에는 아무것도 안 한다** — 서식 붙이기도, 기록도, 마크다운 규칙도 전부 `compositionend` 다음으로 미룬다."
+      },
+      {
+        "h": "되돌리기는 낱말 단위",
+        "md": "자모 하나씩 되돌아가면 쓸 수가 없다. 조합이 끝난 낱말 하나가 되돌리기 한 칸이다. 한 번에 여러 자를 붙여 넣거나 지운 것은 그 한 번이 한 칸."
+      },
+      {
+        "h": "초성 검색",
+        "md": "찾기에서 `ㅎㄱ` 을 치면 `한글` 이 걸린다. 이름·품목처럼 **아는 것을 빨리 찾을 때** 쓰는 방식이라, 국내 화면에서는 이게 없으면 찾기를 안 쓴다.",
+        "code": "const ed = gworks.editor(el, {\n  plugins: [gworks.editorPlugins.blocks(), gworks.editorPlugins.draw({ height: 240 }), gworks.editorPlugins.ai()],\n  value: '<p>한글 초성 검색을 시험해 보세요. 홍길동, 김철수, 이영희, 박민수.</p>',\n});\ntoolbar(el, {\n  'ㅎㄱㄷ 찾기': () => log(el, JSON.stringify(ed.find('ㅎㄱㄷ'))),\n  'ㄱㅊㅅ 찾기': () => log(el, JSON.stringify(ed.find('ㄱㅊㅅ'))),\n  '찾기 판 열기': () => ed.cmd('findReplace'),\n});",
+        "preview": "ko-ed-korean-0.webp",
+        "variants": {
+          "ts": "import { editor, editorPlugins } from 'gworks';\n\nconst ed = editor(el, {\n  plugins: [editorPlugins.blocks(), editorPlugins.draw({ height: 240 }), editorPlugins.ai()],\n  value: '<p>한글 초성 검색을 시험해 보세요. 홍길동, 김철수, 이영희, 박민수.</p>',\n});",
+          "react": "import { useEffect, useRef } from 'react';\nimport { editor, editorPlugins } from 'gworks';\n\nconst options = {\n  plugins: [editorPlugins.blocks(), editorPlugins.draw({ height: 240 }), editorPlugins.ai()],\n  value: '<p>한글 초성 검색을 시험해 보세요. 홍길동, 김철수, 이영희, 박민수.</p>',\n};\n\nexport default function Demo() {\n  const box = useRef(null);\n  useEffect(() => {\n    const ed = editor(box.current, options);\n    return () => ed.destroy?.();\n  }, []);\n  return <div ref={box} style={{ height: 320 }} />;\n}",
+          "vue": "import { onMounted, onBeforeUnmount, ref } from 'vue';\nimport { editor, editorPlugins } from 'gworks';\n\nconst box = ref(null);\nlet ed;\nconst options = {\n  plugins: [editorPlugins.blocks(), editorPlugins.draw({ height: 240 }), editorPlugins.ai()],\n  value: '<p>한글 초성 검색을 시험해 보세요. 홍길동, 김철수, 이영희, 박민수.</p>',\n};\n\nonMounted(() => { ed = editor(box.value, options); });\nonBeforeUnmount(() => ed?.destroy?.());\n\n// <template>\n//   <div ref=\"box\" :style=\"{ height: '320px' }\" />\n// </template>",
+          "svelte": "import { onMount } from 'svelte';\nimport { editor, editorPlugins } from 'gworks';\n\nlet box;\nconst options = {\n  plugins: [editorPlugins.blocks(), editorPlugins.draw({ height: 240 }), editorPlugins.ai()],\n  value: '<p>한글 초성 검색을 시험해 보세요. 홍길동, 김철수, 이영희, 박민수.</p>',\n};\n\nonMount(() => {\n  const ed = editor(box, options);\n  return () => ed.destroy?.();\n});\n\n// <div bind:this={box} style=\"height:320px\"></div>"
+        }
+      },
+      {
+        "h": "그 밖",
+        "table": [
+          [
+            "한/영",
+            "자판이 바뀌어도 단축키가 그대로 먹는다 — `⌘ㅂ` 도 굵게다(`event.code` 를 본다)"
+          ],
+          [
+            "띄어쓰기",
+            "문장 끝 마침표 뒤 자동 띄어쓰기 같은 것은 **안 한다** — 남의 글을 고치는 일이다"
+          ],
+          [
+            "글꼴",
+            "기본 글꼴 목록이 한글 글꼴을 먼저 본다(Wanted Sans · Pretendard)"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "id": "ed-api",
+    "label": "API",
+    "group": "만들기",
+    "title": "API",
+    "lead": "만들고, 명령을 주고, 값을 꺼낸다.",
+    "separate": true,
+    "sections": [
+      {
+        "h": "만들기",
+        "lang": "ts",
+        "code": "import { editor } from 'gworks';\n\nconst ed = editor(el, {\n  value: '<p>안녕하세요</p>',\n  mode: 'doc',                 // 'doc' | 'web'\n  placeholder: '여기에 쓰세요',\n  readOnly: false,\n  toolbar: 'auto',             // 'auto' | false | string[]\n  width: 820,                  // 글판 폭(px)\n  markdownShortcuts: true,\n  paste: { keepStyles: false, tableFromTsv: true, linkifyUrls: true },\n  upload: async (file) => url,\n  locale: { bold: '굵게' },     // 그리드와 같은 사전 방식\n  plugins: [],\n});"
+      },
+      {
+        "h": "명령",
+        "lang": "ts",
+        "code": "ed.cmd('bold');\ned.cmd('heading', 2);\ned.cmd('color', '#dc2626');\ned.cmd('insertTable', { rows: 3, cols: 3, header: true });\ned.can('mergeCells');        // 지금 쓸 수 있나(도구줄이 이걸 본다)\ned.active('bold');           // 지금 커서 자리에 붙어 있나"
+      },
+      {
+        "h": "값",
+        "lang": "ts",
+        "code": "ed.getHTML(); ed.setHTML(html);\ned.getMarkdown(); ed.setMarkdown(md);\ned.getJSON(); ed.setJSON(doc);\ned.getText();\ned.stats();                  // { chars, charsNoSpace, words, blocks, images, tables }\ned.focus(); ed.blur();\ned.undo(); ed.redo();\ned.find('ㅎㄱ'); ed.replaceAll('가', '나');\ned.print(); ed.destroy();"
+      },
+      {
+        "h": "이벤트",
+        "table": [
+          [
+            "`change`",
+            "글이 바뀌었다(조합 중에는 안 온다)"
+          ],
+          [
+            "`selectionChange`",
+            "커서·고른 자리가 바뀌었다 — 도구줄이 이걸 듣는다"
+          ],
+          [
+            "`focus` `blur`",
+            ""
+          ],
+          [
+            "`imageAdded`",
+            "`{ file, url }` — 올리고 난 뒤"
+          ],
+          [
+            "`ready` `destroy`",
+            ""
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "id": "ed-plugins",
+    "label": "플러그인",
+    "group": "만들기",
+    "title": "플러그인",
+    "lead": "기능은 플러그인으로 붙는다. 코어는 문서와 명령만 안다 — 그리드와 같은 방식이다.",
+    "separate": true,
+    "sections": [
+      {
+        "h": "모양",
+        "lang": "ts",
+        "code": "const wordCount = {\n  name: 'word-count',\n  setup(ctx) {\n    const box = document.createElement('div');\n    ctx.root.appendChild(box);\n    const draw = () => { box.textContent = ctx.editor.stats().chars + '자'; };\n    const off = ctx.on('change', draw);\n    draw();\n    return () => { off(); box.remove(); };   // 정리 함수를 돌려준다\n  },\n};\n\neditor(el, { plugins: [wordCount] });"
+      },
+      {
+        "h": "ctx 로 오는 것",
+        "table": [
+          [
+            "`ctx.editor`",
+            "에디터 그 자체(위의 API 전부)"
+          ],
+          [
+            "`ctx.root`",
+            "에디터 바깥 상자"
+          ],
+          [
+            "`ctx.on(event, fn)`",
+            "이벤트 — **떼는 함수를 돌려준다**"
+          ],
+          [
+            "`ctx.addCommand(name, fn)`",
+            "내 명령 만들기 — `ed.cmd(name)` 로 불린다"
+          ],
+          [
+            "`ctx.addToolbarItem(item)`",
+            "도구줄에 단추 하나"
+          ],
+          [
+            "`ctx.addRule(rule)`",
+            "치는 도중 바꾸는 규칙(마크다운 규칙이 이걸 쓴다)"
+          ]
+        ]
+      },
+      {
+        "h": "정리 함수를 꼭 돌려준다",
+        "md": "`setup` 이 돌려준 함수는 `destroy()` 때 불린다. 안 돌려주면 에디터를 지워도 **이벤트와 DOM 이 남는다** — 화면을 여러 번 여닫는 앱에서 이게 쌓인다."
+      }
+    ]
+  }
+]

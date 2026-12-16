@@ -68,8 +68,8 @@ defineProps(['rows', 'columns']);
     ['summary','요약 행 계산','Compute summaries'],
     ['server','원격 데이터 블록 요청','Fetch data blocks on demand'],
   ];
-  return `<div class="docs">${contents(topics,t('가이드','Guide'))}<article>
-    <h1>${t('시작하기','Getting started')}</h1>
+  const links = topics.map(([id,label])=>`<a href="#${id}">${label}</a>`).join('');
+  return `<h2>${t('빠른 시작','Quick start')}</h2><div class="outline">${links}</div>
     <p>${t('브라우저와 텍스트 편집기만 있으면 수량을 수정할 수 있는 재고표를 만들 수 있습니다.','Create an editable inventory table with a text editor and a browser.')}</p>
     ${h(0)}<p>${t('그리드와 스타일이 함께 들어 있는 파일입니다. 그리드를 생성하는 코드보다 먼저 불러오세요.','Load this file before creating the grid. It includes the default stylesheet.')}</p>
     ${code(`<script src="${domain}/cdn/ggrid.js"></script>`,'HTML')}
@@ -98,7 +98,7 @@ pnpm run build`,'Terminal')}
     ${frameworks.map(([name,id,source,kind])=>`<h3 id="${id}">${name}</h3>${code(source,kind)}`).join('')}
     ${h(5)}<p>${t('각 이름을 누르면 플러그인의 옵션과 구현을 볼 수 있습니다.','Open a plugin to inspect its options and implementation.')}</p>
     ${table([t('패키지','Package'),t('기능','Purpose')],plugins.map(([name,a,b])=>[`<a href="${repo}/blob/main/packages/plugins/${name}/src/index.ts">${name}</a>`,t(a,b)]))}
-    <div class="under">${nav('api-reference/')} ${nav('playground/')}</div></article></div>`;
+    <div class="under">${nav('api-reference/')} ${nav('playground/')}</div>`;
 }
 export function reference({ t, repo, code, nav }) {
   const groups = [

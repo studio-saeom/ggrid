@@ -4,7 +4,7 @@
 
 Pin the columns that identify each row. Sort, filter, and edit the rest in place. ggrid renders only the rows and columns near the viewport while calculating totals across the full filtered dataset.
 
-[Website](https://grid.saeom.com/en/) · [Getting started](https://grid.saeom.com/en/grid/) · [Live demo](https://grid.saeom.com/en/demo/) · [1M rows](https://grid.saeom.com/en/demo/performance/) · [Playground](https://grid.saeom.com/en/playground/) · [API](https://grid.saeom.com/en/api-reference/) · [Downloads](https://grid.saeom.com/en/download/) · [한국어](README.ko.md)
+[Website](https://grid.saeom.com/en/) · [Documentation](https://grid.saeom.com/en/grid/) · [Examples](https://grid.saeom.com/en/grid/examples/) · [Live demo](https://grid.saeom.com/en/demo/) · [1M rows](https://grid.saeom.com/en/demo/performance/) · [Playground](https://grid.saeom.com/en/playground/) · [API](https://grid.saeom.com/en/api-reference/) · [Downloads](https://grid.saeom.com/en/download/) · [한국어](README.ko.md)
 
 [![Inventory grid showing product names and SKUs, 14-day sales trends, editable stock levels, availability, and totals](docs/inventory.png)](https://grid.saeom.com/en/demo/)
 
@@ -99,6 +99,8 @@ pnpm run verify
 `pnpm run verify` checks types, runs unit tests, builds the packages, and runs the [browser tests](scripts/test-browsers.mjs). Chromium, Firefox, and WebKit exercise inventory edits and CSV export. The million-row test jumps to the first, middle, and last rows and checks that the target is in view with fewer than 150 rows mounted at 1280 × 860.
 
 ### Build the documentation site
+
+Browse the [visual dictionary](https://grid.saeom.com/en/grid/g-dictionary/), [theme builder](https://grid.saeom.com/en/grid/theme-builder/) and [advanced guide](https://grid.saeom.com/en/grid/advanced/). Entries marked as separate modules provide usage examples and previews. Their implementations are outside this repository.
 
 Run `pnpm run build:site` to generate the English and Korean [website](https://grid.saeom.com/en/) in `dist/`. Run `pnpm run test:site` to check the examples and documentation links.
 

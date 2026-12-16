@@ -4,7 +4,7 @@
 
 상품명 같은 기준 열을 고정하고 나머지 열을 정렬하거나 필터링하면서 값을 바로 수정할 수 있습니다. 화면 근처의 행과 열만 그리면서도 합계는 필터를 통과한 모든 행을 기준으로 계산합니다.
 
-[홈페이지](https://grid.saeom.com/) · [시작 가이드](https://grid.saeom.com/grid/) · [재고 데모](https://grid.saeom.com/demo/) · [100만 행 테스트](https://grid.saeom.com/demo/performance/) · [플레이그라운드](https://grid.saeom.com/playground/) · [API](https://grid.saeom.com/api-reference/) · [다운로드](https://grid.saeom.com/download/) · [English](README.md)
+[홈페이지](https://grid.saeom.com/) · [전체 문서](https://grid.saeom.com/grid/) · [업무 예제](https://grid.saeom.com/grid/examples/) · [재고 데모](https://grid.saeom.com/demo/) · [100만 행 테스트](https://grid.saeom.com/demo/performance/) · [플레이그라운드](https://grid.saeom.com/playground/) · [API](https://grid.saeom.com/api-reference/) · [다운로드](https://grid.saeom.com/download/) · [English](README.md)
 
 [![상품명과 품목 코드, 최근 14일 판매량, 편집 가능한 재고 수량, 재고 상태와 합계가 표시된 그리드](docs/inventory.png)](https://grid.saeom.com/demo/)
 
@@ -98,6 +98,8 @@ pnpm run verify
 `pnpm run verify`는 타입 검사, 단위 테스트, 빌드, [브라우저 테스트](scripts/test-browsers.mjs)를 순서대로 실행합니다. Chromium, Firefox, WebKit에서 재고 수정과 CSV 저장을 확인하고 100만 행 중 첫 행, 중간 행, 마지막 행으로 이동합니다. 1280 × 860 화면에서 목표 행이 보이고 DOM에 생성된 행이 150개 미만인지 확인합니다.
 
 ### 문서 사이트 빌드
+
+[전체 문서](https://grid.saeom.com/grid/)에서 [낱말 사전](https://grid.saeom.com/grid/g-dictionary/), [테마 만들기](https://grid.saeom.com/grid/theme-builder/), [고급 가이드](https://grid.saeom.com/grid/advanced/)를 볼 수 있습니다. 별도 모듈로 표시된 문서는 사용 예시와 화면을 제공하며, 해당 모듈의 구현은 이 저장소에 포함되지 않습니다.
 
 `pnpm run build:site`로 [공식 사이트](https://grid.saeom.com/)의 한국어·영어 HTML을 `dist/`에 생성합니다. `pnpm run test:site`로 예제와 문서 링크를 확인할 수 있습니다.
 

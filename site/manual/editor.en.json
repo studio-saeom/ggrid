@@ -1,0 +1,1662 @@
+[
+  {
+    "id": "ed-getting-started",
+    "label": "Up and running in 5 minutes",
+    "group": "Triggers",
+    "title": "Up and running in 5 minutes",
+    "lead": "One script tag, one call. Everything else is optional.",
+    "separate": true,
+    "sections": [
+      {
+        "h": "Try it",
+        "md": "Just type in the box below. The toolbar above mirrors the formatting wherever the caret is.",
+        "code": "const ed = gworks.editor(el, {\n  plugins: [gworks.editorPlugins.blocks(), gworks.editorPlugins.draw({ height: 240 }), gworks.editorPlugins.ai()],\n  placeholder: 'Type here',\n  value: '<h2>Q3 report</h2><p>This box is <b>a real, running</b> editor.. Bold, italic, lists, Table·Link are all in..</p><ul><li>The toolbar follows the caret</li><li>Pasting cleans the formatting up</li></ul>',\n});\nlog(el, 'characters ' + ed.stats().chars);",
+        "preview": "en-ed-getting-started-0.webp",
+        "variants": {
+          "ts": "import { editor, editorPlugins } from 'gworks';\n\nconst ed = editor(el, {\n  plugins: [editorPlugins.blocks(), editorPlugins.draw({ height: 240 }), editorPlugins.ai()],\n  placeholder: 'Type here',\n  value: '<h2>Q3 report</h2><p>This box is <b>a real, running</b> editor.. Bold, italic, lists, Table·Link are all in..</p><ul><li>The toolbar follows the caret</li><li>Pasting cleans the formatting up</li></ul>',\n});",
+          "react": "import { useEffect, useRef } from 'react';\nimport { editor, editorPlugins } from 'gworks';\n\nconst options = {\n  plugins: [editorPlugins.blocks(), editorPlugins.draw({ height: 240 }), editorPlugins.ai()],\n  placeholder: 'Type here',\n  value: '<h2>Q3 report</h2><p>This box is <b>a real, running</b> editor.. Bold, italic, lists, Table·Link are all in..</p><ul><li>The toolbar follows the caret</li><li>Pasting cleans the formatting up</li></ul>',\n};\n\nexport default function Demo() {\n  const box = useRef(null);\n  useEffect(() => {\n    const ed = editor(box.current, options);\n    return () => ed.destroy?.();\n  }, []);\n  return <div ref={box} style={{ height: 340 }} />;\n}",
+          "vue": "import { onMounted, onBeforeUnmount, ref } from 'vue';\nimport { editor, editorPlugins } from 'gworks';\n\nconst box = ref(null);\nlet ed;\nconst options = {\n  plugins: [editorPlugins.blocks(), editorPlugins.draw({ height: 240 }), editorPlugins.ai()],\n  placeholder: 'Type here',\n  value: '<h2>Q3 report</h2><p>This box is <b>a real, running</b> editor.. Bold, italic, lists, Table·Link are all in..</p><ul><li>The toolbar follows the caret</li><li>Pasting cleans the formatting up</li></ul>',\n};\n\nonMounted(() => { ed = editor(box.value, options); });\nonBeforeUnmount(() => ed?.destroy?.());\n\n// <template>\n//   <div ref=\"box\" :style=\"{ height: '340px' }\" />\n// </template>",
+          "svelte": "import { onMount } from 'svelte';\nimport { editor, editorPlugins } from 'gworks';\n\nlet box;\nconst options = {\n  plugins: [editorPlugins.blocks(), editorPlugins.draw({ height: 240 }), editorPlugins.ai()],\n  placeholder: 'Type here',\n  value: '<h2>Q3 report</h2><p>This box is <b>a real, running</b> editor.. Bold, italic, lists, Table·Link are all in..</p><ul><li>The toolbar follows the caret</li><li>Pasting cleans the formatting up</li></ul>',\n};\n\nonMount(() => {\n  const ed = editor(box, options);\n  return () => ed.destroy?.();\n});\n\n// <div bind:this={box} style=\"height:340px\"></div>"
+        }
+      },
+      {
+        "h": "Adding it",
+        "lang": "html",
+        "code": "<link rel=\"stylesheet\" href=\"./gworks.css\">\n<script src=\"./gworks.umd.js\"></script>\n<div id=\"ed\" style=\"height:400px\"></div>\n<script>\n  const ed = gworks.editor('#ed', { value: '<p>Hello</p>' });\n  ed.on('change', () => save(ed.getHTML()));\n</script>"
+      },
+      {
+        "h": "From a package",
+        "lang": "ts",
+        "code": "import { editor } from 'gworks';\nimport 'gworks/style.css';\n\nconst ed = editor(el, { value, mode: 'doc' });\ned.getHTML();      // when saving\ned.getMarkdown();\ned.destroy();"
+      },
+      {
+        "h": "Height",
+        "md": "Given nothing, it **fills whatever holds it** — put it in a `<div style=\"height:400px\">` as before.\n\n**Drag the bottom-right corner** to change the height; double-click it to fit the text. On touch screens the handle is not shown, since there is no way to grab it.\n\nWith `autoGrow` it grows as the text grows, and once it reaches `maxHeight` it starts scrolling inside instead.",
+        "code": "const ed = gworks.editor(el, {\n  plugins: [gworks.editorPlugins.blocks(), gworks.editorPlugins.draw({ height: 240 }), gworks.editorPlugins.ai()],\n  autoGrow: true,          // grows along with the text\n  minHeight: 160,\n  maxHeight: 320,          // past this it scrolls inside\n  value: '<p>Keep adding lines — the box grows with them.</p>',\n});",
+        "preview": "en-ed-getting-started-1.webp",
+        "variants": {
+          "ts": "import { editor, editorPlugins } from 'gworks';\n\nconst ed = editor(el, {\n  plugins: [editorPlugins.blocks(), editorPlugins.draw({ height: 240 }), editorPlugins.ai()],\n  autoGrow: true,          // grows along with the text\n  minHeight: 160,\n  maxHeight: 320,          // past this it scrolls inside\n  value: '<p>Keep adding lines — the box grows with them.</p>',\n});",
+          "react": "import { useEffect, useRef } from 'react';\nimport { editor, editorPlugins } from 'gworks';\n\nconst options = {\n  plugins: [editorPlugins.blocks(), editorPlugins.draw({ height: 240 }), editorPlugins.ai()],\n  autoGrow: true,          // grows along with the text\n  minHeight: 160,\n  maxHeight: 320,          // past this it scrolls inside\n  value: '<p>Keep adding lines — the box grows with them.</p>',\n};\n\nexport default function Demo() {\n  const box = useRef(null);\n  useEffect(() => {\n    const ed = editor(box.current, options);\n    return () => ed.destroy?.();\n  }, []);\n  return <div ref={box} style={{ height: 420 }} />;\n}",
+          "vue": "import { onMounted, onBeforeUnmount, ref } from 'vue';\nimport { editor, editorPlugins } from 'gworks';\n\nconst box = ref(null);\nlet ed;\nconst options = {\n  plugins: [editorPlugins.blocks(), editorPlugins.draw({ height: 240 }), editorPlugins.ai()],\n  autoGrow: true,          // grows along with the text\n  minHeight: 160,\n  maxHeight: 320,          // past this it scrolls inside\n  value: '<p>Keep adding lines — the box grows with them.</p>',\n};\n\nonMounted(() => { ed = editor(box.value, options); });\nonBeforeUnmount(() => ed?.destroy?.());\n\n// <template>\n//   <div ref=\"box\" :style=\"{ height: '420px' }\" />\n// </template>",
+          "svelte": "import { onMount } from 'svelte';\nimport { editor, editorPlugins } from 'gworks';\n\nlet box;\nconst options = {\n  plugins: [editorPlugins.blocks(), editorPlugins.draw({ height: 240 }), editorPlugins.ai()],\n  autoGrow: true,          // grows along with the text\n  minHeight: 160,\n  maxHeight: 320,          // past this it scrolls inside\n  value: '<p>Keep adding lines — the box grows with them.</p>',\n};\n\nonMount(() => {\n  const ed = editor(box, options);\n  return () => ed.destroy?.();\n});\n\n// <div bind:this={box} style=\"height:420px\"></div>"
+        }
+      },
+      {
+        "h": "Height options",
+        "table": [
+          [
+            "`height`",
+            "A number means pixels. Given nothing, it fills whatever holds it"
+          ],
+          [
+            "`autoGrow`",
+            "Grows along with the text"
+          ],
+          [
+            "`minHeight` `maxHeight`",
+            "The range it may grow within"
+          ],
+          [
+            "`resizable: false`",
+            "Removes the corner handle"
+          ],
+          [
+            "`on('resize')`",
+            "Hands you the height after a drag — store it and it comes back next time"
+          ]
+        ]
+      },
+      {
+        "h": "What is there by default",
+        "table": [
+          [
+            "Text",
+            "Bold, italic, underline, strikethrough, super/subscript, code, text colour, highlighter, size, font"
+          ],
+          [
+            "Blocks",
+            "Headings 1–4, lists (bulleted, numbered, to-do), quote, code block, divider, alignment, indent, line height"
+          ],
+          [
+            "Inserting",
+            "Tables, images, links, symbols, today’s date"
+          ],
+          [
+            "Import & export",
+            "Paste cleanup, HTML, Markdown, printing"
+          ],
+          [
+            "Everything else",
+            "200-step undo, find & replace, source view, character count, full screen"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "id": "ed-modes",
+    "label": "Two modes",
+    "group": "Triggers",
+    "title": "Two modes",
+    "lead": "A document that gets printed and signed wants different things from a post that gets published. One core, and only the toolbar and the rules differ.",
+    "separate": true,
+    "sections": [
+      {
+        "h": "Business document mode",
+        "md": "`mode: 'doc'` (default). Tables come first. The toolbar leads with table, alignment, line height and indent, and the page is the width of A4 paper.",
+        "code": "const ed = gworks.editor(el, {\n  plugins: [gworks.editorPlugins.blocks(), gworks.editorPlugins.draw({ height: 240 }), gworks.editorPlugins.ai()],\n  mode: 'doc',\n  value: '<h3>Purchase request</h3><table><tr><th>Item</th><th>Qty</th><th>Price</th></tr><tr><td>Monitor</td><td>2</td><td>390,000</td></tr><tr><td>Keyboard</td><td>2</td><td>89,000</td></tr></table><p>Requested as above..</p>',\n});",
+        "preview": "en-ed-modes-0.webp",
+        "variants": {
+          "ts": "import { editor, editorPlugins } from 'gworks';\n\nconst ed = editor(el, {\n  plugins: [editorPlugins.blocks(), editorPlugins.draw({ height: 240 }), editorPlugins.ai()],\n  mode: 'doc',\n  value: '<h3>Purchase request</h3><table><tr><th>Item</th><th>Qty</th><th>Price</th></tr><tr><td>Monitor</td><td>2</td><td>390,000</td></tr><tr><td>Keyboard</td><td>2</td><td>89,000</td></tr></table><p>Requested as above..</p>',\n});",
+          "react": "import { useEffect, useRef } from 'react';\nimport { editor, editorPlugins } from 'gworks';\n\nconst options = {\n  plugins: [editorPlugins.blocks(), editorPlugins.draw({ height: 240 }), editorPlugins.ai()],\n  mode: 'doc',\n  value: '<h3>Purchase request</h3><table><tr><th>Item</th><th>Qty</th><th>Price</th></tr><tr><td>Monitor</td><td>2</td><td>390,000</td></tr><tr><td>Keyboard</td><td>2</td><td>89,000</td></tr></table><p>Requested as above..</p>',\n};\n\nexport default function Demo() {\n  const box = useRef(null);\n  useEffect(() => {\n    const ed = editor(box.current, options);\n    return () => ed.destroy?.();\n  }, []);\n  return <div ref={box} style={{ height: 380 }} />;\n}",
+          "vue": "import { onMounted, onBeforeUnmount, ref } from 'vue';\nimport { editor, editorPlugins } from 'gworks';\n\nconst box = ref(null);\nlet ed;\nconst options = {\n  plugins: [editorPlugins.blocks(), editorPlugins.draw({ height: 240 }), editorPlugins.ai()],\n  mode: 'doc',\n  value: '<h3>Purchase request</h3><table><tr><th>Item</th><th>Qty</th><th>Price</th></tr><tr><td>Monitor</td><td>2</td><td>390,000</td></tr><tr><td>Keyboard</td><td>2</td><td>89,000</td></tr></table><p>Requested as above..</p>',\n};\n\nonMounted(() => { ed = editor(box.value, options); });\nonBeforeUnmount(() => ed?.destroy?.());\n\n// <template>\n//   <div ref=\"box\" :style=\"{ height: '380px' }\" />\n// </template>",
+          "svelte": "import { onMount } from 'svelte';\nimport { editor, editorPlugins } from 'gworks';\n\nlet box;\nconst options = {\n  plugins: [editorPlugins.blocks(), editorPlugins.draw({ height: 240 }), editorPlugins.ai()],\n  mode: 'doc',\n  value: '<h3>Purchase request</h3><table><tr><th>Item</th><th>Qty</th><th>Price</th></tr><tr><td>Monitor</td><td>2</td><td>390,000</td></tr><tr><td>Keyboard</td><td>2</td><td>89,000</td></tr></table><p>Requested as above..</p>',\n};\n\nonMount(() => {\n  const ed = editor(box, options);\n  return () => ed.destroy?.();\n});\n\n// <div bind:this={box} style=\"height:380px\"></div>"
+        }
+      },
+      {
+        "h": "Web writing mode",
+        "md": "`mode: 'web'`. Images, quotes and dividers come first and tables step back. The page uses the full width of the screen.",
+        "code": "const ed = gworks.editor(el, {\n  plugins: [gworks.editorPlugins.blocks(), gworks.editorPlugins.draw({ height: 240 }), gworks.editorPlugins.ai()],\n  mode: 'web',\n  value: '<h2>Good reading for autumn</h2><blockquote>Table step back,, images and quotes come forward.</blockquote><p>The same core.. Only the toolbar and the page width differ..</p>',\n});",
+        "preview": "en-ed-modes-1.webp",
+        "variants": {
+          "ts": "import { editor, editorPlugins } from 'gworks';\n\nconst ed = editor(el, {\n  plugins: [editorPlugins.blocks(), editorPlugins.draw({ height: 240 }), editorPlugins.ai()],\n  mode: 'web',\n  value: '<h2>Good reading for autumn</h2><blockquote>Table step back,, images and quotes come forward.</blockquote><p>The same core.. Only the toolbar and the page width differ..</p>',\n});",
+          "react": "import { useEffect, useRef } from 'react';\nimport { editor, editorPlugins } from 'gworks';\n\nconst options = {\n  plugins: [editorPlugins.blocks(), editorPlugins.draw({ height: 240 }), editorPlugins.ai()],\n  mode: 'web',\n  value: '<h2>Good reading for autumn</h2><blockquote>Table step back,, images and quotes come forward.</blockquote><p>The same core.. Only the toolbar and the page width differ..</p>',\n};\n\nexport default function Demo() {\n  const box = useRef(null);\n  useEffect(() => {\n    const ed = editor(box.current, options);\n    return () => ed.destroy?.();\n  }, []);\n  return <div ref={box} style={{ height: 340 }} />;\n}",
+          "vue": "import { onMounted, onBeforeUnmount, ref } from 'vue';\nimport { editor, editorPlugins } from 'gworks';\n\nconst box = ref(null);\nlet ed;\nconst options = {\n  plugins: [editorPlugins.blocks(), editorPlugins.draw({ height: 240 }), editorPlugins.ai()],\n  mode: 'web',\n  value: '<h2>Good reading for autumn</h2><blockquote>Table step back,, images and quotes come forward.</blockquote><p>The same core.. Only the toolbar and the page width differ..</p>',\n};\n\nonMounted(() => { ed = editor(box.value, options); });\nonBeforeUnmount(() => ed?.destroy?.());\n\n// <template>\n//   <div ref=\"box\" :style=\"{ height: '340px' }\" />\n// </template>",
+          "svelte": "import { onMount } from 'svelte';\nimport { editor, editorPlugins } from 'gworks';\n\nlet box;\nconst options = {\n  plugins: [editorPlugins.blocks(), editorPlugins.draw({ height: 240 }), editorPlugins.ai()],\n  mode: 'web',\n  value: '<h2>Good reading for autumn</h2><blockquote>Table step back,, images and quotes come forward.</blockquote><p>The same core.. Only the toolbar and the page width differ..</p>',\n};\n\nonMount(() => {\n  const ed = editor(box, options);\n  return () => ed.destroy?.();\n});\n\n// <div bind:this={box} style=\"height:340px\"></div>"
+        }
+      },
+      {
+        "h": "Why this is not two products",
+        "md": "Two products means **two sets of bugs**. Paste cleanup, undo and Korean composition are the hard parts, both modes need them equally, and those are exactly the places that break. So the core is one thing and a mode only changes the toolbar and the rules — [the same split the grid makes with plugins](/plugins)."
+      },
+      {
+        "h": "Choosing it yourself",
+        "lang": "ts",
+        "code": "editor(el, {\n  mode: 'doc',                       // 'doc' | 'web'\n  toolbar: ['bold', 'italic', '|', 'h2', 'ul', '|', 'table', 'link'],   // write your own if you like\n  width: 820,                        // page width(px). doc mode Default A4 width\n});"
+      }
+    ]
+  },
+  {
+    "id": "ed-dictionary",
+    "label": "Visual dictionary",
+    "group": "Triggers",
+    "title": "Editor dictionary",
+    "lead": "An editor shows almost nothing, which is exactly why its parts need names.",
+    "separate": true,
+    "sections": [
+      {
+        "h": "Why a name matters",
+        "md": "Once **\"those six dots on the left\"** can be called a block handle, a request becomes one sentence.\n\nEvery card carries **the part, its English name, its Korean name, our symbol and one line**."
+      },
+      {
+        "h": "The dictionary",
+        "md": "Sorted into blocks, text, chrome, and in & out.",
+        "terms": [
+          {
+            "id": "ed-block",
+            "cat": "Blocks",
+            "ko": "블록",
+            "en": "Block",
+            "sym": "ed.blocks",
+            "doc": "ed-blocks",
+            "description": "The smallest lump the editor moves: a paragraph, a heading, a list, a table."
+          },
+          {
+            "id": "ed-handle",
+            "cat": "Blocks",
+            "ko": "블록 손잡이",
+            "en": "Block handle",
+            "sym": "⠿",
+            "doc": "ed-blocks",
+            "description": "Six dots that surface left of a paragraph. Grab them and the whole block moves."
+          },
+          {
+            "id": "ed-slash",
+            "cat": "Blocks",
+            "ko": "빗금 차림표",
+            "en": "Slash menu",
+            "sym": "/",
+            "doc": "ed-blocks-ui",
+            "description": "Type a slash on an empty line and the block list opens, hands never leaving the keys."
+          },
+          {
+            "id": "ed-heading",
+            "cat": "Blocks",
+            "ko": "제목 단계",
+            "en": "Heading level",
+            "sym": "h1 · h2 · h3",
+            "doc": "ed-blocks",
+            "description": "The skeleton of a document. Chosen by rank, not by size — the outline is built from it."
+          },
+          {
+            "id": "ed-list",
+            "cat": "Blocks",
+            "ko": "목록 · 할 일",
+            "en": "List & checklist",
+            "sym": "ul · ol · task",
+            "doc": "ed-blocks",
+            "description": "Bullets, numbers, boxes. A task list is clickable and its state lives in the document."
+          },
+          {
+            "id": "ed-quote",
+            "cat": "Blocks",
+            "ko": "인용",
+            "en": "Blockquote",
+            "sym": "blockquote",
+            "doc": "ed-blocks",
+            "description": "Someone else's words, told apart from yours by a single line down the left."
+          },
+          {
+            "id": "ed-code",
+            "cat": "Blocks",
+            "ko": "코드 블록",
+            "en": "Code block",
+            "sym": "```",
+            "doc": "ed-blocks",
+            "description": "A block that leaves characters exactly as typed — no smart quotes, no smart dashes."
+          },
+          {
+            "id": "ed-table",
+            "cat": "Blocks",
+            "ko": "표 블록",
+            "en": "Table block",
+            "sym": "ed.cmd(\"table\")",
+            "doc": "ed-table",
+            "description": "A table inside prose, header row and rules included, its columns draggable."
+          },
+          {
+            "id": "ed-divider",
+            "cat": "Blocks",
+            "ko": "구분선",
+            "en": "Divider",
+            "sym": "---",
+            "doc": "ed-blocks",
+            "description": "A rule where the scene changes. If a heading can do it, the rule should not."
+          },
+          {
+            "id": "ed-media",
+            "cat": "Blocks",
+            "ko": "그림 · 캡션",
+            "en": "Image & caption",
+            "sym": "upload",
+            "doc": "ed-media",
+            "description": "An image block and the line beneath it. The caption travels with the picture."
+          },
+          {
+            "id": "ed-draw",
+            "cat": "Blocks",
+            "ko": "그리기 판",
+            "en": "Drawing canvas",
+            "sym": "ed.cmd('draw')",
+            "doc": "ed-draw",
+            "description": "A hand-drawing panel dropped between paragraphs, for what words cannot draw."
+          },
+          {
+            "id": "ed-mark",
+            "cat": "Text",
+            "ko": "글자 꾸밈",
+            "en": "Mark",
+            "sym": "bold · code · mark",
+            "doc": "ed-marks",
+            "description": "Properties layered onto text itself: bold, code, highlight. They ride characters, not blocks."
+          },
+          {
+            "id": "ed-bubble",
+            "cat": "Text",
+            "ko": "뜨는 도구줄",
+            "en": "Bubble toolbar",
+            "sym": "ed.cmd()",
+            "doc": "ed-marks",
+            "description": "The little strip that floats over a selection, and lives only while it lasts."
+          },
+          {
+            "id": "ed-link",
+            "cat": "Text",
+            "ko": "링크 칩",
+            "en": "Link chip",
+            "sym": "safeHref",
+            "doc": "ed-marks",
+            "description": "Text with an address attached. 🔴 Addresses like `javascript:` are refused at the door."
+          },
+          {
+            "id": "ed-caret",
+            "cat": "Text",
+            "ko": "글자 깜빡이",
+            "en": "Caret",
+            "sym": "caret-color",
+            "doc": "ed-api",
+            "description": "The blinking line marking where the next character lands. Not the mouse pointer."
+          },
+          {
+            "id": "ed-placeholder",
+            "cat": "Text",
+            "ko": "빈 줄 안내",
+            "en": "Placeholder line",
+            "sym": "placeholder",
+            "doc": "ed-getting-started",
+            "description": "Grey hint shown only on the empty line the caret sits in, gone the moment you move on."
+          },
+          {
+            "id": "ed-korean",
+            "cat": "Text",
+            "ko": "자모 조합 중",
+            "en": "IME composition",
+            "sym": "compositionstart",
+            "doc": "ed-korean",
+            "description": "Korean builds a syllable as you type. Grab the value mid-composition and it shatters."
+          },
+          {
+            "id": "ed-toolbar",
+            "cat": "Chrome",
+            "ko": "고정 도구줄",
+            "en": "Fixed toolbar",
+            "sym": "toolbar: true",
+            "doc": "ed-toolbar",
+            "description": "The strip pinned above the editor. For a first-time writer it is the table of contents."
+          },
+          {
+            "id": "ed-outline",
+            "cat": "Chrome",
+            "ko": "개요",
+            "en": "Outline",
+            "sym": "ed.outline()",
+            "doc": "ed-api",
+            "description": "The headings pulled out into a list — the only thing that says where you are in a long piece."
+          },
+          {
+            "id": "ed-count",
+            "cat": "Chrome",
+            "ko": "글자 수",
+            "en": "Word count",
+            "sym": "ed.stats()",
+            "doc": "ed-api",
+            "description": "The tally in the corner. For Korean, characters are the useful unit, not words."
+          },
+          {
+            "id": "ed-saved",
+            "cat": "Chrome",
+            "ko": "저장 표시",
+            "en": "Save state",
+            "sym": "onChange",
+            "doc": "ed-io",
+            "description": "One word for whether the change is safe. 🔴 If the save failed, the mark must stay."
+          },
+          {
+            "id": "ed-readonly",
+            "cat": "Chrome",
+            "ko": "읽기 전용",
+            "en": "Read-only mode",
+            "sym": "readOnly: true",
+            "doc": "ed-modes",
+            "description": "Nothing can change. The toolbar and handles must go — a dead button reads as broken."
+          },
+          {
+            "id": "ed-ai",
+            "cat": "Chrome",
+            "ko": "AI 이어 쓰기",
+            "en": "AI continuation",
+            "sym": "ed.ai",
+            "doc": "ed-ai",
+            "description": "Rewrites or continues the selection. The answer is shown before it lands, never after."
+          },
+          {
+            "id": "ed-paste",
+            "cat": "In & out",
+            "ko": "붙여넣기 정리",
+            "en": "Paste cleanup",
+            "sym": "paste",
+            "doc": "ed-paste",
+            "description": "Text from elsewhere drags its CSS along. Keep the table and the colours, strip the rest."
+          },
+          {
+            "id": "ed-markdown",
+            "cat": "In & out",
+            "ko": "마크다운 단축",
+            "en": "Markdown shortcut",
+            "sym": "# · - · >",
+            "doc": "ed-markdown",
+            "description": "Type `# ` and the line becomes a heading — the block changes, the characters just leave."
+          },
+          {
+            "id": "ed-upload",
+            "cat": "In & out",
+            "ko": "올리는 중 표시",
+            "en": "Upload progress",
+            "sym": "upload()",
+            "doc": "ed-files",
+            "description": "The space is claimed while the file uploads, then swapped in place."
+          },
+          {
+            "id": "ed-export",
+            "cat": "In & out",
+            "ko": "내보내기",
+            "en": "Export",
+            "sym": "ed.getHTML()",
+            "doc": "ed-io",
+            "description": "HTML, Markdown or JSON. Store the JSON; turn it into HTML only when someone reads it."
+          },
+          {
+            "id": "ed-print",
+            "cat": "In & out",
+            "ko": "인쇄 모양",
+            "en": "Print view",
+            "sym": "@media print",
+            "doc": "ed-print",
+            "description": "How it looks on paper: no toolbar, no handles, no background colour."
+          }
+        ]
+      },
+      {
+        "h": "Pairs people mix up",
+        "table": [
+          [
+            "Block vs. mark",
+            "A block is **a lump** (paragraph, table); a mark is **a property layered onto characters** (bold, highlight)"
+          ],
+          [
+            "Fixed vs. bubble toolbar",
+            "The fixed one is always up there; the bubble lives **only over a selection**"
+          ],
+          [
+            "Slash menu vs. markdown shortcut",
+            "The slash menu **offers a list**; a markdown shortcut **transforms what you typed**"
+          ],
+          [
+            "Caret vs. pointer",
+            "The caret is **where the next character lands**; the cursor is the shape the mouse wears"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "id": "ed-marks",
+    "label": "Bold, colour, size",
+    "group": "Text & blocks",
+    "title": "Bold, colour, size",
+    "lead": "The things that attach to characters. Works with a selection, and works with just a caret.",
+    "separate": true,
+    "sections": [
+      {
+        "h": "Try it",
+        "md": "Select some text and press a toolbar button. It also works with **nothing selected** — the formatting attaches to whatever you type next.",
+        "code": "const ed = gworks.editor(el, {\n  plugins: [gworks.editorPlugins.blocks(), gworks.editorPlugins.draw({ height: 240 }), gworks.editorPlugins.ai()],\n  value: '<p>Select some of this. <b>Bold</b>, <i>Italic</i>, <u>Underline</u>, <s>Cancelline</s>, <code>Code</code>, and <span style=\"color:#dc2626\">Colour</span> and  <mark>Highlight</mark>.</p>',\n});\ntoolbar(el, {\n  'Bold': () => ed.cmd('bold'),\n  'Red': () => ed.cmd('color', '#dc2626'),\n  'Highlight': () => ed.cmd('highlight', '#fef08a'),\n  'Clear formatting': () => ed.cmd('clearFormat'),\n});",
+        "preview": "en-ed-marks-0.webp",
+        "variants": {
+          "ts": "import { editor, editorPlugins } from 'gworks';\n\nconst ed = editor(el, {\n  plugins: [editorPlugins.blocks(), editorPlugins.draw({ height: 240 }), editorPlugins.ai()],\n  value: '<p>Select some of this. <b>Bold</b>, <i>Italic</i>, <u>Underline</u>, <s>Cancelline</s>, <code>Code</code>, and <span style=\"color:#dc2626\">Colour</span> and  <mark>Highlight</mark>.</p>',\n});",
+          "react": "import { useEffect, useRef } from 'react';\nimport { editor, editorPlugins } from 'gworks';\n\nconst options = {\n  plugins: [editorPlugins.blocks(), editorPlugins.draw({ height: 240 }), editorPlugins.ai()],\n  value: '<p>Select some of this. <b>Bold</b>, <i>Italic</i>, <u>Underline</u>, <s>Cancelline</s>, <code>Code</code>, and <span style=\"color:#dc2626\">Colour</span> and  <mark>Highlight</mark>.</p>',\n};\n\nexport default function Demo() {\n  const box = useRef(null);\n  useEffect(() => {\n    const ed = editor(box.current, options);\n    return () => ed.destroy?.();\n  }, []);\n  return <div ref={box} style={{ height: 320 }} />;\n}",
+          "vue": "import { onMounted, onBeforeUnmount, ref } from 'vue';\nimport { editor, editorPlugins } from 'gworks';\n\nconst box = ref(null);\nlet ed;\nconst options = {\n  plugins: [editorPlugins.blocks(), editorPlugins.draw({ height: 240 }), editorPlugins.ai()],\n  value: '<p>Select some of this. <b>Bold</b>, <i>Italic</i>, <u>Underline</u>, <s>Cancelline</s>, <code>Code</code>, and <span style=\"color:#dc2626\">Colour</span> and  <mark>Highlight</mark>.</p>',\n};\n\nonMounted(() => { ed = editor(box.value, options); });\nonBeforeUnmount(() => ed?.destroy?.());\n\n// <template>\n//   <div ref=\"box\" :style=\"{ height: '320px' }\" />\n// </template>",
+          "svelte": "import { onMount } from 'svelte';\nimport { editor, editorPlugins } from 'gworks';\n\nlet box;\nconst options = {\n  plugins: [editorPlugins.blocks(), editorPlugins.draw({ height: 240 }), editorPlugins.ai()],\n  value: '<p>Select some of this. <b>Bold</b>, <i>Italic</i>, <u>Underline</u>, <s>Cancelline</s>, <code>Code</code>, and <span style=\"color:#dc2626\">Colour</span> and  <mark>Highlight</mark>.</p>',\n};\n\nonMount(() => {\n  const ed = editor(box, options);\n  return () => ed.destroy?.();\n});\n\n// <div bind:this={box} style=\"height:320px\"></div>"
+        }
+      },
+      {
+        "h": "What attaches",
+        "table": [
+          [
+            "`bold` `italic` `underline` `strike`",
+            "Bold, italic, underline, strikethrough"
+          ],
+          [
+            "`code`",
+            "Inline code (inside a line)"
+          ],
+          [
+            "`sup` `sub`",
+            "Superscript, subscript"
+          ],
+          [
+            "`color` `highlight`",
+            "Text colour, highlighter — the colour is the argument"
+          ],
+          [
+            "`fontSize` `fontFamily`",
+            "Size (px), font family"
+          ],
+          [
+            "`clearFormat`",
+            "Strips every mark from the selection"
+          ]
+        ]
+      },
+      {
+        "h": "Keyboard",
+        "md": "`⌘/Ctrl+B` bold · `I` italic · `U` underline · `⇧⌘X` strikethrough · `⌘K` link · `⇧⌘\\\\` clear formatting. The full list is in the [API](/ed-api)."
+      }
+    ]
+  },
+  {
+    "id": "ed-blocks",
+    "label": "Headings, lists, quotes",
+    "group": "Text & blocks",
+    "title": "Headings, lists, quotes",
+    "lead": "The things that change a whole block. The block the caret sits in changes as a unit.",
+    "separate": true,
+    "sections": [
+      {
+        "h": "Try it",
+        "code": "const ed = gworks.editor(el, {\n  plugins: [gworks.editorPlugins.blocks(), gworks.editorPlugins.draw({ height: 240 }), gworks.editorPlugins.ai()],\n  value: '<h2>Title 2</h2><p>A paragraph..</p><ul><li>Bullet</li><li>List</li></ul><ol><li>No.</li><li>List</li></ol><blockquote>Quote</blockquote><pre><code>Code block</code></pre>',\n});\ntoolbar(el, {\n  'Title 2': () => ed.cmd('heading', 2),\n  'Body': () => ed.cmd('paragraph'),\n  'To-do list': () => ed.cmd('taskList'),\n  'Centre': () => ed.cmd('align', 'center'),\n  'Line height 1.8': () => ed.cmd('lineHeight', 1.8),\n});",
+        "preview": "en-ed-blocks-0.webp",
+        "variants": {
+          "ts": "import { editor, editorPlugins } from 'gworks';\n\nconst ed = editor(el, {\n  plugins: [editorPlugins.blocks(), editorPlugins.draw({ height: 240 }), editorPlugins.ai()],\n  value: '<h2>Title 2</h2><p>A paragraph..</p><ul><li>Bullet</li><li>List</li></ul><ol><li>No.</li><li>List</li></ol><blockquote>Quote</blockquote><pre><code>Code block</code></pre>',\n});",
+          "react": "import { useEffect, useRef } from 'react';\nimport { editor, editorPlugins } from 'gworks';\n\nconst options = {\n  plugins: [editorPlugins.blocks(), editorPlugins.draw({ height: 240 }), editorPlugins.ai()],\n  value: '<h2>Title 2</h2><p>A paragraph..</p><ul><li>Bullet</li><li>List</li></ul><ol><li>No.</li><li>List</li></ol><blockquote>Quote</blockquote><pre><code>Code block</code></pre>',\n};\n\nexport default function Demo() {\n  const box = useRef(null);\n  useEffect(() => {\n    const ed = editor(box.current, options);\n    return () => ed.destroy?.();\n  }, []);\n  return <div ref={box} style={{ height: 380 }} />;\n}",
+          "vue": "import { onMounted, onBeforeUnmount, ref } from 'vue';\nimport { editor, editorPlugins } from 'gworks';\n\nconst box = ref(null);\nlet ed;\nconst options = {\n  plugins: [editorPlugins.blocks(), editorPlugins.draw({ height: 240 }), editorPlugins.ai()],\n  value: '<h2>Title 2</h2><p>A paragraph..</p><ul><li>Bullet</li><li>List</li></ul><ol><li>No.</li><li>List</li></ol><blockquote>Quote</blockquote><pre><code>Code block</code></pre>',\n};\n\nonMounted(() => { ed = editor(box.value, options); });\nonBeforeUnmount(() => ed?.destroy?.());\n\n// <template>\n//   <div ref=\"box\" :style=\"{ height: '380px' }\" />\n// </template>",
+          "svelte": "import { onMount } from 'svelte';\nimport { editor, editorPlugins } from 'gworks';\n\nlet box;\nconst options = {\n  plugins: [editorPlugins.blocks(), editorPlugins.draw({ height: 240 }), editorPlugins.ai()],\n  value: '<h2>Title 2</h2><p>A paragraph..</p><ul><li>Bullet</li><li>List</li></ul><ol><li>No.</li><li>List</li></ol><blockquote>Quote</blockquote><pre><code>Code block</code></pre>',\n};\n\nonMount(() => {\n  const ed = editor(box, options);\n  return () => ed.destroy?.();\n});\n\n// <div bind:this={box} style=\"height:380px\"></div>"
+        }
+      },
+      {
+        "h": "Block types",
+        "table": [
+          [
+            "`paragraph`",
+            "Ordinary paragraph"
+          ],
+          [
+            "`heading` 1~4",
+            "Heading"
+          ],
+          [
+            "`ul` `ol` `taskList`",
+            "Bulleted, numbered, to-do (checkbox)"
+          ],
+          [
+            "`blockquote`",
+            "Quote"
+          ],
+          [
+            "`codeBlock`",
+            "Code block"
+          ],
+          [
+            "`hr`",
+            "Divider"
+          ],
+          [
+            "`align`",
+            "`'left'` `'center'` `'right'` `'justify'`"
+          ],
+          [
+            "`indent` `outdent`",
+            "Indent — inside a list it changes the level instead"
+          ],
+          [
+            "`lineHeight`",
+            "Line height (1.4, 1.6, 1.8, 2.0)"
+          ]
+        ]
+      },
+      {
+        "h": "Tab inside a list",
+        "md": "Inside a list `Tab` **goes a level deeper** and `⇧Tab` comes back up. Outside a list it indents. Pressing `Enter` on an empty list item leaves the list — without that there is no way to end one."
+      }
+    ]
+  },
+  {
+    "id": "ed-markdown",
+    "label": "Typing it like Markdown",
+    "group": "Text & blocks",
+    "title": "Typing it like Markdown",
+    "lead": "Type `## ` and you get a heading; type `- ` and you get a list. So your hands never stop.",
+    "separate": true,
+    "sections": [
+      {
+        "h": "Try it",
+        "md": "Start a new line below and type `## ` or `- ` or `> `. It changes the moment you hit space.",
+        "code": "const ed = gworks.editor(el, {\n  plugins: [gworks.editorPlugins.blocks(), gworks.editorPlugins.draw({ height: 240 }), gworks.editorPlugins.ai()],\n  value: '<p>Start a new line here and type:</p><p># heading,  - list,  1. No. · &gt; quote,  --- divider</p>',\n});",
+        "preview": "en-ed-markdown-0.webp",
+        "variants": {
+          "ts": "import { editor, editorPlugins } from 'gworks';\n\nconst ed = editor(el, {\n  plugins: [editorPlugins.blocks(), editorPlugins.draw({ height: 240 }), editorPlugins.ai()],\n  value: '<p>Start a new line here and type:</p><p># heading,  - list,  1. No. · &gt; quote,  --- divider</p>',\n});",
+          "react": "import { useEffect, useRef } from 'react';\nimport { editor, editorPlugins } from 'gworks';\n\nconst options = {\n  plugins: [editorPlugins.blocks(), editorPlugins.draw({ height: 240 }), editorPlugins.ai()],\n  value: '<p>Start a new line here and type:</p><p># heading,  - list,  1. No. · &gt; quote,  --- divider</p>',\n};\n\nexport default function Demo() {\n  const box = useRef(null);\n  useEffect(() => {\n    const ed = editor(box.current, options);\n    return () => ed.destroy?.();\n  }, []);\n  return <div ref={box} style={{ height: 320 }} />;\n}",
+          "vue": "import { onMounted, onBeforeUnmount, ref } from 'vue';\nimport { editor, editorPlugins } from 'gworks';\n\nconst box = ref(null);\nlet ed;\nconst options = {\n  plugins: [editorPlugins.blocks(), editorPlugins.draw({ height: 240 }), editorPlugins.ai()],\n  value: '<p>Start a new line here and type:</p><p># heading,  - list,  1. No. · &gt; quote,  --- divider</p>',\n};\n\nonMounted(() => { ed = editor(box.value, options); });\nonBeforeUnmount(() => ed?.destroy?.());\n\n// <template>\n//   <div ref=\"box\" :style=\"{ height: '320px' }\" />\n// </template>",
+          "svelte": "import { onMount } from 'svelte';\nimport { editor, editorPlugins } from 'gworks';\n\nlet box;\nconst options = {\n  plugins: [editorPlugins.blocks(), editorPlugins.draw({ height: 240 }), editorPlugins.ai()],\n  value: '<p>Start a new line here and type:</p><p># heading,  - list,  1. No. · &gt; quote,  --- divider</p>',\n};\n\nonMount(() => {\n  const ed = editor(box, options);\n  return () => ed.destroy?.();\n});\n\n// <div bind:this={box} style=\"height:320px\"></div>"
+        }
+      },
+      {
+        "h": "Rules",
+        "table": [
+          [
+            "`# ` ~ `#### `",
+            "Headings 1–4"
+          ],
+          [
+            "`- ` `* ` `+ `",
+            "Bulleted list"
+          ],
+          [
+            "`1. `",
+            "Numbered list"
+          ],
+          [
+            "`[] ` `[x] `",
+            "To-do"
+          ],
+          [
+            "`> `",
+            "Quote"
+          ],
+          [
+            "``` ",
+            "Code block"
+          ],
+          [
+            "`---`",
+            "Divider"
+          ],
+          [
+            "`**bold**` `*italic*` `~~strike~~` `` `code` ``",
+            "Inline formatting — it changes as you type the closing marker"
+          ]
+        ]
+      },
+      {
+        "h": "One undo brings the characters back",
+        "md": "Press `⌘Z` **right after** `## ` turned into a heading and the formatting is undone with the literal `## ` still there. That is for the person who really did mean to type `#` — without it, they can never type one."
+      },
+      {
+        "h": "Turning it off",
+        "lang": "ts",
+        "code": "editor(el, { markdownShortcuts: false });"
+      }
+    ]
+  },
+  {
+    "id": "ed-toolbar",
+    "label": "Toolbar layout",
+    "group": "Toolbar",
+    "title": "Toolbar layout",
+    "lead": "Tools come grouped by kind. Turn the whole bar off, keep only the essentials, or add and drop a few.",
+    "separate": true,
+    "sections": [
+      {
+        "h": "Groups",
+        "md": "Twenty buttons in one row and you spend your time hunting. They are grouped as **history · block · text · paragraph · insert · tools**, with a divider only between groups.",
+        "table": [
+          [
+            "History",
+            "`undo` `redo`"
+          ],
+          [
+            "Blocks",
+            "`blockType` `fontSize`"
+          ],
+          [
+            "Text",
+            "`bold` `italic` `underline` `strike` `code` `color` `highlight` `clearFormat`"
+          ],
+          [
+            "Paragraph",
+            "`ul` `ol` `taskList` `blockquote` `align` `lineHeight` `indent` `outdent`"
+          ],
+          [
+            "Inserting",
+            "`table` `image` `file` `link` `hr` `codeBlock`"
+          ],
+          [
+            "Tools",
+            "`find` `source` `print` `fullscreen`"
+          ]
+        ]
+      },
+      {
+        "h": "Bare — no bar at all",
+        "md": "With `toolbar: false` there is no bar. Shortcuts and the `/` menu still work, so it suits **a place meant only for writing**.",
+        "code": "const ed = gworks.editor(el, {\n  plugins: [gworks.editorPlugins.blocks(), gworks.editorPlugins.draw({ height: 240 }), gworks.editorPlugins.ai()],\n  toolbar: false,\n});",
+        "preview": "en-ed-toolbar-0.webp",
+        "variants": {
+          "ts": "import { editor, editorPlugins } from 'gworks';\n\nconst ed = editor(el, {\n  plugins: [editorPlugins.blocks(), editorPlugins.draw({ height: 240 }), editorPlugins.ai()],\n  toolbar: false,\n});",
+          "react": "import { useEffect, useRef } from 'react';\nimport { editor, editorPlugins } from 'gworks';\n\nconst options = {\n  plugins: [editorPlugins.blocks(), editorPlugins.draw({ height: 240 }), editorPlugins.ai()],\n  toolbar: false,\n};\n\nexport default function Demo() {\n  const box = useRef(null);\n  useEffect(() => {\n    const ed = editor(box.current, options);\n    return () => ed.destroy?.();\n  }, []);\n  return <div ref={box} style={{ height: 340 }} />;\n}",
+          "vue": "import { onMounted, onBeforeUnmount, ref } from 'vue';\nimport { editor, editorPlugins } from 'gworks';\n\nconst box = ref(null);\nlet ed;\nconst options = {\n  plugins: [editorPlugins.blocks(), editorPlugins.draw({ height: 240 }), editorPlugins.ai()],\n  toolbar: false,\n};\n\nonMounted(() => { ed = editor(box.value, options); });\nonBeforeUnmount(() => ed?.destroy?.());\n\n// <template>\n//   <div ref=\"box\" :style=\"{ height: '340px' }\" />\n// </template>",
+          "svelte": "import { onMount } from 'svelte';\nimport { editor, editorPlugins } from 'gworks';\n\nlet box;\nconst options = {\n  plugins: [editorPlugins.blocks(), editorPlugins.draw({ height: 240 }), editorPlugins.ai()],\n  toolbar: false,\n};\n\nonMount(() => {\n  const ed = editor(box, options);\n  return () => ed.destroy?.();\n});\n\n// <div bind:this={box} style=\"height:340px\"></div>"
+        }
+      },
+      {
+        "h": "Only the essentials",
+        "md": "`toolbar: 'minimal'` — undo, bold, italic, underline, lists, link.",
+        "code": "const ed = gworks.editor(el, {\n  plugins: [gworks.editorPlugins.blocks(), gworks.editorPlugins.draw({ height: 240 }), gworks.editorPlugins.ai()],\n  toolbar: 'minimal',\n});",
+        "preview": "en-ed-toolbar-1.webp",
+        "variants": {
+          "ts": "import { editor, editorPlugins } from 'gworks';\n\nconst ed = editor(el, {\n  plugins: [editorPlugins.blocks(), editorPlugins.draw({ height: 240 }), editorPlugins.ai()],\n  toolbar: 'minimal',\n});",
+          "react": "import { useEffect, useRef } from 'react';\nimport { editor, editorPlugins } from 'gworks';\n\nconst options = {\n  plugins: [editorPlugins.blocks(), editorPlugins.draw({ height: 240 }), editorPlugins.ai()],\n  toolbar: 'minimal',\n};\n\nexport default function Demo() {\n  const box = useRef(null);\n  useEffect(() => {\n    const ed = editor(box.current, options);\n    return () => ed.destroy?.();\n  }, []);\n  return <div ref={box} style={{ height: 340 }} />;\n}",
+          "vue": "import { onMounted, onBeforeUnmount, ref } from 'vue';\nimport { editor, editorPlugins } from 'gworks';\n\nconst box = ref(null);\nlet ed;\nconst options = {\n  plugins: [editorPlugins.blocks(), editorPlugins.draw({ height: 240 }), editorPlugins.ai()],\n  toolbar: 'minimal',\n};\n\nonMounted(() => { ed = editor(box.value, options); });\nonBeforeUnmount(() => ed?.destroy?.());\n\n// <template>\n//   <div ref=\"box\" :style=\"{ height: '340px' }\" />\n// </template>",
+          "svelte": "import { onMount } from 'svelte';\nimport { editor, editorPlugins } from 'gworks';\n\nlet box;\nconst options = {\n  plugins: [editorPlugins.blocks(), editorPlugins.draw({ height: 240 }), editorPlugins.ai()],\n  toolbar: 'minimal',\n};\n\nonMount(() => {\n  const ed = editor(box, options);\n  return () => ed.destroy?.();\n});\n\n// <div bind:this={box} style=\"height:340px\"></div>"
+        }
+      },
+      {
+        "h": "Exactly what you list, in that order",
+        "md": "Pass an array and you get **only those**, in that order. `|` is a divider.",
+        "code": "const ed = gworks.editor(el, {\n  plugins: [gworks.editorPlugins.blocks(), gworks.editorPlugins.draw({ height: 240 }), gworks.editorPlugins.ai()],\n  toolbar: ['undo', 'redo', '|', 'bold', 'italic', '|', 'table', 'image', 'link'],\n});",
+        "preview": "en-ed-toolbar-2.webp",
+        "variants": {
+          "ts": "import { editor, editorPlugins } from 'gworks';\n\nconst ed = editor(el, {\n  plugins: [editorPlugins.blocks(), editorPlugins.draw({ height: 240 }), editorPlugins.ai()],\n  toolbar: ['undo', 'redo', '|', 'bold', 'italic', '|', 'table', 'image', 'link'],\n});",
+          "react": "import { useEffect, useRef } from 'react';\nimport { editor, editorPlugins } from 'gworks';\n\nconst options = {\n  plugins: [editorPlugins.blocks(), editorPlugins.draw({ height: 240 }), editorPlugins.ai()],\n  toolbar: ['undo', 'redo', '|', 'bold', 'italic', '|', 'table', 'image', 'link'],\n};\n\nexport default function Demo() {\n  const box = useRef(null);\n  useEffect(() => {\n    const ed = editor(box.current, options);\n    return () => ed.destroy?.();\n  }, []);\n  return <div ref={box} style={{ height: 340 }} />;\n}",
+          "vue": "import { onMounted, onBeforeUnmount, ref } from 'vue';\nimport { editor, editorPlugins } from 'gworks';\n\nconst box = ref(null);\nlet ed;\nconst options = {\n  plugins: [editorPlugins.blocks(), editorPlugins.draw({ height: 240 }), editorPlugins.ai()],\n  toolbar: ['undo', 'redo', '|', 'bold', 'italic', '|', 'table', 'image', 'link'],\n};\n\nonMounted(() => { ed = editor(box.value, options); });\nonBeforeUnmount(() => ed?.destroy?.());\n\n// <template>\n//   <div ref=\"box\" :style=\"{ height: '340px' }\" />\n// </template>",
+          "svelte": "import { onMount } from 'svelte';\nimport { editor, editorPlugins } from 'gworks';\n\nlet box;\nconst options = {\n  plugins: [editorPlugins.blocks(), editorPlugins.draw({ height: 240 }), editorPlugins.ai()],\n  toolbar: ['undo', 'redo', '|', 'bold', 'italic', '|', 'table', 'image', 'link'],\n};\n\nonMount(() => {\n  const ed = editor(box, options);\n  return () => ed.destroy?.();\n});\n\n// <div bind:this={box} style=\"height:340px\"></div>"
+        }
+      },
+      {
+        "h": "Adding and dropping a few",
+        "md": "Keep the default bar and **add to it or take from it.** An added tool lands at the end of the group it belongs to, so the order stays sane.",
+        "code": "const ed = gworks.editor(el, {\n  plugins: [gworks.editorPlugins.blocks(), gworks.editorPlugins.draw({ height: 240 }), gworks.editorPlugins.ai()],\n  toolbarInclude: ['code', 'file'],          // add one the default bar does not have\n  toolbarExclude: ['print', 'source', 'fullscreen'],   // drop the ones you never use\n});",
+        "preview": "en-ed-toolbar-3.webp",
+        "variants": {
+          "ts": "import { editor, editorPlugins } from 'gworks';\n\nconst ed = editor(el, {\n  plugins: [editorPlugins.blocks(), editorPlugins.draw({ height: 240 }), editorPlugins.ai()],\n  toolbarInclude: ['code', 'file'],          // add one the default bar does not have\n  toolbarExclude: ['print', 'source', 'fullscreen'],   // drop the ones you never use\n});",
+          "react": "import { useEffect, useRef } from 'react';\nimport { editor, editorPlugins } from 'gworks';\n\nconst options = {\n  plugins: [editorPlugins.blocks(), editorPlugins.draw({ height: 240 }), editorPlugins.ai()],\n  toolbarInclude: ['code', 'file'],          // add one the default bar does not have\n  toolbarExclude: ['print', 'source', 'fullscreen'],   // drop the ones you never use\n};\n\nexport default function Demo() {\n  const box = useRef(null);\n  useEffect(() => {\n    const ed = editor(box.current, options);\n    return () => ed.destroy?.();\n  }, []);\n  return <div ref={box} style={{ height: 340 }} />;\n}",
+          "vue": "import { onMounted, onBeforeUnmount, ref } from 'vue';\nimport { editor, editorPlugins } from 'gworks';\n\nconst box = ref(null);\nlet ed;\nconst options = {\n  plugins: [editorPlugins.blocks(), editorPlugins.draw({ height: 240 }), editorPlugins.ai()],\n  toolbarInclude: ['code', 'file'],          // add one the default bar does not have\n  toolbarExclude: ['print', 'source', 'fullscreen'],   // drop the ones you never use\n};\n\nonMounted(() => { ed = editor(box.value, options); });\nonBeforeUnmount(() => ed?.destroy?.());\n\n// <template>\n//   <div ref=\"box\" :style=\"{ height: '340px' }\" />\n// </template>",
+          "svelte": "import { onMount } from 'svelte';\nimport { editor, editorPlugins } from 'gworks';\n\nlet box;\nconst options = {\n  plugins: [editorPlugins.blocks(), editorPlugins.draw({ height: 240 }), editorPlugins.ai()],\n  toolbarInclude: ['code', 'file'],          // add one the default bar does not have\n  toolbarExclude: ['print', 'source', 'fullscreen'],   // drop the ones you never use\n};\n\nonMount(() => {\n  const ed = editor(box, options);\n  return () => ed.destroy?.();\n});\n\n// <div bind:this={box} style=\"height:340px\"></div>"
+        }
+      },
+      {
+        "h": "Dividers are cleaned up after a removal",
+        "md": "Drop the tools in the middle and you are left with dividers sitting next to each other, or one hanging off the end. Those get removed — nobody should have to think about it every time they write a list."
+      },
+      {
+        "h": "Your own button",
+        "md": "Anything a plugin adds through `addToolbarItem` takes its place in the same list. See [Plugins](/ed-plugins).\n\n⚠️ When the list is **given explicitly** (`'minimal'` or an array), plugin buttons are not appended to the end — promising \"only these, in this order\" and then quietly adding more breaks that promise. Name the button in the list to include it.",
+        "lang": "ts",
+        "code": "ctx.addToolbarItem({ id: 'save', icon: 'save', label: 'save', run: (ed) => save(ed.getHTML()) });"
+      }
+    ]
+  },
+  {
+    "id": "ed-table",
+    "label": "Tables",
+    "group": "Inserting",
+    "title": "Tables",
+    "lead": "Korean business documents are mostly tables, so merge, split, header rows and column widths are all in.",
+    "separate": true,
+    "sections": [
+      {
+        "h": "Resizing cells",
+        "md": "Put the pointer on **the line between two cells** and the cursor changes. Drag a vertical line to change a column width, a horizontal one to change a row height. A line shows where it will land while you drag.\n\n**Double-press** a vertical line to fit that column to its text.\n\n🔴 Widening a column **takes the space from its neighbour.** Touch the table width instead and the table grows every time a column is widened, until it hangs off the page.\n\nWidths are written as `%` — in pixels the table spills out as soon as the screen gets narrower. Turn it off with `tableResize: false`."
+      },
+      {
+        "h": "Try it",
+        "md": "Click inside the table and its toolbar appears. Drag across several cells and press **Merge**.",
+        "code": "const ed = gworks.editor(el, {\n  plugins: [gworks.editorPlugins.blocks(), gworks.editorPlugins.draw({ height: 240 }), gworks.editorPlugins.ai()],\n  value: '<table><tr><th>Category</th><th>Q1</th><th>Q2</th></tr><tr><td>Sales</td><td>4,200</td><td>5,100</td></tr><tr><td>Cost</td><td>3,100</td><td>2,900</td></tr></table><p>Table Click inside it..</p>',\n});\ntoolbar(el, {\n  'Table Insert(3×3)': () => ed.cmd('insertTable', { rows: 3, cols: 3, header: true }),\n  'rows Add': () => ed.cmd('addRowAfter'),\n  'Add column': () => ed.cmd('addColAfter'),\n  'Merge': () => ed.cmd('mergeCells'),\n  'Split': () => ed.cmd('splitCell'),\n});",
+        "preview": "en-ed-table-0.webp",
+        "variants": {
+          "ts": "import { editor, editorPlugins } from 'gworks';\n\nconst ed = editor(el, {\n  plugins: [editorPlugins.blocks(), editorPlugins.draw({ height: 240 }), editorPlugins.ai()],\n  value: '<table><tr><th>Category</th><th>Q1</th><th>Q2</th></tr><tr><td>Sales</td><td>4,200</td><td>5,100</td></tr><tr><td>Cost</td><td>3,100</td><td>2,900</td></tr></table><p>Table Click inside it..</p>',\n});",
+          "react": "import { useEffect, useRef } from 'react';\nimport { editor, editorPlugins } from 'gworks';\n\nconst options = {\n  plugins: [editorPlugins.blocks(), editorPlugins.draw({ height: 240 }), editorPlugins.ai()],\n  value: '<table><tr><th>Category</th><th>Q1</th><th>Q2</th></tr><tr><td>Sales</td><td>4,200</td><td>5,100</td></tr><tr><td>Cost</td><td>3,100</td><td>2,900</td></tr></table><p>Table Click inside it..</p>',\n};\n\nexport default function Demo() {\n  const box = useRef(null);\n  useEffect(() => {\n    const ed = editor(box.current, options);\n    return () => ed.destroy?.();\n  }, []);\n  return <div ref={box} style={{ height: 420 }} />;\n}",
+          "vue": "import { onMounted, onBeforeUnmount, ref } from 'vue';\nimport { editor, editorPlugins } from 'gworks';\n\nconst box = ref(null);\nlet ed;\nconst options = {\n  plugins: [editorPlugins.blocks(), editorPlugins.draw({ height: 240 }), editorPlugins.ai()],\n  value: '<table><tr><th>Category</th><th>Q1</th><th>Q2</th></tr><tr><td>Sales</td><td>4,200</td><td>5,100</td></tr><tr><td>Cost</td><td>3,100</td><td>2,900</td></tr></table><p>Table Click inside it..</p>',\n};\n\nonMounted(() => { ed = editor(box.value, options); });\nonBeforeUnmount(() => ed?.destroy?.());\n\n// <template>\n//   <div ref=\"box\" :style=\"{ height: '420px' }\" />\n// </template>",
+          "svelte": "import { onMount } from 'svelte';\nimport { editor, editorPlugins } from 'gworks';\n\nlet box;\nconst options = {\n  plugins: [editorPlugins.blocks(), editorPlugins.draw({ height: 240 }), editorPlugins.ai()],\n  value: '<table><tr><th>Category</th><th>Q1</th><th>Q2</th></tr><tr><td>Sales</td><td>4,200</td><td>5,100</td></tr><tr><td>Cost</td><td>3,100</td><td>2,900</td></tr></table><p>Table Click inside it..</p>',\n};\n\nonMount(() => {\n  const ed = editor(box, options);\n  return () => ed.destroy?.();\n});\n\n// <div bind:this={box} style=\"height:420px\"></div>"
+        }
+      },
+      {
+        "h": "What tables can do",
+        "table": [
+          [
+            "`insertTable`",
+            "`{ rows, cols, header }`"
+          ],
+          [
+            "`addRowBefore` `addRowAfter` `deleteRow`",
+            "Rows"
+          ],
+          [
+            "`addColBefore` `addColAfter` `deleteCol`",
+            "Columns"
+          ],
+          [
+            "`mergeCells` `splitCell`",
+            "Merge, split"
+          ],
+          [
+            "`toggleHeaderRow`",
+            "Turn the header row on and off"
+          ],
+          [
+            "`deleteTable`",
+            "Delete the table"
+          ]
+        ]
+      },
+      {
+        "h": "Keyboard",
+        "md": "Inside a table `Tab` goes to the **next cell** and `⇧Tab` to the previous one. `Tab` in the last cell **adds a row** — a habit that comes from Excel. Drag a column border to change its width."
+      },
+      {
+        "h": "Clearing a cell is not deleting the table",
+        "md": "Delete every character in a cell with `Backspace` and **the cell stays**. Removing the table takes the delete button in the table toolbar — nothing is more alarming than a table vanishing while you delete text."
+      }
+    ]
+  },
+  {
+    "id": "ed-media",
+    "label": "Images and links",
+    "group": "Inserting",
+    "title": "Images and links",
+    "lead": "Drag one in or paste it. Where it gets uploaded is your decision.",
+    "separate": true,
+    "sections": [
+      {
+        "h": "Try it",
+        "md": "**Drag** an image file onto the box below. Pasting (`⌘V`) works too.",
+        "code": "const ed = gworks.editor(el, {\n  plugins: [gworks.editorPlugins.blocks(), gworks.editorPlugins.draw({ height: 240 }), gworks.editorPlugins.ai()],\n  value: '<p>Drag an image onto this.</p>',\n  // with nowhere to upload, data URL goes in as a data URL(Default). serverwith a server, return the URL here.\n  upload: async (file) => {\n    log(el, file.name + ' (' + Math.round(file.size / 1024) + 'KB)');\n    return await gworks.toDataUrl(file);\n  },\n});\ntoolbar(el, {\n  'Link Add': () => ed.cmd('link', 'https://example.com'),\n  'Link Remove': () => ed.cmd('unlink'),\n});",
+        "preview": "en-ed-media-0.webp",
+        "variants": {
+          "ts": "import { editor, editorPlugins, toDataUrl } from 'gworks';\n\nconst ed = editor(el, {\n  plugins: [editorPlugins.blocks(), editorPlugins.draw({ height: 240 }), editorPlugins.ai()],\n  value: '<p>Drag an image onto this.</p>',\n  // with nowhere to upload, data URL goes in as a data URL(Default). serverwith a server, return the URL here.\n  upload: async (file) => {\n    \n    return await toDataUrl(file);\n  },\n});",
+          "react": "import { useEffect, useRef } from 'react';\nimport { editor, editorPlugins, toDataUrl } from 'gworks';\n\nconst options = {\n  plugins: [editorPlugins.blocks(), editorPlugins.draw({ height: 240 }), editorPlugins.ai()],\n  value: '<p>Drag an image onto this.</p>',\n  // with nowhere to upload, data URL goes in as a data URL(Default). serverwith a server, return the URL here.\n  upload: async (file) => {\n    \n    return await toDataUrl(file);\n  },\n};\n\nexport default function Demo() {\n  const box = useRef(null);\n  useEffect(() => {\n    const ed = editor(box.current, options);\n    return () => ed.destroy?.();\n  }, []);\n  return <div ref={box} style={{ height: 360 }} />;\n}",
+          "vue": "import { onMounted, onBeforeUnmount, ref } from 'vue';\nimport { editor, editorPlugins, toDataUrl } from 'gworks';\n\nconst box = ref(null);\nlet ed;\nconst options = {\n  plugins: [editorPlugins.blocks(), editorPlugins.draw({ height: 240 }), editorPlugins.ai()],\n  value: '<p>Drag an image onto this.</p>',\n  // with nowhere to upload, data URL goes in as a data URL(Default). serverwith a server, return the URL here.\n  upload: async (file) => {\n    \n    return await toDataUrl(file);\n  },\n};\n\nonMounted(() => { ed = editor(box.value, options); });\nonBeforeUnmount(() => ed?.destroy?.());\n\n// <template>\n//   <div ref=\"box\" :style=\"{ height: '360px' }\" />\n// </template>",
+          "svelte": "import { onMount } from 'svelte';\nimport { editor, editorPlugins, toDataUrl } from 'gworks';\n\nlet box;\nconst options = {\n  plugins: [editorPlugins.blocks(), editorPlugins.draw({ height: 240 }), editorPlugins.ai()],\n  value: '<p>Drag an image onto this.</p>',\n  // with nowhere to upload, data URL goes in as a data URL(Default). serverwith a server, return the URL here.\n  upload: async (file) => {\n    \n    return await toDataUrl(file);\n  },\n};\n\nonMount(() => {\n  const ed = editor(box, options);\n  return () => ed.destroy?.();\n});\n\n// <div bind:this={box} style=\"height:360px\"></div>"
+        }
+      },
+      {
+        "h": "Images",
+        "table": [
+          [
+            "Adding it",
+            "Drag and drop, paste, toolbar"
+          ],
+          [
+            "`upload`",
+            "`(file) => Promise<string>` — upload it and **return the URL**, and it lands where the caret is. Without it, a data URL"
+          ],
+          [
+            "Alignment and size",
+            "Click an image and a small bar appears: left, centre, right, and 25/50/75/100% width"
+          ],
+          [
+            "Alt text",
+            "Click the image and write an `alt` — without it the image [does not exist](/a11y) for a screen reader"
+          ]
+        ]
+      },
+      {
+        "h": "Links",
+        "md": "`⌘K` adds one, and putting the caret on a link brings up a small bar to edit or remove it. Press `⌘K` with nothing selected and the URL goes in as the text too."
+      },
+      {
+        "h": "When the upload fails",
+        "md": "If `upload` throws, the image **does not go in**. A half-uploaded image left in the text breaks after it is saved."
+      }
+    ]
+  },
+  {
+    "id": "ed-files",
+    "label": "Attachments",
+    "group": "Inserting",
+    "title": "Attachments",
+    "lead": "An attachment area under the editor. Drop files on it or click to pick.",
+    "separate": true,
+    "sections": [
+      {
+        "h": "Try it",
+        "md": "**Drop a file** on the dashed area below. The `+` opens a file picker instead.",
+        "code": "const ed = gworks.editor(el, {\n  plugins: [gworks.editorPlugins.blocks(), gworks.editorPlugins.draw({ height: 240 }), gworks.editorPlugins.ai(), gworks.editorPlugins.files({\n    maxSize: 10 * 1024 * 1024,        // over 10MB it is refused, and it says why\n    upload: async (file) => await gworks.toDataUrl(file),\n    onChange: (files) => log(el, files.length + ''),\n  })],\n});",
+        "preview": "en-ed-files-0.webp",
+        "variants": {
+          "ts": "import { editor, editorPlugins, toDataUrl } from 'gworks';\n\nconst ed = editor(el, {\n  plugins: [editorPlugins.blocks(), editorPlugins.draw({ height: 240 }), editorPlugins.ai(), editorPlugins.files({\n    maxSize: 10 * 1024 * 1024,        // over 10MB it is refused, and it says why\n    upload: async (file) => await toDataUrl(file),\n  })],\n});",
+          "react": "import { useEffect, useRef } from 'react';\nimport { editor, editorPlugins, toDataUrl } from 'gworks';\n\nconst options = {\n  plugins: [editorPlugins.blocks(), editorPlugins.draw({ height: 240 }), editorPlugins.ai(), editorPlugins.files({\n    maxSize: 10 * 1024 * 1024,        // over 10MB it is refused, and it says why\n    upload: async (file) => await toDataUrl(file),\n  })],\n};\n\nexport default function Demo() {\n  const box = useRef(null);\n  useEffect(() => {\n    const ed = editor(box.current, options);\n    return () => ed.destroy?.();\n  }, []);\n  return <div ref={box} style={{ height: 520 }} />;\n}",
+          "vue": "import { onMounted, onBeforeUnmount, ref } from 'vue';\nimport { editor, editorPlugins, toDataUrl } from 'gworks';\n\nconst box = ref(null);\nlet ed;\nconst options = {\n  plugins: [editorPlugins.blocks(), editorPlugins.draw({ height: 240 }), editorPlugins.ai(), editorPlugins.files({\n    maxSize: 10 * 1024 * 1024,        // over 10MB it is refused, and it says why\n    upload: async (file) => await toDataUrl(file),\n  })],\n};\n\nonMounted(() => { ed = editor(box.value, options); });\nonBeforeUnmount(() => ed?.destroy?.());\n\n// <template>\n//   <div ref=\"box\" :style=\"{ height: '520px' }\" />\n// </template>",
+          "svelte": "import { onMount } from 'svelte';\nimport { editor, editorPlugins, toDataUrl } from 'gworks';\n\nlet box;\nconst options = {\n  plugins: [editorPlugins.blocks(), editorPlugins.draw({ height: 240 }), editorPlugins.ai(), editorPlugins.files({\n    maxSize: 10 * 1024 * 1024,        // over 10MB it is refused, and it says why\n    upload: async (file) => await toDataUrl(file),\n  })],\n};\n\nonMount(() => {\n  const ed = editor(box, options);\n  return () => ed.destroy?.();\n});\n\n// <div bind:this={box} style=\"height:520px\"></div>"
+        }
+      },
+      {
+        "h": "Not the same as an image in the text",
+        "md": "A quote or a contract travelling with an approval form is **a file that goes alongside the text**, not inside it. Drop it into the middle of the body as a card and it gets in the way when printing. So it lives below, on its own.\n\nImages that go in the text are in [Images and links](/ed-media)."
+      },
+      {
+        "h": "The list is not stored in the document",
+        "md": "Whoever reads `files()` stores it. Where the files live differs per app, and that is not the editor to decide — the same reasoning as [Saving](/ed-io).",
+        "lang": "ts",
+        "code": "ed.files();                       // [{ name, size, type, url }]\ned.setFiles(loadedFiles);\ned.cmd('addFiles');               // open the file picker"
+      },
+      {
+        "h": "A rejected file says so",
+        "md": "Over the size limit, the file is **not dropped quietly.** The area turns red and shows the name and size — nothing is more annoying than a file that just never appeared."
+      },
+      {
+        "h": "Drag and drop",
+        "md": "⚠️ Unless `dragover` is prevented, the browser **opens the dropped file in a new tab**. The highlight is on only while the pointer is over the area, and goes off when it leaves."
+      }
+    ]
+  },
+  {
+    "id": "ed-blocks-ui",
+    "label": "Working with blocks",
+    "group": "Inserting",
+    "title": "Working with blocks",
+    "lead": "Type `/` and a picker appears; grab the handle on the left of a block and drag it. Habits that come from Notion.",
+    "separate": true,
+    "sections": [
+      {
+        "h": "Try it",
+        "md": "Type **`/`** on an empty line and a menu appears, split into groups (Suggested, Basic blocks, Media, Advanced). Hover any block and a handle appears on the left: **drag the `⠿` to move it, press it for a menu**.",
+        "code": "const ed = gworks.editor(el, {\n  plugins: [gworks.editorPlugins.blocks(), gworks.editorPlugins.draw({ height: 240 }), gworks.editorPlugins.ai()],\n  value: '<h2>Meeting notes</h2><p>On an empty line, type  /  here.</p><p> Body— drag this, or press the handle for a menu.</p><blockquote data-callout=\"💡\">A callout.</blockquote><div data-toc></div>',\n});",
+        "preview": "en-ed-blocks-ui-0.webp",
+        "variants": {
+          "ts": "import { editor, editorPlugins } from 'gworks';\n\nconst ed = editor(el, {\n  plugins: [editorPlugins.blocks(), editorPlugins.draw({ height: 240 }), editorPlugins.ai()],\n  value: '<h2>Meeting notes</h2><p>On an empty line, type  /  here.</p><p> Body— drag this, or press the handle for a menu.</p><blockquote data-callout=\"💡\">A callout.</blockquote><div data-toc></div>',\n});",
+          "react": "import { useEffect, useRef } from 'react';\nimport { editor, editorPlugins } from 'gworks';\n\nconst options = {\n  plugins: [editorPlugins.blocks(), editorPlugins.draw({ height: 240 }), editorPlugins.ai()],\n  value: '<h2>Meeting notes</h2><p>On an empty line, type  /  here.</p><p> Body— drag this, or press the handle for a menu.</p><blockquote data-callout=\"💡\">A callout.</blockquote><div data-toc></div>',\n};\n\nexport default function Demo() {\n  const box = useRef(null);\n  useEffect(() => {\n    const ed = editor(box.current, options);\n    return () => ed.destroy?.();\n  }, []);\n  return <div ref={box} style={{ height: 520 }} />;\n}",
+          "vue": "import { onMounted, onBeforeUnmount, ref } from 'vue';\nimport { editor, editorPlugins } from 'gworks';\n\nconst box = ref(null);\nlet ed;\nconst options = {\n  plugins: [editorPlugins.blocks(), editorPlugins.draw({ height: 240 }), editorPlugins.ai()],\n  value: '<h2>Meeting notes</h2><p>On an empty line, type  /  here.</p><p> Body— drag this, or press the handle for a menu.</p><blockquote data-callout=\"💡\">A callout.</blockquote><div data-toc></div>',\n};\n\nonMounted(() => { ed = editor(box.value, options); });\nonBeforeUnmount(() => ed?.destroy?.());\n\n// <template>\n//   <div ref=\"box\" :style=\"{ height: '520px' }\" />\n// </template>",
+          "svelte": "import { onMount } from 'svelte';\nimport { editor, editorPlugins } from 'gworks';\n\nlet box;\nconst options = {\n  plugins: [editorPlugins.blocks(), editorPlugins.draw({ height: 240 }), editorPlugins.ai()],\n  value: '<h2>Meeting notes</h2><p>On an empty line, type  /  here.</p><p> Body— drag this, or press the handle for a menu.</p><blockquote data-callout=\"💡\">A callout.</blockquote><div data-toc></div>',\n};\n\nonMount(() => {\n  const ed = editor(box, options);\n  return () => ed.destroy?.();\n});\n\n// <div bind:this={box} style=\"height:520px\"></div>"
+        }
+      },
+      {
+        "h": "What the `/` menu holds, by group",
+        "table": [
+          [
+            "Suggested",
+            "Tidy with AI, table, drawing, **table of contents**"
+          ],
+          [
+            "Basic blocks",
+            "Body, headings 1–4, three kinds of list, **toggle**, quote, **callout**, divider, code"
+          ],
+          [
+            "Media",
+            "Image, **file**, **embed** (YouTube, Vimeo), **bookmark**"
+          ],
+          [
+            "Advanced",
+            "**2 and 3 columns**, emoji, today’s date"
+          ]
+        ]
+      },
+      {
+        "h": "Press the handle",
+        "md": "Duplicate, move up, move down, delete, and **nine block colours**. The same things sit in the same places as Notion — when a familiar place holds something unfamiliar, people get lost."
+      },
+      {
+        "h": "The table of contents recounts itself",
+        "md": "A single `div[data-toc]` is the table of contents. Add or edit a heading and it is recounted **every time the document changes**. Click an entry to jump there. With no headings at all it says so — an empty box just reads as broken."
+      },
+      {
+        "h": "An embed does not store an iframe",
+        "md": "Paste a YouTube URL and only `figure[data-embed=\"youtube:id\"]` is kept; the `<iframe>` is inserted **on screen only**.\n\nAn iframe stored in the document means **every screen that displays it loads somebody else’s code**. Anything that is not a known host (YouTube, Vimeo) is not framed at all — it becomes a link card."
+      },
+      {
+        "h": "What is in the `/` menu",
+        "table": [
+          [
+            "Blocks",
+            "Body, headings 1–3"
+          ],
+          [
+            "Lists",
+            "Bulleted, numbered, to-do"
+          ],
+          [
+            "Inserting",
+            "Table, image, divider, code block"
+          ],
+          [
+            "Blocks",
+            "Quote, **callout**, **toggle**"
+          ],
+          [
+            "Drawing",
+            "**A handwriting canvas** — [drawing](/ed-draw)"
+          ]
+        ]
+      },
+      {
+        "h": "The characters you typed are removed",
+        "md": "Type `/tab` and pick something, and `/tab` must not be left behind in the document. When the menu closes, everything from the `/` is deleted before the block goes in. Typing a space just closes it — so the person who really meant to type `/` is not blocked."
+      },
+      {
+        "h": "Drag to reorder",
+        "md": "Grab the handle and drag, and where it will land shows as **a line**. Above the middle of a block means before it, below means after.\n\n⚠️ While dragging, the handle holds the pointer, so asking the browser what is under the cursor returns **the handle itself**. It is let through for a moment to find the block underneath."
+      },
+      {
+        "h": "Callouts and toggles",
+        "md": "The tags produced are **standard ones** — a callout is `<blockquote data-callout=\"💡\">` and a toggle is `<details><summary>`. Remove the plugin, or open the saved HTML somewhere else, and **the document still reads.** Invent your own tags and the document becomes unreadable outside our editor.",
+        "lang": "ts",
+        "code": "ed.cmd('callout', '⚠️');   // change the emoji\ned.cmd('toggle', 'openDetails');"
+      },
+      {
+        "h": "Getting back out of a box",
+        "md": "`Enter` **inside** a callout or a toggle adds a line inside it. **Once more on the empty line** and you are out of the box, in an ordinary paragraph — the same habit as ending a list.\n\n⚠️ Left to the browser, the box splits in two and **a second identical box appears**. And if that box is the last thing in the document, there is no way out of it at all."
+      },
+      {
+        "h": "Picking in Korean works too",
+        "md": "Type in Korean, such as `/제목`, and press `Enter` to pick. Initial consonants work as well (`/ㅍ` finds the table).\n\n⚠️ In Korean the `Enter` arrives while **the last syllable is still being composed**. Filter only when composition ends and the menu never sees what was typed, so the wrong entry gets picked. So the filtering happens during composition, and only the picking waits for composition to finish."
+      },
+      {
+        "h": "Touch screens",
+        "md": "The handle is not shown — with no mouse there is nothing to hover, and the screen is narrow anyway. The `/` menu still works."
+      }
+    ]
+  },
+  {
+    "id": "ed-draw",
+    "label": "Handwriting and drawing",
+    "group": "Inserting",
+    "title": "Handwriting and drawing",
+    "lead": "A canvas in the middle of the document. Pen, highlighter, eraser — and pressure when you use a stylus.",
+    "separate": true,
+    "sections": [
+      {
+        "h": "Try it",
+        "md": "Draw on the canvas below. Mouse, finger and tablet stylus all work. Press `Done` and it sets into an image; press it again and **you can carry on drawing.**",
+        "code": "const ed = gworks.editor(el, {\n  value: '<p>Click the drawing below and carry on.</p>',\n  plugins: [gworks.editorPlugins.blocks(), gworks.editorPlugins.draw({ height: 280 }), gworks.editorPlugins.ai()],\n});\ntoolbar(el, { 'Insert a drawing canvas': () => ed.cmd('insertDrawing') });",
+        "preview": "en-ed-draw-0.webp",
+        "variants": {
+          "ts": "import { editor, editorPlugins } from 'gworks';\n\nconst ed = editor(el, {\n  value: '<p>Click the drawing below and carry on.</p>',\n  plugins: [editorPlugins.blocks(), editorPlugins.draw({ height: 280 }), editorPlugins.ai()],\n});\n\ntoolbar(el, { 'Insert a drawing canvas': () => ed.cmd('insertDrawing') });",
+          "react": "import { useEffect, useRef } from 'react';\nimport { editor, editorPlugins } from 'gworks';\n\nconst options = {\n  value: '<p>Click the drawing below and carry on.</p>',\n  plugins: [editorPlugins.blocks(), editorPlugins.draw({ height: 280 }), editorPlugins.ai()],\n};\n\nexport default function Demo() {\n  const box = useRef(null);\n  useEffect(() => {\n    const ed = editor(box.current, options);\n    return () => ed.destroy?.();\n  }, []);\n  return <div ref={box} style={{ height: 520 }} />;\n}\n\ntoolbar(el, { 'Insert a drawing canvas': () => ed.cmd('insertDrawing') });",
+          "vue": "import { onMounted, onBeforeUnmount, ref } from 'vue';\nimport { editor, editorPlugins } from 'gworks';\n\nconst box = ref(null);\nlet ed;\nconst options = {\n  value: '<p>Click the drawing below and carry on.</p>',\n  plugins: [editorPlugins.blocks(), editorPlugins.draw({ height: 280 }), editorPlugins.ai()],\n};\n\nonMounted(() => { ed = editor(box.value, options); });\nonBeforeUnmount(() => ed?.destroy?.());\n\n// <template>\n//   <div ref=\"box\" :style=\"{ height: '520px' }\" />\n// </template>\n\ntoolbar(el, { 'Insert a drawing canvas': () => ed.cmd('insertDrawing') });",
+          "svelte": "import { onMount } from 'svelte';\nimport { editor, editorPlugins } from 'gworks';\n\nlet box;\nconst options = {\n  value: '<p>Click the drawing below and carry on.</p>',\n  plugins: [editorPlugins.blocks(), editorPlugins.draw({ height: 280 }), editorPlugins.ai()],\n};\n\nonMount(() => {\n  const ed = editor(box, options);\n  return () => ed.destroy?.();\n});\n\n// <div bind:this={box} style=\"height:520px\"></div>\n\ntoolbar(el, { 'Insert a drawing canvas': () => ed.cmd('insertDrawing') });"
+        }
+      },
+      {
+        "h": "Stored as strokes",
+        "md": "Keep only a picture and reopening it means **you cannot edit and the eraser is useless.** So the strokes themselves are stored.\n\nInside `<figure data-draw=\"[strokes]\">` sits **the visible picture** (an SVG) as well — open it somewhere without this plugin and the drawing still shows; open it here and you can carry on. It does not go blurry when enlarged."
+      },
+      {
+        "h": "The eraser works on whole strokes",
+        "md": "Erase by pixel and there is no undoing it and no editing it afterwards. The eraser removes **the whole stroke it touches** — the way GoodNotes does it."
+      },
+      {
+        "h": "Pressure",
+        "md": "A tablet stylus reports `pressure`, which multiplies the width. A mouse reports **a fixed 0.5**, and using that as-is makes every mouse line half-width and indistinguishable from a stylus — so a mouse counts as 1."
+      },
+      {
+        "h": "Options",
+        "lang": "ts",
+        "code": "drawPlugin({\n  height: 320,        // canvas height\n  color: '#111827',   // initial Colour\n});"
+      }
+    ]
+  },
+  {
+    "id": "ed-builder",
+    "label": "Template builder",
+    "group": "Templates",
+    "title": "Template builder",
+    "lead": "Build a page by dragging widgets around, the way Elementor does. Three layers: section, column, widget.",
+    "separate": true,
+    "sections": [
+      {
+        "h": "Try it",
+        "md": "**Drag** a widget out of the drawer on the left and drop it into a column. Clicking one works too. A placed widget can be dragged again, or selected and removed with `Delete`.\n\nStart by picking a **column split** at the top (one, two, three, 2:1 and so on).",
+        "code": "const ed = gworks.editor(el, {\n  mode: 'web',\n  plugins: [gworks.editorPlugins.blocks(), gworks.editorPlugins.draw({ height: 240 }), gworks.editorPlugins.ai(), gworks.editorPlugins.builder()],\n});",
+        "preview": "en-ed-builder-0.webp",
+        "variants": {
+          "ts": "import { editor, editorPlugins } from 'gworks';\n\nconst ed = editor(el, {\n  mode: 'web',\n  plugins: [editorPlugins.blocks(), editorPlugins.draw({ height: 240 }), editorPlugins.ai(), editorPlugins.builder()],\n});",
+          "react": "import { useEffect, useRef } from 'react';\nimport { editor, editorPlugins } from 'gworks';\n\nconst options = {\n  mode: 'web',\n  plugins: [editorPlugins.blocks(), editorPlugins.draw({ height: 240 }), editorPlugins.ai(), editorPlugins.builder()],\n};\n\nexport default function Demo() {\n  const box = useRef(null);\n  useEffect(() => {\n    const ed = editor(box.current, options);\n    return () => ed.destroy?.();\n  }, []);\n  return <div ref={box} style={{ height: 640 }} />;\n}",
+          "vue": "import { onMounted, onBeforeUnmount, ref } from 'vue';\nimport { editor, editorPlugins } from 'gworks';\n\nconst box = ref(null);\nlet ed;\nconst options = {\n  mode: 'web',\n  plugins: [editorPlugins.blocks(), editorPlugins.draw({ height: 240 }), editorPlugins.ai(), editorPlugins.builder()],\n};\n\nonMounted(() => { ed = editor(box.value, options); });\nonBeforeUnmount(() => ed?.destroy?.());\n\n// <template>\n//   <div ref=\"box\" :style=\"{ height: '640px' }\" />\n// </template>",
+          "svelte": "import { onMount } from 'svelte';\nimport { editor, editorPlugins } from 'gworks';\n\nlet box;\nconst options = {\n  mode: 'web',\n  plugins: [editorPlugins.blocks(), editorPlugins.draw({ height: 240 }), editorPlugins.ai(), editorPlugins.builder()],\n};\n\nonMount(() => {\n  const ed = editor(box, options);\n  return () => ed.destroy?.();\n});\n\n// <div bind:this={box} style=\"height:640px\"></div>"
+        }
+      },
+      {
+        "h": "What it makes is ordinary HTML",
+        "md": "It is `section > div > widget`, and the widgets are plain tags too: `h2`, `p`, `a`, `img`, `table`. Invent our own tags and **the result only renders on our own screen** — a template exists to be pasted into somebody else's site.\n\nTake it out with `getHTML()` and paste it as is. The styling is a handful of classes (`bw-…`), so it is easy to restyle."
+      },
+      {
+        "h": "Widgets",
+        "table": [
+          [
+            "Text",
+            "Heading · Paragraph · Button · List · Quote"
+          ],
+          [
+            "Media",
+            "Image · Video slot"
+          ],
+          [
+            "Layout",
+            "Divider · Spacer · Card"
+          ],
+          [
+            "Data",
+            "Table · Form"
+          ]
+        ]
+      },
+      {
+        "h": "The drop spot is shown first",
+        "md": "While you drag, **a line** shows where it will land. Having to drop it to find out is the kind of thing people try a few times and then give up on. The top half of a widget means before it, the bottom half after."
+      },
+      {
+        "h": "Only known classes get through",
+        "md": "⚠️ The builder needs classes, so `class` had to be allowed in the schema — but **allowing it wholesale lets another site's classes walk in** through a paste. So only names starting with `bw-` are kept and the rest are dropped, the same way [Paste cleanup](/ed-paste) works."
+      },
+      {
+        "h": "API",
+        "lang": "ts",
+        "code": "ed.cmd('builder');                    // open and close the drawer\ned.cmd('addSection', [2, 1]);         // a 2:1 two-column section\ned.getHTML();                         // exactly what you built"
+      }
+    ]
+  },
+  {
+    "id": "ed-ai",
+    "label": "Tidying the document",
+    "group": "AI",
+    "title": "Tidying the document",
+    "lead": "Ask for it in the panel on the right. Spelling, summary, turn into a table, change the tone. Claude, GPT, Gemini, or a local model.",
+    "separate": true,
+    "sections": [
+      {
+        "h": "Try it",
+        "md": "The `✦` at the far right of the toolbar opens the panel. **It needs a key** to actually run — read [keys and safety](/ed-ai-keys) first.",
+        "code": "const ed = gworks.editor(el, {\n  plugins: [gworks.editorPlugins.blocks(), gworks.editorPlugins.draw({ height: 240 }), gworks.editorPlugins.ai()],\n  value: '<h2>Weekly report</h2><p>What I did this week. ad creatives 3 made, response was poor. next week the landing page gets fixed budget is 2,000,000 KRW.</p>',\n});",
+        "preview": "en-ed-ai-0.webp",
+        "variants": {
+          "ts": "import { editor, editorPlugins } from 'gworks';\n\nconst ed = editor(el, {\n  plugins: [editorPlugins.blocks(), editorPlugins.draw({ height: 240 }), editorPlugins.ai()],\n  value: '<h2>Weekly report</h2><p>What I did this week. ad creatives 3 made, response was poor. next week the landing page gets fixed budget is 2,000,000 KRW.</p>',\n});",
+          "react": "import { useEffect, useRef } from 'react';\nimport { editor, editorPlugins } from 'gworks';\n\nconst options = {\n  plugins: [editorPlugins.blocks(), editorPlugins.draw({ height: 240 }), editorPlugins.ai()],\n  value: '<h2>Weekly report</h2><p>What I did this week. ad creatives 3 made, response was poor. next week the landing page gets fixed budget is 2,000,000 KRW.</p>',\n};\n\nexport default function Demo() {\n  const box = useRef(null);\n  useEffect(() => {\n    const ed = editor(box.current, options);\n    return () => ed.destroy?.();\n  }, []);\n  return <div ref={box} style={{ height: 520 }} />;\n}",
+          "vue": "import { onMounted, onBeforeUnmount, ref } from 'vue';\nimport { editor, editorPlugins } from 'gworks';\n\nconst box = ref(null);\nlet ed;\nconst options = {\n  plugins: [editorPlugins.blocks(), editorPlugins.draw({ height: 240 }), editorPlugins.ai()],\n  value: '<h2>Weekly report</h2><p>What I did this week. ad creatives 3 made, response was poor. next week the landing page gets fixed budget is 2,000,000 KRW.</p>',\n};\n\nonMounted(() => { ed = editor(box.value, options); });\nonBeforeUnmount(() => ed?.destroy?.());\n\n// <template>\n//   <div ref=\"box\" :style=\"{ height: '520px' }\" />\n// </template>",
+          "svelte": "import { onMount } from 'svelte';\nimport { editor, editorPlugins } from 'gworks';\n\nlet box;\nconst options = {\n  plugins: [editorPlugins.blocks(), editorPlugins.draw({ height: 240 }), editorPlugins.ai()],\n  value: '<h2>Weekly report</h2><p>What I did this week. ad creatives 3 made, response was poor. next week the landing page gets fixed budget is 2,000,000 KRW.</p>',\n};\n\nonMount(() => {\n  const ed = editor(box, options);\n  return () => ed.destroy?.();\n});\n\n// <div bind:this={box} style=\"height:520px\"></div>"
+        }
+      },
+      {
+        "h": "The usual requests",
+        "table": [
+          [
+            "Fix spelling and phrasing",
+            "The meaning and the facts stay; only the sentences change"
+          ],
+          [
+            "Summarise",
+            "The core of it. If there are several items, as a list"
+          ],
+          [
+            "Turn into a table",
+            "Finds the repeating items and lays them out as a table. If it cannot, it says so"
+          ],
+          [
+            "Add headings",
+            "The sentences stay; only heading levels are added"
+          ],
+          [
+            "Report tone",
+            "Into formal Korean business style"
+          ],
+          [
+            "To English",
+            "Translated with the structure kept"
+          ]
+        ]
+      },
+      {
+        "h": "Selection or whole document",
+        "md": "Select some text and **the selection** becomes the default; select nothing and it is the whole document. Polishing one paragraph of a long document is by far the more common case."
+      },
+      {
+        "h": "It does not overwrite on its own",
+        "md": "The result is shown and `Replace` has to be pressed. `Insert below` keeps the original so you can compare side by side.\n\nNothing is more frightening than a feature that rewrites somebody’s writing without asking. Undo (`⌘Z`) brings it all back in one step, too."
+      },
+      {
+        "h": "What the model returns is somebody else’s HTML too",
+        "md": "A model will happily hand back HTML with a `<script>` in it. What comes back goes through [the same schema](/ed-paste) on the way in — the same door as a paste. The ```` ```html ```` fence models like to add is stripped as well."
+      },
+      {
+        "h": "Calling it yourself",
+        "md": "Keep the panel and swap out **only the sending part**. For an in-house gateway or another provider.",
+        "lang": "ts",
+        "code": "aiPlugin({\n  send: async (prompt, html, settings) => {\n    const r = await fetch('/api/ai', { method: 'POST', body: JSON.stringify({ prompt, html }) });\n    return (await r.json()).text;      // return the HTML\n  },\n});"
+      }
+    ]
+  },
+  {
+    "id": "ed-ai-keys",
+    "label": "Keys and safety",
+    "group": "AI",
+    "title": "Keys and safety",
+    "lead": "A key kept in the browser can be read by any script running on that page. That sentence is on the screen too.",
+    "separate": true,
+    "sections": [
+      {
+        "h": "Where it is stored",
+        "md": "Keys entered here stay in editor memory. Provider and model preferences are saved in this browser. Requests send selected text and instructions to the provider or configured proxy."
+      },
+      {
+        "h": "For a service several people use, proxy it",
+        "md": "Keep the key **on a server** and write only that address here. The browser never holds it.",
+        "lang": "ts",
+        "code": "aiPlugin({ defaults: { proxy: 'https://example.com/ai' } });\n\n// what the server receives\n// POST /ai  { provider, model, prompt, text }\n// response      { text: '<h2>…</h2>' }"
+      },
+      {
+        "h": "What differs by provider",
+        "table": [
+          [
+            "Claude",
+            "`x-api-key`, and calling it straight from a browser needs the `anthropic-dangerous-direct-browser-access` header (they require it)"
+          ],
+          [
+            "OpenAI",
+            "`Authorization: Bearer`, and CORS is open"
+          ],
+          [
+            "Gemini",
+            "The API key is sent in a request header."
+          ],
+          [
+            "Local model",
+            "An OpenAI-compatible address (Ollama `https://model.example.com/v1`, LM Studio). No key needed"
+          ]
+        ]
+      },
+      {
+        "h": "When a local model is blocked by CORS",
+        "md": "Ollama blocks requests from other origins by default. Opening it is easy — and opening it means **any web page can use the model on that machine**, so name the origin narrowly.",
+        "lang": "bash",
+        "code": "OLLAMA_ORIGINS=https://example.com ollama serve"
+      },
+      {
+        "h": "What gets sent",
+        "md": "One line of instruction and **the selected text (or the whole document)**. That text leaves the machine, so for internal documents a local model or an in-house gateway is the right call. That is why local was in from the start."
+      }
+    ]
+  },
+  {
+    "id": "ed-paste",
+    "label": "Paste cleanup",
+    "group": "Import & export",
+    "title": "Paste cleanup",
+    "lead": "Paste from a spreadsheet and the table stays a table. Paste from Word and the junk formatting stays behind.",
+    "separate": true,
+    "sections": [
+      {
+        "h": "Try it",
+        "md": "Copy a few cells from Excel or Google Sheets and paste them below. They come in as a table, **fills, borders and merged cells and all**. Paste from Word or a web page and the fonts still do not follow.",
+        "code": "const ed = gworks.editor(el, {\n  plugins: [gworks.editorPlugins.blocks(), gworks.editorPlugins.draw({ height: 240 }), gworks.editorPlugins.ai()],\n  value: '<p>Paste here — Excelfrom Excel, Word or a web page.</p>',\n  paste: {\n    keepStyles: false,      // the body text drops fonts and sizes(Default)\n    keepTableStyles: true,  // cell fills, borders and alignment stay(Default)\n    tableFromTsv: true,     // tab-separated text becomes Table(Default)\n    linkifyUrls: true,      // a pasted URL becomes Link(Default)\n  },\n});",
+        "preview": "en-ed-paste-0.webp",
+        "variants": {
+          "ts": "import { editor, editorPlugins } from 'gworks';\n\nconst ed = editor(el, {\n  plugins: [editorPlugins.blocks(), editorPlugins.draw({ height: 240 }), editorPlugins.ai()],\n  value: '<p>Paste here — Excelfrom Excel, Word or a web page.</p>',\n  paste: {\n    keepStyles: false,      // the body text drops fonts and sizes(Default)\n    keepTableStyles: true,  // cell fills, borders and alignment stay(Default)\n    tableFromTsv: true,     // tab-separated text becomes Table(Default)\n    linkifyUrls: true,      // a pasted URL becomes Link(Default)\n  },\n});",
+          "react": "import { useEffect, useRef } from 'react';\nimport { editor, editorPlugins } from 'gworks';\n\nconst options = {\n  plugins: [editorPlugins.blocks(), editorPlugins.draw({ height: 240 }), editorPlugins.ai()],\n  value: '<p>Paste here — Excelfrom Excel, Word or a web page.</p>',\n  paste: {\n    keepStyles: false,      // the body text drops fonts and sizes(Default)\n    keepTableStyles: true,  // cell fills, borders and alignment stay(Default)\n    tableFromTsv: true,     // tab-separated text becomes Table(Default)\n    linkifyUrls: true,      // a pasted URL becomes Link(Default)\n  },\n};\n\nexport default function Demo() {\n  const box = useRef(null);\n  useEffect(() => {\n    const ed = editor(box.current, options);\n    return () => ed.destroy?.();\n  }, []);\n  return <div ref={box} style={{ height: 400 }} />;\n}",
+          "vue": "import { onMounted, onBeforeUnmount, ref } from 'vue';\nimport { editor, editorPlugins } from 'gworks';\n\nconst box = ref(null);\nlet ed;\nconst options = {\n  plugins: [editorPlugins.blocks(), editorPlugins.draw({ height: 240 }), editorPlugins.ai()],\n  value: '<p>Paste here — Excelfrom Excel, Word or a web page.</p>',\n  paste: {\n    keepStyles: false,      // the body text drops fonts and sizes(Default)\n    keepTableStyles: true,  // cell fills, borders and alignment stay(Default)\n    tableFromTsv: true,     // tab-separated text becomes Table(Default)\n    linkifyUrls: true,      // a pasted URL becomes Link(Default)\n  },\n};\n\nonMounted(() => { ed = editor(box.value, options); });\nonBeforeUnmount(() => ed?.destroy?.());\n\n// <template>\n//   <div ref=\"box\" :style=\"{ height: '400px' }\" />\n// </template>",
+          "svelte": "import { onMount } from 'svelte';\nimport { editor, editorPlugins } from 'gworks';\n\nlet box;\nconst options = {\n  plugins: [editorPlugins.blocks(), editorPlugins.draw({ height: 240 }), editorPlugins.ai()],\n  value: '<p>Paste here — Excelfrom Excel, Word or a web page.</p>',\n  paste: {\n    keepStyles: false,      // the body text drops fonts and sizes(Default)\n    keepTableStyles: true,  // cell fills, borders and alignment stay(Default)\n    tableFromTsv: true,     // tab-separated text becomes Table(Default)\n    linkifyUrls: true,      // a pasted URL becomes Link(Default)\n  },\n};\n\nonMount(() => {\n  const ed = editor(box, options);\n  return () => ed.destroy?.();\n});\n\n// <div bind:this={box} style=\"height:400px\"></div>"
+        }
+      },
+      {
+        "h": "What is kept and what is dropped",
+        "table": [
+          [
+            "Kept",
+            "Bold, italic, underline, strikethrough, links, headings, lists, quotes, tables, images"
+          ],
+          [
+            "Tables keep more",
+            "Cell fill · text colour · weight · borders · alignment · merged cells (`colspan`)"
+          ],
+          [
+            "Dropped",
+            "Font names · font sizes · `class` · `id` · `<font>` · the `mso-` debris Word leaves behind"
+          ],
+          [
+            "`keepStyles: true`",
+            "Keeps colour and size in the body text too — only when moving an in-house form over as is"
+          ],
+          [
+            "`keepTableStyles: false`",
+            "Tables come in bare, text only"
+          ],
+          [
+            "`⇧⌘V`",
+            "**Plain text** paste. No formatting comes with it at all"
+          ]
+        ]
+      },
+      {
+        "h": "Why this is hard",
+        "md": "The HTML Word produces has ten `<span>` elements in a single paragraph, each with font, size and line height inlined. Leave it and **the moment you paste once, that document is in somebody else’s typeface**. Drop everything instead and bold and lists go with it, so it all has to be rebuilt by hand.\n\nSo tags and attributes pass through a **whitelist** — what we know gets through, the rest is dropped quietly. A blacklist (writing down what to block) springs a leak with every new version of Word."
+      },
+      {
+        "h": "What comes from Excel",
+        "md": "Copying a table puts **three versions** on the clipboard at once: HTML with all the formatting, tab-separated text, and **a picture of the table**.\n\nReach for the picture first and every pasted table becomes an image nobody can edit. So when a table came along too, **the table wins.** The picture is used only when a picture is all that arrived.\n\nNumbers are left exactly as they read — turning `1,234` into `1234` is already editing somebody else's work."
+      },
+      {
+        "h": "The colour is not written on the cell",
+        "md": "Excel does not write the colour on the cell. It puts `.xl65 { background: #FFFF00 }` inside a `<style>` block and leaves only `class=xl65` on the cell — and it **wraps the whole rule block in a comment** on the way out.\n\nWe accept neither `<style>` nor `class`, so the rules are copied onto the cells before any of that is dropped. Skip that step and the table arrives with the colour gone.\n\nThe old `bgcolor` and `align` attributes are read too — HWP and older Excel still emit them."
+      },
+      {
+        "h": "Fitted to the width of the document",
+        "md": "Excel ships the column widths as **the pixels it measured in the sheet**. Inline like that, they beat our own `width: 100%` and the table hangs off the side of the document.\n\nThrow the widths away entirely, though, and the narrow column ends up as wide as the wide one. So **only the ratio is kept** — the first row's widths are divided by their total and written as percentages, and the rest are dropped. `140 : 180 : 920` becomes `11.3% : 14.5% : 74.2%`.\n\nWith `paste: { fitTables: false }` the widths Excel sent are used as they are."
+      },
+      {
+        "h": "What Excel keeps out of sight",
+        "md": "When a pasted table does not look like the original, it is usually because **Excel does not write the values on the cells**.\n\n- The widths live apart, in `<col width=920>`. Leave those in and the table holds the sheet's own width and hangs off the page.\n- Every cell is given `border: none` first, and only the cells that really were bordered get it back. Take that \"none\" at face value and our own rules go with it, leaving a block of text with no grid. Excel never exports the on-screen gridlines at all.\n- Per-cell rules (`.xl65`) arrive alongside general ones (`td`), and **the later one wins.** Reverse that order and `td { vertical-align: bottom }` wins, dropping the text in a merged cell to the floor.\n\nRow height is drawn tight, close to the sheet — with the body text spacing the rows come out twice as tall."
+      },
+      {
+        "h": "Fonts stay out, tables included",
+        "md": "A cell's fill is **closer to content than to decoration.** A yellow cell was not prettified; it was marked as \"check this\". So fills, borders, alignment and weight come through as they are.\n\nFonts and sizes do not. Let them in and the pasted table alone keeps somebody else's typeface, and the document stops looking like one document.\n\n⚠️ An address hidden in a value, such as `background: url(...)`, is dropped — one line of it calls out to another server."
+      }
+    ]
+  },
+  {
+    "id": "ed-io",
+    "label": "HTML and Markdown",
+    "group": "Import & export",
+    "title": "HTML and Markdown",
+    "lead": "It hands back what it was given. An editor that changes the document between saving and reopening is unusable.",
+    "separate": true,
+    "sections": [
+      {
+        "h": "Try it",
+        "code": "const ed = gworks.editor(el, {\n  plugins: [gworks.editorPlugins.blocks(), gworks.editorPlugins.draw({ height: 240 }), gworks.editorPlugins.ai()],\n  value: '<h3>Title</h3><p><b>Bold</b> and  <a href=\"https://example.com\">Link</a> in a line.</p><ul><li>One</li><li>Two</li></ul>',\n});\ntoolbar(el, {\n  'HTML show': () => log(el, ed.getHTML()),\n  'Markdown show': () => log(el, ed.getMarkdown()),\n  'text only show': () => log(el, ed.getText()),\n  'Add it back': () => ed.setHTML(ed.getHTML()),\n});",
+        "preview": "en-ed-io-0.webp",
+        "variants": {
+          "ts": "import { editor, editorPlugins } from 'gworks';\n\nconst ed = editor(el, {\n  plugins: [editorPlugins.blocks(), editorPlugins.draw({ height: 240 }), editorPlugins.ai()],\n  value: '<h3>Title</h3><p><b>Bold</b> and  <a href=\"https://example.com\">Link</a> in a line.</p><ul><li>One</li><li>Two</li></ul>',\n});",
+          "react": "import { useEffect, useRef } from 'react';\nimport { editor, editorPlugins } from 'gworks';\n\nconst options = {\n  plugins: [editorPlugins.blocks(), editorPlugins.draw({ height: 240 }), editorPlugins.ai()],\n  value: '<h3>Title</h3><p><b>Bold</b> and  <a href=\"https://example.com\">Link</a> in a line.</p><ul><li>One</li><li>Two</li></ul>',\n};\n\nexport default function Demo() {\n  const box = useRef(null);\n  useEffect(() => {\n    const ed = editor(box.current, options);\n    return () => ed.destroy?.();\n  }, []);\n  return <div ref={box} style={{ height: 380 }} />;\n}",
+          "vue": "import { onMounted, onBeforeUnmount, ref } from 'vue';\nimport { editor, editorPlugins } from 'gworks';\n\nconst box = ref(null);\nlet ed;\nconst options = {\n  plugins: [editorPlugins.blocks(), editorPlugins.draw({ height: 240 }), editorPlugins.ai()],\n  value: '<h3>Title</h3><p><b>Bold</b> and  <a href=\"https://example.com\">Link</a> in a line.</p><ul><li>One</li><li>Two</li></ul>',\n};\n\nonMounted(() => { ed = editor(box.value, options); });\nonBeforeUnmount(() => ed?.destroy?.());\n\n// <template>\n//   <div ref=\"box\" :style=\"{ height: '380px' }\" />\n// </template>",
+          "svelte": "import { onMount } from 'svelte';\nimport { editor, editorPlugins } from 'gworks';\n\nlet box;\nconst options = {\n  plugins: [editorPlugins.blocks(), editorPlugins.draw({ height: 240 }), editorPlugins.ai()],\n  value: '<h3>Title</h3><p><b>Bold</b> and  <a href=\"https://example.com\">Link</a> in a line.</p><ul><li>One</li><li>Two</li></ul>',\n};\n\nonMount(() => {\n  const ed = editor(box, options);\n  return () => ed.destroy?.();\n});\n\n// <div bind:this={box} style=\"height:380px\"></div>"
+        }
+      },
+      {
+        "h": "What goes in and out",
+        "table": [
+          [
+            "`getHTML()` `setHTML(html)`",
+            "The basis of saving and loading. **Gives back what it was given**"
+          ],
+          [
+            "`getMarkdown()` `setMarkdown(md)`",
+            "Tables, images and links all survive. What Markdown has no notion of (text colour and so on) stays as HTML"
+          ],
+          [
+            "`getText()`",
+            "Text only — for a search index"
+          ],
+          [
+            "`getJSON()` `setJSON(doc)`",
+            "The document model itself — for handling on a server or taking a diff"
+          ]
+        ]
+      },
+      {
+        "h": "The HTML it hands back is the same when put back in",
+        "md": "`setHTML(ed.getHTML())` a hundred times and the document does not change. It sounds obvious, and it is **the first thing editors get wrong** — everyone has met the editor that grows one more `<p>` on every save."
+      },
+      {
+        "h": "Saving sits where it does in the grid",
+        "md": "The editor **does not save.** Listening for `change` and taking `getHTML()` is the caller’s job, because the editor cannot know that a save failed — the same reason [the grid does not save either](/edit-state).",
+        "lang": "ts",
+        "code": "let timer;\ned.on('change', () => {\n  clearTimeout(timer);\n  timer = setTimeout(() => save(ed.getHTML()), 800);   // on every keystroke not called on every keystroke\n});"
+      }
+    ]
+  },
+  {
+    "id": "ed-print",
+    "label": "Print & PDF",
+    "group": "Import & export",
+    "title": "Print & PDF",
+    "lead": "A document rebuilt for paper rather than a picture of the screen.",
+    "separate": true,
+    "sections": [
+      {
+        "h": "Try it",
+        "code": "const ed = gworks.editor(el, {\n  plugins: [gworks.editorPlugins.blocks(), gworks.editorPlugins.draw({ height: 240 }), gworks.editorPlugins.ai()],\n  mode: 'doc',\n  value: '<h2>Approval request</h2><p>Requested as follows..</p><table><tr><th>Item</th><th>Money</th></tr><tr><td>Monitor 2</td><td>780,000</td></tr></table>',\n});\ntoolbar(el, { 'Print / PDF': () => ed.print({ title: 'Approval request' }) });",
+        "preview": "en-ed-print-0.webp",
+        "variants": {
+          "ts": "import { editor, editorPlugins } from 'gworks';\n\nconst ed = editor(el, {\n  plugins: [editorPlugins.blocks(), editorPlugins.draw({ height: 240 }), editorPlugins.ai()],\n  mode: 'doc',\n  value: '<h2>Approval request</h2><p>Requested as follows..</p><table><tr><th>Item</th><th>Money</th></tr><tr><td>Monitor 2</td><td>780,000</td></tr></table>',\n});\n\ntoolbar(el, { 'Print / PDF': () => ed.print({ title: 'Approval request' }) });",
+          "react": "import { useEffect, useRef } from 'react';\nimport { editor, editorPlugins } from 'gworks';\n\nconst options = {\n  plugins: [editorPlugins.blocks(), editorPlugins.draw({ height: 240 }), editorPlugins.ai()],\n  mode: 'doc',\n  value: '<h2>Approval request</h2><p>Requested as follows..</p><table><tr><th>Item</th><th>Money</th></tr><tr><td>Monitor 2</td><td>780,000</td></tr></table>',\n};\n\nexport default function Demo() {\n  const box = useRef(null);\n  useEffect(() => {\n    const ed = editor(box.current, options);\n    return () => ed.destroy?.();\n  }, []);\n  return <div ref={box} style={{ height: 340 }} />;\n}\n\ntoolbar(el, { 'Print / PDF': () => ed.print({ title: 'Approval request' }) });",
+          "vue": "import { onMounted, onBeforeUnmount, ref } from 'vue';\nimport { editor, editorPlugins } from 'gworks';\n\nconst box = ref(null);\nlet ed;\nconst options = {\n  plugins: [editorPlugins.blocks(), editorPlugins.draw({ height: 240 }), editorPlugins.ai()],\n  mode: 'doc',\n  value: '<h2>Approval request</h2><p>Requested as follows..</p><table><tr><th>Item</th><th>Money</th></tr><tr><td>Monitor 2</td><td>780,000</td></tr></table>',\n};\n\nonMounted(() => { ed = editor(box.value, options); });\nonBeforeUnmount(() => ed?.destroy?.());\n\n// <template>\n//   <div ref=\"box\" :style=\"{ height: '340px' }\" />\n// </template>\n\ntoolbar(el, { 'Print / PDF': () => ed.print({ title: 'Approval request' }) });",
+          "svelte": "import { onMount } from 'svelte';\nimport { editor, editorPlugins } from 'gworks';\n\nlet box;\nconst options = {\n  plugins: [editorPlugins.blocks(), editorPlugins.draw({ height: 240 }), editorPlugins.ai()],\n  mode: 'doc',\n  value: '<h2>Approval request</h2><p>Requested as follows..</p><table><tr><th>Item</th><th>Money</th></tr><tr><td>Monitor 2</td><td>780,000</td></tr></table>',\n};\n\nonMount(() => {\n  const ed = editor(box, options);\n  return () => ed.destroy?.();\n});\n\n// <div bind:this={box} style=\"height:340px\"></div>\n\ntoolbar(el, { 'Print / PDF': () => ed.print({ title: 'Approval request' }) });"
+        }
+      },
+      {
+        "h": "Why not just print the screen",
+        "md": "The editing surface has a toolbar, a caret and selection highlights on it, and its lines are wrapped to the width of the screen. Print that and all of it lands on the paper. So a document is built for paper instead — tables are not cut in half at a page boundary, and header rows repeat on the next page. [The same approach as the grid](/print)."
+      },
+      {
+        "h": "Options",
+        "lang": "ts",
+        "code": "ed.print({\n  title: 'Approval request',\n  margin: '20mm 15mm',     // @page margin\n  landscape: false,\n  header: 'Example Inc.',   // top of every page\n  footer: '{page} / {pages}',\n});"
+      }
+    ]
+  },
+  {
+    "id": "ed-keys",
+    "label": "Shortcuts",
+    "group": "Creating",
+    "title": "Shortcuts",
+    "lead": "The habits of Hangul (HWP), Word and Notion in one editor. Where they collide, **the mode decides**.",
+    "separate": true,
+    "sections": [
+      {
+        "h": "Try it",
+        "md": "Below is **business document mode** (the Word and HWP sets). `⌘E` centres, `⌘⇧R` right-aligns, `⌘⇧L` left-aligns. Press **`⌘/`** and every shortcut currently active is listed.",
+        "code": "const ed = gworks.editor(el, {\n  plugins: [gworks.editorPlugins.blocks(), gworks.editorPlugins.draw({ height: 240 }), gworks.editorPlugins.ai()],\n  mode: 'doc',          // the Word and HWP sets\n});",
+        "preview": "en-ed-keys-0.webp",
+        "variants": {
+          "ts": "import { editor, editorPlugins } from 'gworks';\n\nconst ed = editor(el, {\n  plugins: [editorPlugins.blocks(), editorPlugins.draw({ height: 240 }), editorPlugins.ai()],\n  mode: 'doc',          // the Word and HWP sets\n});",
+          "react": "import { useEffect, useRef } from 'react';\nimport { editor, editorPlugins } from 'gworks';\n\nconst options = {\n  plugins: [editorPlugins.blocks(), editorPlugins.draw({ height: 240 }), editorPlugins.ai()],\n  mode: 'doc',          // the Word and HWP sets\n};\n\nexport default function Demo() {\n  const box = useRef(null);\n  useEffect(() => {\n    const ed = editor(box.current, options);\n    return () => ed.destroy?.();\n  }, []);\n  return <div ref={box} style={{ height: 520 }} />;\n}",
+          "vue": "import { onMounted, onBeforeUnmount, ref } from 'vue';\nimport { editor, editorPlugins } from 'gworks';\n\nconst box = ref(null);\nlet ed;\nconst options = {\n  plugins: [editorPlugins.blocks(), editorPlugins.draw({ height: 240 }), editorPlugins.ai()],\n  mode: 'doc',          // the Word and HWP sets\n};\n\nonMounted(() => { ed = editor(box.value, options); });\nonBeforeUnmount(() => ed?.destroy?.());\n\n// <template>\n//   <div ref=\"box\" :style=\"{ height: '520px' }\" />\n// </template>",
+          "svelte": "import { onMount } from 'svelte';\nimport { editor, editorPlugins } from 'gworks';\n\nlet box;\nconst options = {\n  plugins: [editorPlugins.blocks(), editorPlugins.draw({ height: 240 }), editorPlugins.ai()],\n  mode: 'doc',          // the Word and HWP sets\n};\n\nonMount(() => {\n  const ed = editor(box, options);\n  return () => ed.destroy?.();\n});\n\n// <div bind:this={box} style=\"height:520px\"></div>"
+        }
+      },
+      {
+        "h": "Where they collide, the mode decides",
+        "md": "`⌘E` is **centre** in Word and **inline code** in Notion. One key, two meanings, so one has to win — several sets are on at once and **the one listed first takes it**.\n\n`doc` is the hand that writes documents for approval, so Word and HWP come first; `web` is the hand that writes posts, so Notion does.",
+        "lang": "ts",
+        "code": "editor(el, { mode: 'doc' });   // ['base', 'word', 'hwp']\neditor(el, { mode: 'web' });   // ['base', 'notion']\n\n// choose your own — the set listed first takes the collisions\neditor(el, { keymap: ['base', 'notion', 'word'] });\neditor(el, { keymap: 'all' });   // all four (collisions go base → word → hwp → notion)"
+      },
+      {
+        "h": "Everywhere",
+        "table": [
+          [
+            "`⌘B` `⌘I` `⌘U`",
+            "Bold, italic, underline"
+          ],
+          [
+            "`⇧⌘X`",
+            "Strikethrough"
+          ],
+          [
+            "`⌘K`",
+            "Links"
+          ],
+          [
+            "`⌘F`",
+            "Find and replace"
+          ],
+          [
+            "`⇧⌘\\`",
+            "Clear formatting"
+          ],
+          [
+            "`⌘Z` `⇧⌘Z`",
+            "Undo, redo"
+          ],
+          [
+            "`⌘P`",
+            "Print & PDF"
+          ],
+          [
+            "`⌘/`",
+            "**Show every shortcut**"
+          ]
+        ]
+      },
+      {
+        "h": "From Word",
+        "table": [
+          [
+            "`⌘⌥1` ~ `⌘⌥3`",
+            "Headings 1–3"
+          ],
+          [
+            "`⇧⌘N`",
+            "Body"
+          ],
+          [
+            "`⌘L` `⌘E` `⌘R` `⌘J`",
+            "Left, centre, right, justify"
+          ],
+          [
+            "`⌘1` `⌘5` `⌘2`",
+            "Line height 1.4, 1.6, 2.0"
+          ],
+          [
+            "`⇧⌘L`",
+            "Bulleted list"
+          ],
+          [
+            "`⌘M` `⇧⌘M`",
+            "Indent, outdent"
+          ],
+          [
+            "`⇧⌘C` `⇧⌘V`",
+            "**Copy and paste formatting**"
+          ],
+          [
+            "`⇧⌘.` `⇧⌘,`",
+            "Bigger text, smaller text"
+          ]
+        ]
+      },
+      {
+        "h": "From Hangul (HWP)",
+        "table": [
+          [
+            "`⇧⌘L` `⇧⌘C` `⇧⌘R` `⇧⌘M`",
+            "Left, centre, right, justify"
+          ],
+          [
+            "`⌥⇧E` `⌥⇧R`",
+            "Bigger text, smaller text"
+          ],
+          [
+            "`⌥⇧A` `⌥⇧Z`",
+            "Line height wider, narrower"
+          ],
+          [
+            "`⌘H`",
+            "Replace"
+          ],
+          [
+            "`⌥P`",
+            "Print"
+          ]
+        ]
+      },
+      {
+        "h": "From Notion",
+        "table": [
+          [
+            "`⌘⌥0` ~ `⌘⌥9`",
+            "Body, headings 1–3, to-do, bulleted, numbered, toggle, code, callout"
+          ],
+          [
+            "`⌘E`",
+            "Inline code"
+          ],
+          [
+            "`⇧⌘H`",
+            "Highlight"
+          ],
+          [
+            "`⇧⌘M`",
+            "Quote"
+          ],
+          [
+            "`/`",
+            "The block insert menu — [working with blocks](/ed-blocks-ui)"
+          ]
+        ]
+      },
+      {
+        "h": "It works on a Korean keyboard too",
+        "md": "`event.key` arrives as `ㅂ` on a Korean layout — check `key === 'b'` and **`⌘ㅂ` does nothing.** The layout-independent `event.code` is read instead."
+      },
+      {
+        "h": "Exactly what is switched on",
+        "md": "The list `⌘/` shows is read straight from **the table that actually runs**. A list written in the docs that disagrees with the code is worse than no list.",
+        "lang": "ts",
+        "code": "ed.shortcuts();   // [{ combo: 'mod+b', label: 'Bold', set: 'base' }, …]"
+      }
+    ]
+  },
+  {
+    "id": "ed-korean",
+    "label": "Korean",
+    "group": "Creating",
+    "title": "Korean",
+    "lead": "Never touch a character while it is being composed. It is where Korean editors go wrong most often.",
+    "separate": true,
+    "sections": [
+      {
+        "h": "Composition (IME)",
+        "md": "Korean composes `ㅎ` → `하` → `한`, and **while that happens** the browser sends `compositionstart` and `compositionend`. Touch the DOM or record an undo step in between and the characters break (`한글` becomes `ㅎ나글`) or undo unwinds one jamo at a time.\n\nSo **nothing happens during composition** — formatting, history and the Markdown rules all wait for `compositionend`."
+      },
+      {
+        "h": "Undo works on whole words",
+        "md": "Unwinding one jamo at a time is unusable. One finished word is one undo step. Anything pasted or deleted in one go is one step as well."
+      },
+      {
+        "h": "Initial-consonant search",
+        "md": "Type `ㅎㄱ` in find and `한글` matches. It is how people find **something they already know is there** — a name, an item — and on a Korean screen, find without it goes unused.",
+        "code": "const ed = gworks.editor(el, {\n  plugins: [gworks.editorPlugins.blocks(), gworks.editorPlugins.draw({ height: 240 }), gworks.editorPlugins.ai()],\n  value: '<p>Try an initial-consonant search. Hong Gil-dong, Kim Cheol-su, Lee Young-hee, Park Min-su.</p>',\n});\ntoolbar(el, {\n  'ㅎㄱㄷ Find': () => log(el, JSON.stringify(ed.find('ㅎㄱㄷ'))),\n  'ㄱㅊㅅ Find': () => log(el, JSON.stringify(ed.find('ㄱㅊㅅ'))),\n  'find panel Open': () => ed.cmd('findReplace'),\n});",
+        "preview": "en-ed-korean-0.webp",
+        "variants": {
+          "ts": "import { editor, editorPlugins } from 'gworks';\n\nconst ed = editor(el, {\n  plugins: [editorPlugins.blocks(), editorPlugins.draw({ height: 240 }), editorPlugins.ai()],\n  value: '<p>Try an initial-consonant search. Hong Gil-dong, Kim Cheol-su, Lee Young-hee, Park Min-su.</p>',\n});",
+          "react": "import { useEffect, useRef } from 'react';\nimport { editor, editorPlugins } from 'gworks';\n\nconst options = {\n  plugins: [editorPlugins.blocks(), editorPlugins.draw({ height: 240 }), editorPlugins.ai()],\n  value: '<p>Try an initial-consonant search. Hong Gil-dong, Kim Cheol-su, Lee Young-hee, Park Min-su.</p>',\n};\n\nexport default function Demo() {\n  const box = useRef(null);\n  useEffect(() => {\n    const ed = editor(box.current, options);\n    return () => ed.destroy?.();\n  }, []);\n  return <div ref={box} style={{ height: 320 }} />;\n}",
+          "vue": "import { onMounted, onBeforeUnmount, ref } from 'vue';\nimport { editor, editorPlugins } from 'gworks';\n\nconst box = ref(null);\nlet ed;\nconst options = {\n  plugins: [editorPlugins.blocks(), editorPlugins.draw({ height: 240 }), editorPlugins.ai()],\n  value: '<p>Try an initial-consonant search. Hong Gil-dong, Kim Cheol-su, Lee Young-hee, Park Min-su.</p>',\n};\n\nonMounted(() => { ed = editor(box.value, options); });\nonBeforeUnmount(() => ed?.destroy?.());\n\n// <template>\n//   <div ref=\"box\" :style=\"{ height: '320px' }\" />\n// </template>",
+          "svelte": "import { onMount } from 'svelte';\nimport { editor, editorPlugins } from 'gworks';\n\nlet box;\nconst options = {\n  plugins: [editorPlugins.blocks(), editorPlugins.draw({ height: 240 }), editorPlugins.ai()],\n  value: '<p>Try an initial-consonant search. Hong Gil-dong, Kim Cheol-su, Lee Young-hee, Park Min-su.</p>',\n};\n\nonMount(() => {\n  const ed = editor(box, options);\n  return () => ed.destroy?.();\n});\n\n// <div bind:this={box} style=\"height:320px\"></div>"
+        }
+      },
+      {
+        "h": "Everything else",
+        "table": [
+          [
+            "Korean/English key",
+            "Shortcuts keep working when the keyboard layout changes — `⌘ㅂ` is bold too (it reads `event.code`)"
+          ],
+          [
+            "Spacing",
+            "Things like auto-spacing after a full stop are **not done** — that is editing somebody else’s writing"
+          ],
+          [
+            "Fonts",
+            "The default font stack looks for Korean faces first (Wanted Sans, Pretendard)"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "id": "ed-api",
+    "label": "API",
+    "group": "Creating",
+    "title": "API",
+    "lead": "Create it, give it commands, take values out.",
+    "separate": true,
+    "sections": [
+      {
+        "h": "Creating",
+        "lang": "ts",
+        "code": "import { editor } from 'gworks';\n\nconst ed = editor(el, {\n  value: '<p>Hello</p>',\n  mode: 'doc',                 // 'doc' | 'web'\n  placeholder: 'Type here',\n  readOnly: false,\n  toolbar: 'auto',             // 'auto' | false | string[]\n  width: 820,                  // page width(px)\n  markdownShortcuts: true,\n  paste: { keepStyles: false, tableFromTsv: true, linkifyUrls: true },\n  upload: async (file) => url,\n  locale: { bold: 'Bold' },     // the same dictionary approach as the grid\n  plugins: [],\n});"
+      },
+      {
+        "h": "Commands",
+        "lang": "ts",
+        "code": "ed.cmd('bold');\ned.cmd('heading', 2);\ned.cmd('color', '#dc2626');\ned.cmd('insertTable', { rows: 3, cols: 3, header: true });\ned.can('mergeCells');        // can it run right now(the toolbar reads this)\ned.active('bold');           // is it on at the caret"
+      },
+      {
+        "h": "Values",
+        "lang": "ts",
+        "code": "ed.getHTML(); ed.setHTML(html);\ned.getMarkdown(); ed.setMarkdown(md);\ned.getJSON(); ed.setJSON(doc);\ned.getText();\ned.stats();                  // { chars, charsNoSpace, words, blocks, images, tables }\ned.focus(); ed.blur();\ned.undo(); ed.redo();\ned.find('ㅎㄱ'); ed.replaceAll('', 'Me');\ned.print(); ed.destroy();"
+      },
+      {
+        "h": "Events",
+        "table": [
+          [
+            "`change`",
+            "The document changed (never during composition)"
+          ],
+          [
+            "`selectionChange`",
+            "The caret or selection moved — the toolbar listens to this"
+          ],
+          [
+            "`focus` `blur`",
+            ""
+          ],
+          [
+            "`imageAdded`",
+            "`{ file, url }` — after the upload"
+          ],
+          [
+            "`ready` `destroy`",
+            ""
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "id": "ed-plugins",
+    "label": "Plugins",
+    "group": "Creating",
+    "title": "Plugins",
+    "lead": "Features attach as plugins. The core knows only the document and the commands — the same shape as the grid.",
+    "separate": true,
+    "sections": [
+      {
+        "h": "The shape of one",
+        "lang": "ts",
+        "code": "const wordCount = {\n  name: 'word-count',\n  setup(ctx) {\n    const box = document.createElement('div');\n    ctx.root.appendChild(box);\n    const draw = () => { box.textContent = ctx.editor.stats().chars + ' chars'; };\n    const off = ctx.on('change', draw);\n    draw();\n    return () => { off(); box.remove(); };   // return the cleanup function\n  },\n};\n\neditor(el, { plugins: [wordCount] });"
+      },
+      {
+        "h": "What arrives in ctx",
+        "table": [
+          [
+            "`ctx.editor`",
+            "The editor itself (everything in the API above)"
+          ],
+          [
+            "`ctx.root`",
+            "The box around the editor"
+          ],
+          [
+            "`ctx.on(event, fn)`",
+            "Events — **returns the function that removes it**"
+          ],
+          [
+            "`ctx.addCommand(name, fn)`",
+            "Your own command — called by `ed.cmd(name)`"
+          ],
+          [
+            "`ctx.addToolbarItem(item)`",
+            "One button on the toolbar"
+          ],
+          [
+            "`ctx.addRule(rule)`",
+            "A rule applied as you type (the Markdown rules use this)"
+          ]
+        ]
+      },
+      {
+        "h": "Always return the cleanup function",
+        "md": "The function `setup` returns is called on `destroy()`. Without it, removing the editor **leaves the listeners and the DOM behind** — and in an app that opens and closes the screen repeatedly, that piles up."
+      }
+    ]
+  }
+]

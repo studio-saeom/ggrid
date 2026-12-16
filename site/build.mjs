@@ -2,6 +2,7 @@ import { readFileSync, writeFileSync, mkdirSync, copyFileSync, rmSync } from 'no
 import { createHash } from 'node:crypto';
 import { resolve, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { prepare, manual, titles } from './manual.mjs';
 import { guide, reference, download } from './docs.mjs';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
@@ -28,10 +29,11 @@ for (const font of ['geist', 'geist-mono']) {
 const files = ['ggrid.js', 'ggrid.umd.js', 'style.css', 'csv.umd.js'];
 for (const file of files) for (const dir of ['cdn', 'downloads']) copy('downloads/' + file, dir + '/' + file);
 for (const file of ['inventory.html', 'large-data.html']) copy('examples/' + file, 'examples/' + file);
-for (const file of ['site.css', 'site.js', 'mark.svg']) copy('site/' + file, 'assets/' + file);
+for (const file of ['site.css', 'site.js', 'manual.css', 'manual.js', 'mark.svg']) copy('site/' + file, 'assets/' + file);
 copy('docs/inventory.png', 'assets/inventory.png');
 copy('LICENSE', 'downloads/LICENSE.txt');
-const rev = createHash('sha256').update(read('site/site.js')).update(read('site/site.css')).digest('hex').slice(0, 10);
+await prepare({root, out, copy, write, domain});
+const rev = createHash('sha256').update(read('site/manual.js')).update(read('site/manual.css')).update(read('site/manual.mjs')).update(read('site/site.js')).update(read('site/site.css')).digest('hex').slice(0, 10);
 const checksums = files.map(f => createHash('sha256').update(read('downloads/' + f)).digest('hex') + '  ' + f);
 write('downloads/SHA256SUMS.txt', checksums.join('\n') + '\n');
 const icons = {
@@ -51,8 +53,9 @@ const icons = {
 const icon = name => `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${icons[name]}"/></svg>`;
 const logo = `<img src="/assets/mark.svg" width="30" height="30" alt="">ggrid`;
 const pages = {
+  ...titles,
   '': ['웹 개발자를 위한 TypeScript 데이터 그리드', 'TypeScript data grid for web developers'],
-  'grid/': ['시작하기', 'Getting started'],
+  'grid/': ['그리드 개발자 문서', 'Grid documentation'],
   'demo/': ['재고 관리 데모', 'Inventory demo'],
   'demo/performance/': ['100만 행 테스트', 'One million rows'],
   'playground/': ['플레이그라운드', 'Playground'],
@@ -68,21 +71,30 @@ for (const lang of ['ko', 'en']) for (const [path, names] of Object.entries(page
   const t = (a, b) => ko ? a : b;
   const prefix = ko ? '/' : '/en/';
   const url = prefix + path;
-  const title = t(...names);
+  const title = esc(t(...names));
   sitemap.push(domain + url);
   const local = p => prefix + p;
   const nav = (p, label) => `<a href="${local(p)}"${path === p ? ' aria-current="page"' : ''}>${label ?? t(...pages[p])}</a>`;
   const copyBtn = label => `<button type="button" class="tool copy" aria-label="${label || t('코드 복사','Copy code')}" title="${label || t('코드 복사','Copy code')}">${icon('copy')}</button>`;
   const code = (text, label='JavaScript') => `<div class="codebox"><div class="bar">${icon('code')} ${label} ${copyBtn()}</div><pre tabindex="0"><code>${esc(text)}</code></pre></div>`;
   const ctx = { t, nav, copyBtn, code, local, repo, domain, files, version, icon };
-  const description = t('자바스크립트 파일 하나로 편집 가능한 표를 만드세요. 직접 데이터를 정렬하고 100만 행을 스크롤해 보세요.', 'Build an editable grid with one JavaScript file. Try live examples, export filtered data as CSV and scroll through a million rows.');
+  const book = path==='grid/' || titles[path] ? manual(path,lang,ctx,path==='grid/'?guide(ctx):'',write,rev) : null;
+  const descriptions = {
+    'grid/':t('그리드, 에디터, 워크, 디자인 개발자 문서와 실무 예제, API, 테마 만들기를 찾아보세요.','Explore grid documentation, editor and design references, recipes, APIs and the theme builder.'),
+    'demo/':t('재고표에서 수량을 바꾸고 상품을 검색하고 CSV로 내보내세요.','Edit quantities, filter inventory and export CSV in a live data grid.'),
+    'demo/performance/':t('최대 100만 행을 생성하고 처음과 끝으로 이동해 가상 스크롤을 체험하세요.','Generate up to a million rows and jump between them to explore virtual scrolling.'),
+    'api-reference/':t('그리드 생성 옵션, 데이터 변경, 선택과 이벤트 API를 확인하세요.','Browse options, data updates, selection and events in the grid API.'),
+    'playground/':t('테마와 열 옵션을 고르고 실행 가능한 HTML 코드를 복사하세요.','Choose themes and columns and copy the resulting HTML.'),
+    'download/':t('ggrid 자바스크립트, CSS, CSV 플러그인과 파일 검증용 해시를 내려받으세요.','Download ggrid JavaScript, CSS, the CSV plugin and file checksums.'),
+  };
+  const description = book?.description || descriptions[path] || t('자바스크립트 파일 하나로 편집 가능한 표를 만드세요. 직접 데이터를 정렬하고 100만 행을 스크롤해 보세요.', 'Build an editable grid with one JavaScript file. Try live examples, export filtered data as CSV and scroll through a million rows.');
   const header = `<header class="mast nav"><div class="wrap">
     <a class="skip-link" href="#top">${t('본문으로 이동','Skip to content')}</a>
     <a class="brand" href="${prefix}" aria-label="ggrid ${t('홈','home')}">${logo}</a>
     <nav class="nav-mega" aria-label="${t('주 메뉴','Main')}" id="links">
-      ${nav('grid/',t('문서','Docs'))}
+      <a href="${local('grid/')}"${book?' aria-current="page"':''}>${t('문서','Docs')}</a>
       <details class="examples"><summary${path.startsWith('demo/') ? ' class="selected"':''}>${t('데모','Demos')} ${icon('chevron')}</summary>
-        <div>${nav('demo/')}${nav('demo/performance/')}</div></details>
+        <div>${nav('demo/')}${nav('demo/performance/')}${nav('grid/examples/',t('업무 예제','Examples'))}${nav('grid/advanced/',t('고급 가이드','Recipes'))}</div></details>
       ${nav('playground/') }${nav('api-reference/','API')}${nav('download/')}
     </nav>
     <div class="tools"><a href="${t('/en/', '/') + path}" class="lang" hreflang="${t('en','ko')}" aria-label="${t('English','한국어')}">${icon('globe')} ${t('EN','한국어')}</a>
@@ -141,7 +153,7 @@ for (const lang of ['ko', 'en']) for (const [path, names] of Object.entries(page
   }
   let content = '';
   switch(path) {
-    case 'grid/': content=guide(ctx); break;
+    default: content=book?.html || ''; break;
     case 'api-reference/': content=reference(ctx); break;
     case 'download/': content=download(ctx); break;
     case 'playground/': content=`<h1>${title}</h1><p>${t('그리드 설정을 바꾼 뒤 생성된 코드를 복사해 HTML 파일로 저장하세요. 테마와 열 설정을 그대로 가져갈 수 있습니다.','Try different grid settings. Copy the generated HTML to keep your theme and column options.')}</p>${playground}`; break;
@@ -167,6 +179,7 @@ for (const lang of ['ko', 'en']) for (const [path, names] of Object.entries(page
 <script defer src="/cdn/ggrid.umd.js?v=${version}"></script>
 ${!path || path==='demo/'?`<script defer src="/cdn/csv.umd.js?v=${version}"></script>`:''}
 <script defer src="/assets/site.js?v=${rev}"></script>
+${book?.head || ''}
 </head>
 <body class="${path?'inner':'home'}">
 <!-- Software · split · blue-black-cornflower · Geist · stack · silk-folds · letters-assemble -->
