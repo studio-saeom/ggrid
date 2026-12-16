@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Save a column layout · ggrid</title>
+  <link rel="stylesheet" href="demo.css">
+</head>
+<body>
+  <main>
+    <h1>Save a column layout</h1>
+    <p>Drag a header to move a column or drag its edge to resize it. Save your layout, try the compact view, then restore it.</p>
+    <div class="controls">
+      <button id="save" class="primary">Save layout</button>
+      <button id="compact">Compact view</button>
+      <button id="restore" disabled>Restore layout</button>
+      <button id="reset">Reset view</button>
+    </div>
+    <div id="grid"></div>
+    <output id="status" aria-live="polite">The saved layout stays in this tab until reload.</output>
+    <details>
+      <summary>Saved column state</summary>
+      <pre id="state">[]</pre>
+    </details>
+  </main>
+  <script src="../downloads/ggrid.js"></script>
+  <script>
+    const grid = ggrid.createGrid('#grid', {
+      theme: 'dark',
+      locale: ggrid.en,
+      getRowId: row => row.sku,
+      columns: [
+        { field: 'sku', header: 'SKU', width: 120, pinned: 'left' },
+        { field: 'item', header: 'Product', width: 250 },
+        { field: 'warehouse', header: 'Warehouse', width: 200 },
+        { field: 'stock', header: 'In stock', type: 'number', width: 145 },
+        { field: 'reserved', header: 'Reserved', type: 'number', width: 145 }
+      ],
+      rows: [
+        { sku: 'AU-104', item: 'Headphones', warehouse: 'Amsterdam', stock: 184, reserved: 36 },
+        { sku: 'IO-215', item: 'USB-C hub', warehouse: 'Seoul', stock: 48, reserved: 40 },
+        { sku: 'KB-320', item: 'Keyboard', warehouse: 'Austin', stock: 256, reserved: 72 },
+        { sku: 'MT-412', item: 'Monitor arm', warehouse: 'Seoul', stock: 32, reserved: 32 },
+        { sku: 'LT-508', item: 'Desk lamp', warehouse: 'Amsterdam', stock: 96, reserved: 25 }
+      ]
+    });
+
+    const initial = grid.api.getColumnState();
+    const status = document.querySelector('#status');
+    const restore = document.querySelector('#restore');
+    let saved;
+    document.querySelector('#save').onclick = () => {
+      saved = grid.api.getColumnState();
+      document.querySelector('#state').textContent = JSON.stringify(saved, null, 2);
+      restore.disabled = false;
+      status.textContent = 'Saved column order, widths, visibility and pinning.';
+    };
+    document.querySelector('#compact').onclick = () => {
+      grid.api.setColumnState([
+        { id: 'item', width: 210, pinned: 'left', hidden: false },
+        { id: 'stock', width: 138, pinned: null, hidden: false },
+        { id: 'reserved', width: 138, pinned: null, hidden: false },
+        { id: 'warehouse', width: 190, pinned: null, hidden: false },
+        { id: 'sku', pinned: null, hidden: true }
+      ]);
+      status.textContent = 'Product pinned. SKU hidden.';
+    };
+    restore.onclick = () => {
+      grid.api.setColumnState(saved);
+      status.textContent = 'Saved layout restored.';
+    };
+    document.querySelector('#reset').onclick = () => {
+      grid.api.setColumnState(initial);
+      status.textContent = 'Original layout restored. Your saved layout is unchanged.';
+    };
+  </script>
+</body>
+</html>

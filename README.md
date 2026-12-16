@@ -1,34 +1,31 @@
 # ggrid
 
-**An editable TypeScript data grid for vanilla JavaScript, React, Vue 3, and Svelte.**
+**An editable TypeScript data grid for JavaScript, React, Vue 3 and Svelte.**
 
-Pin the columns that identify each row. Sort, filter, and edit the rest in place. ggrid renders only the rows and columns near the viewport while calculating totals across the full filtered dataset.
+Start with one script tag. Pin identifiers, filter rows and edit cells in place. The grid renders rows and columns near the viewport and calculates totals across every matching row.
 
-[Website](https://grid.saeom.com/en/) · [Documentation](https://grid.saeom.com/en/grid/) · [Examples](https://grid.saeom.com/en/grid/examples/) · [Live demo](https://grid.saeom.com/en/demo/) · [1M rows](https://grid.saeom.com/en/demo/performance/) · [Playground](https://grid.saeom.com/en/playground/) · [API](https://grid.saeom.com/en/api-reference/) · [Downloads](https://grid.saeom.com/en/download/) · [한국어](README.ko.md)
+[Quick start](#quick-start) · [Run the examples](#try-the-examples) · [Documentation](https://grid.saeom.com/en/grid/) · [Playground](https://grid.saeom.com/en/playground/) · [API](https://grid.saeom.com/en/api-reference/) · [Downloads](https://grid.saeom.com/en/download/) · [한국어](README.ko.md)
 
-[![Inventory grid showing product names and SKUs, 14-day sales trends, editable stock levels, availability, and totals](docs/inventory.png)](https://grid.saeom.com/en/demo/)
+[![Open the dark inventory demo to edit stock, explore sales trends and export filtered rows](docs/inventory.png)](https://grid.saeom.com/en/demo/)
+
+[Edit inventory](https://grid.saeom.com/en/demo/) · [Scroll one million rows](https://grid.saeom.com/en/demo/performance/) · [Explore seven workflows](https://grid.saeom.com/en/grid/examples/)
 
 ## Quick start
 
-Load the hosted script before creating your grid.
-
-```html
-<script src="https://grid.saeom.com/cdn/ggrid.js"></script>
-```
-
-### Use a local copy
-
-Save [ggrid.js](https://github.com/studio-saeom/ggrid/raw/refs/heads/main/downloads/ggrid.js) next to an HTML file. The script includes the grid and its styles. Open the file in a browser to try it without a build step.
+Save this as `index.html` and open it in a browser. [ggrid.js](https://grid.saeom.com/downloads/ggrid.js) includes the grid and its styles.
 
 ```html
 <!doctype html>
 <html lang="en">
   <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Stock levels</title>
+  <style>body { background: #0a0d14; color-scheme: dark; }</style>
   <div id="stock" style="height: 260px"></div>
-  <script src="./ggrid.js"></script>
+  <script src="https://grid.saeom.com/cdn/ggrid.js"></script>
   <script>
     const grid = ggrid.createGrid('#stock', {
+      theme: 'dark',
       locale: ggrid.en,
       getRowId: row => row.sku,
       columns: [
@@ -46,21 +43,34 @@ Save [ggrid.js](https://github.com/studio-saeom/ggrid/raw/refs/heads/main/downlo
 </html>
 ```
 
-Click a header to sort. Double-click a quantity to edit it. The total starts at **144**. Edits update the row objects in memory. To persist changes, subscribe to `grid.api.on('editCommit', handler)` and save the updated row using its SKU.
+Double-click **48**, type **80** and press Enter. The total changes from **144 to 176**. Edits update the in-memory rows. See [handling edit events](docs/guide.md) to persist them in your application.
 
-To load styles separately, use [ggrid.umd.js](downloads/ggrid.umd.js) with [style.css](downloads/style.css). Add [csv.umd.js](downloads/csv.umd.js) for CSV import and export.
+For offline use, put [ggrid.js](downloads/ggrid.js) next to your HTML file and change the script path to `./ggrid.js`. To load CSS separately, use [style.css](downloads/style.css) with [ggrid.umd.js](downloads/ggrid.umd.js). For CSV import and export, load [csv.umd.js](downloads/csv.umd.js) after the grid.
 
 ## Try the examples
 
-Open the [inventory demo](https://grid.saeom.com/en/demo/) in your browser to edit stock without installing anything. Change themes and column options in the [playground](https://grid.saeom.com/en/playground/) and copy the generated HTML. The [usage guide](docs/guide.md) is also available offline.
+Follow a demo link to run it, or open the HTML source on GitHub. To run all four offline, unpack the [repository ZIP](https://github.com/studio-saeom/ggrid/archive/refs/heads/main.zip), keep the folders together and open any HTML file in `examples/`.
 
-Download the repository and open [examples/inventory.html](examples/inventory.html) in a browser. Keep the folders together. Both examples work offline without installing dependencies.
+| Live example | What to try | Source |
+| --- | --- | --- |
+| [Cell editing and undo](https://grid.saeom.com/examples/editing.html) | Change 2 hours to 6, sort by task, then undo and redo the edit. Watch the task ID. | [HTML](examples/editing.html) |
+| [Column layouts](https://grid.saeom.com/examples/column-layout.html) | Resize and move columns. Save the layout, try Compact view and restore your changes. | [HTML](examples/column-layout.html) |
+| [Inventory and CSV](https://grid.saeom.com/examples/inventory.html) | Search for Seoul. Change the USB-C hub stock from 48 to 80. The hub has 40 available units after the edit. The filtered total rises from 20 to 52. Export the three matching rows. | [HTML](examples/inventory.html) |
+| [Virtual scrolling](https://grid.saeom.com/examples/large-data.html) | Select 1,000,000 rows and choose Last. Your browser generates all rows locally. | [HTML](examples/large-data.html) |
 
-1. Search for **Seoul**. The grid shows three products with **20** units available.
-2. Double-click **48** in the USB-C hub’s **On hand** column. Enter **80** and press Enter.
-3. The status changes to **In stock** and the available total rises to **52**. **Export CSV** downloads the three matching rows.
+## Explore the live documentation
 
-Open the [virtual scrolling example](examples/large-data.html), select one million rows, and use **Last** to jump to the final row. The example generates the data on your device.
+Browse 101 articles in each language. The examples below run directly in the English and Korean documentation.
+
+| Area | Guides and demos |
+| --- | --- |
+| Grid | [Cell editors](https://grid.saeom.com/en/grid/editing/) · [Trees](https://grid.saeom.com/en/grid/tree/) · [Server data](https://grid.saeom.com/en/grid/server-side/) · [Theme builder](https://grid.saeom.com/en/grid/theme-builder/) |
+| Extensions | [Pivot tables](https://grid.saeom.com/en/grid/pivot/) · [Spreadsheets](https://grid.saeom.com/en/grid/sheet/) · [Charts](https://grid.saeom.com/en/grid/chart/) · [Recipes](https://grid.saeom.com/en/grid/advanced/) |
+| Work | [Calendar](https://grid.saeom.com/en/work/calendar/) · [Gantt](https://grid.saeom.com/en/work/gantt/) · [Kanban](https://grid.saeom.com/en/work/kanban/) · [Report builder](https://grid.saeom.com/en/work/report/) |
+| Editor | [Rich text](https://grid.saeom.com/en/editor/ed-getting-started/) · [Tables](https://grid.saeom.com/en/editor/ed-table/) · [Markdown](https://grid.saeom.com/en/editor/ed-markdown/) |
+| Design | [Buttons](https://grid.saeom.com/en/design/d-button/) · [Inputs](https://grid.saeom.com/en/design/d-input/) · [Dialogs and notifications](https://grid.saeom.com/en/design/d-dialog/) |
+
+This repository includes the MIT grid, headless engine, framework adapters and ten plugins listed below. Extension, Work, Editor and Design demos load separate components from the official site and require an internet connection.
 
 ## Frameworks
 
@@ -100,9 +110,7 @@ pnpm run verify
 
 ### Build the documentation site
 
-Browse the [visual dictionary](https://grid.saeom.com/en/grid/g-dictionary/), [theme builder](https://grid.saeom.com/en/grid/theme-builder/) and [advanced guide](https://grid.saeom.com/en/grid/advanced/). Try the live [work](https://grid.saeom.com/en/work/calendar/), [editor](https://grid.saeom.com/en/editor/ed-getting-started/) and [design](https://grid.saeom.com/en/design/d-dialog/) examples. Demos for modules outside this repository load from the official site and require a network connection.
-
-Run `pnpm run build:site` to generate the English and Korean [website](https://grid.saeom.com/en/) in `dist/`. Run `pnpm run test:site` to check the examples and documentation links.
+Run `pnpm run build:site` to generate the English and Korean pages in `dist/`. Use `pnpm run test:site` to check links and demos. See the [developer guide](docs/guide.md) and [visual dictionary](https://grid.saeom.com/en/grid/g-dictionary/).
 
 ## License
 

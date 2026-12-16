@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cell editing and undo · ggrid</title>
+  <link rel="stylesheet" href="demo.css">
+</head>
+<body>
+  <main>
+    <h1>Cell editing and undo</h1>
+    <p>Double-click an hour estimate, enter a new number and press Enter. Sort by task and undo the edit.</p>
+    <div class="controls">
+      <button id="undo" disabled>Undo</button>
+      <button id="redo" disabled>Redo</button>
+    </div>
+    <div id="grid"></div>
+    <output id="change" aria-live="polite">Changes last until you reload this page.</output>
+  </main>
+  <script src="../downloads/ggrid.js"></script>
+  <script>
+    const grid = ggrid.createGrid('#grid', {
+      theme: 'dark',
+      locale: ggrid.en,
+      getRowId: row => row.id,
+      columns: [
+        { field: 'id', header: 'ID', pinned: 'left', width: 102 },
+        { field: 'task', header: 'Task', flex: 1, minWidth: 200, editable: true },
+        { field: 'hours', header: 'Hours', type: 'number', width: 124, editable: true, aggregate: 'sum' }
+      ],
+      rows: [
+        { id: 'T-41', task: 'Write release notes', hours: 2 },
+        { id: 'T-42', task: 'Check keyboard navigation', hours: 4 },
+        { id: 'T-43', task: 'Update translations', hours: 3 },
+        { id: 'T-44', task: 'Review the API guide', hours: 5 },
+        { id: 'T-45', task: 'Publish examples', hours: 1 }
+      ],
+      totals: 'bottom'
+    });
+
+    const undo = document.querySelector('#undo');
+    const redo = document.querySelector('#redo');
+    undo.onclick = () => grid.api.undo();
+    redo.onclick = () => grid.api.redo();
+    grid.api.on('editCommit', ({ row, cell, oldValue, newValue }) => {
+      document.querySelector('#change').textContent =
+        `${row.id} · ${cell.columnId} · ${oldValue} → ${newValue}`;
+      // History updates finish after the edit event, including keyboard undo and redo.
+      queueMicrotask(() => {
+        undo.disabled = !grid.api.canUndo;
+        redo.disabled = !grid.api.canRedo;
+      });
+    });
+  </script>
+</body>
+</html>

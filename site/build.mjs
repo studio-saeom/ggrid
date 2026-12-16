@@ -28,7 +28,7 @@ for (const font of ['geist', 'geist-mono']) {
 }
 const files = ['ggrid.js', 'ggrid.umd.js', 'style.css', 'csv.umd.js'];
 for (const file of files) for (const dir of ['cdn', 'downloads']) copy('downloads/' + file, dir + '/' + file);
-for (const file of ['inventory.html', 'large-data.html']) copy('examples/' + file, 'examples/' + file);
+for (const file of ['inventory.html', 'large-data.html', 'editing.html', 'column-layout.html', 'demo.css']) copy('examples/' + file, 'examples/' + file);
 for (const file of ['site.css', 'site.js', 'manual.css', 'manual.js', 'mark.svg']) copy('site/' + file, 'assets/' + file);
 copy('docs/inventory.png', 'assets/inventory.png');
 copy('LICENSE', 'downloads/LICENSE.txt');
