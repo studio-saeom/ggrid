@@ -76,7 +76,8 @@ for (const lang of ['ko', 'en']) for (const [path, names] of Object.entries(page
   const local = p => prefix + p;
   const nav = (p, label) => `<a href="${local(p)}"${path === p ? ' aria-current="page"' : ''}>${label ?? t(...pages[p])}</a>`;
   const copyBtn = label => `<button type="button" class="tool copy" aria-label="${label || t('코드 복사','Copy code')}" title="${label || t('코드 복사','Copy code')}">${icon('copy')}</button>`;
-  const code = (text, label='JavaScript') => `<div class="codebox"><div class="bar">${icon('code')} ${label} ${copyBtn()}</div><pre tabindex="0"><code>${esc(text)}</code></pre></div>`;
+  // Keep sample addresses in code blocks as plain, copyable text through CDN rewriting.
+  const code = (text, label='JavaScript') => `<div class="codebox"><div class="bar">${icon('code')} ${label} ${copyBtn()}</div><pre tabindex="0"><code>${esc(text).replaceAll('@example.com','<span>@</span>example.com')}</code></pre></div>`;
   const ctx = { t, nav, copyBtn, code, local, repo, domain, files, version, icon };
   const book = path==='grid/' || titles[path] ? manual(path,lang,ctx,path==='grid/'?guide(ctx):'',write,rev) : null;
   const descriptions = {
