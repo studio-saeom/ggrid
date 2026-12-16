@@ -1,0 +1,26 @@
+{
+  "name": "ggrid-monorepo",
+  "private": true,
+  "version": "0.1.0",
+  "description": "A virtualized TypeScript data grid for the browser, React, Vue and Svelte.",
+  "packageManager": "pnpm@9.12.0",
+  "scripts": {
+    "build": "node scripts/build.mjs && node scripts/build-downloads.mjs",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "test:browsers": "node scripts/test-browsers.mjs",
+    "verify": "pnpm run typecheck && pnpm test && pnpm run build && pnpm run test:browsers"
+  },
+  "devDependencies": {
+    "esbuild": "^0.25.0",
+    "playwright": "1.63.0",
+    "react": "18.3.1",
+    "react-dom": "18.3.1",
+    "svelte": "5",
+    "typescript": "^5.7.0",
+    "vitest": "^2.1.0",
+    "vue": "3.5.42"
+  },
+  "license": "MIT"
+}

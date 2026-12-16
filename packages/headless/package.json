@@ -1,0 +1,12 @@
+{
+  "name": "@ggrid/headless",
+  "version": "0.1.0",
+  "description": "화면을 직접 그리는 사람을 위한 헤드리스 표 SDK. 정렬·거르기·편집·되돌리기·단축키만 주고, 마크업과 스타일은 쓰는 쪽이 가진다.",
+  "license": "MIT",
+  "type": "module",
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "files": ["dist"],
+  "peerDependencies": { "@ggrid/core": "workspace:*" }
+}

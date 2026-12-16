@@ -1,0 +1,13 @@
+{
+  "name": "@ggrid/vue",
+  "version": "0.1.0",
+  "description": "ggrid Vue 3 래퍼(MIT). <GGrid :columns :rows /> — SFC 컴파일러 없이 defineComponent 로.",
+  "license": "MIT",
+  "type": "module",
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "files": ["dist"],
+  "peerDependencies": { "@ggrid/grid": "workspace:*", "vue": ">=3.3" },
+  "devDependencies": { "vue": "^3.5.0" }
+}

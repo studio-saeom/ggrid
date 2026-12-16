@@ -1,0 +1,65 @@
+{
+  "extends": "./tsconfig.base.json",
+  "compilerOptions": {
+    "noEmit": true,
+    "jsx": "react-jsx",
+    "paths": {
+      "@ggrid/core": [
+        "./packages/core/src/index.ts"
+      ],
+      "@ggrid/grid": [
+        "./packages/grid/src/index.ts"
+      ],
+      "@ggrid/headless": [
+        "./packages/headless/src/index.ts"
+      ],
+      "@ggrid/plugin-csv": [
+        "./packages/plugins/csv/src/index.ts"
+      ],
+      "@ggrid/plugin-edit-state": [
+        "./packages/plugins/edit-state/src/index.ts"
+      ],
+      "@ggrid/plugin-filter-row": [
+        "./packages/plugins/filter-row/src/index.ts"
+      ],
+      "@ggrid/plugin-pagination": [
+        "./packages/plugins/pagination/src/index.ts"
+      ],
+      "@ggrid/plugin-print": [
+        "./packages/plugins/print/src/index.ts"
+      ],
+      "@ggrid/plugin-row-group": [
+        "./packages/plugins/row-group/src/index.ts"
+      ],
+      "@ggrid/plugin-server": [
+        "./packages/plugins/server/src/index.ts"
+      ],
+      "@ggrid/plugin-status-bar": [
+        "./packages/plugins/status-bar/src/index.ts"
+      ],
+      "@ggrid/plugin-summary": [
+        "./packages/plugins/summary/src/index.ts"
+      ],
+      "@ggrid/plugin-tree": [
+        "./packages/plugins/tree/src/index.ts"
+      ],
+      "@ggrid/react": [
+        "./packages/react/src/index.ts"
+      ],
+      "@ggrid/svelte": [
+        "./packages/svelte/src/index.ts"
+      ],
+      "@ggrid/vue": [
+        "./packages/vue/src/index.ts"
+      ]
+    }
+  },
+  "include": [
+    "packages/**/src/**/*.ts",
+    "packages/**/src/**/*.tsx"
+  ],
+  "exclude": [
+    "**/node_modules/**",
+    "**/dist/**"
+  ]
+}

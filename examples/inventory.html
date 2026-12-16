@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Inventory · ggrid</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; background: #f4f6fb; color: #18223a; font: 14px system-ui, sans-serif; }
+    main { max-width: 1140px; margin: 24px auto; border: 1px solid #dfe4ef; border-radius: 14px;
+      overflow: hidden; background: white; box-shadow: 0 6px 20px #28386809; }
+    header, label, button { display: flex; align-items: center; gap: 9px; }
+    header { padding: 18px 20px; flex-wrap: wrap; border-bottom: 1px solid #e5e9f1; }
+    h1 { margin: 0; font-size: 20px; letter-spacing: -.6px; font-weight: 650; }
+    output { color: #66738a; margin-right: auto; font-size: 13px; }
+    label, button { border-radius: 7px; padding: 0 12px; height: 36px; font-size: 13px; }
+    label { border: 1px solid #dce1eb; color: #69758a; }
+    label:focus-within { outline: 2px solid #5d54d9; }
+    input { border: 0; font: inherit; width: 165px; outline: 0; }
+    button { background: #5146d7; color: white; border: 0; font-weight: 550; cursor: pointer; }
+    button:hover { background: #4338bd; }
+    svg { flex: none; }
+    #grid { height: 475px; }
+    #grid .gg-root {
+      --gg-accent: #5146d7;
+      --gg-muted: #67748a;
+      --gg-header-fg: #505d74;
+      --gg-header-bg: #f8f9fc;
+      --gg-fg: #23304a;
+      --gg-font: system-ui, sans-serif;
+      --gg-font-size: 14px;
+      --gg-cell-pad: 0 18px;
+      --gg-border: #e7eaf1;
+      --gg-pinned-shadow: #31446726;
+      --gg-surface: #f8f9fc;
+      border: none; border-radius: 0;
+      font-variant-numeric: tabular-nums;
+    }
+    #grid .gg-hcell { font-size: 13px; }
+    #grid .gg-two-a { font-weight: 600; }
+    #grid .gg-two-b { margin-top: 3px; letter-spacing: .4px; }
+    #grid .gg-badge { font-size: 12px; font-weight: 550; padding: 3px 10px; }
+    #grid .gg-badge-green { background: #e0f6ef; color: #08664b; }
+    #grid .gg-badge-orange { background: #fff1d3; color: #86470b; }
+    #grid .gg-badge-red { background: #ffe5eb; color: #ac2849; }
+    @media (max-width: 1160px) { main { margin: 12px; } }
+    @media (max-width: 560px) {
+      header { padding: 12px; }
+      label { order: 1; width: 100%; }
+      input { flex: 1; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <h1>Inventory</h1>
+      <output id="count" aria-live="polite"></output>
+      <label>
+        <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/>
+        </svg>
+        <input id="search" type="search" aria-label="Search by product, SKU or warehouse" placeholder="Search inventory">
+      </label>
+      <button id="export" type="button">
+        <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/>
+        </svg>
+        Export CSV
+      </button>
+    </header>
+    <div id="grid"></div>
+  </main>
+  <script src="../downloads/ggrid.js"></script>
+  <script src="../downloads/csv.umd.js"></script>
+  <script>
+    const rows = [
+      { item: 'Studio headphones', sku: 'AU-104', site: 'Amsterdam', stock: 184, reserved: 36, sales: [4,6,5,9,7,10,9,11,14,10,12,11,16,18] },
+      { item: 'USB-C hub', sku: 'IO-215', site: 'Seoul', stock: 48, reserved: 40, sales: [6,8,5,7,10,14,12,15,11,10,8,12,9,11] },
+      { item: 'Mechanical keyboard', sku: 'KB-320', site: 'Austin', stock: 256, reserved: 72, sales: [9,7,8,5,9,12,10,14,11,15,13,18,16,17] },
+      { item: 'Monitor arm', sku: 'DS-412', site: 'Seoul', stock: 32, reserved: 32, sales: [12,10,13,8,6,9,7,11,8,6,7,4,5,2] },
+      { item: 'Desk lamp', sku: 'LT-508', site: 'Amsterdam', stock: 96, reserved: 25, sales: [5,7,6,10,12,9,7,8,11,9,12,14,11,15] },
+      { item: 'Wireless mouse', sku: 'IO-614', site: 'Austin', stock: 132, reserved: 48, sales: [14,12,15,11,9,12,14,10,12,15,14,16,13,18] },
+      { item: 'Laptop stand', sku: 'DS-725', site: 'Seoul', stock: 56, reserved: 44, sales: [9,6,7,4,8,7,11,13,9,8,12,10,8,9] },
+    ];
+
+    const available = row => row.stock - row.reserved;
+    const grid = ggrid.createGrid('#grid', {
+      rows,
+      locale: { ...ggrid.en, sum: 'Total' },
+      getRowId: row => row.sku,
+      rowHeight: 54,
+      headerHeight: 42,
+      verticalLines: false,
+      selectionMode: 'range',
+      totals: 'bottom',
+      columns: [
+        { field: 'item', header: 'Product', flex: 1, minWidth: 196, pinned: 'left',
+          secondary: { field: 'sku', header: 'SKU' } },
+        { field: 'sku', header: 'SKU', hidden: true },
+        { field: 'site', header: 'Warehouse', width: 156 },
+        { field: 'sales', header: 'Sales · 14 days', width: 178, sortable: false, filterable: false,
+          tooltip: sales => 'Daily units sold: ' + sales.join(', '),
+          renderer: 'sparkline', rendererParams: { type: 'area', color: '#635bdf', width: 128, height: 24 } },
+        { field: 'stock', header: 'On hand', width: 125, type: 'number', editable: true, aggregate: 'sum',
+          valueSetter: ({ row }, value) => {
+            if (Number.isSafeInteger(value) && value >= row.reserved) row.stock = value;
+          } },
+        { field: 'reserved', header: 'Reserved', width: 120, type: 'number', aggregate: 'sum' },
+        { id: 'available', header: 'Available', width: 124, type: 'number', aggregate: 'sum',
+          valueGetter: ({ row }) => available(row) },
+        { id: 'status', header: 'Status', width: 143, renderer: 'badge',
+          valueGetter: ({ row }) => available(row) === 0 ? 'Out of stock' : available(row) < 20 ? 'Low stock' : 'In stock',
+          rendererParams: { colors: { 'In stock': 'green', 'Low stock': 'orange', 'Out of stock': 'red' } } },
+      ],
+      plugins: [ggridCsv.csvPlugin({ filename: 'inventory', drop: false, visibleOnly: false })],
+    });
+
+    function showCount() {
+      const n = grid.api.view.length;
+      document.querySelector('#count').textContent = n + (n === 1 ? ' product' : ' products');
+    }
+    showCount();
+    grid.api.on('viewChanged', showCount);
+    document.querySelector('#search').oninput = event => {
+      const q = event.target.value.trim().toLowerCase();
+      grid.setRows(rows.filter(row =>
+        [row.sku, row.item, row.site].some(value => value.toLowerCase().includes(q))
+      ));
+    };
+    document.querySelector('#export').onclick = () => grid.api.exportCsv();
+  </script>
+</body>
+</html>

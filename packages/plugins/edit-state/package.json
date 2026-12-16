@@ -1,0 +1,10 @@
+{
+  "name": "@ggrid/plugin-edit-state",
+  "version": "0.1.0",
+  "description": "ggrid 편집 상태(MIT). 고친 칸을 표시하고, 한 번에 저장하거나 되돌린다.",
+  "license": "MIT",
+  "type": "module",
+  "main": "./dist/index.cjs", "module": "./dist/index.js", "types": "./dist/index.d.ts",
+  "files": ["dist"],
+  "peerDependencies": { "@ggrid/core": "workspace:*" }
+}

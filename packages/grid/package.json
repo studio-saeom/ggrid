@@ -1,0 +1,18 @@
+{
+  "name": "@ggrid/grid",
+  "version": "0.1.0",
+  "description": "ggrid 렌더러 — 순수 JS로 그리는 가상 스크롤 데이터 그리드. React·Vue 없이 script 태그 하나로 쓴다.",
+  "license": "MIT",
+  "type": "module",
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "unpkg": "./dist/ggrid.umd.js",
+  "jsdelivr": "./dist/ggrid.umd.js",
+  "exports": {
+    ".": { "types": "./dist/index.d.ts", "import": "./dist/index.js", "require": "./dist/index.cjs" },
+    "./style.css": "./dist/style.css"
+  },
+  "files": ["dist"],
+  "dependencies": { "@ggrid/core": "workspace:*" }
+}

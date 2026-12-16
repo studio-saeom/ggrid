@@ -1,0 +1,15 @@
+{
+  "name": "@ggrid/core",
+  "version": "0.1.0",
+  "description": "ggrid 코어 — 화면을 그리지 않는 그리드 엔진(열·행·정렬·거르기·선택·편집·플러그인).",
+  "license": "MIT",
+  "type": "module",
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": { "types": "./dist/index.d.ts", "import": "./dist/index.js", "require": "./dist/index.cjs" }
+  },
+  "files": ["dist"],
+  "sideEffects": false
+}

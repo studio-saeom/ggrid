@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Virtual scrolling · ggrid</title>
+  <link rel="stylesheet" href="../downloads/style.css">
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; background: #f4f6fb; color: #18223a; font: 14px/1.5 system-ui, sans-serif; }
+    main { max-width: 1040px; margin: 5vh auto; padding: 0 16px; }
+    h1 { font-size: 24px; letter-spacing: -.5px; margin: 0; }
+    p { color: #53627f; margin: 4px 0 20px; }
+    nav { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin: 16px 0; }
+    label { margin-right: auto; font-weight: 600; }
+    button, select { font: inherit; padding: 7px 14px; background: white; border: 1px solid #ccd4e2; border-radius: 6px; color: inherit; cursor: pointer; }
+    select { margin-left: 8px; }
+    button:hover, button:focus-visible { border-color: #5146d7; color: #4235c8; }
+    #grid { height: clamp(300px, 65vh, 650px); background: white; font-variant-numeric: tabular-nums; }
+    #grid .gg-root { --gg-accent: #5146d7; border-radius: 8px; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Virtual scrolling</h1>
+    <p>Generate rows in your browser, then jump between positions. Larger datasets use more memory.</p>
+    <nav aria-label="Row navigation">
+      <label>Rows
+        <select id="size">
+          <option value="10000">10,000</option>
+          <option value="100000">100,000</option>
+          <option value="1000000">1,000,000</option>
+        </select>
+      </label>
+      <button id="first">First</button>
+      <button id="middle">Middle</button>
+      <button id="last">Last</button>
+    </nav>
+    <div id="grid"></div>
+  </main>
+  <script src="../downloads/ggrid.umd.js"></script>
+  <script>
+    const regions = ['East', 'West', 'North', 'South'];
+    const grid = ggrid.createGrid('#grid', {
+      locale: ggrid.en,
+      columns: [
+        { field: 'id', header: 'Row', type: 'number', width: 140, pinned: 'left' },
+        { field: 'region', header: 'Region', flex: 1, minWidth: 140 },
+        { field: 'orders', header: 'Orders', type: 'number', flex: 1, minWidth: 140 },
+        { field: 'units', header: 'Units sold', type: 'number', flex: 1, minWidth: 140 }
+      ],
+      rows: [],
+      getRowId: row => row.id
+    });
+    const size = document.querySelector('#size');
+    function loadRows() {
+      const rows = Array.from({ length: Number(size.value) }, (_, index) => {
+        const orders = (index * 53) % 997 + 1;
+        return { id: index + 1, region: regions[index % 4], orders, units: orders * (index % 7 + 1) };
+      });
+      grid.setRows(rows);
+      grid.scrollToRow(0, 'start');
+    }
+    size.onchange = loadRows;
+    document.querySelector('#first').onclick = () => grid.scrollToRow(0, 'start');
+    document.querySelector('#middle').onclick = () => grid.scrollToRow(Math.floor(grid.api.view.length / 2), 'center');
+    document.querySelector('#last').onclick = () => grid.scrollToRow(grid.api.view.length - 1, 'end');
+    loadRows();
+  </script>
+</body>
+</html>

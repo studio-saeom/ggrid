@@ -1,0 +1,12 @@
+{
+  "name": "@ggrid/plugin-row-group",
+  "version": "0.1.0",
+  "description": "ggrid 행 묶기 플러그인(MIT). 열 값으로 행을 묶고 펼치고 접고 합계를 낸다.",
+  "license": "MIT",
+  "type": "module",
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "files": ["dist"],
+  "peerDependencies": { "@ggrid/core": "workspace:*" }
+}

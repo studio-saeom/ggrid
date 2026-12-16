@@ -1,0 +1,10 @@
+{
+  "name": "@ggrid/plugin-filter-row",
+  "version": "0.1.0",
+  "description": "ggrid 필터 행(MIT). 머리 아래 한 줄에 열마다 입력칸을 둔다.",
+  "license": "MIT",
+  "type": "module",
+  "main": "./dist/index.cjs", "module": "./dist/index.js", "types": "./dist/index.d.ts",
+  "files": ["dist"],
+  "peerDependencies": { "@ggrid/core": "workspace:*" }
+}

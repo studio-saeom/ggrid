@@ -1,0 +1,8 @@
+{
+  "name": "@ggrid/plugin-print",
+  "version": "0.1.0",
+  "description": "ggrid 인쇄(MIT). 화면이 아니라 종이에 맞춘 표를 뽑는다 — 브라우저 PDF 저장으로 그대로 나간다.",
+  "license": "MIT", "type": "module",
+  "main": "./dist/index.cjs", "module": "./dist/index.js", "types": "./dist/index.d.ts",
+  "files": ["dist"], "peerDependencies": { "@ggrid/core": "workspace:*" }
+}

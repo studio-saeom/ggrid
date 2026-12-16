@@ -1,0 +1,148 @@
+/* ⚠️ 기본 변수는 `.gg-root, .gg-popup` 에 있다(명시도 0,1,0). 테마도 클래스 하나면 명시도가 같아
+   순서로만 이기는데, 번들 순서가 바뀌면 조용히 안 먹는다(실측: 테마를 눌러도 색이 안 바뀜).
+   그래서 테마는 클래스를 두 번 겹쳐(.gg-theme-x.gg-theme-x) 명시도 0,2,0 으로 확실히 이기게 한다. */
+/* ggrid 테마 모음. 변수만 바꾼다 — 구조 CSS 는 style.css 에.
+   메뉴·필터는 body 에 떠서(.gg-popup) 루트 변수를 못 받으므로 셀렉터를 .gg-theme-* 로만 둔다. */
+
+/* Apple(기본 light 와 같음) */
+.gg-theme-apple.gg-theme-apple { --gg-accent: #0071e3; --gg-focus: #0071e3; --gg-header-bg: #f5f5f7; --gg-radius: 12px; }
+
+/* Material — 구글 시트 느낌 */
+.gg-theme-material.gg-theme-material {
+  --gg-font: Roboto, "Noto Sans KR", sans-serif; --gg-font-size: 13px;
+  --gg-bg: #fff; --gg-fg: #202124; --gg-muted: #5f6368; --gg-border: #e0e0e0; --gg-border-strong: #c7c7c7;
+  --gg-header-bg: #fff; --gg-header-fg: #5f6368; --gg-row-hover: #f8f9fa;
+  --gg-row-selected: rgba(26,115,232,.12); --gg-range: rgba(26,115,232,.14);
+  --gg-accent: #1a73e8; --gg-focus: #1a73e8; --gg-radius: 4px; --gg-cell-pad: 0 16px;
+}
+.gg-theme-material.gg-theme-material .gg-header { border-bottom: 2px solid var(--gg-border-strong); text-transform: uppercase; font-size: 11px; letter-spacing: .04em; }
+
+/* Quartz — 밝고 둥근 최신 스타일 */
+.gg-theme-quartz.gg-theme-quartz {
+  --gg-bg: #fff; --gg-fg: #181d1f; --gg-muted: #6b7280; --gg-border: #eef0f3; --gg-border-strong: #dde1e6;
+  --gg-header-bg: #f8f9fb; --gg-row-hover: #f5f7fa; --gg-row-selected: rgba(33,150,243,.12); --gg-range: rgba(33,150,243,.14);
+  --gg-accent: #2196f3; --gg-focus: #2196f3; --gg-radius: 8px;
+}
+.gg-theme-quartz.gg-theme-quartz .gg-cell, .gg-theme-quartz .gg-hcell { border-right-color: transparent; }
+
+/* Alpine — 회색 머리, 얇은 줄 */
+.gg-theme-alpine.gg-theme-alpine {
+  --gg-bg: #fff; --gg-fg: #181d1f; --gg-muted: #68686e; --gg-border: #dde2eb; --gg-border-strong: #babfc7;
+  --gg-header-bg: #f8f8f8; --gg-header-fg: #181d1f; --gg-row-hover: rgba(33,150,243,.08);
+  --gg-row-selected: rgba(33,150,243,.15); --gg-range: rgba(33,150,243,.2); --gg-accent: #2196f3; --gg-focus: #2196f3; --gg-radius: 3px;
+}
+
+/* Balham — 촘촘한 업무용(파랑 회색) */
+.gg-theme-balham.gg-theme-balham {
+  --gg-font-size: 12px; --gg-cell-pad: 0 12px;
+  --gg-bg: #fff; --gg-fg: #000; --gg-muted: rgba(0,0,0,.54); --gg-border: #bdc3c7; --gg-border-strong: #95a5a6;
+  --gg-header-bg: #f5f7f7; --gg-header-fg: rgba(0,0,0,.54); --gg-row-hover: #ecf0f1; --gg-row-selected: #b7e4ff; --gg-range: rgba(0,145,255,.2);
+  --gg-accent: #0091ea; --gg-focus: #0091ea; --gg-radius: 2px;
+}
+.gg-theme-balham.gg-theme-balham .gg-header { font-size: 12px; text-transform: uppercase; }
+
+/* Excel — 초록 강조, 격자 진함 */
+.gg-theme-excel.gg-theme-excel {
+  --gg-font: Calibri, "Malgun Gothic", "Apple SD Gothic Neo", sans-serif; --gg-font-size: 13px;
+  --gg-bg: #fff; --gg-fg: #000; --gg-muted: #444; --gg-border: #d4d4d4; --gg-border-strong: #a6a6a6;
+  --gg-header-bg: #f2f2f2; --gg-header-fg: #000; --gg-row-hover: transparent; --gg-row-selected: #e8f2ec; --gg-range: rgba(33,115,70,.14);
+  --gg-accent: #217346; --gg-focus: #217346; --gg-radius: 0; --gg-cell-pad: 0 6px;
+}
+.gg-theme-excel.gg-theme-excel .gg-header { font-weight: 400; text-align: center; }
+/* 엑셀은 칸 선과 줄 선을 같은 진하기로 — 완전한 격자 */
+.gg-theme-excel.gg-theme-excel { --gg-row-line: var(--gg-border); }
+.gg-theme-excel.gg-theme-excel .gg-hcell .gg-htext { text-align: center; }
+
+/* GitHub */
+.gg-theme-github.gg-theme-github {
+  --gg-font: -apple-system, "Segoe UI", "Noto Sans", Helvetica, Arial, sans-serif; --gg-font-size: 13px;
+  --gg-bg: #fff; --gg-fg: #1f2328; --gg-muted: #656d76; --gg-border: #d0d7de; --gg-border-strong: #d0d7de;
+  --gg-header-bg: #f6f8fa; --gg-row-hover: #f6f8fa; --gg-row-selected: #ddf4ff; --gg-range: rgba(9,105,218,.15);
+  --gg-accent: #0969da; --gg-focus: #0969da; --gg-radius: 6px;
+}
+
+/* Notion — 연한 회색, 세리프 아님 */
+.gg-theme-notion.gg-theme-notion {
+  --gg-bg: #fff; --gg-fg: #37352f; --gg-muted: #9b9a97; --gg-border: #e9e9e7; --gg-border-strong: #e9e9e7;
+  --gg-header-bg: #fff; --gg-header-fg: #9b9a97; --gg-row-hover: #f7f6f3; --gg-row-selected: rgba(35,131,226,.14); --gg-range: rgba(35,131,226,.14);
+  --gg-accent: #2383e2; --gg-focus: #2383e2; --gg-radius: 4px;
+}
+.gg-theme-notion.gg-theme-notion .gg-header { font-weight: 500; }
+
+/* Dark(기본 dark 와 같음) — 별칭 */
+.gg-theme-midnight.gg-theme-midnight {
+  --gg-bg: #0f172a; --gg-fg: #e2e8f0; --gg-muted: #94a3b8; --gg-border: #1e293b; --gg-border-strong: #334155;
+  --gg-header-bg: #1e293b; --gg-header-fg: #e2e8f0; --gg-row-hover: rgba(148,163,184,.08); --gg-row-selected: rgba(56,189,248,.22); --gg-range: rgba(56,189,248,.22);
+  --gg-accent: #38bdf8; --gg-focus: #38bdf8; --gg-pinned-shadow: rgba(0,0,0,.6); --gg-menu-bg: #1e293b; --gg-menu-shadow: 0 8px 30px rgba(0,0,0,.6);
+}
+
+/* Dracula */
+.gg-theme-dracula.gg-theme-dracula {
+  --gg-bg: #282a36; --gg-fg: #f8f8f2; --gg-muted: #6272a4; --gg-border: #343746; --gg-border-strong: #44475a;
+  --gg-header-bg: #44475a; --gg-header-fg: #f8f8f2; --gg-row-hover: rgba(98,114,164,.2); --gg-row-selected: rgba(189,147,249,.25); --gg-range: rgba(189,147,249,.25);
+  --gg-accent: #bd93f9; --gg-focus: #ff79c6; --gg-pinned-shadow: rgba(0,0,0,.6); --gg-menu-bg: #343746; --gg-menu-shadow: 0 8px 30px rgba(0,0,0,.6);
+}
+
+/* Nord */
+.gg-theme-nord.gg-theme-nord {
+  --gg-bg: #2e3440; --gg-fg: #eceff4; --gg-muted: #81a1c1; --gg-border: #3b4252; --gg-border-strong: #4c566a;
+  --gg-header-bg: #3b4252; --gg-header-fg: #eceff4; --gg-row-hover: rgba(136,192,208,.1); --gg-row-selected: rgba(136,192,208,.25); --gg-range: rgba(136,192,208,.25);
+  --gg-accent: #88c0d0; --gg-focus: #88c0d0; --gg-pinned-shadow: rgba(0,0,0,.5); --gg-menu-bg: #3b4252; --gg-menu-shadow: 0 8px 30px rgba(0,0,0,.6);
+}
+
+/* Solarized light / dark */
+.gg-theme-solarized-light.gg-theme-solarized-light {
+  --gg-bg: #fdf6e3; --gg-fg: #586e75; --gg-muted: #93a1a1; --gg-border: #eee8d5; --gg-border-strong: #d3cbb7;
+  --gg-header-bg: #eee8d5; --gg-header-fg: #586e75; --gg-row-hover: rgba(147,161,161,.15); --gg-row-selected: rgba(38,139,210,.18); --gg-range: rgba(38,139,210,.18);
+  --gg-accent: #268bd2; --gg-focus: #268bd2; --gg-radius: 6px; --gg-menu-bg: #fdf6e3;
+}
+.gg-theme-solarized-dark.gg-theme-solarized-dark {
+  --gg-bg: #002b36; --gg-fg: #93a1a1; --gg-muted: #586e75; --gg-border: #073642; --gg-border-strong: #0a4a5a;
+  --gg-header-bg: #073642; --gg-header-fg: #eee8d5; --gg-row-hover: rgba(147,161,161,.08); --gg-row-selected: rgba(38,139,210,.25); --gg-range: rgba(38,139,210,.25);
+  --gg-accent: #268bd2; --gg-focus: #b58900; --gg-pinned-shadow: rgba(0,0,0,.6); --gg-menu-bg: #073642; --gg-menu-shadow: 0 8px 30px rgba(0,0,0,.6);
+}
+
+/* 고대비(접근성) */
+.gg-theme-contrast.gg-theme-contrast {
+  --gg-bg: #fff; --gg-fg: #000; --gg-muted: #000; --gg-border: #000; --gg-border-strong: #000;
+  --gg-header-bg: #000; --gg-header-fg: #fff; --gg-row-hover: #ffff00; --gg-row-selected: #ffff00; --gg-range: rgba(255,255,0,.6);
+  --gg-accent: #0000ff; --gg-focus: #ff0000; --gg-radius: 0; --gg-font-size: 14px;
+}
+.gg-theme-contrast.gg-theme-contrast .gg-cell.gg-focus { outline-width: 3px; }
+
+/* 종이(따뜻한 회색, 인쇄 느낌) */
+.gg-theme-paper.gg-theme-paper {
+  --gg-font: Georgia, "Noto Serif KR", serif; --gg-font-size: 13.5px;
+  --gg-bg: #faf8f5; --gg-fg: #2b2b2b; --gg-muted: #7a746c; --gg-border: #e6e1d9; --gg-border-strong: #cfc8bd;
+  --gg-header-bg: #f1ede6; --gg-header-fg: #2b2b2b; --gg-row-hover: #f3efe8; --gg-row-selected: rgba(150,110,60,.15); --gg-range: rgba(150,110,60,.15);
+  --gg-accent: #8a5a2b; --gg-focus: #8a5a2b; --gg-radius: 6px; --gg-menu-bg: #faf8f5;
+}
+
+/* 민트·로즈·인디고 — 브랜드 색만 다른 밝은 테마 */
+.gg-theme-mint.gg-theme-mint { --gg-accent: #0f9d58; --gg-focus: #0f9d58; --gg-row-selected: rgba(15,157,88,.12); --gg-range: rgba(15,157,88,.14); --gg-header-bg: #f0faf4; }
+.gg-theme-rose.gg-theme-rose { --gg-accent: #e11d48; --gg-focus: #e11d48; --gg-row-selected: rgba(225,29,72,.10); --gg-range: rgba(225,29,72,.12); --gg-header-bg: #fff1f2; }
+.gg-theme-indigo.gg-theme-indigo { --gg-accent: #4f46e5; --gg-focus: #4f46e5; --gg-row-selected: rgba(79,70,229,.12); --gg-range: rgba(79,70,229,.14); --gg-header-bg: #eef2ff; }
+.gg-theme-amber.gg-theme-amber { --gg-accent: #d97706; --gg-focus: #d97706; --gg-row-selected: rgba(217,119,6,.12); --gg-range: rgba(217,119,6,.14); --gg-header-bg: #fffbeb; }
+
+/* 무테(borderless) — 줄만 남긴다 */
+.gg-theme-borderless.gg-theme-borderless { --gg-border: transparent; --gg-border-strong: #e5e5ea; --gg-header-bg: transparent; --gg-radius: 0; }
+.gg-theme-borderless.gg-theme-borderless.gg-root { border: 0; }
+.gg-theme-borderless.gg-theme-borderless .gg-row { border-bottom: 1px solid #f0f0f2; }
+
+/* Ticker — 어두운 남색 판. 감싼 배경과 한 몸처럼 보이게 테두리를 거의 지웠다.
+   (문서 히어로의 실시간 시세가 이걸 쓴다 — 테마를 직접 만드는 예이기도 하다.) */
+.gg-theme-ticker.gg-theme-ticker {
+  --gg-bg: #0e1729; --gg-fg: #e6ecf8; --gg-muted: #8296b8;
+  --gg-border: rgba(255, 255, 255, .05); --gg-border-strong: rgba(255, 255, 255, .10);
+  --gg-header-bg: #14203a; --gg-header-fg: #9fb2d4;
+  --gg-row-hover: rgba(255, 255, 255, .035); --gg-row-selected: rgba(47, 107, 255, .18);
+  --gg-range: rgba(47, 107, 255, .18); --gg-accent: #4d8bff; --gg-focus: #4d8bff;
+  --gg-pinned-shadow: rgba(0, 0, 0, .55); --gg-menu-bg: #14203a; --gg-menu-shadow: 0 10px 34px rgba(0, 0, 0, .6);
+  --gg-radius: 10px; --gg-cell-pad: 0 14px;
+}
+.gg-theme-ticker.gg-theme-ticker .gg-header { font-size: 12px; letter-spacing: .01em; }
+.gg-theme-ticker.gg-theme-ticker .gg-cell { border-right-color: transparent; }
+.gg-theme-ticker.gg-theme-ticker .gg-footer { background: #14203a; border-top-color: rgba(255, 255, 255, .10); }
+.gg-theme-ticker.gg-theme-ticker .gg-footer .gg-row,
+.gg-theme-ticker.gg-theme-ticker .gg-footer .gg-pin-left,
+.gg-theme-ticker.gg-theme-ticker .gg-footer .gg-pin-right { background: #14203a; }

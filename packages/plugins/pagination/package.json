@@ -1,0 +1,12 @@
+{
+  "name": "@ggrid/plugin-pagination",
+  "version": "0.1.0",
+  "description": "ggrid 페이지 나누기 플러그인(MIT). 가상 스크롤 대신 페이지로 넘긴다.",
+  "license": "MIT",
+  "type": "module",
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "files": ["dist"],
+  "peerDependencies": { "@ggrid/core": "workspace:*" }
+}

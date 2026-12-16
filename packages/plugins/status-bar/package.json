@@ -1,0 +1,12 @@
+{
+  "name": "@ggrid/plugin-status-bar",
+  "version": "0.1.0",
+  "description": "ggrid 상태 줄 플러그인(MIT). 행 수·선택 수·선택 범위 합계/평균을 아래에 보여준다.",
+  "license": "MIT",
+  "type": "module",
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "files": ["dist"],
+  "peerDependencies": { "@ggrid/core": "workspace:*" }
+}

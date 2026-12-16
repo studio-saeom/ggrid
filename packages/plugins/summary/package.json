@@ -1,0 +1,12 @@
+{
+  "name": "@ggrid/plugin-summary",
+  "version": "0.1.0",
+  "description": "ggrid 중간 요약 플러그인(MIT). 열 값이 바뀌는 자리마다 소계 줄을 끼운다(접히지 않는 평평한 표).",
+  "license": "MIT",
+  "type": "module",
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "files": ["dist"],
+  "peerDependencies": { "@ggrid/core": "workspace:*" }
+}

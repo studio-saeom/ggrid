@@ -1,0 +1,15 @@
+node_modules/
+dist/
+*.tsbuildinfo
+.pnpm-store/
+.DS_Store
+coverage/
+playwright-report/
+test-results/
+.env
+.env.*
+*.log
+*.key
+*.pem
+*.p12
+*.pfx

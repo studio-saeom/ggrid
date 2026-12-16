@@ -1,0 +1,12 @@
+{
+  "name": "@ggrid/plugin-server",
+  "version": "0.1.0",
+  "description": "ggrid 서버측 행 모델(MIT). 정렬·거르기를 서버에 맡기고 스크롤에 맞춰 페이지를 이어 받는다.",
+  "license": "MIT",
+  "type": "module",
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "files": ["dist"],
+  "peerDependencies": { "@ggrid/core": "workspace:*" }
+}

@@ -1,0 +1,12 @@
+{
+  "name": "@ggrid/plugin-csv",
+  "version": "0.1.0",
+  "description": "ggrid CSV 내보내기 플러그인(MIT). 보이는 열·거른 행·선택한 행을 CSV 파일로.",
+  "license": "MIT",
+  "type": "module",
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "files": ["dist"],
+  "peerDependencies": { "@ggrid/core": "workspace:*" }
+}

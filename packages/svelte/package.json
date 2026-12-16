@@ -1,0 +1,12 @@
+{
+  "name": "@ggrid/svelte",
+  "version": "0.1.0",
+  "description": "ggrid Svelte 래퍼(MIT). use:ggrid 액션 하나 — 컴파일러 없이 어떤 Svelte 버전에서든.",
+  "license": "MIT",
+  "type": "module",
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "files": ["dist"],
+  "peerDependencies": { "@ggrid/grid": "workspace:*" }
+}
